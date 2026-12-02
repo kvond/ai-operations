@@ -1,6 +1,6 @@
 # School lesson review, repair and feedback-code recovery
 
-Requested October 13, 2026. Execution owner: school Claude, [school account], school Chrome profile. Maintenance owner: optimized-system operations. Requested task cadence: manual/on demand; this does not replace or duplicate the historical monthly sweep. Original task save/readback is historical; consolidated prompt saved and exactly read back; no task run occurred.
+Requested October 13, 2026. Execution owner: school Claude, [school account], school Chrome profile. Maintenance owner: AI operations (`kvond/ai-operations`). Requested task cadence: manual/on demand; this does not replace or duplicate the historical monthly sweep. Original task save/readback is historical; consolidated prompt saved and exactly read back; no task run occurred.
 
 This reproduces the existing school workflow rather than introducing a generic prompt drafter. Sources: school Claude's **Slide enhancement with code** and **Lesson deck embedding codes** tasks; installed school-lesson-audit and school-slides-sweep contracts. Their reported repairs are historical observations, not a current whole-deck pass.
 

@@ -18,7 +18,7 @@
       "current_outputs": "source task/chat; delivery channel/test receipt unverified",
       "replacement_status": "STAGED; disabled until tested",
       "proposed_execution": "deterministic retrieval/fingerprints \u2192 cheapest authorized bounded API; UD Claude background if contract/tool benefit demonstrated",
-      "maintenance_owner": "Katherine via private optimized-system contracts",
+      "maintenance_owner": "Katherine via private ai-operations contracts",
       "cutover_gates": [
         "correct timezone/schedule",
         "same approved input scopes",
@@ -41,7 +41,7 @@
       "current_outputs": "source task/chat; delivery channel/test receipt unverified",
       "replacement_status": "STAGED; disabled until tested",
       "proposed_execution": "deterministic retrieval/fingerprints \u2192 cheapest authorized bounded API; UD Claude background if contract/tool benefit demonstrated",
-      "maintenance_owner": "Katherine via private optimized-system contracts",
+      "maintenance_owner": "Katherine via private ai-operations contracts",
       "cutover_gates": [
         "correct timezone/schedule",
         "same approved input scopes",
@@ -65,7 +65,7 @@
       "current_outputs": "source task/chat; delivery channel/test receipt unverified",
       "replacement_status": "STAGED; disabled until tested",
       "proposed_execution": "deterministic retrieval/fingerprints \u2192 cheapest authorized bounded API; UD Claude background if contract/tool benefit demonstrated",
-      "maintenance_owner": "Katherine via private optimized-system contracts",
+      "maintenance_owner": "Katherine via private ai-operations contracts",
       "cutover_gates": [
         "correct timezone/schedule",
         "same approved input scopes",
@@ -88,7 +88,7 @@
       "current_outputs": "source task/chat; delivery channel/test receipt unverified",
       "replacement_status": "STAGED; disabled until tested",
       "proposed_execution": "deterministic retrieval/fingerprints \u2192 cheapest authorized bounded API; UD Claude background if contract/tool benefit demonstrated",
-      "maintenance_owner": "Katherine via private optimized-system contracts",
+      "maintenance_owner": "Katherine via private ai-operations contracts",
       "cutover_gates": [
         "correct timezone/schedule",
         "same approved input scopes",
@@ -111,7 +111,7 @@
       "current_outputs": "source task/chat; delivery channel/test receipt unverified",
       "replacement_status": "No replacement requested",
       "proposed_execution": "None; do not auto-resume",
-      "maintenance_owner": "Katherine via private optimized-system contracts",
+      "maintenance_owner": "Katherine via private ai-operations contracts",
       "cutover_gates": [
         "correct timezone/schedule",
         "same approved input scopes",

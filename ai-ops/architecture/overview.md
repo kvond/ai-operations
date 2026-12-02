@@ -62,7 +62,7 @@ None newly required for routine work\. Print and hand back verified new packets,
 
 ## Who does each step
 
-Each step’s writer, timing, access, governing skill and completion check is in the [Operating map](../../OPERATING_MAP.md), the one step list. This page draws how the work moves and defines the two handoffs below.
+Each step’s writer, timing, access, governing skill and completion check is in the [Operating map](https://github.com/kvond/optimized-system/blob/main/OPERATING_MAP.md), the one step list. This page draws how the work moves and defines the two handoffs below.
 
 ## Operational handoffs
 
@@ -92,9 +92,9 @@ Steps:
 4. School Claude compares each score with the saved grade, imports only fills and increases, checks the preview, confirms a routine batch that passes every check, and reopens the gradebook\.
 5. School Claude marks the batch Posted with time and counts, or leaves it Ready with the exact hold reason\. Infinite Campus fills from the Schoology sync\.
 
-- [Intake, CSV staging and import procedure](https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
-- [Schoology: Import CSV prompt](https://github.com/kvond/optimized-system/blob/main/prompts/school-ai-workflow/schoology-import-csv.md)
-- [Ownership guide: School Claude session opened by Dot](https://github.com/kvond/optimized-system/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership)
+- [Intake, CSV staging and import procedure](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
+- [Schoology: Import CSV prompt](https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md)
+- [Ownership guide: School Claude session opened by Dot](https://github.com/kvond/ai-operations/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership)
 - [Hub writer boundary](https://github.com/kvond/school-workflow-hub/blob/main/AGENTS.md)
 
 ### Uploaded returned student work to processing
@@ -122,10 +122,10 @@ Steps:
 
 Next route: `school_claude_handoff`.
 
-- [Returned\-paper workflow and growth](https://github.com/kvond/optimized-system/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md)
-- [Intake and CSV staging](https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
-- [Student feedback skill](https://github.com/kvond/optimized-system/blob/main/skills/student-feedback/SKILL.md)
-- [Whole\-class evidence](https://github.com/kvond/optimized-system/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md)
+- [Returned\-paper workflow and growth](https://github.com/kvond/ai-operations/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md)
+- [Intake and CSV staging](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
+- [Student feedback skill](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md)
+- [Whole\-class evidence](https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md)
 - [Hub returned work map](https://github.com/kvond/school-workflow-hub/blob/main/docs/SCHOOL_SYSTEM_MAP.md#returned-scan-revision-or-extra-credit-filing-and-growth)
 
 Lookup from the repository root: `python3 ai-ops/runtime/architecture_map.py --handoff school_claude_handoff` or `--handoff returned_scan_intake`. Any AI with GitHub read access can read the same `handoffs` array in [system-state.json](system-state.json). This lookup does not execute anything.
@@ -149,4 +149,4 @@ The machine-readable topology and handoffs are in [system-state.json](system-sta
 
 CI uses `--check-render` to compare the document to validated data without consulting the clock. Use `--check` before relying on operational evidence: it rejects snapshots more than 24 hours old or dated in the future. Do not refresh timestamps without evidence.
 
-Read [current decisions](../DECISIONS.md), [current skills](../../SKILLS.md), [ownership guide](../worker-registry/roles-and-schedules.md) and [review/merge policy](../review-and-merge.md). GitHub is the procedure source, not a second posting log or runtime dispatcher. Existing source privacy, authorization, sole writer, schedule and native readback requirements remain unchanged.
+Read [current decisions](../DECISIONS.md), [current skills](https://github.com/kvond/optimized-system/blob/main/SKILLS.md), [ownership guide](../worker-registry/roles-and-schedules.md) and [review/merge policy](../review-and-merge.md). GitHub is the procedure source, not a second posting log or runtime dispatcher. Existing source privacy, authorization, sole writer, schedule and native readback requirements remain unchanged.

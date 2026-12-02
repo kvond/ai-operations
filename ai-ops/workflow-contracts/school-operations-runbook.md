@@ -19,11 +19,11 @@ This operations repository is not the Hub source or its private configuration.
 
 ## Sunday Biology Parent Notes — current skill (November 22, 2026)
 
-The skill moved on November 25, 2026 to [`skills/sunday-biology-parent-notes/SKILL.md`](../../skills/sunday-biology-parent-notes/SKILL.md). Read it from GitHub `main`. It keeps Katherine's November 22 workflow and the copy-ready prompt aligned to the saved task, and it settles which source wins over the November 13 Friday Parent Notes snapshot (`reference/pages/2026-11-13/friday-parent-notes.md`), the older School Operations Schedule row and the [Friday iTracker missed-lesson notices](school-friday-itracker-notices.md): current Schoology grade, what counts as missing work, guardians from SIS Contacts only, and on-demand runs that do the sweep themselves. Older sections below that still say Friday Parent Notes mean this skill. This pointer changes no saved task, schedule or school record.
+The skill moved on November 25, 2026 to [`skills/sunday-biology-parent-notes/SKILL.md`](https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md). Read it from GitHub `main`. It keeps Katherine's November 22 workflow and the copy-ready prompt aligned to the saved task, and it settles which source wins over the November 13 Friday Parent Notes snapshot (`reference/pages/2026-11-13/friday-parent-notes.md`), the older School Operations Schedule row and the [Friday iTracker missed-lesson notices](school-friday-itracker-notices.md): current Schoology grade, what counts as missing work, guardians from SIS Contacts only, and on-demand runs that do the sweep themselves. Older sections below that still say Friday Parent Notes mean this skill. This pointer changes no saved task, schedule or school record.
 
 ## Current source policy — November 28, 2026
 
-Read the private Current Working Agreements Page and School Operations Schedule as applicable. For every skill and saved task, read the applicable skill only from `kvond/optimized-system` on GitHub `main` under `skills/`. Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Earlier Page-first and Slack-first rules preserved below are historical. Private Page bindings stay outside GitHub.
+Read the private Current Working Agreements Page and School Operations Schedule as applicable. For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Earlier Page-first and Slack-first rules preserved below are historical. Private Page bindings stay outside GitHub.
 
 ### Historical Grading Checklist and parent-link updates — October 27, 22:28 UTC
 
@@ -114,7 +114,7 @@ Apply the Current Working Agreements check fix and verify loop to each 6:30 AM, 
 
 ### Sunday Biology Parent Notes — check fix and verify
 
-Use §6 of [the current skill](#sunday-biology-parent-notes--current-skill-november-22-2026) ([direct link](../../skills/sunday-biology-parent-notes/SKILL.md#6-check-fix-and-verify)). It holds the completion evidence; this runbook no longer keeps a second copy (removed 2026-12-01 because the copy had gone stale).
+Use §6 of [the current skill](#sunday-biology-parent-notes--current-skill-november-22-2026) ([direct link](https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md#6-check-fix-and-verify)). It holds the completion evidence; this runbook no longer keeps a second copy (removed 2026-12-01 because the copy had gone stale).
 
 ### VT Decks — check fix and verify
 
@@ -236,7 +236,7 @@ Batch relevant reads, reuse verified results, avoid redundant paid generation, c
 
 **Captured instructions, not completed work:** this update records the checking workflow; it does not claim student reconciliation, grade posting, reports, printing or parent delivery are complete.
 
-Read and update each canonical skill only in `kvond/optimized-system`, under `skills/` on GitHub `main`. Verify the GitHub change itself; a message elsewhere does not establish it.
+Read and update each canonical skill only in `kvond/school-skills`, under `skills/` on GitHub `main`. Verify the GitHub change itself; a message elsewhere does not establish it.
 
 ## Invocation and private resolution
 
@@ -374,7 +374,7 @@ For any historical uncertain IC receipt, preserve the original evidence; do not 
 
 ## school-morning-preparation-and-repair
 
-Use [Teaching Hub operations](../../prompts/school-hub-operations.md), the fresh
+Use [Teaching Hub operations](https://github.com/kvond/optimized-system/blob/main/prompts/school-hub-operations.md), the fresh
 06:30 weekday task. It owns roster/folder/filing/completion preparation and Schoology handoff reconciliation; feedback and packet judgments are separate.
 Protect the working extension and its settings/protocol. It does not write IC.
 The linked Hub prompt backup is historical: its IC roster reads, direct writer and posting
@@ -386,7 +386,7 @@ instructions are superseded and must not be run.
 
 ## school-feedback-print-ready
 
-Use [Spreadsheet feedback](../../prompts/school-spreadsheet-feedback.md), the
+Use [Spreadsheet feedback](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md), the
 rewritten 07:30 weekday task. Read the current Claude catch-up claim first; do not
 overlap its report/cell scopes. Generate and file only source-backed missing
 report versions using the current approved models. Hub health, Gmail and IC
@@ -396,7 +396,7 @@ availability are not prerequisites. Preserve exact identity/history gates.
 
 Stage B of the same spreadsheet task, also available on demand; no third schedule.
 Its separate definition routes saved-report assembly without generation capability.
-Use the same [spreadsheet procedure](../../prompts/school-spreadsheet-feedback.md).
+Use the same [spreadsheet procedure](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md).
 Verify exact PDF bytes/manifest/render and native link readback before included
 versions turn white. Newer report versions turn yellow again; teacher Printed
 and Handed marks and IC verification remain independent.
@@ -488,7 +488,7 @@ bounded one-time setup, not a new recurring task or grading path.
 
 ## school-friday-missed-lesson-notices
 
-Biology parent notes follow [Sunday Biology Parent Notes](../../skills/sunday-biology-parent-notes/SKILL.md),
+Biology parent notes follow [Sunday Biology Parent Notes](https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md),
 not this procedure; where they differ for a Biology student, that skill governs
 (November 25, 2026). This procedure adds no rules to it.
 

@@ -4,7 +4,7 @@ Updated 2026-10-20. This section is the current source; older state is Git histo
 
 ## Current skill source — November 28, 2026
 
-For every skill and saved task, read the applicable skill only from `kvond/optimized-system` on GitHub `main` under `skills/`. Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). This supersedes all earlier Page-first, account-first, and matching-skill-backup directions below. The private Current Working Agreements Page remains canonical for shared agreements. The actual saved tasks remain the record of what runs and when; this policy does not edit them.
+For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). This supersedes all earlier Page-first, account-first, and matching-skill-backup directions below. The private Current Working Agreements Page remains canonical for shared agreements. The actual saved tasks remain the record of what runs and when; this policy does not edit them.
 
 ## Grade destination — November 19, 2026
 
@@ -40,7 +40,7 @@ schedule and does not show that any grade was entered.
 
 ## Due dates — November 23, 2026
 
-Due dates and times go from the Agenda to Schoology. With Grades–IC paused, no AI may access Infinite Campus directly or take any action there. [Schoology Interface §4](../skills/schoology-interface/SKILL.md#4-due-dates) states:
+Due dates and times go from the Agenda to Schoology. With Grades–IC paused, no AI may access Infinite Campus directly or take any action there. [Schoology Interface §4](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#4-due-dates) states:
 
 > Set the date in Schoology. Infinite Campus copies it through the Schoology sync; do not change Infinite Campus directly.
 
@@ -83,7 +83,7 @@ Record changed, tested and live-verified separately in existing run records or F
 
 ## Homes
 - Decisions: [`ai-ops/DECISIONS.md`](DECISIONS.md) is the one decisions record (Katherine, 2026-12-01). Slack is not a decisions record. No student names, grades, or feedback text in Slack.
-- Code, skills, prompts, and scheduled jobs: `kvond/optimized-system`. Canonical names: `ai-ops/NAMES.md`. Agent rules: `AGENTS.md` and `CLAUDE.md`.
+- School skills and School Claude prompts: `kvond/school-skills`. Book skills: `kvond/personal-skills`. AI operations records, runtime and the GitHub maintenance job: `kvond/ai-operations` (private). The Hub: `kvond/school-workflow-hub`. Moved from `kvond/optimized-system` on 2026-12-02. Canonical names: `ai-ops/NAMES.md`. Agent rules: `AGENTS.md` and `CLAUDE.md`.
 - Full classroom standards: Claude Doc `Classroom System Standards — Slides, Grades, Rosters`. Do not copy those standards into another file; operational files point to it.
 - `ai-ops/decision-log/` is history only.
 
@@ -139,7 +139,7 @@ Before acting or reporting, consult the [current Teaching Hub workflow update](h
 ## Current owners and limits
 - System Review: weekly Claude Code scheduled task on Katherine's Pro plan (Sunday night ET), using `prompts/system-review.md`. No GitHub Action, Anthropic API key or Slack webhook.
 - Schoology is the one grade destination. No AI takes any action directly in Infinite Campus. See [grade destination](#grade-destination--november-19-2026). I-Tracker remains a separate workflow.
-- Katherine authorized the October 20 daily-task split: [Hub operations](../prompts/school-hub-operations.md) at 06:30 and [Spreadsheet feedback](../prompts/school-spreadsheet-feedback.md) at 07:30 weekdays Eastern, reusing the two existing task IDs/threads. Claude retains its active spreadsheet catch-up until exact scope handback. The working extension and separate follow-up remain unchanged; the 07:00 IC helper was retired November 19, 2026. Saved scheduler readback and first execution remain distinct from these definitions. See `ai-ops/worker-registry/roles-and-schedules.md`.
+- Katherine authorized the October 20 daily-task split: [Hub operations](https://github.com/kvond/optimized-system/blob/main/prompts/school-hub-operations.md) at 06:30 and [Spreadsheet feedback](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md) at 07:30 weekdays Eastern, reusing the two existing task IDs/threads. Claude retains its active spreadsheet catch-up until exact scope handback. The working extension and separate follow-up remain unchanged; the 07:00 IC helper was retired November 19, 2026. Saved scheduler readback and first execution remain distinct from these definitions. See `ai-ops/worker-registry/roles-and-schedules.md`.
 
 ## Remote connection evidence
 - An open app/process does not establish usable remote-channel access. At the start of an active remote task, obtain a fresh device listing and one authorized read-only metadata result before reporting the connection as usable.
