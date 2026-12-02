@@ -56,7 +56,7 @@ R7 preserves her wording, with mechanics, grammar, minor phrasing, and genuine r
 
 R22 carries checks of student visibility, exact current move names, causal scope, and equity framing. The five movements recorded there are the perceptible object; joint attention and proximity; legitimate peripheral participation; dialogic answerability; and graduated transfer. Check their relationship from theory to classroom move against the current manuscript. Protect the doubt passage in the capstone. Verify the IPD citation years rather than guessing between Matusov and von Duyke 2010 or 2014, or using Lima and von Duyke 2016 without checking the specific source. “Lurking” is Katherine’s term in this argument, not Ito’s. A suggestion that sounds like fluent conventional teacher-talk is a warning sign, not a successful voice match.
 
-These checks preserve the substance of the [recorded author rulings](https://github.com/kvond/optimized-system/blob/main/skills/book-revision/reference/decisions.md). Old locations and theoretical formulations must be checked against the current draft and the actual source. They do not authorize a manuscript change or a new rubric.
+These checks preserve the substance of the [recorded author rulings](https://github.com/kvond/personal-skills/blob/main/skills/book-revision/reference/decisions.md). Old locations and theoretical formulations must be checked against the current draft and the actual source. They do not authorize a manuscript change or a new rubric.
 
 
 ## Katherine’s authorship and current direction

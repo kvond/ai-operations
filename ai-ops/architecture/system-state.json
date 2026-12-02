@@ -17,11 +17,11 @@
       "evidence": [
         {
           "label": "Grade destination decision",
-          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+          "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/HANDOFF.md"
         },
         {
           "label": "Current scheduled school procedures",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md"
         }
       ],
       "recovery_ref": "Use Schoology for grades and due dates",
@@ -39,7 +39,7 @@
       "evidence": [
         {
           "label": "Grade destination decision",
-          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+          "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/HANDOFF.md"
         }
       ],
       "recovery_ref": "The original Grades–IC task was repurposed as Schoology CSV import prep and was verified disabled on November 28; the pause time is not established",
@@ -57,11 +57,11 @@
       "evidence": [
         {
           "label": "Current scheduled school procedures",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md"
         },
         {
           "label": "Grade destination decision",
-          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+          "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/HANDOFF.md"
         }
       ],
       "recovery_ref": "Use only an approved private school location for student-bearing staging; verify access is restricted before staging or posting",
@@ -79,7 +79,7 @@
       "evidence": [
         {
           "label": "Schoology date and materials procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
         }
       ],
       "recovery_ref": "Use confirmed Agenda dates for the exact section and assignment",
@@ -97,7 +97,7 @@
       "evidence": [
         {
           "label": "Sunday Biology Parent Notes procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/sunday-biology-parent-notes/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md"
         }
       ],
       "recovery_ref": "Use the existing private school review and iTracker Pro",
@@ -167,7 +167,7 @@
       "evidence": [
         {
           "label": "Current scheduled school procedures",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md"
         },
         {
           "label": "Merged historical feedback review repair",
@@ -189,11 +189,11 @@
       "evidence": [
         {
           "label": "Current scheduled school procedures",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md"
         },
         {
           "label": "Lesson Host release procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md"
         }
       ],
       "recovery_ref": "Use the three course folders under the school Drive FILES location and the actual assignment submission source; routine Google Form intake is retired",
@@ -211,7 +211,7 @@
       "evidence": [
         {
           "label": "Current scheduled school procedures",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md"
         },
         {
           "label": "Merged scheduled school skill",
@@ -233,7 +233,7 @@
       "evidence": [
         {
           "label": "Current VT deck procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/vt-skill/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/vt-skill/SKILL.md"
         },
         {
           "label": "Merged deck skill consolidation",
@@ -255,11 +255,11 @@
       "evidence": [
         {
           "label": "Lesson Host release procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md"
         },
         {
           "label": "Current scheduled school procedures",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md"
         }
       ],
       "recovery_ref": "Keep verified course outcomes in the private school records",
@@ -281,7 +281,7 @@
         },
         {
           "label": "SageModeler progression reference",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/vt-lesson-site/sagemodeler-progression.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/sagemodeler-progression.md"
         }
       ],
       "recovery_ref": "Keep the approved starter-link and screenshot plan in Lesson Host materials",
@@ -303,7 +303,7 @@
         },
         {
           "label": "Schoology date and materials procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
         }
       ],
       "recovery_ref": "Preserve the historical observation pending a current check",
@@ -321,11 +321,11 @@
       "evidence": [
         {
           "label": "Schoology date and materials procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
         },
         {
           "label": "Lesson Host release procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md"
         }
       ],
       "recovery_ref": "Use the exact week folder and existing assignment; keep student deck links intact",
@@ -347,7 +347,7 @@
         },
         {
           "label": "Lesson Host release procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md"
         }
       ],
       "recovery_ref": "Keep the existing Schoology deployment and original lesson bundles",
@@ -458,15 +458,15 @@
       "refs": [
         {
           "label": "Intake, CSV staging and import procedure",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
         },
         {
           "label": "Schoology: Import CSV prompt",
-          "url": "https://github.com/kvond/optimized-system/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
         },
         {
           "label": "Ownership guide: School Claude session opened by Dot",
-          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership"
+          "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership"
         },
         {
           "label": "Hub writer boundary",
@@ -497,19 +497,19 @@
       "refs": [
         {
           "label": "Returned-paper workflow and growth",
-          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md"
+          "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md"
         },
         {
           "label": "Intake and CSV staging",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
         },
         {
           "label": "Student feedback skill",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/student-feedback/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md"
         },
         {
           "label": "Whole-class evidence",
-          "url": "https://github.com/kvond/optimized-system/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md"
         },
         {
           "label": "Hub returned work map",
@@ -532,105 +532,105 @@
         "label": "Plan and prepare lessons from the Agenda",
         "owner": "Dot (saved Two Week Lesson Preparation task); reads the Agenda, never writes it",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#two-week-lesson-preparation"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#two-week-lesson-preparation"
       },
       {
         "id": "biology",
         "label": "Biology: HTML Lesson Host",
         "owner": "Building agent for lesson pages; School Claude for go-live and the daily check",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/vt-lesson-site/SKILL.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md"
       },
       {
         "id": "slide_courses",
         "label": "Forensics and Anatomy: slide decks",
         "owner": "Agent named in the vt-skill job table; School Claude for the Schoology assignment",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/vt-skill/SKILL.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/vt-skill/SKILL.md"
       },
       {
         "id": "dates",
         "label": "School Claude: Agenda updates and Agenda-to-Schoology",
         "owner": "School Claude, the only AI that writes the Agenda",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
       },
       {
         "id": "html_intake",
         "label": "Biology intake: saved Lesson Host answers",
         "owner": "Dot",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
       },
       {
         "id": "slide_intake",
         "label": "Forensics and Anatomy intake: Schoology turn-ins",
         "owner": "Dot",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
       },
       {
         "id": "process",
         "label": "Shared feedback, completion scores and filing",
         "owner": "Dot",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/student-feedback/SKILL.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md"
       },
       {
         "id": "print",
         "label": "Print, hand back and collect",
         "owner": "Katherine",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md"
+        "ref": "https://github.com/kvond/ai-operations/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md"
       },
       {
         "id": "scans",
         "label": "Upload returned work to school Drive SCANS",
         "owner": "Katherine uploads; Dot processes",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
       },
       {
         "id": "home",
         "label": "Home laptop: Dot marks the batch Ready and opens School Claude",
         "owner": "Dot, using Desktop Commander on the home laptop",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
       },
       {
         "id": "school",
         "label": "School Claude imports Ready batches",
         "owner": "School Claude in the signed-in Red Clay Chrome profile",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
       },
       {
         "id": "school_alt",
         "label": "School computer: Katherine gives School Claude the prompt (alternative)",
         "owner": "Katherine",
         "runs_on": "school_computer",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
       },
       {
         "id": "schoology",
         "label": "Schoology: grades, assignments and due dates",
         "owner": "School Claude is the only AI writer",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
       },
       {
         "id": "ic_sync",
         "label": "Infinite Campus: filled by the Schoology sync",
         "owner": "District sync; no AI reads or writes it",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+        "ref": "https://github.com/kvond/ai-operations/blob/main/ai-ops/HANDOFF.md"
       },
       {
         "id": "parent",
         "label": "Sunday Biology Parent Notes",
         "owner": "Dot",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/sunday-biology-parent-notes/SKILL.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md"
       },
       {
         "id": "receipts",
@@ -644,7 +644,7 @@
         "label": "Maintain and improve through reviewed GitHub changes",
         "owner": "Dot’s overnight GitHub runs and the School Operations Weekly Review; a second agent reviews",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/improve-system/SKILL.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
       }
     ],
     "edges": [

@@ -1,6 +1,6 @@
 # Run receipts: what the Teaching Hub still needs
 
-Written December 1, 2026 for suggestion 3 ("a receipt for every scheduled run, and a flag when one is missing"). The receipt rules live in [Run receipts for every scheduled job](../../skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job). The expected jobs and due times live in [`expected-receipts.json`](expected-receipts.json). The check lives in [`ai-ops/runtime/run_receipts.py`](../runtime/run_receipts.py), with tests in `ai-ops/runtime/tests/test_run_receipts.py`. This page lists only the Hub work that remains.
+Written December 1, 2026 for suggestion 3 ("a receipt for every scheduled run, and a flag when one is missing"). The receipt rules live in [Run receipts for every scheduled job](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job). The expected jobs and due times live in [`expected-receipts.json`](expected-receipts.json). The check lives in [`ai-ops/runtime/run_receipts.py`](../runtime/run_receipts.py), with tests in `ai-ops/runtime/tests/test_run_receipts.py`. This page lists only the Hub work that remains.
 
 The thread that wrote this could not open `kvond/school-workflow-hub` (the request to attach it was refused), so nothing here is checked against the Hub code or its [writer boundary](https://github.com/kvond/school-workflow-hub/blob/main/AGENTS.md). Read that boundary first.
 

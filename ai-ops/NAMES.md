@@ -60,7 +60,10 @@ A new tool gets a row here before it is built. Decisions about names are recorde
 ## Repositories
 | Canonical | Formerly |
 |---|---|
-| `kvond/optimized-system` | `kvond/answerable-skills` |
+| `kvond/ai-operations` | `ai-ops/` in `kvond/optimized-system` (copied 2026-12-02, private) |
+| `kvond/school-skills` | `skills/` and `prompts/school-ai-workflow/` in `kvond/optimized-system` (2026-12-02, public) |
+| `kvond/personal-skills` | book skills in `kvond/optimized-system` (2026-12-02, private) |
+| `kvond/optimized-system` | `kvond/answerable-skills`; old archives only after 2026-12-02 |
 | `kvond/lesson-preflight` | `kvond/Lesson-Audits` (renamed 2026-10-15); retirement candidate, not the implementation home. See the conditional retirement gate in `ai-ops/worker-registry/roles-and-schedules.md`. |
 | `kvond/school-workflow-hub` | Teaching Hub code, including Weekly Lesson Preflight / Week ahead. |
 
