@@ -1,0 +1,100 @@
+# retention.yml — the maintenance policy for the kvond GitHub account
+# (lives in kvond/ai-operations at tools/github-maintenance/; copied from kvond/optimized-system 2026-12-02)
+#
+# This is the only file you need to edit. maintain.py reads every rule here.
+# "Days" are calendar days. "Stale" always means "no activity for at least N days".
+#
+# Modes are chosen when a run starts, not here:
+#   dry-run  Report only. The engine refuses every write call. The schedule always runs this.
+#   archive  Reversible actions only: archive a repository, tag then remove a merged branch,
+#            label or close a stale issue, move aged files by pull request.
+#   enforce  The deletion run: only what `actions_cleanup` allows (workflow runs, artifacts,
+#            caches). Started by hand only, with the typed confirmation ENFORCE and its own
+#            short-lived credential (MAINT_TOKEN_ENFORCE); see docs/TOKEN_SETUP.md.
+#
+# Repositories are never deleted by this system, in any mode.
+
+version: 1
+owner: kvond
+host_repo: kvond/ai-operations          # the repository this folder lives in; always protected
+
+safety:
+  # An item must have appeared in an earlier report, at least this many days ago and
+  # unchanged since, before archive / tag_then_remove / close / move is performed.
+  # Labeling a stale issue and the enforce-mode deletions are exempt: the label is
+  # itself the warning, and enforce has its own gates.
+  grace_days: 14
+  max_actions_per_run: 20                 # reversible actions other than labeling, per run
+  max_repo_archives_per_run: 3
+  max_labels_per_run: 20                  # stale labels per run
+  max_deletions_per_run: 200              # enforce-mode deletions per run (runs, artifacts, caches)
+  protected_repos:                        # never archived, never pruned, never touched
+    - Answerable-Teaching
+    - answerable-skills
+    - optimized-system                   # current name of answerable-skills; retain both names
+    - github-maintenance
+  protected_branches:                     # never tagged or removed, in any repository (glob patterns)
+    - main
+    - master
+    - "release/*"
+    - "archive/*"
+  keep_labels:                            # an issue or pull request carrying one of these is left alone
+    - keep
+    - pinned
+
+repositories:
+  stale_after_days: 180                   # no push and no issue activity for this long
+  count_clones_as_activity: true          # a repository cloned in the last 14 days is never stale
+  include_forks: false
+  proposal: archive                       # archive | report
+
+branches:
+  enabled: true
+  stale_after_days: 90                    # no commits on the branch for this long
+  merged_only: true                       # only branches fully merged into the default branch qualify
+  max_branches_checked_per_repo: 50
+
+issues_and_prs:
+  enabled: true
+  stale_after_days: 90                    # quiet this long -> label "stale" with an explanatory comment
+  warn_label: stale
+  close_after_warn_days: 30               # still quiet this long after the label -> close (reopening is a click)
+  close_pull_requests: true
+
+actions_cleanup:                          # the only deletions this system performs; enforce mode only
+  workflow_runs:
+    delete: true
+    keep_days: 90
+    keep_last_n_per_workflow: 10
+  artifacts:
+    delete: true
+    keep_days: 14
+  caches:
+    delete: true
+    keep_days: 7
+
+storage:                                  # report only; nothing here triggers an action
+  warn_repo_mb: 500
+  alert_repo_mb: 1000
+  warn_account_mb: 2000
+  warn_growth_mb_per_month: 100
+  actions_storage_included_mb: 500        # GitHub Free allowance for Actions and Packages storage
+  large_file_mb: 50
+  flag_extensions: [pptx, ppt, docx, xlsx, pdf, zip, mp4, mov, mp3, wav, psd, key, gslides, sqlite, db]
+  flag_extension_min_mb: 5
+
+visibility:
+  public_allowed: []                      # repositories allowed to be public; any other public repository is reported
+
+# Optional: archive aged files inside a repository by pull request (which you merge).
+# Applies only to repositories you list here, protected or not, because listing one is an explicit decision.
+# age_by: filename  -> the first YYYY-MM-DD in the file name is its date
+# age_by: commit    -> the date of the last commit that touched the file (one API call per file)
+path_rules: []
+# Example:
+# path_rules:
+#   - repo: github-maintenance
+#     match: "reports/*.md"
+#     age_by: filename
+#     older_than_days: 365
+#     move_to: "reports/_archive/{yyyy}/"

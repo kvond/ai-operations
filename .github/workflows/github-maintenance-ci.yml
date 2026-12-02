@@ -1,0 +1,37 @@
+# Runs the unit tests and validates retention.yml on every push and pull request,
+# so an edit by a person or an agent cannot silently break the safety rules.
+
+name: github-maintenance-ci
+
+on:
+  push:
+    paths:
+      - "tools/github-maintenance/**"
+      - "!tools/github-maintenance/reports/**"
+      - "!tools/github-maintenance/state/**"
+      - ".github/workflows/github-maintenance-ci.yml"
+      - ".github/workflows/maintenance.yml"
+  pull_request:
+    paths:
+      - "tools/github-maintenance/**"
+      - ".github/workflows/github-maintenance-ci.yml"
+      - ".github/workflows/maintenance.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/github-maintenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python maintain.py --check-policy
+      - run: python -m pytest -q

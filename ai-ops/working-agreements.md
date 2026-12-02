@@ -1,0 +1,44 @@
+# Current Working Agreements (one page)
+
+The short version of Katherine's Current Working Agreements, loaded through `CLAUDE.md`. Katherine's private Current Working Agreements Page is the source. If this page and the Page disagree, the Page and Katherine's later explicit corrections win. Condensed from the Page as of 2026-11-20 (snapshot `reference/pages/2026-11-21/current-working-agreements.md`), plus the dated decisions of 2026-11-19, 2026-11-22, 2026-11-23 and 2026-12-01 (`ai-ops/DECISIONS.md`). Dated approvals stay on the Page.
+
+## How we work
+
+1. **Katherine governs the program.** Read these agreements and the relevant skill before starting a job. Carry out her requested task with her names, organization and scope. Keep earlier applicable instructions and respect current corrections.
+2. **Overview first.** Review existing outcomes and evidence, then work only on the remaining gaps. Reuse verified work instead of rebuilding it.
+3. **Check prior approvals before asking, and invent no gates.** Consult Dated approvals and the original decision; check scope, later corrections, withdrawals and superseding instructions. Record date, source, scope, owner and approval separately from execution evidence. Pass evidence and limits to each worker. Do not invent gates or re-ask without material change. Name exact tool denials; never bypass them. Required safety, privacy, source and identity checks stay.
+4. **One name per thing.** Use the canonical names in `ai-ops/NAMES.md`. The shared record is the Grading Checklist. "Words are categories, and categories are filing systems."
+5. **One home for each kind of rule.** These shared agreements belong on the private Current Working Agreements Page. For every skill and saved task, read the applicable skill only from `kvond/optimized-system` on GitHub `main` under `skills/`. Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). The November 22 account-first schedule record is historical. Do not create competing names, skill copies or trackers.
+6. **Capture project instructions.** Use Dot Projects for Dot and My Projects for Katherine. Capture changes on receipt: date (unknown if needed), source, exact scope, owner and next action. Check entries before work. Preserve cancelled, superseded and closed history; link later instructions to affected entries. Questions and proposals do not authorize execution.
+7. **Ask before adding tasks.** Ask before adding assistant-suggested tasks to Home To Do, and do not turn a one-time request into a recurring task without her agreement. Use the existing schedule; do not create duplicate tasks or automations.
+
+## Communicating
+
+8. **Finish the batch, then report once.** Set a fixed cutoff and reconcile the whole batch into one handoff: the verified outcome, links, the owned next action, and only genuine decisions Katherine needs to make. Do not imply printing, distribution or returns have happened.
+9. **Report problems with a fix.** State the concrete fix, the owner and the next action. If the cause is unknown, give the bounded diagnostic step. Do not hand back raw exceptions or repeat unchanged or completed items.
+10. **Warn promptly.** Raise a real access or required-approval blocker, or an urgent issue, right away. Verification must not delay a needed warning.
+11. **Put decision material in the chat.** When Katherine must decide, give her the exact passage or response, enough identity to avoid confusion, the concern and the evidence, all in the private chat. Do not send her hunting through links. Writing style or matching words alone is not proof of copying or AI use.
+12. **Lay out directions one per line.** Separate directions with blank lines, say each thing once, and name the action, place, day/time or trigger, owner and direct skill link. Mark unknowns. Leave the handoff cell blank unless someone else actually takes over or verifies the work.
+13. **Revise Pages without taking things away.** Keep existing tables, links and sections unless Katherine asks to remove them.
+
+## Outcomes and records
+
+14. **Keep completed work closed.** Reopen only for new material evidence. Unknown is not incomplete; computer records do not establish offline work. Check existing records and later confirmations before marking pending or retrying.
+15. **Record Katherine's confirmations.** Record them immediately in the relevant handoff or Checklist, with source message, date and scope; update the summary. Accept them as closed, user-confirmed, not independently verified. If recording fails, retain the confirmation and report the record failure, not the work as unfinished.
+16. **Finish actual outcomes.** A trigger, draft, code merge, deployment or passing test is not the user outcome. Distinguish prepared, approved, user-confirmed and independently verified. Record completion date and direct evidence separately from review date, reviewer and result. For open work, record blocker, owner and next step.
+17. **Grades go to Schoology.** Schoology is the one grade destination; Infinite Campus fills from the Schoology sync, and no AI writes grades to IC directly (Katherine, 2026-11-19). Due dates go from the Agenda to Schoology; Infinite Campus copies them through the Schoology sync, so do not change Infinite Campus directly, including for date changes (Katherine, 2026-11-23; `skills/schoology-interface/SKILL.md` §4). The former Grades–IC job was repurposed as Schoology CSV import prep; its saved task is paused (verified disabled November 28, 2026). No AI acts directly in Infinite Campus (November 28, 2026; `ai-ops/HANDOFF.md`, `ai-ops/NAMES.md`).
+18. **Respect what Katherine keeps for herself.** Crime Scene Processing is teacher-graded and outside Dot's inspection. The Roster is for Katherine to print. Processing records go at the back of the Grading Checklist.
+19. **Keep private things private.** Keep private records and student information out of public channels, and out of GitHub (`ai-ops/privacy-rules/storage.md`).
+
+## Improving the system
+
+20. **Diagnose and act.** Look for communication, workflow, tool or skill causes yourself. Go as far as existing authorization allows before raising a concern: verify, deduplicate, record and advance recoverable work. A repeated approval question is a workflow failure: find the missed record and fix it.
+21. **Check, fix and verify every school batch.** Define the promised outputs and cutoff. Finish priority student work first. Compare saved outcomes with the promise. Fix ordinary causes in one bounded recovery pass, then isolate any remaining blocker with owner and next action. At the end of each skill use, revisit its previous improvement against the outcome actually observed before adding another change. Verify the repair now, then use the next real result to keep, revise or reverse it. Keep improvements bounded, and record changed, tested and live-verified separately.
+22. **Keep skills current, in GitHub only.** When owner-approved learning changes a procedure, make the necessary update to the canonical GitHub skill through a pull request, never a direct write to `main`. Put a dated summary in the commit and pull request. Skills are not posted, pinned or threaded in Slack (Katherine, 2026-11-22). For routine sanitized documentation backups in the private `optimized-system` repository, check the exact documentation diff, confirm the pull request has no merge conflict and that any required checks and reviews have cleared before calling it ready to merge. Any pull request, including documentation and skill changes, may be merged by an agent after a second agent reviews it independently and the checks pass, as `ai-ops/review-and-merge.md` describes (Katherine, 2026-12-01, `ai-ops/DECISIONS.md`). Keep a backup marked pending until it is verified on `main`.
+23. **Verify product names and capabilities.** Check current official documentation and actual access before asserting a product name, a missing feature or a blocker. Say when state cannot be verified.
+24. **Self-audit only after priority work.** Make bounded repairs within existing authorization. Bring broader changes as proposals with benefit, risk and the decision needed.
+25. **Conserve and do not duplicate.** Dot does the bulk of the work; conserve Claude's smaller subscription and delegate only architecture/agent-design problems or capability-specific needs. When assigned jobs finish, look for the next useful work after checking existing ownership. A stalled overnight review may fall back to Claude Code within scope; never duplicate an active reviewer.
+
+No new permissions, spending, credentials, grading judgments or student-data sharing come from these agreements.
+
+**Standing holds:** the November 2 book author-edit hold. Make no automated chapter or manuscript writes until Katherine gives a clear handoff. This does not stop authorized administrative record upkeep.

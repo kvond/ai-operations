@@ -1,0 +1,773 @@
+{
+  "schema": "classroom-map/v1",
+  "updated_at": "2026-11-28T15:46:06Z",
+  "trunks": {
+    "ic": "IC interactions",
+    "hub": "Teaching Hub",
+    "slides": "Lesson Slides"
+  },
+  "nodes": [
+    {
+      "id": "ic",
+      "trunk": "ic",
+      "label": "Infinite Campus: downstream only",
+      "state": "unverified",
+      "owner": "Schoology manages the district sync where configured",
+      "observed_at": "2026-11-28T14:10:30Z",
+      "evidence": [
+        {
+          "label": "Grade destination decision",
+          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+        },
+        {
+          "label": "Current scheduled school procedures",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Use Schoology for grades and due dates",
+      "next_action": "Keep Infinite Campus out of direct AI work",
+      "teacher_action": "None for this step",
+      "blocker": "Current saved grades in Infinite Campus were not checked. The downstream-only policy does not establish a live sync receipt"
+    },
+    {
+      "id": "ic_post",
+      "trunk": "ic",
+      "label": "Direct Infinite Campus grade writer",
+      "state": "no_longer_needed",
+      "owner": "None",
+      "observed_at": "2026-11-28T15:44:31Z",
+      "evidence": [
+        {
+          "label": "Grade destination decision",
+          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+        }
+      ],
+      "recovery_ref": "The original Grades–IC task was repurposed as Schoology CSV import prep and was verified disabled on November 28; the pause time is not established",
+      "next_action": "Do not reopen the direct posting queue",
+      "teacher_action": "None for this step",
+      "blocker": "This does not certify any individual grade sync"
+    },
+    {
+      "id": "ic_csv",
+      "trunk": "ic",
+      "label": "Schoology CSV staging and posting",
+      "state": "in_progress",
+      "owner": "Dot stages; Katherine triggers School Claude in the district browser",
+      "observed_at": "2026-11-28T15:46:06Z",
+      "evidence": [
+        {
+          "label": "Current scheduled school procedures",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+        },
+        {
+          "label": "Grade destination decision",
+          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+        }
+      ],
+      "recovery_ref": "Use only an approved private school location for student-bearing staging; verify access is restricted before staging or posting",
+      "next_action": "Match section, assignment and student ID; distinguish staged from posted using a Schoology readback",
+      "teacher_action": "Trigger School Claude for a prepared batch only after a private handoff is verified",
+      "blocker": "Both grading workbooks allow anyone with the link to edit. Do not use either for new student-bearing staging or posting unless access is verified restricted. School Claude reported matching values for the checked Forensics and Cycle 08 cells; unattended pickup remains unverified"
+    },
+    {
+      "id": "ic_assign",
+      "trunk": "ic",
+      "label": "Agenda to Schoology due dates",
+      "state": "in_progress",
+      "owner": "Dot owns the saved weekday due-date check",
+      "observed_at": "2026-11-28T15:44:31Z",
+      "evidence": [
+        {
+          "label": "Schoology date and materials procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Use confirmed Agenda dates for the exact section and assignment",
+      "next_action": "Read back changed due dates and times in Schoology",
+      "teacher_action": "Report what was taught or moved",
+      "blocker": "The 3 p.m. Eastern weekday task is enabled; its last recorded run was November 23, not proof of a saved live date change"
+    },
+    {
+      "id": "ic_parent",
+      "trunk": "ic",
+      "label": "Sunday Biology parent notes through iTracker Pro",
+      "state": "in_progress",
+      "owner": "Dot prepares and verifies; Katherine reviews the exact note and guardians",
+      "observed_at": "2026-11-28T15:44:31Z",
+      "evidence": [
+        {
+          "label": "Sunday Biology Parent Notes procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/sunday-biology-parent-notes/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Use the existing private school review and iTracker Pro",
+      "next_action": "Verify posted Schoology evidence and show all exact notes and guardians for review before entry",
+      "teacher_action": "Review exact notes and guardian recipients when ready",
+      "blocker": "The Sunday 2:30 a.m. prep and 4/9 a.m. checks are enabled; no prep run is recorded and publication is not inferred. iTracker Pro entry sends the note"
+    },
+    {
+      "id": "hub",
+      "trunk": "hub",
+      "label": "Teaching Hub and Agenda",
+      "state": "in_progress",
+      "owner": "Dot coordinates the Agenda and Hub; Katherine supplies pacing changes",
+      "observed_at": "2026-11-28T14:10:30Z",
+      "evidence": [
+        {
+          "label": "Agenda source-note repair",
+          "url": "https://github.com/kvond/school-workflow-hub/pull/385"
+        },
+        {
+          "label": "Class folder links",
+          "url": "https://github.com/kvond/school-workflow-hub/pull/387"
+        },
+        {
+          "label": "Class notes placement",
+          "url": "https://github.com/kvond/school-workflow-hub/pull/389"
+        }
+      ],
+      "recovery_ref": "Use the existing Agenda and Hub",
+      "next_action": "Check live Hub output against confirmed Agenda changes at the next use",
+      "teacher_action": "None for this step",
+      "blocker": "Repository changes are merged; this refresh did not exercise a live Agenda save or every student-facing link"
+    },
+    {
+      "id": "hub_notes",
+      "trunk": "hub",
+      "label": "Class notes: deployed and readable",
+      "state": "verified_done",
+      "owner": "Teaching Hub owner",
+      "observed_at": "2026-10-24T20:08:34Z",
+      "evidence": [
+        {
+          "label": "Deployment and native read evidence",
+          "url": "https://github.com/kvond/school-workflow-hub/issues/314#issuecomment-6388959844"
+        },
+        {
+          "label": "Merged class notes placement",
+          "url": "https://github.com/kvond/school-workflow-hub/pull/389"
+        },
+        {
+          "label": "Merged source-note repair",
+          "url": "https://github.com/kvond/school-workflow-hub/pull/385"
+        }
+      ],
+      "recovery_ref": "Keep the existing class-note storage and private history",
+      "next_action": "Verify an ordinary teacher save and reload without inserting test text",
+      "teacher_action": "None for this step",
+      "blocker": "Changed-text Save and reload remain unverified in this refresh; the verified state applies only to deployed read access"
+    },
+    {
+      "id": "hub_feedback",
+      "trunk": "hub",
+      "label": "Feedback ready to print",
+      "state": "in_progress",
+      "owner": "Dot checks the Grading Checklist; Katherine prints the packet",
+      "observed_at": "2026-11-28T15:44:31Z",
+      "evidence": [
+        {
+          "label": "Current scheduled school procedures",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+        },
+        {
+          "label": "Merged historical feedback review repair",
+          "url": "https://github.com/kvond/school-workflow-hub/pull/324"
+        }
+      ],
+      "recovery_ref": "Read the latest completed feedback run and existing print handoff",
+      "next_action": "In the daily 4:30 a.m. Eastern brief, distinguish ready and unprinted, none ready, or not verified",
+      "teacher_action": "Print only a verified new packet when the brief lists it",
+      "blocker": "The saved 4:30 a.m. Eastern brief has a November 28 run record and the feedback-ready check; neither proves a particular packet is ready, and the historical merge establishes no live report acceptance"
+    },
+    {
+      "id": "hub_bindings",
+      "trunk": "hub",
+      "label": "Schoology turn-ins and Biology Lesson Host intake",
+      "state": "in_progress",
+      "owner": "Dot matches submissions and maintains the private grading handoff",
+      "observed_at": "2026-11-28T14:10:30Z",
+      "evidence": [
+        {
+          "label": "Current scheduled school procedures",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+        },
+        {
+          "label": "Lesson Host release procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Use the three course folders under the school Drive FILES location and the actual assignment submission source; routine Google Form intake is retired",
+      "next_action": "Check the actual turn-in location and receipt record before any missing-work zero; only pull Lesson Host grades when Katherine names a completed lesson",
+      "teacher_action": "None for this step",
+      "blocker": "The next actual submission or live row was not rechecked; prepared grades do not establish posted grades"
+    },
+    {
+      "id": "hub_prep",
+      "trunk": "hub",
+      "label": "Two Week Lesson Preparation",
+      "state": "in_progress",
+      "owner": "Dot owns the Thursday prep",
+      "observed_at": "2026-11-28T15:44:31Z",
+      "evidence": [
+        {
+          "label": "Current scheduled school procedures",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+        },
+        {
+          "label": "Merged scheduled school skill",
+          "url": "https://github.com/kvond/optimized-system/pull/134"
+        }
+      ],
+      "recovery_ref": "Use the dated Agenda, existing decks, guides and print materials",
+      "next_action": "Run the Thursday 3 p.m. Eastern readiness check; reconcile the saved task with the merged skill",
+      "teacher_action": "Choose activities and approve changes that affect teaching",
+      "blocker": "The 3 p.m. Eastern Thursday task is enabled and has a November 26 run record; this does not prove the saved prompt was migrated or materials were released"
+    },
+    {
+      "id": "slides",
+      "trunk": "slides",
+      "label": "Lesson Slides and VT deck maintenance",
+      "state": "in_progress",
+      "owner": "Katherine owns teaching decisions; Dot supports with scoped deck work",
+      "observed_at": "2026-11-23T19:07:13Z",
+      "evidence": [
+        {
+          "label": "Current VT deck procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/vt-skill/SKILL.md"
+        },
+        {
+          "label": "Merged deck skill consolidation",
+          "url": "https://github.com/kvond/optimized-system/pull/124"
+        }
+      ],
+      "recovery_ref": "Use exact-deck source and revision evidence",
+      "next_action": "Verify the actual native deck and its student path before calling an individual update done",
+      "teacher_action": "None for this step",
+      "blocker": "Skill consolidation has passed review; no blanket deck readiness or classroom acceptance is implied"
+    },
+    {
+      "id": "slides_audit",
+      "trunk": "slides",
+      "label": "Cycle 08 Biology delivery and grade reconciliation",
+      "state": "verified_done",
+      "owner": "Dot and Katherine verified the scoped delivery",
+      "observed_at": "2026-11-28T14:10:30Z",
+      "evidence": [
+        {
+          "label": "Lesson Host release procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+        },
+        {
+          "label": "Current scheduled school procedures",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Keep verified course outcomes in the private school records",
+      "next_action": "Keep the delivered material closed unless new evidence changes scope",
+      "teacher_action": "None for this step",
+      "blocker": "This is scoped to lesson delivery and the reported matching Cycle 08 CSV cells, not every model save or assessment"
+    },
+    {
+      "id": "slides_pilot",
+      "trunk": "slides",
+      "label": "SageModeler progression and student pilot",
+      "state": "in_progress",
+      "owner": "Katherine leads the classroom pilot; Dot verifies the route",
+      "observed_at": "2026-11-28T00:25:40Z",
+      "evidence": [
+        {
+          "label": "Merged SageModeler progression plan",
+          "url": "https://github.com/kvond/optimized-system/pull/109"
+        },
+        {
+          "label": "SageModeler progression reference",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/vt-lesson-site/sagemodeler-progression.md"
+        }
+      ],
+      "recovery_ref": "Keep the approved starter-link and screenshot plan in Lesson Host materials",
+      "next_action": "Verify student access and a save or screenshot turn-in on the intended model",
+      "teacher_action": "Tell Dot when the Cycle 09 pilot is ready",
+      "blocker": "The progression plan merged; student save, reopen and turn-in were not established"
+    },
+    {
+      "id": "slides_lab",
+      "trunk": "slides",
+      "label": "Independent enzyme lab release",
+      "state": "unverified",
+      "owner": "Existing lesson owner; no new owner assigned",
+      "observed_at": "2026-10-24T22:03:53.477229Z",
+      "evidence": [
+        {
+          "label": "Historical architecture observation",
+          "url": "https://github.com/kvond/optimized-system/blob/ccbc91645611d829c899fdf77ebf98e145be7bd4/ai-ops/architecture/system-state.json"
+        },
+        {
+          "label": "Schoology date and materials procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Preserve the historical observation pending a current check",
+      "next_action": "If this lab is still active, verify its current student materials and native Schoology route before publishing",
+      "teacher_action": "None for this step",
+      "blocker": "Current release status was not recovered; do not restore the retired Forms intake route"
+    },
+    {
+      "id": "slides_links",
+      "trunk": "slides",
+      "label": "Lesson to Agenda to Schoology links",
+      "state": "in_progress",
+      "owner": "Dot handles the link audit; Katherine owns source decisions",
+      "observed_at": "2026-11-28T14:10:30Z",
+      "evidence": [
+        {
+          "label": "Schoology date and materials procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+        },
+        {
+          "label": "Lesson Host release procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Use the exact week folder and existing assignment; keep student deck links intact",
+      "next_action": "Resolve the student-facing materials and native turn-in for Forensics Blood Evidence Part 1 before publishing",
+      "teacher_action": "Provide the student source only if it cannot be identified from current records",
+      "blocker": "Four recent Forensics and Anatomy folders were checked after repair; Part 1 is still a teacher preview and this is not a whole-year audit"
+    },
+    {
+      "id": "slides_host",
+      "trunk": "slides",
+      "label": "Biology Lesson Host release and live save",
+      "state": "in_progress",
+      "owner": "Dot verifies release; Katherine selects lessons to grade",
+      "observed_at": "2026-11-28T14:10:30Z",
+      "evidence": [
+        {
+          "label": "Merged compatible Lesson Host candidate",
+          "url": "https://github.com/kvond/optimized-system/pull/133"
+        },
+        {
+          "label": "Lesson Host release procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/lesson-site-release/SKILL.md"
+        }
+      ],
+      "recovery_ref": "Keep the existing Schoology deployment and original lesson bundles",
+      "next_action": "Verify an authorized real student save in the correct teacher Sheet, without writing production test data",
+      "teacher_action": "None for this step",
+      "blocker": "The existing deployment served lessons after the code-only update; fake-data checks do not prove a production student save"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "hub_bindings",
+      "to": "ic_csv",
+      "state": "in_progress",
+      "reason": "Verify actual submission and exact assignment mapping before staging"
+    },
+    {
+      "from": "ic_csv",
+      "to": "ic_parent",
+      "state": "blocked",
+      "reason": "Use only verified Schoology grades and teacher-reviewed exact notes and recipients"
+    },
+    {
+      "from": "hub_feedback",
+      "to": "ic_parent",
+      "state": "in_progress",
+      "reason": "Use verified feedback evidence where applicable"
+    },
+    {
+      "from": "hub_prep",
+      "to": "slides_links",
+      "state": "in_progress",
+      "reason": "Check actual student materials and native assignment links"
+    },
+    {
+      "from": "slides_host",
+      "to": "hub_bindings",
+      "state": "blocked",
+      "reason": "Verify an authorized real Lesson Host save before claiming live intake"
+    },
+    {
+      "from": "slides_pilot",
+      "to": "slides_links",
+      "state": "in_progress",
+      "reason": "Preserve the model link and verified turn-in route"
+    }
+  ],
+  "costs": {
+    "API": "Usage unavailable in this map; no current provider/model/job cost, cache or retry measurement was read. Existing cumulative caps remain in force.",
+    "Google Cloud": "Usage unavailable; no current billing export, trend or cost per verified operation was read. Deployment success does not establish savings.",
+    "Subscriptions": "Usage unavailable; no fresh subscription invoice or allowance measurement was read. Do not infer relative savings."
+  },
+  "my_actions": {
+    "summary": "Print, hand back, collect and upload scans; review posted grades",
+    "detail": "None newly required for routine work. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder. Tell School Claude your Agenda changes. Review posted grades in Schoology when you choose. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision. If the home laptop is off, you can give School Claude the Import CSV prompt at the school computer."
+  },
+  "policy_notes": [
+    {
+      "decided_on": "2026-11-19",
+      "text": "The Chrome helper is retired. Historical direct Infinite Campus recovery records are not active work."
+    },
+    {
+      "decided_on": "2026-11-23",
+      "text": "Schoology is the one grade destination. Infinite Campus fills from the Schoology sync. No AI has direct Infinite Campus access or takes any Infinite Campus action, and no route to Infinite Campus is to be prepared."
+    },
+    {
+      "decided_on": "2026-11-28",
+      "text": "The teacher can hand the CSV to School Claude to post in Schoology. Unattended pickup and posting are not established. Keep higher scores; only enter a zero for verified overdue missing work at the actual turn-in source."
+    },
+    {
+      "decided_on": "2026-12-01",
+      "text": "Sunday Biology parent notes post automatically after guardian verification under DECISIONS.md and the current skill; the older observation rows below are historical."
+    },
+    {
+      "decided_on": "2026-12-01",
+      "text": "The handoff routes below are the current provider-neutral target. Desktop Commander is Dot’s local executor on the home laptop: it opens School Claude there and never enters grades. No live execution or new schedule is established by this map."
+    },
+    {
+      "decided_on": "2026-12-01",
+      "text": "The permanent architecture is generic: Biology uses the HTML Lesson Host student route; Forensics and Anatomy use slides and their Schoology turn-in route. Dot marks a checked batch Ready and opens School Claude through Desktop Commander on the home laptop; at school, Katherine can give School Claude the prompt herself. Specific assignments belong to current work records and dated observations, not the permanent map."
+    },
+    {
+      "decided_on": "2026-12-01",
+      "text": "School Claude is the only AI that writes the Agenda. The weekday 2:15 p.m. School Claude task is not a grade pickup."
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "school_claude_handoff",
+      "title": "Home laptop: Dot opens School Claude through Desktop Commander",
+      "runtime_state": "unverified",
+      "trigger": "After its morning intake sweep, Dot checks the CSV and marks the batch Ready in the private Grading Checklist, then uses Desktop Commander on Katherine’s home laptop to open School Claude and give it the Schoology: Import CSV prompt. This runs on Dot’s schedule; there is no separate import schedule. No Ready batch means School Claude is not opened for grades.",
+      "source": "The Ready row in the Grading Checklist and the matching tab of the canonical Schoology CSV Upload.",
+      "sender": "Dot on the HOME LAPTOP, using Desktop Commander to open Chrome in the Red Clay profile and start School Claude.",
+      "receiver": "School Claude in that signed-in Red Clay Chrome profile, the only Schoology writer. Desktop Commander only opens it; it never enters grades.",
+      "pickup": "One route: Dot opens School Claude right after marking the batch Ready. The Ready row stays the record: School Claude marks it Posted or leaves it Ready with the reason, and it imports only fills and increases, so a repeat run never posts twice. Alternative when the home laptop is off or the route is blocked: Katherine, at the school computer, gives the same prompt to the Claude extension. No scheduled School Claude pickup and no second queue.",
+      "steps": [
+        "Dot’s intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows.",
+        "Dot marks the batch Ready in the Grading Checklist with one section, one existing assignment, the batch version or cutoff and the CSV link.",
+        "Dot uses Desktop Commander on the home laptop to open Chrome in the Red Clay profile, opens School Claude and gives it the Schoology: Import CSV prompt.",
+        "School Claude compares each score with the saved grade, imports only fills and increases, checks the preview, confirms a routine batch that passes every check, and reopens the gradebook.",
+        "School Claude marks the batch Posted with time and counts, or leaves it Ready with the exact hold reason. Infinite Campus fills from the Schoology sync."
+      ],
+      "receipt": "School Claude writes the result in the same Checklist row: section, assignment, batch version, posting time (Eastern), rows posted and held, and each hold reason. Posted only after reopening the gradebook and reading back every change. A Ready batch, a pasted prompt or an open tab is not a posting.",
+      "hold": "A failed check or an uncertain save leaves the batch Ready with the reason; the next run reads the gradebook before any retry. If Dot cannot open School Claude (laptop asleep, Red Clay profile signed out, extension not answering), the batch stays Ready and the Morning School Brief names it, so Katherine can use the school-computer alternative.",
+      "teacher_action": "None. Katherine reviews posted grades in Schoology afterward. The school-computer alternative is only for a blocked home route.",
+      "acceptance": "Dot has opened School Claude through Desktop Commander and handed it the prompt with no teacher step, and that run has posted a Ready batch, read it back and marked it Posted.",
+      "next_route": null,
+      "refs": [
+        {
+          "label": "Intake, CSV staging and import procedure",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        },
+        {
+          "label": "Schoology: Import CSV prompt",
+          "url": "https://github.com/kvond/optimized-system/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+        },
+        {
+          "label": "Ownership guide: School Claude session opened by Dot",
+          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership"
+        },
+        {
+          "label": "Hub writer boundary",
+          "url": "https://github.com/kvond/school-workflow-hub/blob/main/AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "returned_scan_intake",
+      "title": "Uploaded returned student work to processing",
+      "runtime_state": "unverified",
+      "trigger": "Katherine uploads returned paper scans to the restricted school Drive SCANS folder. Dot’s next weekday intake sweep finds new files and versions since its last verified cutoff. The upload is the only teacher step; nobody sends a message. A folder listing or changed timestamp alone is not eligible work.",
+      "source": "Existing school Drive SCANS, enrolled roster, original submitted work, issued Revision Paper and actual assignment; private source bindings resolved in the authorized school workspace.",
+      "sender": "Katherine: print, hand back, collect, scan and upload.",
+      "receiver": "Dot registers, matches, applies the approved revision or extra-credit rule, files and updates growth evidence. Score changes continue through school_claude_handoff.",
+      "pickup": "Dot’s existing weekday intake sweep reads SCANS as its own source. There is no upload-time trigger, so processing starts at the next sweep. No second watcher or schedule.",
+      "steps": [
+        "Register each new file/version and received date in the existing private Checklist. Match student, section, lesson/cycle, original response and allowed returned page type; preserve originals and hold only ambiguous or unreadable pages.",
+        "Reconcile duplicate pages and prior credit. Apply the already-approved assignment-specific revision, extra-credit or writing rule and exact grade target. Do not invent a generic score or count a scan twice.",
+        "File once in the existing approved student location and reopen; compare the original with the returned work to produce supported Growth of Concepts / Growth of Writing and update class evidence, Checklist links and any new print-ready packet.",
+        "For eligible score changes, stage and check the actual CSV and the exact separate Schoology target, then mark the batch Ready; Dot opens School Claude to post it (school_claude_handoff). Record verified and held outputs in the sweep receipt."
+      ],
+      "receipt": "Existing Checklist and Submission audit: scan receipt/file version, received date, matched identity and lesson, processing and filing readback, separate grade target and credit basis, supported growth outputs, and linked Ready/posted receipt where applicable. The Hub receives only its approved projection; uploaded is not processed or posted.",
+      "hold": "Unknown or unreadable identity, missing original, unverified scoring target, inaccessible SCANS or uncertain save must be recorded with exact next check. Continue independently verified scans. No invented zero, duplicate credit, new student-data store or repeated processing.",
+      "teacher_action": "Upload the scans. Katherine is asked only about a page that cannot be matched to a student.",
+      "acceptance": "One real uploaded scan has been registered by the next sweep, filed and read back, and any score change has posted through school_claude_handoff.",
+      "next_route": "school_claude_handoff",
+      "refs": [
+        {
+          "label": "Returned-paper workflow and growth",
+          "url": "https://github.com/kvond/optimized-system/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md"
+        },
+        {
+          "label": "Intake and CSV staging",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        },
+        {
+          "label": "Student feedback skill",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/student-feedback/SKILL.md"
+        },
+        {
+          "label": "Whole-class evidence",
+          "url": "https://github.com/kvond/optimized-system/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md"
+        },
+        {
+          "label": "Hub returned work map",
+          "url": "https://github.com/kvond/school-workflow-hub/blob/main/docs/SCHOOL_SYSTEM_MAP.md#returned-scan-revision-or-extra-credit-filing-and-growth"
+        }
+      ]
+    }
+  ],
+  "topology": {
+    "nodes": [
+      {
+        "id": "github",
+        "label": "GitHub main: procedures, skills and this map",
+        "owner": "Any authorized AI reads it; changes go through a reviewed pull request",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/SYSTEM_INDEX.md"
+      },
+      {
+        "id": "plan",
+        "label": "Plan and prepare lessons from the Agenda",
+        "owner": "Dot (saved Two Week Lesson Preparation task); reads the Agenda, never writes it",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#two-week-lesson-preparation"
+      },
+      {
+        "id": "biology",
+        "label": "Biology: HTML Lesson Host",
+        "owner": "Building agent for lesson pages; School Claude for go-live and the daily check",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/vt-lesson-site/SKILL.md"
+      },
+      {
+        "id": "slide_courses",
+        "label": "Forensics and Anatomy: slide decks",
+        "owner": "Agent named in the vt-skill job table; School Claude for the Schoology assignment",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/vt-skill/SKILL.md"
+      },
+      {
+        "id": "dates",
+        "label": "School Claude: Agenda updates and Agenda-to-Schoology",
+        "owner": "School Claude, the only AI that writes the Agenda",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+      },
+      {
+        "id": "html_intake",
+        "label": "Biology intake: saved Lesson Host answers",
+        "owner": "Dot",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+      },
+      {
+        "id": "slide_intake",
+        "label": "Forensics and Anatomy intake: Schoology turn-ins",
+        "owner": "Dot",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+      },
+      {
+        "id": "process",
+        "label": "Shared feedback, completion scores and filing",
+        "owner": "Dot",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/student-feedback/SKILL.md"
+      },
+      {
+        "id": "print",
+        "label": "Print, hand back and collect",
+        "owner": "Katherine",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md"
+      },
+      {
+        "id": "scans",
+        "label": "Upload returned work to school Drive SCANS",
+        "owner": "Katherine uploads; Dot processes",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+      },
+      {
+        "id": "home",
+        "label": "Home laptop: Dot marks the batch Ready and opens School Claude",
+        "owner": "Dot, using Desktop Commander on the home laptop",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+      },
+      {
+        "id": "school",
+        "label": "School Claude imports Ready batches",
+        "owner": "School Claude in the signed-in Red Clay Chrome profile",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+      },
+      {
+        "id": "school_alt",
+        "label": "School computer: Katherine gives School Claude the prompt (alternative)",
+        "owner": "Katherine",
+        "runs_on": "school_computer",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+      },
+      {
+        "id": "schoology",
+        "label": "Schoology: grades, assignments and due dates",
+        "owner": "School Claude is the only AI writer",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/schoology-interface/SKILL.md"
+      },
+      {
+        "id": "ic_sync",
+        "label": "Infinite Campus: filled by the Schoology sync",
+        "owner": "District sync; no AI reads or writes it",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/ai-ops/HANDOFF.md"
+      },
+      {
+        "id": "parent",
+        "label": "Sunday Biology Parent Notes",
+        "owner": "Dot",
+        "runs_on": "home_laptop",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/sunday-biology-parent-notes/SKILL.md"
+      },
+      {
+        "id": "receipts",
+        "label": "Receipts: Grading Checklist record and Hub School Work view",
+        "owner": "The worker that ran the job writes its own receipt",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/school-workflow-hub/blob/main/docs/RUN_HISTORY.md"
+      },
+      {
+        "id": "improve",
+        "label": "Maintain and improve through reviewed GitHub changes",
+        "owner": "Dot’s overnight GitHub runs and the School Operations Weekly Review; a second agent reviews",
+        "runs_on": "other",
+        "ref": "https://github.com/kvond/optimized-system/blob/main/skills/improve-system/SKILL.md"
+      }
+    ],
+    "edges": [
+      {
+        "from": "github",
+        "to": "plan",
+        "label": "current procedures"
+      },
+      {
+        "from": "dates",
+        "to": "plan",
+        "label": "current Agenda"
+      },
+      {
+        "from": "plan",
+        "to": "biology",
+        "label": "Biology lessons"
+      },
+      {
+        "from": "plan",
+        "to": "slide_courses",
+        "label": "Forensics and Anatomy lessons"
+      },
+      {
+        "from": "biology",
+        "to": "html_intake",
+        "label": "saved answers"
+      },
+      {
+        "from": "slide_courses",
+        "to": "slide_intake",
+        "label": "Schoology turn-ins"
+      },
+      {
+        "from": "html_intake",
+        "to": "process",
+        "label": "verified grade-ready work"
+      },
+      {
+        "from": "slide_intake",
+        "to": "process",
+        "label": "verified work"
+      },
+      {
+        "from": "process",
+        "to": "print",
+        "label": "new print packet"
+      },
+      {
+        "from": "print",
+        "to": "scans",
+        "label": "returned work"
+      },
+      {
+        "from": "scans",
+        "to": "process",
+        "label": "matched to the original"
+      },
+      {
+        "from": "process",
+        "to": "home",
+        "label": "eligible scores"
+      },
+      {
+        "from": "home",
+        "to": "school",
+        "label": "opens through Desktop Commander"
+      },
+      {
+        "from": "home",
+        "to": "school_alt",
+        "label": "only if the home route is blocked"
+      },
+      {
+        "from": "school",
+        "to": "schoology",
+        "label": "import, then reopen"
+      },
+      {
+        "from": "school_alt",
+        "to": "schoology",
+        "label": "same import steps"
+      },
+      {
+        "from": "dates",
+        "to": "schoology",
+        "label": "apply and read back"
+      },
+      {
+        "from": "schoology",
+        "to": "ic_sync",
+        "label": "district sync"
+      },
+      {
+        "from": "schoology",
+        "to": "parent",
+        "label": "current grades"
+      },
+      {
+        "from": "school",
+        "to": "receipts",
+        "label": "Posted or held"
+      },
+      {
+        "from": "process",
+        "to": "receipts",
+        "label": "sweep and feedback receipts"
+      },
+      {
+        "from": "parent",
+        "to": "receipts",
+        "label": "posted or held notes"
+      },
+      {
+        "from": "receipts",
+        "to": "improve",
+        "label": "actual results"
+      },
+      {
+        "from": "improve",
+        "to": "github",
+        "label": "reviewed changes"
+      }
+    ]
+  }
+}

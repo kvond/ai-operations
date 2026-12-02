@@ -1,0 +1,45 @@
+# Runs the AI operations checks on every pull request and push to main that
+# touches them. Checks only: no secrets, no school systems, no deploys.
+
+name: repo-checks
+
+on:
+  pull_request:
+    paths:
+      - "ai-ops/**"
+      - "skills/**"
+      - "tools/skills_audit.py"
+      - ".github/workflows/repo-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ai-ops/**"
+      - "skills/**"
+      - "tools/skills_audit.py"
+      - ".github/workflows/repo-checks.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Workflow contract definitions
+        run: python ai-ops/runtime/workflow_contract.py ai-ops/workflow-contracts/definitions/*.json
+      - name: Runtime tests
+        run: python -m unittest discover -s ai-ops/runtime/tests
+      - name: Slack gateway tests
+        working-directory: ai-ops/slack-gateway
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m unittest discover -s tests

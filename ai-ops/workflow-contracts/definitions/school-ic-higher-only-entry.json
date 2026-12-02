@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "workflow_id": "school-ic-higher-only-entry",
+  "contract_version": "2026-11-28.1",
+  "title": "Retired Grades–IC direct grade entry (historical reference)",
+  "domain": "school",
+  "owners": {
+    "execution_owner_ref": "historical:no-active-owner",
+    "maintenance_owner_ref": "codex-school-maintenance"
+  },
+  "execution": {
+    "executor_ref": "historical:no-active-executor",
+    "account_refs": [],
+    "required_capabilities": [
+      "read-historical-contract"
+    ],
+    "privacy_partition": "school-private",
+    "concurrency_key": "school-shared-browser-and-sources"
+  },
+  "trigger": {
+    "kind": "on_demand"
+  },
+  "sources": [
+    {
+      "source_ref": "private:historical-grades-ic-contract",
+      "required": true,
+      "coverage": "complete",
+      "max_age_seconds": 300
+    }
+  ],
+  "outputs": [
+    {
+      "output_ref": "private:historical-retirement-report",
+      "kind": "report",
+      "verification": "content_and_destination_readback"
+    }
+  ],
+  "policy": {
+    "allowed_actions": [
+      "read-historical-contract"
+    ],
+    "prohibited_actions": [
+      "copy-credentials-or-profiles",
+      "broaden-sharing",
+      "delete-or-restore-source-history",
+      "infer-absence-from-provider-failure",
+      "retry-uncertain-write",
+      "clear-uncertainty-automatically",
+      "change-teacher-delivery-marks",
+      "invent-identity-or-lesson-match",
+      "create-competing-schedule",
+      "start-second-grade-writer",
+      "lower-ic-score",
+      "change-exempt-flags-or-comments",
+      "retry-uncertain-grade-save",
+      "ask-per-assignment-approval",
+      "grade-from-provisional-filing-name",
+      "infer-zero-from-empty-or-unreadable-intake",
+      "set-or-clear-missing-late-flags",
+      "mark-ic-cell-green-without-executor-readback",
+      "post-duplicate-ic-credit",
+      "use-retired-chrome-helper",
+      "write-ic-grades",
+      "helper-enter-eligible-blank",
+      "helper-raise-lower-score",
+      "keep-higher-or-exempt-score",
+      "helper-save-reload-readback",
+      "reconcile-existing-ic-receipt",
+      "mark-checklist-ic-cell-green-after-readback"
+    ],
+    "dependency_checks": [
+      "Historical reference only; no live worker may run this contract.",
+      "The former Grades–IC task was repurposed as Schoology CSV import prep and was verified disabled November 28, 2026.",
+      "Schoology is the only grade destination; Infinite Campus gets grades through the Schoology sync. Do not write grades or dates directly to IC."
+    ],
+    "uncertain_write_policy": "stop_and_reconcile"
+  },
+  "success_checks": [
+    "No direct Infinite Campus operation is dispatched."
+  ],
+  "failure": {
+    "max_safe_read_retries": 2,
+    "continue_independent_work": true,
+    "report_next_step": true
+  },
+  "provenance": {
+    "contract_refs": [
+      "ai-ops/workflow-contracts/school-operations-runbook.md#school-ic-higher-only-entry",
+      "reference/pages/2026-11-13/school-operations-schedule.md#grades-ic"
+    ]
+  }
+}
