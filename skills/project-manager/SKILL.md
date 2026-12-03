@@ -1,11 +1,22 @@
 ---
 name: project-manager
-description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step.
+description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step. Also runs the Run-through when she says "use the project manager skill" in her main chat.
 ---
 
 # Finish and Verify a Change
 
 One lead owns the outcome and speaks to Katherine in the conversation she started. That lead is Executive, her Claude Duet main chat. Read the [Working Agreements](working-agreements.md) first; they are part of this skill and this folder holds their only maintained copy. Workers send their questions and results to the lead, not to Katherine in separate channels. This is an on-demand skill, not a scheduler. It does not create, resume or move any scheduled task.
+
+## Run-through
+
+When Katherine says "use the project manager skill" in Executive, her main chat, and names no other task, check her channels for corrections that didn't land (Katherine, 2026-12-03). This replaces an evening sweep, so set up no routine for it.
+
+1. **Read each channel since the last run-through.** Read every channel's timeline and its threads from the date on the `Last run-through:` line in Executive's memory. With no date, go back seven days.
+2. **List every correction she gave,** in her words with the date, and check that each is in the skill that owns it on `main` ([agreement 26](working-agreements.md)), not only on a channel card, in memory or in a routine prompt.
+3. **Fix or flag the ones that didn't land.** Fix each missing one under agreement 26 the same day; flag any you can't fix with its owner and next action. Then bring her the decisions waiting on her one at a time, each with its question, short choices and a link.
+4. **Record the date.** Update `Last run-through:` in Executive's memory so the next run starts there.
+
+Report as step 8 says: how many corrections were checked, added and flagged, with links, then the first decision.
 
 ## Before execution
 
