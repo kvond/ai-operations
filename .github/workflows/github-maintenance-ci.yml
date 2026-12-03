@@ -4,6 +4,7 @@
 name: github-maintenance-ci
 
 on:
+  workflow_dispatch:   # merge-on-reviewed starts this on main after a merge
   push:
     paths:
       - "tools/github-maintenance/**"
