@@ -1,0 +1,118 @@
+# Merges a pull request once an independent reviewer has added the `reviewed`
+# label and every check on the PR's current head has passed (Katherine,
+# 2026-12-03: "Build it"). Works on the free plan, where GitHub's own
+# auto-merge is not available for private repositories.
+#
+# How agents use it: after a second Claude that did not write the PR approves
+# the exact head, that reviewer adds the label `reviewed`. Nothing else.
+#   - A new push to the PR removes the label, so review starts again.
+#   - It squash-merges only the head the label was put on.
+#   - It holds, adds `needs-katherine` and comments, instead of merging, when
+#     the PR deletes files or changes anything under .github/ or CODEOWNERS
+#     (her rule: deletions and access changes need her yes first).
+#   - Drafts and PRs with failing or unfinished checks are left alone; it tries
+#     again when the repo's checks finish.
+# Runs from the base branch (pull_request_target), so a PR cannot change this
+# file to merge itself. It never checks out or runs the PR's code.
+
+name: merge-on-reviewed
+
+on:
+  pull_request_target:
+    types: [labeled, synchronize, ready_for_review]
+  workflow_run:
+    workflows: [repo-checks, github-maintenance-ci]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: merge-on-reviewed-${{ github.event.pull_request.number || github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Drop the label after a new push
+        if: github.event_name == 'pull_request_target' && github.event.action == 'synchronize'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name' | grep -qx reviewed; then
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/reviewed" >/dev/null
+            echo "New push: removed 'reviewed'; the new head needs its own review." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Merge when reviewed and green
+        if: >-
+          !(github.event_name == 'pull_request_target' && github.event.action == 'synchronize') &&
+          (github.event_name != 'pull_request_target' || github.event.action != 'labeled' || github.event.label.name == 'reviewed')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR_FROM_EVENT: ${{ github.event.pull_request.number }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          say() { echo "$*"; echo "$*" >> "$GITHUB_STEP_SUMMARY"; }
+
+          if [ "$EVENT" = "pull_request_target" ]; then
+            prs="$PR_FROM_EVENT"
+            sleep 30   # let checks for a fresh head register before reading them
+          else
+            prs=$(gh api "repos/$REPO/commits/$RUN_SHA/pulls" --jq '.[] | select(.state=="open") | .number')
+          fi
+
+          for n in $prs; do
+            pr=$(gh api "repos/$REPO/pulls/$n")
+            if [ "$(jq -r .state <<<"$pr")" != open ] || [ "$(jq -r .draft <<<"$pr")" = true ]; then
+              say "#$n: not open or still a draft; skipped."; continue
+            fi
+            if ! jq -e '.labels[] | select(.name=="reviewed")' <<<"$pr" >/dev/null; then
+              say "#$n: no 'reviewed' label; skipped."; continue
+            fi
+            if jq -e '.labels[] | select(.name=="needs-katherine")' <<<"$pr" >/dev/null; then
+              say "#$n: marked needs-katherine; left for her."; continue
+            fi
+            if [ "$(jq -r .head.repo.full_name <<<"$pr")" != "$REPO" ]; then
+              say "#$n: from a fork; not merged."; continue
+            fi
+            head=$(jq -r .head.sha <<<"$pr")
+
+            files=$(gh api "repos/$REPO/pulls/$n/files?per_page=100&page=1")
+            page=2
+            while [ "$(jq length <<<"$files")" -eq $(( (page-1)*100 )) ]; do
+              files=$(jq -s 'add' <(echo "$files") <(gh api "repos/$REPO/pulls/$n/files?per_page=100&page=$page")); page=$((page+1))
+            done
+            hold=$(jq -r '[.[] | select(.status=="removed" or (.filename|startswith(".github/")) or (.filename|test("(^|/)CODEOWNERS$")) or ((.previous_filename // "")|startswith(".github/"))) | .filename] | join(", ")' <<<"$files")
+            if [ -n "$hold" ]; then
+              gh api -X POST "repos/$REPO/issues/$n/labels" -f "labels[]=needs-katherine" >/dev/null
+              gh api -X POST "repos/$REPO/issues/$n/comments" -f body="Not merged automatically: this PR deletes files or changes repository automation or access ($hold). Katherine decides these first." >/dev/null
+              say "#$n: held for Katherine ($hold)."; continue
+            fi
+
+            runs=$(gh api "repos/$REPO/commits/$head/check-runs?per_page=100" --jq '[.check_runs[] | select(.name != "merge")]')
+            if jq -e 'any(.[]; .status != "completed")' <<<"$runs" >/dev/null; then
+              say "#$n: checks still running on $head; will try again when they finish."; continue
+            fi
+            if jq -e 'any(.[]; (.conclusion|IN("success","skipped","neutral"))|not)' <<<"$runs" >/dev/null; then
+              say "#$n: a check failed on $head; not merged."; continue
+            fi
+            status=$(gh api "repos/$REPO/commits/$head/status" --jq '[.total_count, .state] | @tsv')
+            if [ "$(cut -f1 <<<"$status")" != 0 ] && [ "$(cut -f2 <<<"$status")" != success ]; then
+              say "#$n: commit status is $(cut -f2 <<<"$status"); not merged."; continue
+            fi
+
+            if gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=squash -f sha="$head" >/dev/null; then
+              say "#$n: merged at $head."
+            else
+              say "#$n: GitHub refused the merge (conflict or a newer head); left open."
+            fi
+          done
