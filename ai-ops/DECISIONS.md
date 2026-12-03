@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 3, 2026: One decision queue in Executive
+
+Katherine, approving "one decision queue in your main chat, each question with its lesson link": "It looks like one decision at a time with its question. You can add some multiple choice options, and then it's lesson link. Yes, thank you."
+
+What it means: channels and workers do not ask Katherine directly. They send each decision to Executive, which asks her one at a time; each question names the exact item, links to it and offers multiple-choice options, and her answer goes back to the channel that needs it in her words. The rule is [Agreement 11](../skills/project-manager/working-agreements.md), which replaces "Put decision material in the chat", and step 3 of the [Project Manager skill](../skills/project-manager/SKILL.md) now queues decisions instead of bundling them.
+
 ## December 3, 2026: Executive leads; Working Agreements live in the Project Manager skill
 
 Katherine, answering four proposed fixes: "Yes to all four". Then: "can you jist incorporate working agreements into project manager?"
