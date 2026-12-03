@@ -1,11 +1,21 @@
 ---
 name: project-manager
-description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step.
+description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step. Also runs the nightly Run-through, and the same Run-through when she says "use the project manager skill" in her main chat.
 ---
 
 # Finish and Verify a Change
 
-One lead owns the outcome and speaks to Katherine in the conversation she started. That lead is Executive, her Claude Duet main chat. Read the [Working Agreements](working-agreements.md) first; they are part of this skill and this folder holds their only maintained copy. Workers send their questions and results to the lead, not to Katherine in separate channels. This is an on-demand skill, not a scheduler. It does not create, resume or move any scheduled task.
+One lead owns the outcome and speaks to Katherine in the conversation she started. That lead is Executive, her Claude Duet main chat. Read the [Working Agreements](working-agreements.md) first; they are part of this skill and this folder holds their only maintained copy. Workers send their questions and results to the lead, not to Katherine in separate channels. This skill does not create, resume or move any scheduled task; the one routine that runs it is named under Run-through.
+
+## Run-through
+
+Checks her channels for corrections that didn't land. It runs nightly at 11 PM from the routine "Project manager run-through (11 PM)", which posts its report in her my-efficiency channel as the record, and whenever she says "use the project manager skill" in Executive, her main chat, and names no other task (Katherine, 2026-12-03). Both runs follow these steps and share one starting point. The routine is the only schedule; don't add another.
+
+1. **Read each channel since the last run-through.** Read the timeline and threads of her main chat and each of her Claude Duet channels, from the newest Run-through report, in my-efficiency or Executive, whichever is later. With no earlier report, start at the beginning of this week.
+2. **Check every correction she gave** against the skill that owns it on `main` ([agreement 26](working-agreements.md)), not only a channel card, memory or a routine prompt. Keep the full list as your working list; the report gives counts and links.
+3. **Fix or flag the ones that didn't land.** Fix each missing one under agreement 26 the same day; flag any you can't fix with its owner and next action. Then, after checking what she already decided (agreement 3), bring the decisions waiting on her one at a time: the question and short choices in the chat, plus a link (Katherine, 2026-12-03; in a Run-through this replaces step 3's bundling). A nightly run makes only the fixes agreement 26 already covers (pull request, independent review, agent merge); anything needing her yes waits, and Executive brings the first decision to her in her main chat.
+
+Report as step 8 says: how many corrections were checked, added and flagged, with links, then the first decision.
 
 ## Before execution
 
