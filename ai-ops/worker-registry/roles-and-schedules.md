@@ -39,13 +39,13 @@ Current bounded observations supersede older active-state claims below:
 - The existing 07:30 weekday `morning-student-feedback-and-print-checklist` task
   was located by the local owner. Its requested prompt update is not verified
   saved: the local update path was denied placement. The desired
-  [feedback prompt](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md) remains pending
+  [feedback prompt](https://github.com/kvond/ai-operations/blob/main/prompts/school-spreadsheet-feedback.md) remains pending
   native save/readback; do not claim this repository is its current deployed text.
 - The historical 06:30 `morning-roster-check-and-submission-tidy` task was absent
   from the inspected local catalogs, and no matching morning successor appeared
   in the accessible dot automation list. These are bounded observations, not a
   proof of absence across every host. The desired
-  [Hub prompt](https://github.com/kvond/optimized-system/blob/main/prompts/school-hub-operations.md) is a pending specification,
+  [Hub prompt](https://github.com/kvond/ai-operations/blob/main/prompts/school-hub-operations.md) is a pending specification,
   not an active schedule. Resolve the existing runtime/owner before any separately
   authorized repair or replacement; do not start a duplicate.
 - Existing 07:00 Helper ownership and the separate 07:30 feedback scope remain
@@ -301,9 +301,9 @@ The current VT skill is visible in [#vt-decks](https://answerableteaching.slack.
 | Routine | Owner | When | Boundary |
 |---|---|---|---|
 | Home and school day review | Local Codex | Daily 04:30 Eastern | Read/brief only within its existing contract. |
-| Teaching Hub operations | Local Codex (`morning-roster-check-and-submission-tidy`) | Weekdays 06:30 Eastern | Fresh [Hub prompt](https://github.com/kvond/optimized-system/blob/main/prompts/school-hub-operations.md); roster/folders/filing/completion. Extension untouched; does not write IC. |
+| Teaching Hub operations | Local Codex (`morning-roster-check-and-submission-tidy`) | Weekdays 06:30 Eastern | Fresh [Hub prompt](https://github.com/kvond/ai-operations/blob/main/prompts/school-hub-operations.md); roster/folders/filing/completion. Extension untouched; does not write IC. |
 | Former Grades–IC direct entry | None; retired | No active direct-entry schedule | The former Grades–IC job was repurposed as Schoology CSV import prep; its saved task was verified disabled November 28, 2026. Schoology sync is the only grade path into IC. |
-| Spreadsheet feedback | Local Codex (`morning-student-feedback-and-print-checklist`) | Weekdays 07:30 Eastern | Fresh [feedback prompt](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md); Claude catch-up claim respected; independent verified PDF and spreadsheet status. Email optional; Printed/Handed teacher-controlled. |
+| Spreadsheet feedback | Local Codex (`morning-student-feedback-and-print-checklist`) | Weekdays 07:30 Eastern | Fresh [feedback prompt](https://github.com/kvond/ai-operations/blob/main/prompts/school-spreadsheet-feedback.md); Claude catch-up claim respected; independent verified PDF and spreadsheet status. Email optional; Printed/Handed teacher-controlled. |
 | Teaching Hub report follow-up | Local Codex | Weekdays 08:00 Eastern; host unverified since 2026-10-19 | Retire if found (2026-12-01): the Morning School Brief's Overnight work section already reconciles the same run receipts. |
 | Nightly Codex Slack worker | Local Codex (automation `nightly-codex-slack-worker`) | Daily 21:00 Eastern | Carries out Katherine's Codex requests from Slack; Katherine-only scope per its prompt; no grade entry or external sends beyond standing contracts. |
 | Slack task checks through October | Local Codex (automation `nightly-slack-chatgpt-asks`) | Ended 2026-10-31 | Not current; listed only so a leftover saved run is recognized and turned off. |

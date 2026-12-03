@@ -1,0 +1,215 @@
+{
+  "captured": "2026-11-13",
+  "complete_backup": false,
+  "transformations": [
+    "Private Pages, Google Docs/Drive and Slack URLs omitted",
+    "Private message and UUID record references omitted",
+    "VT curriculum case name conservatively omitted",
+    "Additional sensitive block positions listed per Page; original canonical blocks preserved outside repository",
+    "Raw private Form/Doc/deck IDs, Library bindings and school-account links omitted",
+    "Project History food-tracking row omitted",
+    "Project History curriculum case names conservatively omitted"
+  ],
+  "pages": [
+    {
+      "title": "Current Working Agreements",
+      "path": "reference/pages/2026-11-13/current-working-agreements.md",
+      "source_updated_at": "2026-11-12T19:16:25.552831Z",
+      "source_sequence": 24,
+      "source_blocks": 35,
+      "removed_private_urls": 4,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "School Operations Schedule",
+      "path": "reference/pages/2026-11-13/school-operations-schedule.md",
+      "source_updated_at": "2026-11-12T13:27:16.359278Z",
+      "source_sequence": 73,
+      "source_blocks": 47,
+      "removed_private_urls": 10,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Skills Index",
+      "path": "reference/pages/2026-11-13/skills-index.md",
+      "source_updated_at": "2026-11-10T19:23:13.791713Z",
+      "source_sequence": 8,
+      "source_blocks": 20,
+      "removed_private_urls": 13,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Grading and Roster",
+      "path": "reference/pages/2026-11-13/grading-and-roster.md",
+      "source_updated_at": "2026-11-12T19:16:31.646145Z",
+      "source_sequence": 63,
+      "source_blocks": 40,
+      "removed_private_urls": 7,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "VT Decks",
+      "path": "reference/pages/2026-11-13/vt-decks.md",
+      "source_updated_at": "2026-11-12T18:08:49.205906Z",
+      "source_sequence": 67,
+      "source_blocks": 145,
+      "removed_private_urls": 8,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Two Week Lesson Preparation",
+      "path": "reference/pages/2026-11-13/two-week-lesson-preparation.md",
+      "source_updated_at": "2026-11-09T15:34:06.305822Z",
+      "source_sequence": 19,
+      "source_blocks": 28,
+      "removed_private_urls": 6,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Friday Parent Notes",
+      "path": "reference/pages/2026-11-13/friday-parent-notes.md",
+      "source_updated_at": "2026-11-02T13:25:45.666705Z",
+      "source_sequence": 6,
+      "source_blocks": 28,
+      "removed_private_urls": 5,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "School Operations Weekly Review",
+      "path": "reference/pages/2026-11-13/school-operations-weekly-review.md",
+      "source_updated_at": "2026-11-07T13:59:18.704691Z",
+      "source_sequence": 20,
+      "source_blocks": 71,
+      "removed_private_urls": 7,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Reference",
+      "path": "reference/pages/2026-11-13/reference.md",
+      "source_updated_at": "2026-11-12T12:42:40.387710Z",
+      "source_sequence": 0,
+      "source_blocks": 6,
+      "removed_private_urls": 4,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Tools we use and what they are for",
+      "path": "reference/pages/2026-11-13/tools-we-use.md",
+      "source_updated_at": "2026-11-10T12:31:40.584010Z",
+      "source_sequence": 0,
+      "source_blocks": 13,
+      "removed_private_urls": 9,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Builds for during classes",
+      "path": "reference/pages/2026-11-13/builds-for-during-classes.md",
+      "source_updated_at": "2026-11-02T14:21:17.737384Z",
+      "source_sequence": 9,
+      "source_blocks": 2,
+      "removed_private_urls": 0,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Dot Projects",
+      "path": "reference/pages/2026-11-13/dot-projects.md",
+      "source_updated_at": "2026-11-13T15:48:36.607190Z",
+      "source_sequence": 14,
+      "source_blocks": 117,
+      "omitted_block_positions": [
+        46
+      ],
+      "status": "sanitized snapshot",
+      "other_redactions": "Private source/message references omitted"
+    },
+    {
+      "title": "My Projects",
+      "path": "reference/pages/2026-11-13/my-projects.md",
+      "source_updated_at": "2026-11-13T14:27:43.994017Z",
+      "source_sequence": 1,
+      "source_blocks": 3,
+      "omitted_block_positions": [],
+      "status": "sanitized snapshot",
+      "other_redactions": "Private source/message references omitted"
+    },
+    {
+      "title": "Project History",
+      "path": "reference/pages/2026-11-13/project-history.md",
+      "source_updated_at": "2026-11-12T13:01:32.239215Z",
+      "source_sequence": 329,
+      "source_blocks": 314,
+      "omitted_block_positions": [
+        103,
+        172,
+        179,
+        185,
+        224,
+        233,
+        249,
+        275,
+        278,
+        293,
+        296
+      ],
+      "status": "sanitized snapshot",
+      "other_redactions": "Food tracking table row omitted; private source/message references omitted"
+    },
+    {
+      "title": "School Daily Brief",
+      "path": "reference/pages/2026-11-13/school-daily-brief.md",
+      "source_updated_at": "2026-11-13T15:48:54.779873Z",
+      "source_sequence": 13,
+      "source_blocks": 37,
+      "omitted_block_positions": [
+        14,
+        33
+      ],
+      "status": "sanitized snapshot",
+      "other_redactions": "Private source/message references omitted"
+    },
+    {
+      "title": "After School Brief",
+      "path": "reference/pages/2026-11-13/after-school-brief.md",
+      "source_updated_at": "2026-11-12T22:13:48.475275Z",
+      "source_sequence": 0,
+      "source_blocks": 14,
+      "omitted_block_positions": [],
+      "status": "sanitized snapshot",
+      "other_redactions": "Private source/message references omitted"
+    },
+    {
+      "title": "Home To Do",
+      "path": "reference/pages/2026-11-13/home-to-do.md",
+      "source_updated_at": "2026-11-12T22:08:23.679079Z",
+      "source_sequence": 29,
+      "source_blocks": 9,
+      "omitted_block_positions": [],
+      "status": "sanitized snapshot",
+      "other_redactions": "Private source/message references omitted"
+    },
+    {
+      "title": "School day routine",
+      "path": "reference/pages/2026-11-13/school-day-routine.md",
+      "source_updated_at": "2026-11-13T14:27:02.068485Z",
+      "source_sequence": 1,
+      "source_blocks": 5,
+      "omitted_block_positions": [
+        3
+      ],
+      "status": "sanitized snapshot",
+      "other_redactions": "Private source/message references omitted"
+    },
+    {
+      "title": "November 13 conversation notes",
+      "path": "reference/pages/2026-11-13/november-13-conversation-notes.md",
+      "source_updated_at": "2026-11-13T14:26:50.260637Z",
+      "source_sequence": 0,
+      "source_blocks": 15,
+      "omitted_block_positions": [
+        5
+      ],
+      "status": "sanitized snapshot",
+      "other_redactions": "Private source/message references omitted"
+    }
+  ]
+}

@@ -15,6 +15,94 @@ What it means: Executive, her Claude Duet main chat, is her one point of contact
 Katherine: “ask me any decisions ahead thwn do it” and “you should tell me and provide a link to see it.”
 
 For coordinated work, one lead assigns independent work to parallel agents where useful, brings only real owner decisions to Katherine together up front, and reports verified outcomes with direct links. Each remaining problem has an owned next action. Use authorized cloud execution when possible. Routine PR review and merge stay with the agents under each repository's review policy; Katherine reviews outcomes, not every merge. This does not grant new live access, release permission or schedule authority. The procedure lives in the [Project Manager skill](../skills/project-manager/SKILL.md).
+## December 3, 2026: the November 17 HTML cancellation is out of date
+
+Katherine, December 3 at 9:02 a.m. Eastern, asked whether her November 17 note canceling the HTML lesson project is out of date now that Biology runs on the Lesson Host from Cycle 09: "Yes, out of date".
+
+What it means: Biology lessons from Cycle 09 on are built and released as Lesson Host web pages, as the Biology HTML path in the [system architecture](architecture/overview.md) already says. The November 17 line in Dot's saved Thursday prompt ("do not make, assign, revise, share, or release HTML previews or send a handoff to HTML Claude") no longer applies. It was never copied into a GitHub skill; this entry and the skill line below say it is withdrawn, so a run that still carries the old prompt follows GitHub.
+
+The rule lives in [`scheduled-school-work`](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md) (Biology continuation), [`vt-lesson-site`](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) and [`lesson-site-release`](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md).
+
+## December 3, 2026: returned scans go to the school Drive SCANS folder
+
+Katherine, December 3 at 6:40 a.m. Eastern, asked whether returned scans go to the school Drive SCANS folder or to a folder on the home Mac: "school drive".
+
+What it means: Katherine uploads returned paper scans to the school Drive SCANS folder, and Dot's next intake sweep reads them there. There is no home Mac scan folder. This settles a disagreement the December 1 rules review found between the School System Map, which already said SCANS, and the Operating Map, which said the home Mac.
+
+The rule lives in steps 2.4 and 2.5 and the Coordinator row of the [Operating map](../OPERATING_MAP.md), the `returned_scan_intake` handoff in [`architecture/overview.md`](architecture/overview.md), and intake step 1 of [`scheduled-school-work`](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md).
+
+## December 2, 2026: optimized-system splits into new repositories; school skills are edited only in school-skills
+
+Katherine, December 2 (her words as recorded in this project's channel): split `kvond/optimized-system` into new repositories, then archive it (kept private) once everything is verified and nothing points at it. On where school skills are edited: "Yes, school-skills only." On book skills: "you don't have to keep other skills." On the Lesson Host: "Yes, build lesson-host." On December 3, on whether to change `optimized-system`'s visibility: "leave alone." On December 3: "Optimize system. Move the PRs. Final yes on 218. Get started."
+
+What it means:
+
+1. `kvond/school-skills` (public) is the only place school skills and their prompts are edited. It is not a copy of `optimized-system`; a change made only in `optimized-system` is not current.
+2. `kvond/ai-operations` (private, this repository) keeps decisions, names, handoffs, architecture, the [Operating map](../OPERATING_MAP.md), the [system index](../SYSTEM_INDEX.md), the dated backup prompts in `prompts/`, the deck ID list and baseline in `docs/`, and the Page snapshots in `reference/pages/`.
+3. `kvond/personal-skills` (private) keeps book skills, book docs and the Sunday book-ops job. `kvond/lesson-host` (private) keeps the Lesson Host backups, tools and the weekly fake-student test. `kvond/photo-album-skills` (private) keeps the photo album skill. The Teaching Hub stays in `kvond/school-workflow-hub`.
+4. `optimized-system` is archived only on Katherine's final yes, after nothing points at it. Its monthly maintenance job moves here and is switched on that day.
+
+The December 1 to 3 entries above and below that were first recorded in `optimized-system` (its PRs 205, 206, 215, 216, 217 and 218) were carried here on December 3. Later on December 3, school-skills PR 15 took School Claude out of every school skill. Where one of those entries names School Claude as a worker, read the current skill in `kvond/school-skills`.
+
+## December 2, 2026: School Claude or AI runs the school jobs, not Dot
+
+Katherine, December 2: "the school schedule still lists dot as running things just put AI or school claude." On December 1 she said collecting grades is "AI, not Dot" and named School Claude.
+
+1. In the school schedule, School Claude owns every job that needs Schoology or the school Chrome, including the four daily intake sweeps and the 3 p.m. due-date check. AI (Claude Duet) owns the rest.
+2. Each saved trigger still has to be moved to its new owner before the change is real.
+3. Later that evening, from the School System Map, Katherine asked for one schedule in GitHub that any AI can draw from. It is [schedule/weekly-schedule.md](https://github.com/kvond/optimized-system/blob/main/schedule/weekly-schedule.md); `SCHEDULE.md` only points to it.
+4. Katherine, later that evening, when asked whether the school computer stays on overnight so School Claude can do the whole sweep alone: "Yes, it stays on." School Claude reads, scores, writes feedback, stages the CSV Upload and marks Ready in all four sweeps.
+5. Katherine then agreed to keep Agenda notes (School Claude) and Mon, Wed and Thu maintenance (Claude Duet), and to drop the school-day texts and the separate Biology feedback check, which the sweeps now cover. School Claude's overnight sweeps run on her home computer, which she keeps awake; the school computer can't stay awake.
+6. Katherine, later that night, asked whether the schedule belongs on GitHub or on the School System Map, since every map change would have to be copied: "Yes, map only." The [School System Map](https://claude.ai/artifact/JxsHfPA93D62cpexuFXEwt) is the one schedule, with each job's time, owner and a link to its GitHub skill. GitHub keeps the skills only; `schedule/weekly-schedule.md` and `SCHEDULE.md` each point to the map. This replaces item 3 above and item 3 of the December 1 (evening) entry below.
+
+## December 2, 2026: School Claude stays open on both computers; the home computer stays awake
+
+Katherine, December 1 at 8:56 p.m. Eastern: "So I could just leave it open to School Claude, both on the school computer, which I can't caffeinate, but on the home computer, which I can. And I'm going to assume that if I leave School Claude open, I have to leave Schoology open."
+
+What it means:
+
+1. **Both computers.** School Claude stays open in the signed-in Red Clay Chrome profile on the home computer and on the school computer, with Schoology open beside it.
+2. **The home computer is the dependable one.** Katherine keeps it awake, so a scheduled or overnight School Claude run uses the home computer. The school computer can't be kept awake, so a run there happens only while it is awake; don't rely on it for an overnight or early-morning job.
+3. **Still one writer at a time.** Both copies are the same Schoology writer. A run checks the Grading Checklist before it starts and never repeats a batch or step the other computer already claimed or posted.
+4. **Testing usage.** Katherine is testing whether School Claude's daily usage is enough for this ("let's test it. If it runs out of usage, it renews every day"). A run that stops for usage leaves its batch Ready with that reason; the next run picks it up.
+
+This answers the "which computer" question raised by the December 1 rules review. It does not change who starts each job; that is in the school schedule. The rule lives in `ai-ops/NAMES.md` (School Claude) and the Schoology writer row of the [Operating map](../OPERATING_MAP.md).
+
+## December 2, 2026: one grading record
+
+Katherine, December 1, 2026: "now we have the schoology posting reconcillation file grading checklist hub and csv to schoology - files are proliferating, and my feeling is that all of that can easily go on one thing. So the verified postings can have a main page. The title can be re-updated every day, and then you can divide the postings by class. So I can see what went through."
+
+The one record is the Grading Checklist. Its first tab, **Posted**, shows verified Schoology postings by class, with the date of the newest posting in its top line, and counts of scores Ready and Held by class. The sweep lists each staged batch in **Ready batches**, with Status `Ready` or `Held:` and the reason. After School Claude reads a batch back in Schoology, it sets that Status to `Posted` (or `Held:` and the reason, if any row is held) and adds one row to the **Posted log**: Batch ID, Posted at, Posted by, Rows posted, Notes. Postings are recorded only there. No daily "Schoology posting reconciliation" file and no dated tab is made again.
+
+The workbook was rebuilt from Katherine's UDel account on the evening of December 1 to five tabs: Last run date, Posted, Ready batches, Posted log and Sweep receipts. Its earlier tabs, including the Submission audit and the five December 1 postings, are in the file's version history, and the December 1 reconciliation file still holds those postings.
+
+Two choices in her words. On keeping the workbook's file name fixed with the date at the top: "Keep the file name." On the Schoology CSV Upload, which agents open and she does not: "Keep it separate." The CSV Upload stays the only place scores are prepared for import.
+
+Not changed here: the Teaching Hub, the import prompt's step 0 (it still reads the Submission audit; the Schoology notifications decision rewrites it), the matching lines in `kvond/school-skills` (where school skills are edited; school-skills PR 6 carried this decision there), and the December 1 reconciliation file, which stays in her Red Clay My Drive until a Drive tidy moves it.
+
+## December 1, 2026: new Schoology submissions are found on the Notifications page
+
+Katherine, December 1 at 7:39 p.m. Eastern: "https://redclayschools.schoology.com/home/notifications?from_popup& this tells you who submitted what today and everyday. When school hub looks for assignments - it only needs to go here"
+
+What it means: the intake sweep finds new Schoology submissions on the [Schoology Notifications page](https://redclayschools.schoology.com/home/notifications?from_popup) and nowhere else. It no longer goes through each assignment's submissions list, the course pages or the Drive turn-in folders looking for new work. This replaces the part of the earlier December 1 change (pull request 180) that also required every in-scope assignment's submissions list. The sweep still opens the named work in the Drive FILES course folders to read it. Work that never passes through Schoology keeps its own source: Biology Lesson Host answers, returned paper scans and Concord. The assignment lists are opened only as a recorded fallback, when the page will not load or does not reach back to the last verified cutoff.
+
+The rule lives in [`scheduled-school-work`](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md), intake step 1.
+
+## December 1, 2026 (evening): 2:15 p.m. import is for grades; Claude Duet builds the decks; one schedule file
+
+Katherine, 6:28 p.m.: "2:15 import is for grades. Thursday 3 p.m. prep is 2 lessons ahead in all the classes." At 6:35 p.m., on the workflow map: "You build the decks, you upgrade the decks. I teach and confirm changes. And then School Claude takes an agenda update and confirms new dates and transfers to Schoology." Earlier she asked for "a schedule file in github."
+
+1. **Grades at 2:15 p.m.** The weekday 2:15 p.m. slot is the grade import, [Schoology: Import CSV](https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md), run by School Claude after the 2:00 p.m. sweep. This replaces the morning timing in the Desktop Commander entry below and in the automatic-posting entry. The saved School Claude prompt still has to be checked before cutover.
+2. **Thursday 3 p.m. prep** is two lessons ahead in every class. Claude Duet builds and upgrades the decks; Katherine teaches and confirms changes.
+3. **[The weekly schedule](https://github.com/kvond/optimized-system/blob/main/schedule/weekly-schedule.md)** is the one place each scheduled job's time and owner are written.
+
+## December 1, 2026: School Claude writes the Agenda; the 2:15 p.m. task imports grades
+
+Katherine, 3:11 p.m. Eastern: "the most sensible place to add agenda notes is on School Claude. So let's make it be that. And then everything else reads off of the agenda."
+
+Katherine, 6:28 p.m. Eastern: "2:15 import is for grades. Thursday 3 p.m. prep is 2 lessons ahead in all the classes."
+
+What it means: School Claude writes the Agenda notes, and every other agent reads the Agenda. School Claude's weekday 2:15 p.m. task is the grade import; this replaces point 3 of the entry below. Thursday 3 p.m. prep covers the next two lessons in every class. Times and owners live in the [School System Map](https://claude.ai/artifact/JxsHfPA93D62cpexuFXEwt) (see the December 2 entry above).
 
 ## December 1, 2026: Desktop Commander opens School Claude; School Claude writes the Agenda; redundant checks removed
 
@@ -26,7 +114,7 @@ What it means:
 
 1. **Grades.** After its morning sweep marks a batch Ready in the Grading Checklist, Dot uses Desktop Commander on the home laptop to open School Claude in the Red Clay Chrome profile and give it the [Schoology: Import CSV](https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md) prompt. School Claude imports, reads the gradebook back and marks the batch Posted, or leaves it Ready with the reason. Desktop Commander only opens School Claude; it never enters grades. At the school computer, Katherine can give the same prompt to the extension herself. There is no School Claude schedule and no second queue. On December 1, Desktop Commander opened the Red Clay Chrome profile on the home laptop at signed-in Schoology, opened the School Claude panel, and School Claude carried out a typed test prompt. A grade import through this route is not yet tested.
 2. **Agenda.** School Claude is the only AI that writes the Agenda; Dot reads it. Katherine's own Save on the Hub Lessons page stays hers. The daily Agenda-to-Schoology check runs in the session Dot opens, so it needs no separate nightly schedule.
-3. **The weekday 2:15 p.m. School Claude task** is not a grade pickup. When the Lesson Host's own Cycle 09 dismissal timer is switched on, turn off that task's feedback drafting.
+3. **The weekday 2:15 p.m. School Claude task** imports grades (replaced by the entry above). When the Lesson Host's own Cycle 09 dismissal timer is switched on, turn off that task's feedback drafting.
 4. **Redundant checks removed.** The architecture map's 24-hour freshness rule is gone: the map check now passes whenever the map matches its data, and a test runs it in CI. The Sunday 4 a.m. status-only parent-notes run is gone, because the 9 a.m. run repeats its check first. Ownership guide rows for ended or duplicate jobs are marked to retire.
 
 The rules live in the [architecture](architecture/overview.md#operational-handoffs), the [ownership guide](worker-registry/roles-and-schedules.md#current-recurring-ownership), `skills/schoology-interface/SKILL.md`, `skills/sunday-biology-parent-notes/SKILL.md` and `ai-ops/NAMES.md`.

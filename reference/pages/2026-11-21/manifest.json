@@ -1,0 +1,75 @@
+{
+  "captured": "2026-11-21",
+  "complete_backup": false,
+  "transformations": [
+    "Private Page, Google Docs/Drive, Slack and private skill URLs omitted",
+    "Standalone private message, run and automation identifiers omitted"
+  ],
+  "pages": [
+    {
+      "title": "VT Decks",
+      "path": "reference/pages/2026-11-21/vt-decks.md",
+      "source_updated_at": "2026-11-18T13:57:54.046462Z",
+      "source_sequence": 73,
+      "source_blocks": 154,
+      "removed_private_urls": 9,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "School Operations Weekly Review",
+      "path": "reference/pages/2026-11-21/school-operations-weekly-review.md",
+      "source_updated_at": "2026-11-20T04:07:45.399823Z",
+      "source_sequence": 27,
+      "source_blocks": 76,
+      "removed_private_urls": 9,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Move the Biology Course Map into Schoology",
+      "path": "reference/pages/2026-11-21/move-the-biology-course-map-into-schoology.md",
+      "source_updated_at": "2026-11-14T18:34:51.442411Z",
+      "source_sequence": 0,
+      "source_blocks": 23,
+      "removed_private_urls": 3,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Current Working Agreements",
+      "path": "reference/pages/2026-11-21/current-working-agreements.md",
+      "source_updated_at": "2026-11-20T15:43:03.549380Z",
+      "source_sequence": 28,
+      "source_blocks": 37,
+      "removed_private_urls": 5,
+      "removed_private_ids": 8,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "School Operations Schedule",
+      "path": "reference/pages/2026-11-21/school-operations-schedule.md",
+      "source_updated_at": "2026-11-20T15:54:23.199911Z",
+      "source_sequence": 84,
+      "source_blocks": 50,
+      "removed_private_urls": 17,
+      "removed_private_ids": 1,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Skills Index",
+      "path": "reference/pages/2026-11-21/skills-index.md",
+      "source_updated_at": "2026-11-20T15:21:23.338100Z",
+      "source_sequence": 13,
+      "source_blocks": 26,
+      "removed_private_urls": 16,
+      "status": "sanitized snapshot"
+    },
+    {
+      "title": "Grading and Roster",
+      "path": "reference/pages/2026-11-21/grading-and-roster.md",
+      "source_updated_at": "2026-11-20T15:22:01.614230Z",
+      "source_sequence": 72,
+      "source_blocks": 44,
+      "removed_private_urls": 10,
+      "status": "sanitized snapshot"
+    }
+  ]
+}
