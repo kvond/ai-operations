@@ -33,7 +33,14 @@ that changes who has access, and one that puts student data in a public repo.
    Never skip or override a configured required check.
 4. Mark the PR ready. The independent reviewer merges through the ordinary
    protected PR path once its review and the checks pass; the author does not
-   merge its own PR. Never push
+   merge its own PR. In this repository the reviewer merges by adding the
+   `reviewed` label (Katherine, 2026-12-03): right before labeling, re-read the
+   PR head and label only if it is the SHA you reviewed, and put that SHA in
+   your review note. The `merge-on-reviewed` workflow then squash-merges that
+   head once its checks pass. A new push removes the label, so review again.
+   It holds PRs that delete files or change `.github/`, `CODEOWNERS`, the Slack
+   app manifest or the retention policy with `needs-katherine`; those are
+   merged by hand after her yes. Never push
    directly to main, self-approve, use an administrator bypass, weaken branch
    protections or merge an unchecked later head.
 5. Report the concrete result, PR/commit, checks and any unverified live behavior
