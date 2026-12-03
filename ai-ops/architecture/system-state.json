@@ -196,7 +196,7 @@
           "url": "https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md"
         }
       ],
-      "recovery_ref": "Use the three course folders under the school Drive FILES location and the actual assignment submission source; routine Google Form intake is retired",
+      "recovery_ref": "Find new Schoology submissions on the Schoology Notifications page (Katherine, December 1, 2026), then open the named work in the school Drive FILES course folders; routine Google Form intake is retired",
       "next_action": "Check the actual turn-in location and receipt record before any missing-work zero; only pull Lesson Host grades when Katherine names a completed lesson",
       "teacher_action": "None for this step",
       "blocker": "The next actual submission or live row was not rechecked; prepared grades do not establish posted grades"
@@ -525,7 +525,7 @@
         "label": "GitHub main: procedures, skills and this map",
         "owner": "Any authorized AI reads it; changes go through a reviewed pull request",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/optimized-system/blob/main/SYSTEM_INDEX.md"
+        "ref": "https://github.com/kvond/ai-operations/blob/main/SYSTEM_INDEX.md"
       },
       {
         "id": "plan",

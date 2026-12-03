@@ -62,7 +62,7 @@ None newly required for routine work\. Print and hand back verified new packets,
 
 ## Who does each step
 
-Each step’s writer, timing, access, governing skill and completion check is in the [Operating map](https://github.com/kvond/optimized-system/blob/main/OPERATING_MAP.md), the one step list. This page draws how the work moves and defines the two handoffs below.
+Each step’s writer, timing, access, governing skill and completion check is in the [Operating map](https://github.com/kvond/ai-operations/blob/main/OPERATING_MAP.md), the one step list. This page draws how the work moves and defines the two handoffs below.
 
 ## Operational handoffs
 
@@ -149,4 +149,4 @@ The machine-readable topology and handoffs are in [system-state.json](system-sta
 
 CI uses `--check-render` to compare the document to validated data without consulting the clock. Use `--check` before relying on operational evidence: it rejects snapshots more than 24 hours old or dated in the future. Do not refresh timestamps without evidence.
 
-Read [current decisions](../DECISIONS.md), [current skills](https://github.com/kvond/optimized-system/blob/main/SKILLS.md), [ownership guide](../worker-registry/roles-and-schedules.md) and [review/merge policy](../review-and-merge.md). GitHub is the procedure source, not a second posting log or runtime dispatcher. Existing source privacy, authorization, sole writer, schedule and native readback requirements remain unchanged.
+Read [current decisions](../DECISIONS.md), [current skills](https://github.com/kvond/school-skills#skills), [ownership guide](../worker-registry/roles-and-schedules.md) and [review/merge policy](../review-and-merge.md). GitHub is the procedure source, not a second posting log or runtime dispatcher. Existing source privacy, authorization, sole writer, schedule and native readback requirements remain unchanged.

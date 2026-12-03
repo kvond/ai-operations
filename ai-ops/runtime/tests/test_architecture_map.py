@@ -331,7 +331,7 @@ class ArchitectureMapTests(unittest.TestCase):
     def test_steps_live_in_the_operating_map_not_here(self):
         document = module.render(self.data)
         self.assertIn('## Who does each step', document)
-        self.assertIn('(https://github.com/kvond/optimized-system/blob/main/OPERATING_MAP.md)', document)
+        self.assertIn('(https://github.com/kvond/ai-operations/blob/main/OPERATING_MAP.md)', document)
         self.assertNotIn('| Job | Owner |', document)
         for key in ('owner', 'runs_on', 'ref'):
             data = deepcopy(self.data)

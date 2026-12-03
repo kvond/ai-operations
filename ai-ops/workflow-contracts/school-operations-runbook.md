@@ -374,7 +374,7 @@ For any historical uncertain IC receipt, preserve the original evidence; do not 
 
 ## school-morning-preparation-and-repair
 
-Use [Teaching Hub operations](https://github.com/kvond/optimized-system/blob/main/prompts/school-hub-operations.md), the fresh
+Use [Teaching Hub operations](https://github.com/kvond/ai-operations/blob/main/prompts/school-hub-operations.md), the fresh
 06:30 weekday task. It owns roster/folder/filing/completion preparation and Schoology handoff reconciliation; feedback and packet judgments are separate.
 Protect the working extension and its settings/protocol. It does not write IC.
 The linked Hub prompt backup is historical: its IC roster reads, direct writer and posting
@@ -386,7 +386,7 @@ instructions are superseded and must not be run.
 
 ## school-feedback-print-ready
 
-Use [Spreadsheet feedback](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md), the
+Use [Spreadsheet feedback](https://github.com/kvond/ai-operations/blob/main/prompts/school-spreadsheet-feedback.md), the
 rewritten 07:30 weekday task. Read the current Claude catch-up claim first; do not
 overlap its report/cell scopes. Generate and file only source-backed missing
 report versions using the current approved models. Hub health, Gmail and IC
@@ -396,7 +396,7 @@ availability are not prerequisites. Preserve exact identity/history gates.
 
 Stage B of the same spreadsheet task, also available on demand; no third schedule.
 Its separate definition routes saved-report assembly without generation capability.
-Use the same [spreadsheet procedure](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md).
+Use the same [spreadsheet procedure](https://github.com/kvond/ai-operations/blob/main/prompts/school-spreadsheet-feedback.md).
 Verify exact PDF bytes/manifest/render and native link readback before included
 versions turn white. Newer report versions turn yellow again; teacher Printed
 and Handed marks and IC verification remain independent.

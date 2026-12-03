@@ -12,10 +12,12 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 - `tools/github-maintenance/` – account maintenance for the kvond GitHub account.
 - `tools/skills_audit.py` – checks how readable a skill is.
 - `.github/workflows/` – checks on pull requests, and the maintenance job (manual only for now).
+- [Operating map](OPERATING_MAP.md) and [system index](SYSTEM_INDEX.md), the dated backup prompts in `prompts/`, the live deck ID list and baseline in `docs/`, and the Page snapshots in `reference/pages/` (moved from `kvond/optimized-system` on 2026-12-03).
 
 ## Where other things live
 
-- School skills and School Claude prompts: `kvond/school-skills`.
+- School skills and School Claude prompts: `kvond/school-skills`, the only place they are edited.
+- Lesson Host backups and the weekly fake-student test: `kvond/lesson-host`.
 - Book skills: `kvond/personal-skills`.
 - Photo album skill: `kvond/photo-album-skills`.
 - The Hub: `kvond/school-workflow-hub`.
