@@ -4,7 +4,7 @@
 
 The whole school system on one page: what happens in what order, who may do each step, and what access it needs. It is written for any AI. Last checked against GitHub `main` on 2026-12-01.
 
-This map gives order and roles only. The procedure for each step is its linked skill. Times come from each account's saved task and Katherine's private School Operations Schedule; where they differ from a time here, they win. Live bindings stay in Katherine's private School Workflow Map and School Operations Schedule Pages. Decisions are in [`ai-ops/DECISIONS.md`](ai-ops/DECISIONS.md), names in [`ai-ops/NAMES.md`](ai-ops/NAMES.md), and the shared rules in [`ai-ops/working-agreements.md`](ai-ops/working-agreements.md).
+This map gives order and roles only. The procedure for each step is its linked skill. Times come from each account's saved task and Katherine's private School Operations Schedule; where they differ from a time here, they win. Live bindings stay in Katherine's private School Workflow Map and School Operations Schedule Pages. Decisions are in [`ai-ops/DECISIONS.md`](ai-ops/DECISIONS.md), names in [`ai-ops/NAMES.md`](ai-ops/NAMES.md), and the shared rules in the [Working Agreements](skills/project-manager/working-agreements.md).
 
 ## How any AI uses this map
 
@@ -18,7 +18,7 @@ This map gives order and roles only. The procedure for each step is its linked s
 
 5. Asked "what's next?": find the first step in the loop whose input is verified and whose result is not, and start there.
 
-6. Finish the batch, then report once: what was verified, the links, the next owner, and only the decisions Katherine must make. A saved schedule, a draft or a passing test is not a finished outcome.
+6. Finish the batch, then report once: what was verified, the links and the next owner. Send each decision Katherine must make to Executive's decision queue ([agreement 11](skills/project-manager/working-agreements.md)): one at a time, with options and a link to the exact item. A saved schedule, a draft or a passing test is not a finished outcome.
 
 A browser extension is named in **Needs** only where the step cannot be done without one.
 
