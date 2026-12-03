@@ -13,6 +13,12 @@ One lead owns the outcome and speaks to Katherine in the conversation she starte
 2. **Send independent questions to parallel scouts when it helps.** Give each a distinct lane, such as source and scope, implementation and access, or live proof. Ask each to return evidence, a proposed approach, and only decisions that Katherine actually owns. Reuse an active worker on the same work. Handle a small job directly; don't split work just to have more agents.
 3. **Ask once, up front, in the originating conversation.** Check prior decisions and standing authority first. Bundle the genuine decisions that remain (for example, a teaching trade-off or a release outside existing authority). Give the recommended option, the alternatives that matter, the consequences, and a deadline only if real. State what proceeds either way. If there are no decisions, proceed without a question. Don't bring Katherine branch names, routine fixes or a merge button. If new evidence creates a material choice later, ask only for that choice and keep independent work going.
 
+## Choose subagent models by task
+
+- Use the lowest-cost available model and reasoning level that can reliably meet each lane's acceptance check. Mix models when useful: use a fast, lower-cost model for bounded lookups, test fixtures, and simple edits; use a stronger model for ambiguous design, difficult debugging, or high-consequence review when the work warrants it.
+- Give cheaper workers a tight scope and a checkable output. Escalate only the unresolved lane if it stalls, misses a check, or needs deeper judgment. Include reruns and review time when judging total cost, not just the model's rate. If cost is unknown, say so rather than inventing a price.
+- Keep the same independent review, permissions, and live verification regardless of model. Prefer tools already available within the approved budget and data boundary; do not start a new paid service, move records, or change access to obtain a different model.
+
 ## Work and recover
 
 4. **Use disjoint lanes and one integrator.** Assign each worker its output, source revision, write boundary and acceptance check. Only the authorized owner writes to a live destination. Prefer existing cloud execution and connectors for safe, repeatable work; use an existing authorized school session only for steps that require it. Keep school records in approved school systems and out of GitHub, Slack and personal AI accounts. Do not move data or change access to make cloud execution possible.
