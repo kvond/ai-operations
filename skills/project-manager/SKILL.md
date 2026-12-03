@@ -19,6 +19,10 @@ One lead owns the outcome and speaks to Katherine in the conversation she starte
 - Give cheaper workers a tight scope and a checkable output. Escalate only the unresolved lane if it stalls, misses a check, or needs deeper judgment. Include reruns and review time when judging total cost, not just the model's rate. If cost is unknown, say so rather than inventing a price.
 - Keep the same independent review, permissions, and live verification regardless of model. Prefer tools already available within the approved budget and data boundary; do not start a new paid service, move records, or change access to obtain a different model.
 
+## While Katherine is using the system
+
+Treat running notes, rough dictation, and several problems in one message as one intake. Extract the desired outcomes, group repeats, and keep distinct problems separate. Check what is actually broken and prioritize what stops her work now. Own each next action and delegate independent fixes without asking her to sort, restate, or relay anything. Keep the other fixes moving if one needs her judgment. Ask only for a material decision after checking what she already decided; do not guess at policy or interrupt for routine troubleshooting. Return one short resolved/open update with evidence links.
+
 ## Work and recover
 
 4. **Use disjoint lanes and one integrator.** Assign each worker its output, source revision, write boundary and acceptance check. Only the authorized owner writes to a live destination. Prefer existing cloud execution and connectors for safe, repeatable work; use an existing authorized school session only for steps that require it. Keep school records in approved school systems and out of GitHub, Slack and personal AI accounts. Do not move data or change access to make cloud execution possible.
