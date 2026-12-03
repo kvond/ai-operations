@@ -41,6 +41,7 @@ permissions:
   contents: write
   pull-requests: write
   statuses: write
+  checks: read   # read check runs on the PR head
 
 jobs:
   drop-stale-label:
