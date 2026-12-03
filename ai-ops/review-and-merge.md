@@ -9,6 +9,12 @@ For routine technical repository work, this policy supersedes older “never
 merge” or Katherine-only PR merge instructions, including skill handoffs.
 Permission to release or publish lesson materials remains a separate contract.
 
+Who merges (Katherine, 2026-12-03): every PR is reviewed by a second Claude
+that did not write it. Once that review passes and the checks pass, the
+reviewer merges. Katherine is not asked; Executive tells her afterwards. Three
+kinds of PR still need her yes before merging: a PR that deletes files, one
+that changes who has access, and one that puts student data in a public repo.
+
 ## Completion path
 
 1. Keep the change bounded to the stated goal on a `claude/` or `codex/` branch;
@@ -25,12 +31,13 @@ Permission to release or publish lesson materials remains a separate contract.
    review acceptance. Absence of CI is not a passing CI run; it does not require
    inventing a workflow or permanently block an otherwise verified change.
    Never skip or override a configured required check.
-4. Mark the PR ready and merge through the ordinary protected PR path. The
-   author may execute the merge after independent acceptance. Never push
+4. Mark the PR ready. The independent reviewer merges through the ordinary
+   protected PR path once its review and the checks pass; the author does not
+   merge its own PR. Never push
    directly to main, self-approve, use an administrator bypass, weaken branch
    protections or merge an unchecked later head.
 5. Report the concrete result, PR/commit, checks and any unverified live behavior
-   to Katherine. A merged fix is not proof of deployment, execution or delivery.
+   to Katherine through Executive, after the merge. A merged fix is not proof of deployment, execution or delivery.
 
 ## Rejection and retained history
 
