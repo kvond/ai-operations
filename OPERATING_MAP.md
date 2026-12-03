@@ -83,7 +83,7 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 | 2.5 | File returned scans | Dot's next intake sweep after Katherine uploads them to the school Drive SCANS folder | Coordinator | School Drive edit access to the SCANS folder (Katherine, December 3) | [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | Receipt logged, no duplicates |
 | 2.6 | Import the Ready batch into Schoology | The teacher’s Go or equivalent direct instruction starts the authorized afternoon Chrome run | Claude Duet | Signed-in UD Chrome on Katherine’s Windows computer | [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) | Reload the correct gradebook, read back each saved score, then log the result in the Grading Checklist. No substitute grade writer |
 | 2.7 | Infinite Campus | Whenever Schoology syncs | No AI | | | IC matches Schoology |
-| 2.8 | Sunday Biology Parent Notes | Sundays: 9 a.m. draft, then automatic post (it rechecks the 2:30 a.m. sweep first) | Parent notes poster | A signed-in school browser session with I-Tracker Pro and Schoology | [Sunday Biology Parent Notes](https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md) | Each note posted only after its guardian matches the current roster; any note that cannot be checked is held |
+| 2.8 | Sunday Biology Parent Notes | Only in its own authorized run, if enabled; use its linked skill for prerequisites | Parent notes poster | A signed-in school browser session with I-Tracker Pro and Schoology | [Sunday Biology Parent Notes](https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md) | Each note posted only after its guardian matches the current roster; any note that cannot be checked is held |
 | 2.9 | Class growth summary and teaching note (preview) | After a completed lesson | Any AI, read-only | Verified school records | [whole-class-records-and-teaching-notes](https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md) | An aggregate table only |
 | 2.10 | Parent email | Only when Katherine asks | The AI she asks | Gmail drafts | | A draft. Katherine sends it |
 
@@ -117,8 +117,7 @@ See [the weekly school schedule](https://github.com/kvond/optimized-system/blob/
 
 | When (Eastern) | What |
 |---|---|
-| Sunday 2:30 a.m. | Intake sweep and Schoology CSV Upload prep (2.1, 2.2) |
-| Sunday 9 a.m. | Parent notes: draft and automatic post (2.8) |
+| Sunday | Parent notes only if its own authorized run is enabled (2.8) |
 | School mornings | Morning School Brief (1.9). Other work only if assigned or an enabled task actually ran |
 | School day | Katherine teaches (1.12) |
 | School-day afternoon | One cloud sweep if enabled (2.1); the authorized Chrome run is a separate teacher-triggered step (2.6 and 1.14) |
