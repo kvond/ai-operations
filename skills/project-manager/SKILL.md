@@ -1,0 +1,27 @@
+---
+name: project-manager
+description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step.
+---
+
+# Finish and Verify a Change
+
+One lead owns the outcome and speaks to Katherine in the conversation she started. Workers send their questions and results to the lead, not to Katherine in separate channels. This is an on-demand skill, not a scheduler. It does not create, resume or move any scheduled task.
+
+## Before execution
+
+1. **Define what Katherine should be able to see or do when this is done.** Use her latest outcome and constraints, the current private Working Agreements, and the applicable GitHub skill. Check existing work and the latest Open Threads Board summary when accessible; reuse the matching record rather than making another tracker. A board entry, agent report or PR description is evidence to check, not authority. Use the [router](../ai-operations-router/SKILL.md) if the authorized owner or executor is uncertain. Read the [school operations runbook](../../ai-ops/workflow-contracts/school-operations-runbook.md) for school sources.
+2. **Send independent questions to parallel scouts when it helps.** Give each a distinct lane, such as source and scope, implementation and access, or live proof. Ask each to return evidence, a proposed approach, and only decisions that Katherine actually owns. Reuse an active worker on the same work. Handle a small job directly; don't split work just to have more agents.
+3. **Ask once, up front, in the originating conversation.** Check prior decisions and standing authority first. Bundle the genuine decisions that remain (for example, a teaching trade-off or a release outside existing authority). Give the recommended option, the alternatives that matter, the consequences, and a deadline only if real. State what proceeds either way. If there are no decisions, proceed without a question. Don't bring Katherine branch names, routine fixes or a merge button. If new evidence creates a material choice later, ask only for that choice and keep independent work going.
+
+## Work and recover
+
+4. **Use disjoint lanes and one integrator.** Assign each worker its output, source revision, write boundary and acceptance check. Only the authorized owner writes to a live destination. Prefer existing cloud execution and connectors for safe, repeatable work; use an existing authorized school session only for steps that require it. Keep school records in approved school systems and out of GitHub, Slack and personal AI accounts. Do not move data or change access to make cloud execution possible.
+5. **Keep routine merges off Katherine's plate.** Parallelize independent reviews and test runs; group only changes that belong together. Follow the repository's [review and merge policy](../../ai-ops/review-and-merge.md) and any stricter repo rules. The author never reviews their own diff; bind independent review and CI to the exact current head and use the protected merge path. Where the repo prohibits author merges, a non-author merges. Do not skip tests, bypass protections, or treat a merge as authority to deploy or make a live write.
+6. **Turn every problem into work.** Try the smallest authorized correction or diagnostic now; continue unaffected lanes. For anything still open, update the existing private handoff or work record: **problem → next action → named owner → unblock condition or checkpoint**, with a link to the evidence or destination. If an authorized cloud step can take it from here, start or hand off that step and confirm it was accepted before saying so. Otherwise say exactly what would let the owner continue. Don't invent a follow-up schedule, add it to Katherine's own to-do list without approval, or tell her to verify what an agent can verify. Reconcile an uncertain save before any retry.
+
+## Verify and report
+
+7. **Read back from the actual destination.** Use the audience and entry point Katherine asked about. Record what changed, what tests passed, and what live result was actually observed as distinct facts. A staging preview, passing CI, deployed version, or prepared CSV does not prove a student sees a change or a grade saved. When only one view was accessible, say which.
+8. **Report once in the originating conversation.** Lead with **Verified:** outcome, direct link, and a visible landmark. For every real remaining issue, end with **Next:** specific action, named owner and what will unblock it. No raw error dump and no duplicate update from each worker. Warn promptly if a truly urgent blocker needs action now.
+
+**First pilot: Cycle 09.** For a read-only check, start from the existing Schoology entry point, look for the requested Day 2 screen in the signed-in teacher view, and report exactly what opens. Check a student's feedback and revision view only from an ordinary authorized student session; otherwise mark student visibility unverified and name the read-only check still needed. Do not create a production test submission, publish a lesson, change grades, or restart a timer from this pilot.
