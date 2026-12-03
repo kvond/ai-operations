@@ -122,13 +122,13 @@ See [the weekly school schedule](https://github.com/kvond/optimized-system/blob/
 | School mornings | Morning School Brief (1.9). Other work only if assigned or an enabled task actually ran |
 | School day | Katherine teaches (1.12) |
 | School-day afternoon | One cloud sweep if enabled (2.1); the authorized Chrome run is a separate teacher-triggered step (2.6 and 1.14) |
-| Weekdays 3 p.m. | Existing Dot due-date check (1.14); independent of Ready grade batches |
+| After the Chrome import check | Reconcile approved due dates, including when there is no eligible batch (1.14) |
 | Evening | Apply an Agenda change only when requested (1.13) |
 | Thursday 3 p.m. | Two Week Lesson Preparation (1.1) |
 | Mon., Wed., Thu. 11 p.m. | Maintenance (3.2) |
 | Saturday morning | School Operations Weekly Review (3.2) |
 
-The proposed morning Agenda check is a separate pass: it must run with no Ready grade batch or when import is blocked. Keep the existing weekday 3 p.m. task enabled until the replacement has a no-batch run receipt and signed-in Schoology readback. Then switch the date writer once, without adding a second one.
+The afternoon Chrome run reconciles approved due dates even when there is no eligible grade batch or an import has to stop. Verify a no-batch run separately from grade-posting evidence. Do not enable the old 3 p.m. writer or any paused schedule from this map.
 
 ## Not verified in this repository
 
@@ -136,10 +136,10 @@ Treat these as unknown, not as done or failed.
 
 - **Retired route:** home Mac → School Claude is historical evidence, not an active handoff. Do not use it to post grades.
 - **Schoology posting evidence:** look for the exact batch in the Grading Checklist’s Posted log; a Ready CSV or a sweep receipt does not establish a saved grade.
-- **The weekday 2:15 p.m. School Claude task.** Katherine clarified on December 1 that 2:15 p.m. is intended for grade import, not Cycle 09 feedback. Its saved prompt, enabled state and end-to-end result have not been read back in Red Clay Chrome; see [the weekly school schedule](https://github.com/kvond/optimized-system/blob/main/schedule/weekly-schedule.md). Do not run a second writer or retire the existing procedure on the strength of this record.
+- **Current run state:** schedules and browser access are not verified by this map. Check the applicable saved job and current evidence before claiming a run or a cutover.
 - **The School AI Workflow Plan 2026-27.** It is a plan. Nothing in it is installed or scheduled unless that account's saved task shows it.
 - **Which Lesson Host version is live.** Check the editor and the release record before a release.
 
 ## Open questions
 
-None. Katherine settled the last one on December 1: School Claude writes the Agenda.
+No standing decision is implied by this map. Ask Katherine only for an unresolved decision that changes her outcome or requires her authorization.
