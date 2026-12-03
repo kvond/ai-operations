@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 3, 2026: Executive leads; Working Agreements live in the Project Manager skill
+
+Katherine, answering four proposed fixes: "Yes to all four". Then: "can you jist incorporate working agreements into project manager?"
+
+What it means: Executive, her Claude Duet main chat, is her one point of contact and the lead that runs workers. The router sends technical work to Executive and its workers instead of home Codex. Contracts that still bind home Codex keep that binding until each is re-bound through a reviewed pull request; the routing rules allow both until then. Agreement 25 names Executive as the lead and drops "Dot does the bulk of the work; conserve Claude's smaller subscription." The Working Agreements live only in [`skills/project-manager/working-agreements.md`](../skills/project-manager/working-agreements.md); the ChatGPT Space page is no longer a source, and `ai-ops/working-agreements.md` is a pointer. Still-current rules found only on the Space page (read 2026-12-03) were added in her wording. Superseded Space text (direct IC saving and green IC cells, leaving merges to Katherine, the one-night Slack check) and its October 28 dated approvals were not carried over.
+
 ## December 3, 2026: One project lead, one decision conversation
 
 Katherine: “ask me any decisions ahead thwn do it” and “you should tell me and provide a link to see it.”

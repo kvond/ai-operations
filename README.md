@@ -6,9 +6,9 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 
 ## What is here
 
-- `ai-ops/` – decisions, handoff, names, working agreements, ownership and schedules, workflow contracts, runtime, Slack gateway, knowledge, runbooks and reports.
+- `ai-ops/` – decisions, handoff, names, ownership and schedules, workflow contracts, runtime, Slack gateway, knowledge, runbooks and reports.
 - `skills/ai-operations-router/` – the router skill the runtime reads.
-- [Project Manager](skills/project-manager/SKILL.md) – one decision conversation, parallel work and verified handoffs.
+- [Project Manager](skills/project-manager/SKILL.md) – one decision conversation, parallel work and verified handoffs. Its [Working Agreements](skills/project-manager/working-agreements.md) are the only maintained copy.
 - `tools/github-maintenance/` – account maintenance for the kvond GitHub account.
 - `tools/skills_audit.py` – checks how readable a skill is.
 - `.github/workflows/` – checks on pull requests, and the maintenance job (manual only for now).

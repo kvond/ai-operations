@@ -6,6 +6,7 @@ A new tool gets a row here before it is built. Decisions about names are recorde
 ## Systems
 | Canonical | What it is | Read as, never write |
 |---|---|---|
+| Executive | Katherine's Claude Duet main chat: her one point of contact and the lead that sorts her requests and runs the workers (Katherine, 2026-12-03) | main chat |
 | Dot | Katherine's main AI worker, on the home laptop: intake sweeps, feedback and scores, CSV staging and Ready batches, lesson preparation, Sunday Biology Parent Notes, Drive tidy. Opens School Claude through Desktop Commander. Reads the Agenda; never writes it (Katherine, 2026-12-01) | |
 | School Claude | The Claude in Chrome extension in Katherine's Red Clay Chrome profile. The only Schoology writer and the only AI that writes the Agenda (Katherine, 2026-12-01). On the home laptop, Dot opens it through Desktop Commander; at school, Katherine uses it directly | Claude extension, school browser |
 | Desktop Commander | Dot's local executor on the home laptop. Opens School Claude; never enters grades | DC |

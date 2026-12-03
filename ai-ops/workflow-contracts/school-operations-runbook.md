@@ -23,7 +23,7 @@ The skill moved on November 25, 2026 to [`skills/sunday-biology-parent-notes/SKI
 
 ## Current source policy — November 28, 2026
 
-Read the private Current Working Agreements Page and School Operations Schedule as applicable. For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Earlier Page-first and Slack-first rules preserved below are historical. Private Page bindings stay outside GitHub.
+Read the [Working Agreements](../../skills/project-manager/working-agreements.md) (their only copy since 2026-12-03) and the School Operations Schedule as applicable. For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Earlier Page-first and Slack-first rules preserved below are historical. Private Page bindings stay outside GitHub.
 
 ### Historical Grading Checklist and parent-link updates — October 27, 22:28 UTC
 
@@ -106,7 +106,7 @@ Matching backup of the generic **School Operations Schedule** handoff instructio
 
 Matching sanitized backup of the owner-approved canonical Page additions saved October 27. These additions extend the existing instructions; historical source text below is preserved. Private Page bindings and live student evidence remain outside GitHub. This documentation does not grant new authority or establish a successful school run.
 
-Apply [Current Working Agreements](../HANDOFF.md#check-fix-and-verify--october-27-2026) to each batch.
+Apply [Current Working Agreements](../../skills/project-manager/working-agreements.md) (agreement 21) to each batch.
 
 ### Grading and Roster — check fix and verify
 

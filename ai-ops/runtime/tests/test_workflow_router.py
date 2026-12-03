@@ -178,6 +178,14 @@ class RouterTests(unittest.TestCase):
         data = fixture(kind='coding')
         self.assertEqual(self.route(data)['status'], 'ready')
 
+    def test_coding_routes_to_executive(self):
+        data = fixture(executor='executive', kind='coding')
+        decision = self.route(data)
+        self.assertEqual(decision['status'], 'ready')
+        self.assertEqual(decision['resolved_executor_ref'], 'executive')
+        data = fixture(executor='school-claude', kind='coding')
+        self.assertEqual(self.route(data)['status'], 'blocked')
+
     def test_school_claude_needs_verified_bounded_browser_kind(self):
         data = fixture('school', executor='school-claude', kind='browser')
         data[2]['routes'][0]['status'] = 'unverified'
