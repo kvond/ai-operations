@@ -106,7 +106,7 @@ Matching backup of the generic **School Operations Schedule** handoff instructio
 
 Matching sanitized backup of the owner-approved canonical Page additions saved October 27. These additions extend the existing instructions; historical source text below is preserved. Private Page bindings and live student evidence remain outside GitHub. This documentation does not grant new authority or establish a successful school run.
 
-Apply [Current Working Agreements](../HANDOFF.md#check-fix-and-verify--october-27-2026) to each batch.
+Apply [Current Working Agreements](../../skills/project-manager/working-agreements.md) (agreement 21) to each batch.
 
 ### Grading and Roster — check fix and verify
 
