@@ -23,7 +23,7 @@ The skill moved on November 25, 2026 to [`skills/sunday-biology-parent-notes/SKI
 
 ## Current source policy — November 28, 2026
 
-Read the private Current Working Agreements Page and School Operations Schedule as applicable. For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Earlier Page-first and Slack-first rules preserved below are historical. Private Page bindings stay outside GitHub.
+Read the [Working Agreements](../../skills/project-manager/working-agreements.md) (their only copy since 2026-12-03) and the School Operations Schedule as applicable. For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Earlier Page-first and Slack-first rules preserved below are historical. Private Page bindings stay outside GitHub.
 
 ### Historical Grading Checklist and parent-link updates — October 27, 22:28 UTC
 

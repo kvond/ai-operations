@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "rule_version": "2026-11-28.1",
+  "rule_version": "2026-12-03.1",
   "execution_kinds": ["deterministic", "coding", "browser", "assisted"],
-  "coding_executor_refs": ["home-codex"],
+  "coding_executor_refs": ["executive", "home-codex"],
   "executor_kind_limits": {
     "school-claude": ["browser"],
     "school-chrome-helper": ["browser"]

@@ -4,7 +4,7 @@ Updated 2026-10-20. This section is the current source; older state is Git histo
 
 ## Current skill source — November 28, 2026
 
-For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). This supersedes all earlier Page-first, account-first, and matching-skill-backup directions below. The private Current Working Agreements Page remains canonical for shared agreements. The actual saved tasks remain the record of what runs and when; this policy does not edit them.
+For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). This supersedes all earlier Page-first, account-first, and matching-skill-backup directions below. Since 2026-12-03 the shared Working Agreements live only in [`skills/project-manager/working-agreements.md`](../skills/project-manager/working-agreements.md); the private Page is retired as a source. The actual saved tasks remain the record of what runs and when; this policy does not edit them.
 
 ## Grade destination — November 19, 2026
 
