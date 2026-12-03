@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 3, 2026: One project lead, one decision conversation
+
+Katherine: “ask me any decisions ahead thwn do it” and “you should tell me and provide a link to see it.”
+
+For coordinated work, one lead assigns independent work to parallel agents where useful, brings only real owner decisions to Katherine together up front, and reports verified outcomes with direct links. Each remaining problem has an owned next action. Use authorized cloud execution when possible. Routine PR review and merge stay with the agents under each repository's review policy; Katherine reviews outcomes, not every merge. This does not grant new live access, release permission or schedule authority. The procedure lives in the [Project Manager skill](../skills/project-manager/SKILL.md).
+
 ## December 1, 2026: Desktop Commander opens School Claude; School Claude writes the Agenda; redundant checks removed
 
 Katherine, later on December 1: "should be able to run desktop commander on this one and open up the school Claude ... It's always going to be with desktop commander if it's on the home computer. I can do it from the school computer, but I have to upload it to Claude extension, which is okay as an alternative." And: "School Claude might be the best agenda writer because I can connect it right to the agenda." And: "take out redundant checks that don't need to happen."
