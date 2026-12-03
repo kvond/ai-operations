@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 3, 2026: A second Claude reviews, then merges
+
+Executive asked: "Pick one: 1. Merge once checks pass: the Claude that made the PR merges it... 2. Second Claude reviews, then merges: a little slower, but someone checks the work first... 3. Keep it as it is: you merge each one. Deleting files, changing who has access, and putting student data in a public repo stay yours either way." Katherine: "2".
+
+What it means: every pull request is reviewed by a second Claude that did not write it. Once that review and the checks pass, the reviewer merges, not the author. Katherine is not asked; Executive tells her afterwards. Pull requests that delete files, change who has access, or put student data in a public repo still need her yes. No GitHub setting changed. The rule lives in [`ai-ops/review-and-merge.md`](review-and-merge.md), Agreement 22 of the [Working Agreements](../skills/project-manager/working-agreements.md) and step 5 of the [Project Manager skill](../skills/project-manager/SKILL.md).
+
 ## December 3, 2026: One decision queue in Executive
 
 Katherine, approving "one decision queue in your main chat, each question with its lesson link": "It looks like one decision at a time with its question. You can add some multiple choice options, and then it's lesson link. Yes, thank you."
