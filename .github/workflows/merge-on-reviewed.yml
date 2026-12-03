@@ -17,6 +17,12 @@
 #   - Drafts, forks and PRs with failing or unfinished checks are left alone; it
 #     looks again when repo-checks or github-maintenance-ci finishes. A check
 #     from anything else finishing last won't restart it: re-add the label.
+#   - A PR that touches ai-ops/, skills/ or tools/skills_audit.py waits for a
+#     passing repo-checks run on its head, and one that touches
+#     tools/github-maintenance/ waits for github-maintenance-ci. A run that
+#     hasn't started yet counts as not passed.
+#   - After a merge it starts those same workflows on main, because a merge
+#     made with this workflow's token doesn't trigger their push runs.
 #   - It cannot tell who added the label. Only the independent reviewer adds it.
 # Runs from the base branch (pull_request_target), so a PR cannot change this
 # file to merge itself. It never checks out or runs the PR's code.
@@ -31,6 +37,7 @@ on:
     types: [completed]
 
 permissions:
+  actions: write   # only to start repo-checks / github-maintenance-ci on main after a merge
   contents: write
   pull-requests: write
   statuses: write
@@ -148,8 +155,40 @@ jobs:
               say "#$n: commit status is $(jq -r .state <<<"$combined"); not merged."; continue
             fi
 
+            # A PR inside a CI workflow's paths must have that workflow's run,
+            # finished and passing, on this head. No run yet (not started, or
+            # still registering) means wait, never merge without it.
+            need=$(jq -r '[.[] | (.filename, (.previous_filename // empty))] as $p |
+              [ (if any($p[]; startswith("ai-ops/") or startswith("skills/")
+                    or .=="tools/skills_audit.py" or .==".github/workflows/repo-checks.yml")
+                 then "checks:repo-checks.yml" else empty end),
+                (if any($p[]; startswith("tools/github-maintenance/")
+                    or .==".github/workflows/github-maintenance-ci.yml" or .==".github/workflows/maintenance.yml")
+                 then "test:github-maintenance-ci.yml" else empty end)
+              ] | join(" ")' <<<"$files")
+            missing=""
+            for req in $need; do
+              job=${req%%:*}
+              if [ "$(jq -r --arg j "$job" 'any(.[]; .name==$j and .app.slug=="github-actions"
+                    and .status=="completed" and .conclusion=="success")' <<<"$runs")" != true ]; then
+                missing="${missing:+$missing, }${req#*:}"
+              fi
+            done
+            if [ -n "$missing" ]; then
+              say "#$n: waiting for $missing to pass on $head; will look again when it finishes."; continue
+            fi
+
             if gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=squash -f sha="$head" >/dev/null; then
               say "#$n: merged at $head."
+              # A merge made with this workflow's token doesn't start push
+              # workflows, so start the same checks on main by hand.
+              for req in $need; do
+                if gh api -X POST "repos/$REPO/actions/workflows/${req#*:}/dispatches" -f ref=main >/dev/null; then
+                  say "#$n: started ${req#*:} on main."
+                else
+                  say "#$n: could not start ${req#*:} on main; run it from the Actions tab."
+                fi
+              done
             else
               say "#$n: GitHub refused the merge (conflict or a newer head); left open."
             fi

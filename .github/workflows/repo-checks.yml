@@ -4,6 +4,7 @@
 name: repo-checks
 
 on:
+  workflow_dispatch:   # merge-on-reviewed starts this on main after a merge
   pull_request:
     paths:
       - "ai-ops/**"
