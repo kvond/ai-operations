@@ -1,0 +1,74 @@
+# Executor entry files
+
+Katherine starts the school schedule by telling one AI to start it. That AI reads its own entry file here, then [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md) and [schedule/README.md](../README.md), then the [Project Manager skill](../../skills/project-manager/SKILL.md). Her message is the assignment. Nothing in this folder starts an AI, installs a trigger or picks a fallback.
+
+| Executor | Entry file | Status |
+|---|---|---|
+| School Claude | [school-claude.md](school-claude.md) | Access unverified until its self-check is recorded |
+| Claude Duet (Executive) | [duet.md](duet.md) | Access unverified until its self-check is recorded |
+| Dot | [dot.md](dot.md) | Active again once its self-check is recorded (Katherine, 2026-12-04); the SYSTEM_MAP "retired" line changes only after that |
+
+Other AIs (ChatGPT, then Gemini and Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.
+
+## Rules for every executor
+
+1. **One executor per job and source lane, one browser writer, one packet builder.** If the private run record shows an active owner, hold and reconcile. A later time is not permission to take over.
+2. **No automatic fallback.** A lower-ranked AI runs a job only when Katherine names it in a message, or in her standing order for that job, and the record shows the owner released the job. Being next in a list is not an assignment.
+3. **Self-check first, recorded privately.** Before claiming anything, run your entry file's self-check against the access checks below. Record each result (passed, failed, not tried) in the existing private run/handoff record, with date and time. Do not record results in this repository. Run only the jobs whose manifest `capabilities` you can all meet. Assume nothing from another AI's results.
+4. **Models.** Use the lowest-cost model that reliably meets each lane's acceptance check, then escalate only the stalled lane (working agreement 25). Katherine's order for difficulty is Fable, then Opus, then Sonnet, then Haiku. The [execution ladder](../../ai-ops/worker-registry/ladder.md) puts deterministic scripts first, then a cheap API, then a background worker. Say which model fits which part when you build or change a skill.
+5. **Report in her order.** Open with what she asked, then Done, In progress, Waiting on you, leaving out empty headings.
+
+## Access checks
+
+An entry file names the route it expects for each check. A check passes only when you actually do the read or write named here and read the result back.
+
+| Check | What to do | Typical jobs |
+|---|---|---|
+| A1 GitHub | Read `main` of `kvond/ai-operations` and the linked skills in `kvond/school-skills` | all |
+| A2 Private record | Read, then write one line to, the existing private run/handoff record | all |
+| A3 School Drive and Sheets read | Open the Grading Checklist, CSV Upload and Master Agenda in the school account and name the tab you read | briefs, intake, papers, agenda |
+| A4 Checklist and CSV write | Write to the existing cell or tab the job owns, and read it back | intake, papers, agenda |
+| A5 School mail and calendar read | Read the Building Calendar and school mail (the school account, not a personal one) | morning brief, school-day check |
+| A6 Brief channel write | Post to the authorized brief destination | briefs |
+| A7 Schoology in signed-in Red Clay Chrome | Open the gradebook in the signed-in teacher view and read one page | Schoology run, note and letter jobs |
+| A8 I-Tracker in the same Chrome | Open I-Tracker and read one student record header | note and letter jobs |
+| A9 Lesson Host runtime | Read the existing timer and the production answers sheet, without changing either | Lesson Host feedback |
+
+## Usage-limit handoff
+
+Every executor can run out of usage partway through a job. Do not stop silently and do not retry the same step.
+
+1. **Checkpoint after each verified stage.** Add one line to the private run record: `job_id`, `occurrence_id`, executor, stage finished, source cutoff, time.
+2. **Stop at a stage boundary when you are near your limit.** Never stop between a send, import or save and its readback. If you cannot tell whether a write saved, record it as **uncertain** and make no retry.
+3. **Write the handoff** in the private record, then release your claim in the same record. Use this text:
+
+   ```text
+   HANDOFF
+   job_id / occurrence_id:
+   executor releasing:
+   next AI (from Katherine's standing order, or none):
+   last verified stage (with readback evidence):
+   not yet done:
+   uncertain writes (read first, do not retry blindly):
+   source cutoff:
+   access the next executor needs (A-checks):
+   do not redo: sent notes, imported batches, existing papers, released lessons
+   ```
+4. **Start the next AI directly.** Katherine's standing order (2026-12-04) is that a releasing executor starts the next AI itself, so a half-done job finishes while she sleeps. The next AI is the one she named for that job in the private record. If none is named, do not pick one: skip to step 6. Send the start with the handoff text and the job's `occurrence_id`. The route is whatever the releasing AI can actually use, such as a message to the next AI's session, a saved task that accepts a start, or a channel the next AI is watching. No route is verified. Try one, then read back that the next AI accepted it (it records a claim in the private record). Do not count a sent message as a start.
+5. **The next AI runs its self-check, reads the handoff and saved state, and resumes** from the last verified stage. If it fails a needed check (for example no signed-in Red Clay Chrome for a Schoology stage), it writes that into the record, releases the job and does not retry.
+6. **If no AI accepts, the job waits for morning.** Leave the handoff released and unclaimed. The next morning brief reports the paused job under In progress, with the failed or unavailable step and "Katherine names the next AI" as the next owner. Do not keep trying through the night. A scheduler or a time passing never claims a job.
+7. **Tell Katherine** in your report that the job was paused, at which stage, who was started and whether they accepted.
+
+Starting the next AI is not permission to skip the rules above. One executor per job, no second browser writer, and no resend of anything that may have saved.
+
+### Overnight limits
+
+- A Schoology or I-Tracker stage can only be finished by an AI with the signed-in Red Clay Chrome (checks A7 and A8) on a computer that is awake. Katherine keeps the home laptop awake. The school computer sleeps.
+- Drive-only stages do not need the browser.
+- A file in this repository never wakes an AI. Only a route that reaches the next AI does, and each route is unverified until it has worked once and been read back.
+
+## Open conflicts
+
+- **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.
+- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` is Go-started with Chrome on Windows. Katherine's Go decides who works.
+- **Saved task.** The saved "Schoology: Import CSV" task still carries the old daily grade-posting prompt. Reconcile it before any scheduled replacement. This folder does not change it.

@@ -4,6 +4,8 @@
 
 The durable owner is the job and its assigned executor. Claude Duet is recorded as the last-known executor, with current execution unverified. Katherine's current request or standing delegation can assign any eligible AI; already assigned work needs no fresh approval. Resolve an active existing owner before claiming, and reconcile the old trigger before enabling a scheduled replacement. This file does not appoint an automatic fallback, enable a job, or wake an AI.
 
+Each AI that may run this schedule has its own entry file in [executors/](executors/README.md): its access self-check, the jobs it can take, and what to do when it runs out of usage partway through a job.
+
 ## Times and authority
 
 All times use `America/New_York`, including daylight saving changes. This manifest supplies approved timing; linked skills on GitHub `main` supply procedures. If an older skill or saved task disagrees, record the discrepancy and reconcile the actual saved task before claiming live alignment. In particular, the current after-school brief is **2:20 p.m.**, while older GitHub wording has said 2:35 or 2:15.

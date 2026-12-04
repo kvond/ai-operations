@@ -9,7 +9,9 @@ main first, then the current linked procedure for the job. The manifest
 supplies Katherine's approved timing; skills supply the detailed procedure.
 The earlier Claude artifact is historical source material.
 
-Start by stating what I asked you to handle. Inspect the schedule with:
+First read your own entry file in schedule/executors/ (School Claude,
+Claude Duet or Dot) and run its access self-check. Then start by stating what
+I asked you to handle. Inspect the schedule with:
   python3 schedule/schedule.py validate
   python3 schedule/schedule.py due --json
   python3 schedule/schedule.py next --json
