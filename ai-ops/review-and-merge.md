@@ -59,8 +59,8 @@ that changes who has access, and one that puts student data in a public repo.
    that a repository is still private before merging student data into it).
    Label it `needs-katherine`
    and send it to Executive's decision queue; it is merged by hand after her
-   yes. The old `reviewed` label and the `merge-on-reviewed` workflow are
-   retired: do not add the label. Never push directly to main, self-approve,
+   yes. The old `reviewed` label is retired and the `merge-on-reviewed`
+   workflow was deleted (Katherine, 2026-12-04): do not add the label. Never push directly to main, self-approve,
    use an administrator bypass, weaken branch protections or merge an
    unchecked later head.
 5. Report the concrete result, PR/commit, checks and any unverified live behavior
