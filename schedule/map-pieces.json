@@ -245,7 +245,7 @@
           "id": "ai",
           "title": "Authorized AI executor",
           "state": "Provider neutral",
-          "summary": "Any AI may read this schedule and prepare work. To execute a job it must have that job's approved access, follow the current skill and reconcile the current owner before taking over. Claude Duet is the last reported runner for many jobs, not a required AI provider. Do not start a second scheduled writer or widen access. Account-specific school privacy boundaries still apply."
+          "summary": "Any AI may read this schedule and prepare work. To execute a job it must have that job's approved access, follow the current skill and reconcile the current owner before taking over. Each job names a designated AI, which is whichever AI Katherine starts and then the relay order, with a start prompt for each AI on the job's prompt page. Do not start a second scheduled writer or widen access. Account-specific school privacy boundaries still apply."
         },
         {
           "id": "pm",
@@ -445,6 +445,7 @@
     "Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.",
     "Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.",
     "Dot and School Claude schedules remain retired; no duplicate importer or automatic fallback writer is authorized.",
-    "The original Claude artifact is a view-only historical snapshot from this session; this GitHub copy is maintained going forward."
+    "The original Claude artifact is a view-only historical snapshot from this session; this GitHub copy is maintained going forward.",
+    "Jobs now list a designated AI (the relay order) and link to a prompt page with one start prompt per AI, replacing Claude Duet as the named runner."
   ]
 }

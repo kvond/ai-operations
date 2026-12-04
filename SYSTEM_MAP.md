@@ -2,7 +2,7 @@
 
 > Maintained schedule and workflow entry point. Updated 2026-12-04. Times use America/New_York.
 
-Any authorized AI may execute an eligible job after checking its required access and the current owner. Claude Duet is the last reported runner for many jobs, not a provider requirement. Keep one writer per job and destination; this update does not install or move saved triggers.
+Any authorized AI may execute an eligible job after checking its required access and the current owner. Each job names a designated AI: whichever AI Katherine starts, then the relay order (School Claude, then AIHS ChatGPT, then personal school ChatGPT, then UD Claude). Each job links to a prompt page with one start prompt per AI. Keep one writer per job and destination; this update does not install or move saved triggers.
 
 **Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html)
 
@@ -22,21 +22,21 @@ flowchart LR
 
 ## Schedule
 
-| Loop | Job | Eastern time or trigger | Runtime evidence |
-|---|---|---|---|
-| 🟪 3 | [Nightly school system maintenance](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Trigger reported; not verified |
-| 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [Biology lesson-note prompt](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; Chrome work follows Katherine's reply | Trigger reported; not verified |
-| 🟦 2 | [Biology Lesson Host inline feedback](schedule/README.md) (`lesson_host_dismissal_feedback`) | School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified | Trigger reported; not verified |
-| 🟩 1 | [After-school brief](schedule/README.md) (`after_school_brief`) | School days, 2:20 p.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [Biology Lesson Host Revision Papers](schedule/README.md) (`revision_papers_biology`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Reported broken; repair unverified |
-| 🟦 2 | [Google Slides Revision Papers](schedule/README.md) (`revision_papers_slides`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Reported broken; repair unverified |
-| 🟦 2 | [Schoology afternoon Chrome run (Go)](schedule/README.md) (`schoology_chrome_run`) | School days around 2:30 p.m. Eastern, only after Go or equivalent instruction; not a clock launch | Trigger reported; not verified |
-| 🟩 1 | [Two Week Lesson Preparation](schedule/README.md) (`two_week_prep`) | Thursday, 3:00 p.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, 2:30 p.m. Eastern; Chrome work after reply and verified posting | Trigger reported; not verified |
-| 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Trigger reported; not verified |
-| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | When asked; outcome unverified |
+| Loop | Job | Eastern time or trigger | Designated AI and prompt | Runtime evidence |
+|---|---|---|---|---|
+| 🟪 3 | [Nightly school system maintenance](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Trigger reported; not verified |
+| 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Relay order · [prompts](schedule/jobs/morning_brief.md) | Trigger reported; not verified |
+| 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger reported; not verified |
+| 🟦 2 | [Biology lesson-note prompt](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; Chrome work follows Katherine's reply | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger reported; not verified |
+| 🟦 2 | [Biology Lesson Host inline feedback](schedule/README.md) (`lesson_host_dismissal_feedback`) | School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified | Existing timer; AI inspects only · [prompts](schedule/jobs/lesson_host_dismissal_feedback.md) | Trigger reported; not verified |
+| 🟩 1 | [After-school brief](schedule/README.md) (`after_school_brief`) | School days, 2:20 p.m. Eastern | Relay order · [prompts](schedule/jobs/after_school_brief.md) | Trigger reported; not verified |
+| 🟦 2 | [Biology Lesson Host Revision Papers](schedule/README.md) (`revision_papers_biology`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_biology.md) | Reported broken; repair unverified |
+| 🟦 2 | [Google Slides Revision Papers](schedule/README.md) (`revision_papers_slides`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_slides.md) | Reported broken; repair unverified |
+| 🟦 2 | [Schoology afternoon Chrome run (Go)](schedule/README.md) (`schoology_chrome_run`) | School days around 2:30 p.m. Eastern, only after Go or equivalent instruction; not a clock launch | Relay order · [prompts](schedule/jobs/schoology_chrome_run.md) | Trigger reported; not verified |
+| 🟩 1 | [Two Week Lesson Preparation](schedule/README.md) (`two_week_prep`) | Thursday, 3:00 p.m. Eastern | Relay order · [prompts](schedule/jobs/two_week_prep.md) | Trigger reported; not verified |
+| 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, 2:30 p.m. Eastern; Chrome work after reply and verified posting | Relay order · [prompts](schedule/jobs/friday_grade_letter.md) | Trigger reported; not verified |
+| 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Relay order · [prompts](schedule/jobs/weekly_review.md) | Trigger reported; not verified |
+| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
 
 ## Loop 1 · Plan and teach
 
@@ -160,7 +160,7 @@ Portable roles, with one authorized executor per job and destination.
 
 ### Authorized AI executor
 
-Any AI may read this schedule and prepare work. To execute a job it must have that job's approved access, follow the current skill and reconcile the current owner before taking over. Claude Duet is the last reported runner for many jobs, not a required AI provider. Do not start a second scheduled writer or widen access. Account-specific school privacy boundaries still apply.
+Any AI may read this schedule and prepare work. To execute a job it must have that job's approved access, follow the current skill and reconcile the current owner before taking over. Each job names a designated AI, which is whichever AI Katherine starts and then the relay order, with a start prompt for each AI on the job's prompt page. Do not start a second scheduled writer or widen access. Account-specific school privacy boundaries still apply.
 
 ### Start from GitHub
 
@@ -229,6 +229,7 @@ SYSTEM_MAP.md is the entry point. school-schedule.json holds timing and trigger 
 - Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.
 - Dot and School Claude schedules remain retired; no duplicate importer or automatic fallback writer is authorized.
 - The original Claude artifact is a view-only historical snapshot from this session; this GitHub copy is maintained going forward.
+- Jobs now list a designated AI (the relay order) and link to a prompt page with one start prompt per AI, replacing Claude Duet as the named runner.
 
 ## Maintain this map
 

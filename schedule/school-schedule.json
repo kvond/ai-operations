@@ -34,7 +34,33 @@
     "school_days": "Weekdays are candidates only. Verify Building Calendar closures, holidays, actual class meeting and section Agenda. No calendar evidence means needs_school_calendar_check, never verified school day.",
     "evidence": "A saved prompt, merged code, due candidate or passing test is not a run, posting, sent note, printed packet or live deployment. Verify actual private completion/readback.",
     "privacy": "No credentials, student records, private bindings, run bodies or execution claims in this repository. Use the existing approved school records.",
-    "receipt_registry": "The compatibility expected-receipts registry is generated from this manifest as an unverified inventory. No receipt expectation is enabled until actual saved triggers and authenticated receipt delivery/readback are verified. No legacy runtime is repurposed."
+    "receipt_registry": "The compatibility expected-receipts registry is generated from this manifest as an unverified inventory. No receipt expectation is enabled until actual saved triggers and authenticated receipt delivery/readback are verified. No legacy runtime is repurposed.",
+    "designated_ai": {
+      "source": "Katherine, 2026-12-04",
+      "summary": "Each job names a designated AI, not a fixed provider. The designated AI is whichever AI Katherine starts, then the relay order if it runs out of usage or cannot start. Each job links to a prompt page with one start prompt per AI.",
+      "order": [
+        {
+          "name": "School Claude",
+          "entry": "school-claude",
+          "note": "You are the Claude in Chrome extension in the Red Clay profile. Browser steps are yours only if your Schoology and I-Tracker checks pass."
+        },
+        {
+          "name": "AIHS ChatGPT",
+          "entry": "chatgpt",
+          "note": "You are one of Katherine's two free ChatGPT accounts. If you cannot open GitHub or the school sources, say so and hand off; never work from memory or a stale copy."
+        },
+        {
+          "name": "personal school ChatGPT",
+          "entry": "chatgpt",
+          "note": "You are Katherine's second free ChatGPT account, separate from AIHS ChatGPT. Never hold a job the other account holds. If you cannot open GitHub or the school sources, say so and hand off."
+        },
+        {
+          "name": "UD Claude",
+          "entry": "duet",
+          "note": "Use your connectors only after confirming they open the school account, not a personal one. Hand browser steps to an AI with the signed-in Red Clay Chrome."
+        }
+      ]
+    }
   },
   "jobs": [
     {
