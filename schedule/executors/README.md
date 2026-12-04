@@ -7,8 +7,9 @@ Katherine starts the school schedule by telling one AI to start it. That AI read
 | School Claude | [school-claude.md](school-claude.md) | Access unverified until its self-check is recorded |
 | Claude Duet (Executive) | [duet.md](duet.md) | Access unverified until its self-check is recorded |
 | Dot | [dot.md](dot.md) | Active again once its self-check is recorded (Katherine, 2026-12-04); the SYSTEM_MAP "retired" line changes only after that |
+| ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision; access and any start route unverified |
 
-Other AIs (ChatGPT, then Gemini and Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.
+Other AIs (Gemini, Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.
 
 ## Rules for every executor
 
@@ -72,3 +73,14 @@ Starting the next AI is not permission to skip the rules above. One executor per
 - **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.
 - **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` is Go-started with Chrome on Windows. Katherine's Go decides who works.
 - **Saved task.** The saved "Schoology: Import CSV" task still carries the old daily grade-posting prompt. Reconcile it before any scheduled replacement. This folder does not change it.
+
+## Nightly relay and the next day
+
+Katherine's ask (2026-12-04) is one start that picks up AIs in turn until the day's work is done, then begins again the next day. There is no separate relay program. The relay is the handoff above, run in a chain:
+
+1. Katherine's start message goes to the first AI. Her standing order, kept in the private record, lists the order of AIs for each job or for the whole schedule. Nothing in this repository names an order.
+2. That AI works until a stage boundary or its usage limit, checkpoints, releases the job and starts the next AI in her order. Each next AI does the same.
+3. The chain ends when every job for that day has verified completion, or when no AI in the order accepts. The last AI reports once under her labels. Jobs left over wait in the morning brief.
+4. **The next day starts over.** Occurrence ids carry the date, so tomorrow's jobs are new occurrences. Yesterday's unfinished work follows each job's `catch_up` rule and the saved handoff. Do not replay a finished occurrence.
+
+What breaks the chain: an AI with no way to be started. A Claude session can be started by a message or a saved task. A free ChatGPT chat has no verified start route; until one is verified, its turn begins when Katherine opens it. A GitHub file or Action cannot start a browser AI. Record in the private record which AIs have a verified start route and which wait for Katherine.

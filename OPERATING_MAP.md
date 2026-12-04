@@ -29,7 +29,7 @@ Use [the current Schoology procedure](https://github.com/kvond/school-skills/blo
 - Katherine decides teaching changes, releases and anything new. Questions and proposals do not authorize a step.
 - One writer per live place per batch. If the writer is blocked, the batch waits; no second writer starts.
 - Schoology is the one grade destination. No AI acts in Infinite Campus; it fills from the Schoology sync.
-- Student and family records stay in school tools: never in GitHub, Slack or a personal AI account.
+- Student and family records stay in school tools: never in GitHub, Slack or a personal AI account, except the two ChatGPT accounts Katherine named as executors on 2026-12-04 (see `schedule/executors/chatgpt.md`).
 - No publishing, sending, deleting or changing a canonical file without a standing rule or Katherine's approval. The standing rules are named in the steps below.
 - Tests use fictional students only.
 - No new rubric criteria, scales or tallies. Use Katherine's own measures.
