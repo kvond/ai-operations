@@ -1,14 +1,14 @@
 # Operating map
 
-> School skills are maintained in [kvond/school-skills](https://github.com/kvond/school-skills). This page describes handoffs, not whether jobs are enabled. Confirm live state in the saved task. Times come only from the [School System Map](https://claude.ai/artifact/JxsHfPA93D62cpexuFXEwt). There is no fallback grade importer.
+> School skills are maintained in [kvond/school-skills](https://github.com/kvond/school-skills). This page describes handoffs, not whether jobs are enabled. Confirm live state in the saved task. The [System Map](SYSTEM_MAP.md) is the entry point; [schedule/school-schedule.json](schedule/school-schedule.json) is the maintained timing and trigger source. There is one assigned grade importer per batch, with no automatic fallback.
 
 The whole school system on one page: what happens in what order, who may do each step, and what access it needs. It is written for any AI.
 
-This map gives order and roles only. The procedure for each step is its linked skill. Times come from each account's saved task and Katherine's private School Operations Schedule; where they differ from a time here, they win. Live bindings stay in Katherine's private School Workflow Map and School Operations Schedule Pages. Decisions are in [`ai-ops/DECISIONS.md`](ai-ops/DECISIONS.md), names in [`ai-ops/NAMES.md`](ai-ops/NAMES.md), and the shared rules in the [Working Agreements](skills/project-manager/working-agreements.md).
+This map gives order and roles only. The procedure for each step is its linked skill. Katherine's December 4, 2026 correction makes the [GitHub schedule](schedule/README.md) provider neutral: any eligible AI can follow the job's trigger, required access, dependencies and completion checks. A scheduler still has to wake that AI; a repository file does not activate a job. Compare each saved task with the schedule and report drift rather than silently treating an old saved task as the intended time. Live private bindings stay in the authorized school workspace, never in the schedule. Decisions are in [`ai-ops/DECISIONS.md`](ai-ops/DECISIONS.md), names in [`ai-ops/NAMES.md`](ai-ops/NAMES.md), and the shared rules in the [Working Agreements](skills/project-manager/working-agreements.md).
 
 ## How any AI uses this map
 
-1. Find the step you were asked to do in the three loops below. Steps run in the order listed.
+1. Start at [SYSTEM_MAP.md](SYSTEM_MAP.md), then read the current [schedule and startup instructions](schedule/README.md). Find the step you were asked to do in the three loops below. Steps run in the order listed.
 
 2. Read its **Needs** column. If you do not have that access, stop. Say which access is missing and who holds the step. Do not work around it.
 
@@ -37,19 +37,19 @@ Use [the current Schoology procedure](https://github.com/kvond/school-skills/blo
 
 ## Roles
 
-Any AI may hold a role if it has the access in **Needs**. Where a decision or skill names the holder, only that holder does the writing.
+An AI provider is not a role requirement (Katherine, December 4, 2026: "It doesn't have to be Claude Duet"). Any capable AI with the job's existing approved school access may be assigned. Claude Duet is the last reported executor for many saved tasks, not a permanent provider requirement or proof they ran. Before transferring a live job, reconcile the saved task and existing run record, settle any in-flight batch, and establish one executor. Do not start a second writer because the first is blocked. A provider-neutral definition does not grant access or verify a cutover.
 
 | Role | Writes to | Needs | Holder now, and source |
 |---|---|---|---|
-| Coordinator | Grading Checklist, Schoology CSV Upload, returned scans, and school Drive filing | Authorized school Drive access | Dot or the assigned cloud worker; stages grades but does not import them |
+| Coordinator | Grading Checklist, Schoology CSV Upload, returned scans, and school Drive filing | Authorized school Drive access | The assigned eligible AI; stages grades but does not import them. Dot is retired |
 | Agenda writer | `Agenda 26-27 CLEAN` | Authorized Agenda editor | The agent Katherine directs for a specific edit, or Katherine in Hub Lessons |
-| Schoology writer | Schoology assignments, due dates, and gradebook | Katherine’s signed-in UD Chrome on Windows | Claude in Chrome under [the Chrome run](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run); no substitute writer |
+| Schoology writer | Schoology assignments, due dates, and gradebook | Katherine’s signed-in UD Chrome on Windows | One assigned eligible AI under [the Chrome run](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run); last reported Claude Duet, transfer not verified |
 | Lesson site releaser | The live Lesson Host | Authorized Apps Script editor and release approval | The assigned releaser, following the [lesson-site-release skill](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md) |
-| Parent notes poster | I-Tracker Pro notes for Biology families | Authorized school browser and Katherine’s approval for each note | Assigned worker following [parent-notes](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md) |
-| Drafter | Draft files, guides, deck copies and GitHub branches only | GitHub; read access to publisher materials and decks | Any AI; the plan gives heavy work to Claude Duet |
+| Parent notes poster | I-Tracker Pro notes for Biology families | Authorized UDEL school browser, verified recipients and the current parent-notes rules; no per-note approval | Assigned worker following [parent-notes](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md) |
+| Drafter | Draft files, guides, deck copies and GitHub branches only | GitHub; read access to publisher materials and decks | Any capable assigned AI with the approved source access |
 | Light deck updater | VT decks in the school Drive | Edit access to the deck | School OpenAI (plan; edit access not yet verified) |
 | Image, video and notebook helper | Files handed back only | Gemini and NotebookLM | School Gemini (plan; each pilot unverified) |
-| Reviewer | Review comments only | GitHub | A separate review session that did not write the change, under Katherine's one Claude account; there is no second Claude account (Katherine, 2026-12-04) |
+| Reviewer | Review comments only | GitHub | A separate capable AI review session that did not write the change; no second provider account is required |
 | Katherine | Teaching, printing, handing out, scanning, approvals | | Katherine |
 
 ## Loop 1: plan, teach, reflect, update
@@ -64,8 +64,8 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 | 1.6 | Worksheets and handouts | With 1.5 | Drafter | Read access to the lesson | [simplify-teaching-materials](https://github.com/kvond/school-skills/blob/main/skills/simplify-teaching-materials/SKILL.md) | Ready to print |
 | 1.7 | Biology lesson page: build, check, stage | After the deck is finished | Drafter | GitHub; a headless browser for checks | [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) | A staged bundle with passing checks. Staged is not live |
 | 1.8 | Biology lesson page: go live | Only after Katherine's yes for that release | Lesson site releaser | Red Clay Chrome profile with a browser extension | [lesson-site-release](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md) | "Now serving" recorded, pages checked, rollback ready |
-| 1.9 | Morning School Brief | School days, 4:27 a.m. Eastern | Claude Duet routine, posted in her morning-school-brief channel (Katherine, December 3: "replace it don't use the old dot school brief create your own and add it to the hub") | Master Agenda, her calendar, udel mail, Grading Checklist Posted log and Ready batches, her main chat's decisions and open loops; writes one row to the "Hub morning brief" sheet | [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) | One message with Schedule, Email, Posted to Schoology, To do, Loops and Anatomy; Hub row written |
-| 1.10 | After-school brief (texts dropped) | Weekdays 2:35 p.m. | Claude Duet routine in her main chat (Katherine, December 3: "Move brief to main chat") | Her main chat, the school channels and the Grading Checklist | [School-day text reminders, step 2](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#school-day-text-reminders) | What she needs to do after school; no texts sent |
+| 1.9 | Morning School Brief | School days, 4:27 a.m. Eastern | Assigned eligible AI, posted in her morning-school-brief channel; last reported executor Claude Duet | Master Agenda, her calendar, udel mail, Grading Checklist Posted log and Ready batches, her main chat's decisions and open loops; writes one row to the "Hub morning brief" sheet | [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) | One message with Schedule, Email, Posted to Schoology, To do, Loops and Anatomy; Hub row written |
+| 1.10 | After-school brief (texts dropped) | Weekdays 2:20 p.m., after the 2:15 sweep | Assigned eligible AI in her main chat; saved task alignment unverified | Her main chat, the school channels and the Grading Checklist | [School-day text reminders, step 2](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#school-day-text-reminders) | What she needs to do after school; no texts sent |
 | 1.11 | Lesson site daily check (read-only) | On demand, or according to an enabled verified task | Assigned lesson-site checker | Authorized school session | [lesson-site-release](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md) | Short report only if there is a problem |
 | 1.12 | Teach and reflect | The school day | Katherine | | | Record what was taught or moved |
 | 1.13 | Update the Agenda from Katherine’s changes | On request | Agenda writer | Edit access to the Agenda | [schoology-interface §1](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#1-update-the-agenda-from-katherines-end-of-day-changes) | Reopen the exact cells and verify the requested changes |
@@ -76,14 +76,14 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 
 | # | Step | When, or after | Writer | Needs | Skill | Done when |
 |---|---|---|---|---|---|---|
-| 2.1 | Intake sweep | One configured weekday cloud sweep, only when enabled, or an on-demand request | Coordinator | Grading Checklist’s Submission audit for Chrome intake, authorized FILES and SCANS, and Lesson Host answers from Cycle 09 | [Intake and CSV staging](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) | Write the sweep receipt to the Grading Checklist, not the Hub. Name any unchecked source |
-| 2.2 | Stage verified scores and mark the batch Ready | Same run | Coordinator | Edit access to Schoology CSV Upload and the Grading Checklist | Same skill, steps 3–4 | The CSV checked against the verified rows, then marked Ready |
-| 2.3 | Feedback and Revision Papers | Two weekday 2:30 p.m. runs, not the 2:15 sweep: one for the Biology Lesson Host and one for Google Slides decks in Forensics and A&P. Both add to the same day's all-class packet (Katherine, December 4, 2026: "Those should be two different runs. 215 is too early. That should be done at 2:30"; school-skills PR 41) | Claude Duet, the two 2:30 p.m. Revision Paper runs | Grading Checklist; approved private student folders and print location | [Write the Revision Papers](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (Grading Manager stage `paper.written`); [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | A new-only dated packet in the approved private print location, and the count in the Printables column of today's Grading Checklist **Last run date** row |
+| 2.1 | Intake sweep | Weekdays 2:15 p.m. when enabled and aligned, or an on-demand request | Coordinator | Grading Checklist’s Submission audit for Chrome intake, authorized FILES and SCANS, and Lesson Host answers from Cycle 09 | [Intake and CSV staging](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) | Write the sweep receipt to the Grading Checklist, not the Hub. Name any unchecked source |
+| 2.2 | Stage verified scores and mark the batch Ready | Same run | Coordinator | Edit access to Schoology CSV Upload and the Grading Checklist | Same skill, steps 3–4 | The CSV checked against the verified rows, then marked Ready. For a taught Lesson Host day, no saved answer by the end of that day gets 0 under the existing rule; later work replaces it, higher scores are kept, and an unreadable source produces no zeros |
+| 2.3 | Feedback and Revision Papers | Two weekday 2:30 p.m. runs, not the 2:15 sweep: one for the Biology Lesson Host and one for Google Slides decks in Forensics and A&P. Both add to the same day's all-class packet (Katherine, December 4, 2026: "Those should be two different runs. 215 is too early. That should be done at 2:30"; school-skills PR 41) | Assigned eligible AI for each of the two 2:30 p.m. Revision Paper runs; one packet writer at a time | Grading Checklist; approved private student folders and print location | [Write the Revision Papers](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (Grading Manager stage `paper.written`); [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | A new-only dated packet in the approved private print location, and the count in the Printables column of today's Grading Checklist **Last run date** row |
 | 2.4 | Print, hand out, collect, scan | In class | Katherine | | | Scans uploaded to the school Drive SCANS folder |
-| 2.5 | File returned scans | Dot's next intake sweep after Katherine uploads them to the school Drive SCANS folder | Coordinator | School Drive edit access to the SCANS folder (Katherine, December 3) | [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | Receipt logged, no duplicates |
-| 2.6 | Import the Ready batch into Schoology | The teacher’s Go or equivalent direct instruction starts the authorized afternoon Chrome run | Claude Duet | Signed-in UD Chrome on Katherine’s Windows computer | [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) | Reload the correct gradebook, read back each saved score, then log the result in the Grading Checklist. No substitute grade writer |
+| 2.5 | File returned scans | The assigned intake sweep after Katherine uploads them to the school Drive SCANS folder | Coordinator | School Drive edit access to the SCANS folder (Katherine, December 3) | [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | Receipt logged, no duplicates |
+| 2.6 | Import the Ready batch into Schoology | Weekdays 2:30 p.m., only when the teacher’s Go or equivalent direct instruction starts the authorized afternoon Chrome run | One assigned eligible AI | Signed-in UD Chrome on Katherine’s Windows computer | [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) | In order: import existing Ready batches and read back; record turned-in work for the next sweep; stage/import applicable native undone-work zeros and read back; reconcile due dates. Write the Posted log and Checklist updates. One grade writer |
 | 2.7 | Infinite Campus | Whenever Schoology syncs | No AI | | | IC matches Schoology |
-| 2.8 | Biology parent notes | Follow the [parent-notes skill](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md); the old Sunday automatic run is retired | Parent notes poster | Approved exact note and verified intended recipients | Same skill | Confirm only after reopening the posted note |
+| 2.8 | Biology parent notes | Mon/Wed 2:15 p.m. prompt; Fri 2:30 p.m. prompt; actual letter entry waits for verified posting. Browser work starts from Katherine’s reply; the old Sunday run is retired | Parent notes poster | Verified intended recipients; Mon/Wed attendance from Katherine; authorized UDEL browser | [parent-notes](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md) | Save without per-note approval, then reopen the posted note; Katherine checks afterward. A readiness prompt is not a posted note |
 | 2.9 | Class growth summary and teaching note (preview) | After a completed lesson | Any AI, read-only | Verified school records | [whole-class-records-and-teaching-notes](https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md) | An aggregate table only |
 | 2.10 | Parent email | Only when Katherine asks | The AI she asks | Gmail drafts | | A draft. Katherine sends it |
 
@@ -92,11 +92,11 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 | # | Step | When, or after | Writer | Needs | Skill | Done when |
 |---|---|---|---|---|---|---|
 | 3.1 | Find the owner, if unclear | Before any work whose owner is unknown | Any AI | This repo | [ai-operations-router](skills/ai-operations-router/SKILL.md) | One owner and executor named |
-| 3.2 | Find problems | Mon., Wed. and Thu. 11 p.m. Eastern; Saturday morning weekly review; on demand | The saved task's owner; any AI on demand | Run receipts and this repo | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Expected and observed outcomes compared |
+| 3.2 | Find problems | Daily 10:53 p.m. Eastern report-only maintenance; Saturday 8 a.m. weekly review; on demand | The saved task's owner; any AI on demand | Run receipts and this repo | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Expected and observed outcomes compared |
 | 3.3 | Draft one bounded fix | After 3.2 | Drafter | GitHub; a `claude/` or `codex/` branch | [review and merge](ai-ops/review-and-merge.md) | A draft PR with passing checks and fictional-data tests |
 | 3.4 | Independent review | After 3.3 | Reviewer | GitHub | Same | The exact latest commit reviewed |
 | 3.5 | Merge | After 3.4 and passing checks | The review session from 3.4, never the author ([agreement 22](skills/project-manager/working-agreements.md)) | GitHub | Same | Merged. Executive tells Katherine afterward, and she may ask for a revert |
-| 3.6 | Turn a schedule on or change it | Only after its pilot passes | That account's owner | That account's own scheduler | | The saved schedule read back in that account. GitHub only describes schedules |
+| 3.6 | Turn a schedule on or change it | Only after its pilot passes | The assigned scheduler owner | The chosen scheduler and approved executor bindings | [Schedule](schedule/README.md) | The existing saved task is reconciled and read back, with one executor and no duplicate trigger. GitHub defines intended triggers; the scheduler supplies runtime |
 | 3.7 | Check the next real run | After 3.5 or 3.6 | The saved task's owner | Run receipts | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Keep, revise or reverse the fix |
 | 3.8 | Drive tidy | When needed | Dot only; others propose a move list | School Drive | [drive-tidy](https://github.com/kvond/school-skills/blob/main/skills/drive-tidy/SKILL.md) | Every move logged; live files refused. Only Katherine empties `~delete` |
 | 3.9 | GitHub maintenance | Monthly | The scheduled GitHub Action; an archive or enforce run only when Katherine approves it | GitHub | [github-maintenance](https://github.com/kvond/school-skills/blob/main/skills/github-maintenance/SKILL.md) | Report read; proposals decided |
@@ -113,7 +113,7 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 
 ## A week at a glance
 
-See [the weekly school schedule](https://github.com/kvond/optimized-system/blob/main/schedule/weekly-schedule.md) for current timing and verification status. The saved task controls runtime.
+See the [GitHub schedule](schedule/README.md) for the maintained timing, triggers, dependencies, access and verification status. This table summarizes that source; the actual saved task supplies runtime and must be reconciled before claiming alignment. The [older Claude artifact](https://claude.ai/artifact/Nop4sPaa641N53KidExAfE) is historical, not the maintained schedule.
 
 | When (Eastern) | What |
 |---|---|
@@ -121,18 +121,22 @@ See [the weekly school schedule](https://github.com/kvond/optimized-system/blob/
 | School day | Katherine teaches (1.12) |
 | Weekdays 2:15 p.m. | Intake sweep (2.1). It writes no Revision Papers |
 | Weekdays 2:30 p.m. | Two Revision Paper runs (2.3), Biology Lesson Host and Google Slides (Forensics, A&P), sharing one all-class packet; Katherine prints and hands out the packet (2.4) |
-| After the 2:15 sweep, her Go tap | The authorized Chrome run: Ready batches imported (2.6), then approved due dates reconciled, even with no eligible batch (1.14) |
-| 2:35 p.m. | After-school brief in her main chat (1.10) |
+| Weekdays 2:30 p.m., her Go tap | The authorized Chrome run: import, read turn-ins, native undone-work zeros, then due dates (2.6, 1.14); due-date check still runs with no eligible batch |
+| Weekdays 2:20 p.m. | After-school brief in her main chat (1.10) |
 | Evening | Apply an Agenda change only when requested (1.13) |
 | Thursday 3 p.m. | Two Week Lesson Preparation (1.1) |
-| Mon., Wed., Thu. 11 p.m. | Maintenance (3.2) |
-| Saturday morning | School Operations Weekly Review (3.2) |
+| Daily 10:53 p.m. | Report-only maintenance (3.2); Drive tidy proposes moves only while Dot is retired |
+| Saturday 8 a.m. | School Operations Weekly Review (3.2) |
 
 The afternoon Chrome run reconciles approved due dates even when there is no eligible grade batch or an import has to stop. Verify a no-batch run separately from grade-posting evidence. Do not enable the old 3 p.m. writer or any paused schedule from this map.
 
 ## Not verified in this repository
 
 Treat these as unknown, not as done or failed.
+
+- **Hub Grading view:** [Hub PR 477](https://github.com/kvond/school-workflow-hub/pull/477) adds a view that reads Sweep receipts, Last run date, exactly Ready batches and Posted log from the Grading Checklist. Workers still write grading records to the Checklist, never to the Hub. The live reader connection, correct Checklist URL and Viewer sharing remain unverified.
+- **Revision Paper delivery:** merged instructions and the one-lesson writer test do not prove that either 2:30 run saved papers and a verified all-class packet in school Drive. The Batch API candidate remains off.
+- **Intake scope:** the current Lesson Host intake rule still launches at Cycle 09; the wider current/preceding-cycle rule is not evidence that every live cycle has been checked.
 
 - **Retired route:** home Mac → School Claude is historical evidence, not an active handoff. Do not use it to post grades.
 - **Schoology posting evidence:** look for the exact batch in the Grading Checklist’s Posted log; a Ready CSV or a sweep receipt does not establish a saved grade.
@@ -143,3 +147,4 @@ Treat these as unknown, not as done or failed.
 ## Open questions
 
 No standing decision is implied by this map. Ask Katherine only for an unresolved decision that changes her outcome or requires her authorization.
+

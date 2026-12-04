@@ -1,0 +1,63 @@
+# Portable school schedule
+
+[school-schedule.json](school-schedule.json) is the canonical timing and trigger inventory for the 13 rows of the maintained [School System Map](../SYSTEM_MAP.md): dependencies, access, current skill links, completion checks, recovery rules and copyable startup instructions. Katherine approved these provider-neutral timings on December 4, 2026. The earlier Claude artifact is historical source material. [START_HERE.md](START_HERE.md) gives a prompt for any eligible AI and a separate prompt for reconciling an actual scheduler.
+
+The durable owner is the job and its assigned executor. Claude Duet is recorded as the last-known executor, with current execution unverified. Katherine's current request or standing delegation can assign any eligible AI; already assigned work needs no fresh approval. Resolve an active existing owner before claiming, and reconcile the old trigger before enabling a scheduled replacement. This file does not appoint an automatic fallback, enable a job, or wake an AI.
+
+## Times and authority
+
+All times use `America/New_York`, including daylight saving changes. This manifest supplies approved timing; linked skills on GitHub `main` supply procedures. If an older skill or saved task disagrees, record the discrepancy and reconcile the actual saved task before claiming live alignment. In particular, the current after-school brief is **2:20 p.m.**, while older GitHub wording has said 2:35 or 2:15.
+
+ISO weekdays are Monday `1` through Sunday `7`. A weekday is only a candidate school day: check the Building Calendar for holidays and closures and the section Agenda for actual class meetings. Thursday prep and Saturday/nightly maintenance have their own cadence; their school-work targets still use the verified teaching calendar.
+
+| Trigger | Meaning |
+|---|---|
+| `clock` / `authorized_work` | Inspect the existing scheduled occurrence and authorized executor; the manifest itself starts nothing. |
+| `clock` / `prompt_then_reply` | Send the authorized parent-note prompt. Browser work starts from Katherine's reply, after its dependencies are verified. Prompt delivery and sent notes are separate outcomes. |
+| `window` / `existing_timer_only` | Inspect the existing Lesson Host timer window, 2:15–2:59. No polling interval is asserted and no new timer is requested. |
+| `user_action` / `manual_start` | Go or equivalent direct instruction starts the Chrome run. 2:30 is its planned handoff time, not an automatic browser launch. |
+| `event` / `direct_request` | Make the specific requested Agenda edit; no clock occurrence exists. |
+
+Friday's prompt can be delivered while the import is pending. Actual grade letters wait for verified current grades/posting and the Chrome reply. Mon/Wed's prompt asks for attendance; entered notes need no per-note approval.
+
+## Inspect due and upcoming work
+
+Use Python 3.9 or newer with a system IANA timezone database or the Python `tzdata` package. Windows often needs `python -m pip install tzdata`; no third-party library is otherwise required. These commands read local JSON and print results; they make no network request, launch no work, save no claim and change no file.
+
+```sh
+python3 schedule/schedule.py validate
+python3 schedule/schedule.py list
+python3 schedule/schedule.py show revision_papers_biology
+python3 schedule/schedule.py due --at 2026-12-04T14:35:00-05:00
+python3 schedule/schedule.py next --at 2026-12-04T19:35:00Z --days 7 --json
+```
+
+`due` lists clock candidates since local midnight, or `--since` an offset-aware ISO timestamp. It does **not** label them missed: completion is unknown until the existing private record is checked. `next` lists upcoming clock candidates and any currently open feedback window. The interval is not expanded into imaginary timer ticks. Event/Go jobs are reported separately in JSON and never become overdue merely because 2:30 passed. `trigger_action` distinguishes prompts from work and the existing timer.
+
+Use a private calendar file to mark verified school dates. Never commit private calendar bindings or school records. Dates absent from the file remain `needs_school_calendar_check`; explicit `false` suppresses school-day candidates for that date. Non-school-day maintenance cadences are unaffected.
+
+```json
+{
+  "dates": {
+    "2026-12-04": true,
+    "2026-12-25": false
+  }
+}
+```
+
+```sh
+python3 schedule/schedule.py due --calendar /approved/private/calendar.json --json
+python3 -m unittest discover -s schedule -p 'test_schedule.py'
+```
+
+## Claim, recover and prove completion
+
+Use the existing approved private handoff/run record, with `job_id`, stable `occurrence_id`, executor, claim/start time, source cutoff and state. The CLI prints an occurrence key for clock candidates. It does not create a tracker or claim. An unresolved existing owner means hold and reconcile; a later due time is not permission for another AI to take over. For Go/Agenda work, use the existing private request or batch reference rather than inventing a clock deadline.
+
+Read the last verified stage before acting. Check saved work after an interruption before retrying. Do not resend notes, re-import batches, recreate papers, or re-release lessons to fill a missing receipt. Recovery is job-specific: a later intake resumes its cutoff, a paper run resumes owed papers, and a late note/brief first checks whether the message is still wanted/useful.
+
+The two 2:30 paper lanes own separate inputs but one all-class packet. Follow their `shared_packet_policy` and the current skill's Printables lock; only one builder rebuilds the packet at a time. Verify individual copies, class-tab links, packet pages and the Printables hyperlink. Print-ready remains distinct from Katherine printing/handing out.
+
+Keep all student records, private bindings, credentials, claims and run bodies in approved school tools. A configured trigger, merged instruction, candidate time or passing test proves no completed run. Record actual private readback evidence. The two paper jobs remain **reported broken, repair unverified** until a real successful save/run is checked; the API batch writer and personalized follow-ups remain off/test proposals.
+
+The compatibility expected-receipts registry is generated from the same manifest as an unverified inventory; no receipt expectations are enabled. This does not repurpose the old runtime. Qualify actual receipt delivery/readback and reconcile saved triggers before activating any expectations.

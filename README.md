@@ -6,6 +6,8 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 
 ## What is here
 
+- [System Map](SYSTEM_MAP.md) – start here to ask any eligible AI to run the school schedule.
+- [Schedule](schedule/README.md) – intended Eastern times, clock and reply triggers, required access, dependencies and proof of completion; [JSON source](schedule/school-schedule.json).
 - `ai-ops/` – decisions, handoff, names, ownership and schedules, workflow contracts, runtime, Slack gateway, knowledge, runbooks and reports.
 - `skills/ai-operations-router/` – the router skill the runtime reads.
 - [Project Manager](skills/project-manager/SKILL.md) – one decision conversation, parallel work and verified handoffs. Its [Working Agreements](skills/project-manager/working-agreements.md) are the only maintained copy.
@@ -21,7 +23,7 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 - Book skills: `kvond/personal-skills`.
 - Photo album skill: `kvond/photo-album-skills`.
 - The Hub: `kvond/school-workflow-hub`.
-- The schedule: the School System Map.
+- The maintained schedule: [schedule/school-schedule.json](schedule/school-schedule.json), with the [System Map](SYSTEM_MAP.md) and [startup instructions](schedule/README.md) in this repository. The older Claude artifacts are historical presentations.
 
 ## Left out on purpose
 
@@ -30,6 +32,11 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 - Book manuscript tools (`ai-ops/retirement-preservation/Answerable-Teaching`) and the old archives, which stay in `optimized-system`.
 - Tests of school skills, the skill links page and the photo script, which belong with those skills.
 
+## Running the schedule with any AI
+
+Katherine's December 4, 2026 instruction makes execution provider neutral. A capable AI still needs each job's existing approved school access. Claude Duet is the last reported executor for many tasks, not a permanent requirement. Read the schedule, current linked skills and existing run records; establish one executor before a transfer and keep private data in school tools. A scheduler must wake the AI at the intended time. These files do not activate jobs, move live triggers, or establish that a run worked.
+
 ## Rules
 
 Changes go up as pull requests, and no agent merges its own. No student data in this repository.
+
