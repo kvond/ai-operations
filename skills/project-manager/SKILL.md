@@ -1,11 +1,43 @@
 ---
 name: project-manager
-description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step. Also runs the nightly Run-through, and the same Run-through when she says "use the project manager skill" in her main chat.
+description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step. Also runs the nightly Run-through, and the same Run-through when she says "use the project manager skill" in her main chat. Its report-back rule sets the order of every report to Katherine.
 ---
 
 # Finish and Verify a Change
 
 One lead owns the outcome and speaks to Katherine in the conversation she started. That lead is Executive, her Claude Duet main chat. Read the [Working Agreements](working-agreements.md) first; they are part of this skill and this folder holds their only maintained copy. Workers send their questions and results to the lead, not to Katherine in separate channels. This skill does not create, resume or move any scheduled task; the one routine that runs it is named under Run-through.
+
+## Report back in her order
+
+Every report back to Katherine follows this order, from any AI, channel, thread or routine. She set it on 2026-12-04, after a status reply to her seven coded answers came back in an order she could not match to what she had sent: "when you report back to me start with what I asked for and there your fix organized by progress put that in project manager skill and a solid rule for this one".
+
+1. **Start with what she asked for.** Open the report by restating her ask, so she can match the report to the message she sent. When her ask is short, quote it in her own words. When it is long, list her items in the order she gave them, each with her own number or a few of her own words. In the opening, do not renumber, regroup or reword her items. When no message of hers started the work, as with the nightly Run-through, open with the job's name instead.
+2. **Then give the work, grouped by progress, under three headings in this order: Done, In progress, Waiting on you.** Each item keeps her label from the opening, followed by a few words that say what the item is, so that a coded answer such as "5 is 3" can be read on its own. Inside each heading, keep the order she gave.
+3. **Put each item under one heading.** Done holds an item only when all of it is finished and checked where it lands, with the proof that step 8 asks for. In progress holds an item that is started but not finished; say which part is done, what is still moving and who moves it next. Waiting on you holds an item that cannot go further without her, even if other work on it continues; say what is still moving. When parts of one item are in different states, use the last heading that applies, and say in the item's line which part is done.
+4. **Put what you need from her last.** Waiting on you is always the last heading, and nothing follows it. Decisions still reach her one at a time ([agreement 11](working-agreements.md)): when the first one is ready, ask it there with its options, and say how many more are queued.
+5. **Leave out a heading with nothing under it** ([agreement 9](working-agreements.md)).
+
+### Example: the seven answers of December 4
+
+At 1:23 PM Eastern on December 4, 2026, Katherine wrote: "did you do all this? fix #2 option 1, 1 is 1, 3 is 1, make a collapsible record 4 choose 2, 5 is 3, 6 is 2 7 in 6". The reply she got listed the items as 1 to 7 instead of in the order she gave them, and mixed finished work with started work, so she could not match it to her message. The same facts, reported by this rule:
+
+> You asked: "did you do all this? fix #2 option 1, 1 is 1, 3 is 1, make a collapsible record 4 choose 2, 5 is 3, 6 is 2 7 in 6"
+>
+> **Done**
+>
+> - **5 is 3**, School Gemini may generate images too: live on `main` in school-skills.
+> - **6 is 2**, leave the School System Map: nothing needed.
+> - **7 in 6**, ZPD stays in Chapter 6: the book channel has it.
+>
+> **In progress**
+>
+> - **fix #2 option 1**, I build Cycle 10: the rebuild is being built; next I check it and stage it for Codex.
+> - **1 is 1**, osmosis lab with potatoes only: the buy list is ready and the Agenda's December 4 line is fixed; the Wk 16 line is being fixed now.
+> - **make a collapsible record 4 choose 2**, the Ready count in a collapsed audit row column: being built as a draft PR for review.
+>
+> **Waiting on you**
+>
+> - **3 is 1**, the Hub reads the Grading Checklist: the work has started, and it needs two answers from you, asked one at a time; the first comes next.
 
 ## School work starts from the School System Map
 
@@ -45,7 +77,7 @@ Report as step 8 says: how many corrections were checked, added and flagged, wit
 
 ## While Katherine is using the system
 
-Treat running notes, rough dictation, and several problems in one message as one intake. Extract the desired outcomes, group repeats, and keep distinct problems separate. Check what is actually broken and prioritize what stops her work now. Own each next action and delegate independent fixes without asking her to sort, restate, or relay anything. Keep the other fixes moving if one needs her judgment. Ask only for a material decision after checking what she already decided; do not guess at policy or interrupt for routine troubleshooting. Return one short resolved/open update with evidence links.
+Treat running notes, rough dictation, and several problems in one message as one intake. Extract the desired outcomes, group repeats, and keep distinct problems separate. Check what is actually broken and prioritize what stops her work now. Own each next action and delegate independent fixes without asking her to sort, restate, or relay anything. Keep the other fixes moving if one needs her judgment. Ask only for a material decision after checking what she already decided; do not guess at policy or interrupt for routine troubleshooting. Return one short update with evidence links, in the order [Report back in her order](#report-back-in-her-order) sets.
 
 ## Work and recover
 
@@ -56,6 +88,6 @@ Treat running notes, rough dictation, and several problems in one message as one
 ## Verify and report
 
 7. **Read back from the actual destination.** Use the audience and entry point Katherine asked about. Record what changed, what tests passed, and what live result was actually observed as distinct facts. A staging preview, passing CI, deployed version, or prepared CSV does not prove a student sees a change or a grade saved. When only one view was accessible, say which.
-8. **Report once in the originating conversation.** Lead with **Verified:** outcome, direct link, and a visible landmark. For every real remaining issue, end with **Next:** specific action, named owner and what will unblock it. No raw error dump and no duplicate update from each worker. When the work carried one of Katherine's corrections, add **Added to [skill]:** the link and whether it is live on `main` ([agreement 26](working-agreements.md)). Warn promptly if a truly urgent blocker needs action now.
+8. **Report once in the originating conversation, in the order [Report back in her order](#report-back-in-her-order) sets.** Open with her ask, then Done, In progress and Waiting on you. Each Done item carries its proof: the verified outcome, a direct link and a visible landmark. Each item under In progress or Waiting on you names the specific next action, its owner and what will unblock it. No raw error dump and no duplicate update from each worker. When the work carried one of Katherine's corrections, add **Added to [skill]:** the link and whether it is live on `main` ([agreement 26](working-agreements.md)); that line goes under Done once it is live on `main`, and under In progress until then. Warn promptly if a truly urgent blocker needs action now.
 
 **First pilot: Cycle 09.** For a read-only check, start from the existing Schoology entry point, look for the requested Day 2 screen in the signed-in teacher view, and report exactly what opens. Check a student's feedback and revision view only from an ordinary authorized student session; otherwise mark student visibility unverified and name the read-only check still needed. Do not create a production test submission, publish a lesson, change grades, or restart a timer from this pilot.
