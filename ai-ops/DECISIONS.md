@@ -4,6 +4,35 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 4, 2026: seven answers to the open decisions from the closing Claude Duet account
+
+The Claude Duet account in which these decisions were waiting closes about December 5, 2026. On December 4 the seven decisions still waiting on Katherine there were listed for her, numbered, each with its options and a recommendation. She answered all seven in one message: "fix #2 option 1,  1 is 1, 3 is 1, make a collapsible record 4 choose 2, 5 is 3, 6 is 2 7 in 6". Asked whether to record them here through a draft pull request, she said: "yes draft". Each answer below is read against the numbered question she was answering.
+
+1. **The Cycle 09 osmosis lab runs with potatoes only.** Her answer: "1 is 1". The Biology osmosis lab on Monday, December 7 and Wednesday, December 9 uses potato strips only; raw eggs, white vinegar and corn syrup come off the buy list. This matches the November 30 Cycle 09 Cell Transport Activity Guide, which already runs Day 3 on potato strips. No skill changes.
+
+2. **Claude builds and stages the Biology Cycle 10 rebuild.** Her answer: "fix #2 option 1". Claude in the closing Claude Duet account builds, checks and stages the merged Cycle 10 Enzymes rebuild on December 4, and Codex imports it to the Lesson Host before Cycle 10 starts on Monday, December 14. Adding the Cycle 10 Lesson Host link in Schoology still waits on Katherine. If the staged rebuild is not in place when that account closes, ask her again; the option she did not pick was Claude in Chrome, in her Chrome signed in to Red Clay, following the rebuild's own release notes.
+
+3. **The Teaching Hub's School Work page reads the Grading Checklist itself.** Her answer: "3 is 1". The Hub reads the Grading Checklist, the one shared record, instead of each worker adding a step that sends its results to the Hub. Not built yet; it belongs in `kvond/school-workflow-hub`. Two follow-up questions on the same Hub task, the format of the Evidence sources and the rule for the teacher guide tab, have not been asked.
+
+4. **School Work shows the Ready count in an audit row column, as a collapsible record.** Her answer: "make a collapsible record 4 choose 2". The sweep writes the count of batches Ready for Schoology import in one fixed column of the Submission audit, a Hub setting points to that column, and School Work shows it as a collapsible record. "Make a collapsible record" is read as part of answer 4 because it sits beside it and matches her December 1 words, "I should see a collapsed audit row column". Not built yet.
+
+5. **School Gemini may generate images for Variation Theory decks.** Her answer: "5 is 3". School Gemini may use Wikimedia Commons pictures and may also make any image. The vt-skill rule against generated images and the deck images prompt, `prompts/school-ai-workflow/16-gemini-deck-images.md` in `kvond/school-skills`, still say Commons only and must change to match; this entry does not change them. When passing her answer on, Claude proposed a safeguard: generated images carry no labels and get an accuracy check before they go in a deck, because a generated science image can show a wrong structure that students learn as fact. Katherine was told she can strike it and has not answered, so it is Claude's proposal, not her decision.
+
+6. **The School System Map is left as it is.** Her answer: "6 is 2". No copy of the map is made in the closing account, because a copy there would close with it. Changes she asked for on the map, such as the December 3 comment box, are made only where the map itself lives.
+
+7. **The zone of proximal development stays in Chapter 6.** Her answer: "7 in 6". In the manuscript "Answerable Teaching 11.12", the zone of proximal development (Vygotsky's term for the range of tasks a learner can do with guidance but not yet alone) stays where it now opens Chapter 6 and is not restored to Chapter 2, "Pacing for Whom?". This is a decision, not a manuscript edit; the November 2 hold on automated manuscript writes still stands.
+
+Each answer was passed to the Claude Duet task that acts on it. Answer 2 is work for the closing account on December 4; answers 3 and 4 need changes in `kvond/school-workflow-hub`, and answer 5 in `kvond/school-skills`. This entry does none of that work.
+
+Checked on December 4 and not waiting on Katherine. Do not ask her about these again without new evidence:
+
+- **Typed revisions and Revision Papers:** answered December 3 ("lets grade per day for lesson host", "then paper extra credits as discussed", "revisions would be a day later") and built into `skills/grading-manager` in `kvond/school-skills`. Its own entry in this file is still owed, as the Grading Manager's `OPEN-WORK.md` says.
+- **Who creates the new Schoology revision columns:** not hers. The Grading Manager's `OPEN-WORK.md` makes the next AI that edits the Lesson Host grades page the owner.
+- **optimized-system visibility:** answered December 3, "leave alone", recorded in the December 2 entry below.
+- **Biology lesson script lock fix, November 19:** she said to apply it. The open question was the route: sign her Red Clay Chrome extension in to the closing account, or hand the fix to School Claude, which PR 15 in `kvond/school-skills` took out of the school skills on December 3. Check whether the fix is still needed before asking her.
+- **Missing work before parent conferences:** the conferences have passed.
+- **Files in `~delete` and the two Muscles decks:** answered December 1, "Leave them" for the files, and "they have the right wk 11 muscles deck already" for the decks.
+
 ## December 4, 2026: No second Claude account; a separate review session reviews
 
 Katherine: "theres no more second claude account so remove it from merge review and system and anywhere its pointed to".
