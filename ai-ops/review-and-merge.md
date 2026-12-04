@@ -10,9 +10,10 @@ merge” or Katherine-only PR merge instructions, including skill handoffs.
 Permission to release or publish lesson materials remains a separate contract.
 
 Who merges (Katherine, 2026-12-03; reviewer clarified 2026-12-04): every PR is
-reviewed by a separate review session (a subagent) under Katherine's one Claude
-account, which did not write the PR. There is no second Claude account
-(Katherine, 2026-12-04). Once that review passes and the checks pass, the
+reviewed by a separate capable AI review session (a subagent) that did not write
+the PR. Katherine's December 4, 2026 provider-neutral correction means this role
+does not require Claude Duet or a second provider account. The reviewer still
+uses existing approved GitHub access; no new account or permission is implied. Once that review passes and the checks pass, the
 reviewer merges. Katherine is not asked; Executive tells her afterwards. Three
 kinds of PR still need her yes before merging: a PR that deletes files, one
 that changes who has access, and one that puts student data in a public repo.
@@ -90,3 +91,4 @@ remain subject to their existing explicit contracts; merging code does not
 grant those permissions. Existing standing-authorized jobs and their ownership,
 cadence, budgets and verification requirements remain unchanged. This policy
 creates no automation, new rubric, schedule, billing authority or data action.
+
