@@ -64,8 +64,8 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 | 1.6 | Worksheets and handouts | With 1.5 | Drafter | Read access to the lesson | [simplify-teaching-materials](https://github.com/kvond/school-skills/blob/main/skills/simplify-teaching-materials/SKILL.md) | Ready to print |
 | 1.7 | Biology lesson page: build, check, stage | After the deck is finished | Drafter | GitHub; a headless browser for checks | [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) | A staged bundle with passing checks. Staged is not live |
 | 1.8 | Biology lesson page: go live | Only after Katherine's yes for that release | Lesson site releaser | Red Clay Chrome profile with a browser extension | [lesson-site-release](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md) | "Now serving" recorded, pages checked, rollback ready |
-| 1.9 | Morning School Brief | Each school morning; time in the saved task | The saved task's owner | Building Calendar, Agenda, Grading Checklist run receipts and Open Threads | [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) | One short brief, follow-ups first |
-| 1.10 | School-day text reminders | 6:30 a.m., 7:15 a.m., 2:15 p.m. wrap | Dot | A verified texting connection | [School-day text reminders](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#school-day-text-reminders) | Only open teacher actions texted; quiet otherwise |
+| 1.9 | Morning School Brief | School days, 4:27 a.m. Eastern | Claude Duet routine, posted in her morning-school-brief channel (Katherine, December 3: "replace it don't use the old dot school brief create your own and add it to the hub") | Master Agenda, her calendar, udel mail, Grading Checklist Posted log and Ready batches, her main chat's decisions and open loops; writes one row to the "Hub morning brief" sheet | [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) | One message with Schedule, Email, Posted to Schoology, To do, Loops and Anatomy; Hub row written |
+| 1.10 | After-school brief (texts dropped) | Weekdays 2:35 p.m. | Claude Duet routine in her main chat (Katherine, December 3: "Move brief to main chat") | Her main chat, the school channels and the Grading Checklist | [School-day text reminders, step 2](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#school-day-text-reminders) | What she needs to do after school; no texts sent |
 | 1.11 | Lesson site daily check (read-only) | Each school morning, in the School Claude session Dot opens | Lesson site releaser | Red Clay Chrome profile with a browser extension | [lesson-site-release](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md) | A short problem report |
 | 1.12 | Teach and reflect | The school day | Katherine | | | Katherine tells School Claude what was taught or moved |
 | 1.13 | Update the Agenda from Katherine's end-of-day changes | When she tells School Claude, usually that evening | Agenda writer | Edit access to the Agenda | [schoology-interface §1](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#1-update-the-agenda-from-katherines-end-of-day-changes) | Only her changes made and read back; anything unclear held |
@@ -119,9 +119,9 @@ See [the weekly school schedule](https://github.com/kvond/optimized-system/blob/
 |---|---|
 | Sunday 2:30 a.m. | Intake sweep and Schoology CSV Upload prep (2.1, 2.2) |
 | Sunday 9 a.m. | Parent notes: draft and automatic post (2.8) |
-| School mornings | Intake, scoring and Revision Papers (2.1–2.3); Dot opens School Claude: Ready batches imported (2.6) and lesson site check (1.11); Morning School Brief (1.9); texts at 6:30 and 7:15 (1.10) |
+| School mornings | Intake, scoring and Revision Papers (2.1–2.3); Dot opens School Claude: Ready batches imported (2.6) and lesson site check (1.11); Morning School Brief at 4:27 (1.9) |
 | School day | Katherine teaches (1.12) |
-| 2:15 p.m. | End-of-day wrap text (1.10) |
+| 2:35 p.m. | After-school brief in her main chat (1.10) |
 | Weekdays 3 p.m. | Existing Dot due-date check (1.14); independent of Ready grade batches |
 | Evening | Katherine tells School Claude her Agenda changes; School Claude updates the Agenda (1.13) |
 | Thursday 3 p.m. | Two Week Lesson Preparation (1.1) |
