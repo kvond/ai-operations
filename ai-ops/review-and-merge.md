@@ -9,8 +9,10 @@ For routine technical repository work, this policy supersedes older “never
 merge” or Katherine-only PR merge instructions, including skill handoffs.
 Permission to release or publish lesson materials remains a separate contract.
 
-Who merges (Katherine, 2026-12-03): every PR is reviewed by a second Claude
-that did not write it. Once that review passes and the checks pass, the
+Who merges (Katherine, 2026-12-03; reviewer clarified 2026-12-04): every PR is
+reviewed by a separate review session (a subagent) under Katherine's one Claude
+account, which did not write the PR. There is no second Claude account
+(Katherine, 2026-12-04). Once that review passes and the checks pass, the
 reviewer merges. Katherine is not asked; Executive tells her afterwards. Three
 kinds of PR still need her yes before merging: a PR that deletes files, one
 that changes who has access, and one that puts student data in a public repo.

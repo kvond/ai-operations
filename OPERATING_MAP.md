@@ -49,7 +49,7 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 | Drafter | Draft files, guides, deck copies and GitHub branches only | GitHub; read access to publisher materials and decks | Any AI; the plan gives heavy work to Claude Duet |
 | Light deck updater | VT decks in the school Drive | Edit access to the deck | School OpenAI (plan; edit access not yet verified) |
 | Image, video and notebook helper | Files handed back only | Gemini and NotebookLM | School Gemini (plan; each pilot unverified) |
-| Reviewer | Review comments only | GitHub | Any AI that did not write the change |
+| Reviewer | Review comments only | GitHub | A separate review session that did not write the change, under Katherine's one Claude account; there is no second Claude account (Katherine, 2026-12-04) |
 | Katherine | Teaching, printing, handing out, scanning, approvals | | Katherine |
 
 ## Loop 1: plan, teach, reflect, update
@@ -95,7 +95,7 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 | 3.2 | Find problems | Mon., Wed. and Thu. 11 p.m. Eastern; Saturday morning weekly review; on demand | The saved task's owner; any AI on demand | Run receipts and this repo | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Expected and observed outcomes compared |
 | 3.3 | Draft one bounded fix | After 3.2 | Drafter | GitHub; a `claude/` or `codex/` branch | [review and merge](ai-ops/review-and-merge.md) | A draft PR with passing checks and fictional-data tests |
 | 3.4 | Independent review | After 3.3 | Reviewer | GitHub | Same | The exact latest commit reviewed |
-| 3.5 | Merge | After 3.4 and passing checks | The reviewing agent from 3.4, never the author ([agreement 22](skills/project-manager/working-agreements.md)) | GitHub | Same | Merged. Executive tells Katherine afterward, and she may ask for a revert |
+| 3.5 | Merge | After 3.4 and passing checks | The review session from 3.4, never the author ([agreement 22](skills/project-manager/working-agreements.md)) | GitHub | Same | Merged. Executive tells Katherine afterward, and she may ask for a revert |
 | 3.6 | Turn a schedule on or change it | Only after its pilot passes | That account's owner | That account's own scheduler | | The saved schedule read back in that account. GitHub only describes schedules |
 | 3.7 | Check the next real run | After 3.5 or 3.6 | The saved task's owner | Run receipts | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Keep, revise or reverse the fix |
 | 3.8 | Drive tidy | When needed | Dot only; others propose a move list | School Drive | [drive-tidy](https://github.com/kvond/school-skills/blob/main/skills/drive-tidy/SKILL.md) | Every move logged; live files refused. Only Katherine empties `~delete` |
