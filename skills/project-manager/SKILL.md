@@ -15,6 +15,12 @@ It links each step to its GitHub skills and files. The skill on GitHub `main` is
 
 A session that can't open GitHub reads those files through a helper session that has GitHub access.
 
+## Channels reach GitHub through helpers
+
+Katherine runs school work project-manager style from Executive. Each school channel's chat hands its GitHub work to helper sessions that have access to the repo it needs (Katherine, 2026-12-04: "each of those channels is connected to the repo it needs").
+
+This is for school only. Home gets its own project manager later.
+
 ## Run-through
 
 Checks her channels for corrections that didn't land. It runs nightly at 11 PM from the routine "Project manager run-through (11 PM)", which posts its report in her my-efficiency channel as the record, and whenever she says "use the project manager skill" in Executive, her main chat, and names no other task (Katherine, 2026-12-03). Both runs follow these steps and share one starting point. The routine is the only schedule; don't add another.
