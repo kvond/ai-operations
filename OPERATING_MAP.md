@@ -18,7 +18,7 @@ This map gives order and roles only. The procedure for each step is its linked s
 
 5. Asked "what's next?": find the first step in the loop whose input is verified and whose result is not, and start there.
 
-6. Finish the batch, then report once: what was verified, the links and the next owner. Send each decision Katherine must make to Executive's decision queue ([agreement 11](skills/project-manager/working-agreements.md)): one at a time, with options and a link to the exact item. A saved schedule, a draft or a passing test is not a finished outcome.
+6. Finish the batch, then report once: what was verified, the links and the next owner, in the order [Report back in her order](skills/project-manager/SKILL.md#report-back-in-her-order) sets. Send each decision Katherine must make to Executive's decision queue ([agreement 11](skills/project-manager/working-agreements.md)): one at a time, with options and a link to the exact item. A saved schedule, a draft or a passing test is not a finished outcome.
 
 A browser extension is named in **Needs** only where the step cannot be done without one.
 
