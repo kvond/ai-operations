@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 4, 2026: No second Claude account; a separate review session reviews
+
+Katherine: "theres no more second claude account so remove it from merge review and system and anywhere its pointed to".
+
+What it means: the reviewer in the December 3 rule below is a separate review session (a subagent) under her one Claude account that did not write the pull request, not a second account. Once its review and the checks pass, it merges; her yes is still needed for deletions, access changes, student data in a public repo and `.github/` changes. No GitHub setting depended on a second account: the four repositories' rulesets require only passing checks. The rule lives in [`ai-ops/review-and-merge.md`](review-and-merge.md), Agreement 22 of the [Working Agreements](../skills/project-manager/working-agreements.md), step 5 of the [Project Manager skill](../skills/project-manager/SKILL.md) and the [operating map](../OPERATING_MAP.md).
+
 ## December 4, 2026: Rules about individual students go in the skills
 
 Katherine: "You should keep rules about individual students, because even though the repos are public now, I'm going to close them." Then "They're private now" and "School-skills is closed" (all three repositories checked private on 2026-12-04).
