@@ -55,7 +55,9 @@ that changes who has access, and one that puts student data in a public repo.
    Do not turn auto-merge on for a PR that deletes files, changes `.github/`,
    `CODEOWNERS`, the Slack app manifest, the retention policy or who has
    access, or that could put student data in a public repository
-   (`ai-operations` and `school-skills` are public). Label it `needs-katherine`
+   (`ai-operations` and `school-skills` are private since 2026-12-04; check
+   that a repository is still private before merging student data into it).
+   Label it `needs-katherine`
    and send it to Executive's decision queue; it is merged by hand after her
    yes. The old `reviewed` label and the `merge-on-reviewed` workflow are
    retired: do not add the label. Never push directly to main, self-approve,
