@@ -7,6 +7,14 @@ description: Turn Katherine's requested outcome into coordinated work across age
 
 One lead owns the outcome and speaks to Katherine in the conversation she started. That lead is Executive, her Claude Duet main chat. Read the [Working Agreements](working-agreements.md) first; they are part of this skill and this folder holds their only maintained copy. Workers send their questions and results to the lead, not to Katherine in separate channels. This skill does not create, resume or move any scheduled task; the one routine that runs it is named under Run-through.
 
+## School work starts from the School System Map
+
+For any school-related work, open the [School System Map](https://claude.ai/artifact/JxsHfPA93D62cpexuFXEwt) first (Katherine, 2026-12-04).
+
+It links each step to its GitHub skills and files. The skill on GitHub `main` is still the rule.
+
+A session that can't open GitHub reads those files through a helper session that has GitHub access.
+
 ## Run-through
 
 Checks her channels for corrections that didn't land. It runs nightly at 11 PM from the routine "Project manager run-through (11 PM)", which posts its report in her my-efficiency channel as the record, and whenever she says "use the project manager skill" in Executive, her main chat, and names no other task (Katherine, 2026-12-03). Both runs follow these steps and share one starting point. The routine is the only schedule; don't add another.
