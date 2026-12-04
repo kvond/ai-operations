@@ -48,6 +48,8 @@ def job_detail(job):
     ]
     out = '<dl>' + ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in fields) + '</dl>'
     out += '<h4>Job instructions</h4><ol>' + ''.join(f'<li>{esc(s)}</li>' for s in job['startup_instructions']) + '</ol>'
+    if job.get('shared_packet_policy'):
+        out += '<h4>Shared print packet</h4><ul>' + ''.join(f'<li>{esc(s)}</li>' for s in job['shared_packet_policy'].values()) + '</ul>'
     out += '<p class="links">' + ' '.join(link(x['title'], x['url']) for x in job['skill_urls']) + '</p>'
     return out
 
