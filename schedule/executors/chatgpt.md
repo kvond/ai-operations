@@ -1,6 +1,6 @@
 # ChatGPT (two free accounts)
 
-Katherine has two free ChatGPT accounts and decided on 2026-12-04 that they are full executors, with the rule keeping school records out of personal AI accounts overridden for them ([DECISIONS.md](../../ai-ops/DECISIONS.md)). Account identifiers stay in the private record, never in this repository. Treat the two accounts as two executors, each with its own self-check and its own claims. They never hold the same job.
+Katherine has two free ChatGPT accounts and decided on 2026-12-04 that they are full executors, with the rule keeping school records out of personal AI accounts overridden for them ([DECISIONS.md](../../ai-ops/DECISIONS.md)). Account identifiers stay in the private record, never in this repository. Her labels for them are **AIHS ChatGPT** and **personal school ChatGPT**. Treat them as two executors, each with its own self-check and its own claims. They never hold the same job.
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 

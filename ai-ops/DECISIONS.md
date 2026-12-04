@@ -10,6 +10,8 @@ Katherine, December 4: School Claude, Claude Duet and Dot each get their own dir
 
 Later the same day Katherine added her two free ChatGPT accounts as full executors and overrode the rule keeping school records out of personal AI accounts for them: "Full executors, I override the rule." Her ask was one run of the GitHub schedule that picks up AIs in turn until the night's work is done, then starts over the next day.
 
+Her standing order for the relay is School Claude, then AIHS ChatGPT, then personal school ChatGPT, then UD Claude. An AI that cannot be started is skipped and the next one tried, so the night's work can still reach the end of the order.
+
 What it means: [schedule/executors/](../schedule/executors/README.md) holds one file per executor and the shared self-check and usage-limit handoff. Every route for starting the next AI is unverified until it has worked once and been read back. SYSTEM_MAP's retired line for Dot changes only after Dot's self-check is recorded. This changes no saved task.
 
 ## December 4, 2026: No second Claude account; a separate review session reviews

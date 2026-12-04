@@ -55,7 +55,7 @@ Every executor can run out of usage partway through a job. Do not stop silently 
    access the next executor needs (A-checks):
    do not redo: sent notes, imported batches, existing papers, released lessons
    ```
-4. **Start the next AI directly.** Katherine's standing order (2026-12-04) is that a releasing executor starts the next AI itself, so a half-done job finishes while she sleeps. The next AI is the one she named for that job in the private record. If none is named, do not pick one: skip to step 6. Send the start with the handoff text and the job's `occurrence_id`. The route is whatever the releasing AI can actually use, such as a message to the next AI's session, a saved task that accepts a start, or a channel the next AI is watching. No route is verified. Try one, then read back that the next AI accepted it (it records a claim in the private record). Do not count a sent message as a start.
+4. **Start the next AI directly.** Katherine's standing order (2026-12-04) is that a releasing executor starts the next AI itself, so a half-done job finishes while she sleeps. The next AI is the next one in the default order below, or the one she named for that job in the private record. Do not pick an AI that is not in her order. Send the start with the handoff text and the job's `occurrence_id`. The route is whatever the releasing AI can actually use, such as a message to the next AI's session, a saved task that accepts a start, or a channel the next AI is watching. No route is verified. Try one, then read back that the next AI accepted it (it records a claim in the private record). Do not count a sent message as a start.
 5. **The next AI runs its self-check, reads the handoff and saved state, and resumes** from the last verified stage. If it fails a needed check (for example no signed-in Red Clay Chrome for a Schoology stage), it writes that into the record, releases the job and does not retry.
 6. **If no AI accepts, the job waits for morning.** Leave the handoff released and unclaimed. The next morning brief reports the paused job under In progress, with the failed or unavailable step and "Katherine names the next AI" as the next owner. Do not keep trying through the night. A scheduler or a time passing never claims a job.
 7. **Tell Katherine** in your report that the job was paused, at which stage, who was started and whether they accepted.
@@ -78,9 +78,20 @@ Starting the next AI is not permission to skip the rules above. One executor per
 
 Katherine's ask (2026-12-04) is one start that picks up AIs in turn until the day's work is done, then begins again the next day. There is no separate relay program. The relay is the handoff above, run in a chain:
 
-1. Katherine's start message goes to the first AI. Her standing order, kept in the private record, lists the order of AIs for each job or for the whole schedule. Nothing in this repository names an order.
-2. That AI works until a stage boundary or its usage limit, checkpoints, releases the job and starts the next AI in her order. Each next AI does the same.
+1. Katherine's start message goes to the first AI. The default order is her standing order below. A per-job change goes in the private record, and it wins over the default for that job.
+2. That AI works until a stage boundary or its usage limit, checkpoints, releases the job and starts the next AI in her order. If the next AI cannot be started, or fails a needed check, it tries the one after it and records each skip, so a stuck step does not stop the night. Each AI that accepts does the same.
 3. The chain ends when every job for that day has verified completion, or when no AI in the order accepts. The last AI reports once under her labels. Jobs left over wait in the morning brief.
 4. **The next day starts over.** Occurrence ids carry the date, so tomorrow's jobs are new occurrences. Yesterday's unfinished work follows each job's `catch_up` rule and the saved handoff. Do not replay a finished occurrence.
 
-What breaks the chain: an AI with no way to be started. A Claude session can be started by a message or a saved task. A free ChatGPT chat has no verified start route; until one is verified, its turn begins when Katherine opens it. A GitHub file or Action cannot start a browser AI. Record in the private record which AIs have a verified start route and which wait for Katherine.
+### Default order (Katherine, 2026-12-04)
+
+1. School Claude
+2. AIHS ChatGPT
+3. personal school ChatGPT
+4. UD Claude
+
+These are her labels for the accounts. Account identifiers stay in the private record. Dot is not a step. On the home laptop it opens School Claude, and it joins the order only if she adds it. Which entry file UD Claude uses (`duet.md` or a new one) is not settled. Until it is, UD Claude follows `duet.md` for rules and its own self-check for access.
+
+After step 4 the chain ends. Jobs still open wait in the morning brief. The next day starts again at step 1.
+
+What breaks the chain: an AI with no way to be started. A Claude session can be started by a message or a saved task. A free ChatGPT chat has no verified start route; until one is verified, the chain skips it overnight and records the skip, so work can reach UD Claude without waiting for her. Its turn comes when Katherine opens it. A GitHub file or Action cannot start a browser AI. Record in the private record which AIs have a verified start route and which wait for Katherine.
