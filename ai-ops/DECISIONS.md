@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 4, 2026: Rules about individual students go in the skills
+
+Katherine: "You should keep rules about individual students, because even though the repos are public now, I'm going to close them." Then "They're private now" and "School-skills is closed" (all three repositories checked private on 2026-12-04).
+
+What it means: a standing rule she gives about one student goes in the one skill that acts on it, with the student's first name, her words and the date. Only in a private repository, and nothing else about the student goes with it. The rule lives in [`ai-ops/privacy-rules/storage.md`](privacy-rules/storage.md); the first rules are in the parent-notes and grading-manager skills in kvond/school-skills.
+
 ## December 3, 2026: A second Claude reviews, then merges
 
 Executive asked: "Pick one: 1. Merge once checks pass: the Claude that made the PR merges it... 2. Second Claude reviews, then merges: a little slower, but someone checks the work first... 3. Keep it as it is: you merge each one. Deleting files, changing who has access, and putting student data in a public repo stay yours either way." Katherine: "2".

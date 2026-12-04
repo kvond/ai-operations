@@ -31,18 +31,38 @@ that changes who has access, and one that puts student data in a public repo.
    review acceptance. Absence of CI is not a passing CI run; it does not require
    inventing a workflow or permanently block an otherwise verified change.
    Never skip or override a configured required check.
-4. Mark the PR ready. The independent reviewer merges through the ordinary
-   protected PR path once its review and the checks pass; the author does not
-   merge its own PR. In this repository the reviewer merges by adding the
-   `reviewed` label (Katherine, 2026-12-03): right before labeling, re-read the
-   PR head and label only if it is the SHA you reviewed, and put that SHA in
-   your review note. The `merge-on-reviewed` workflow then squash-merges that
-   head once its checks pass. A new push removes the label, so review again.
-   It holds PRs that delete files or change `.github/`, `CODEOWNERS`, the Slack
-   app manifest or the retention policy with `needs-katherine`; those are
-   merged by hand after her yes. Never push
-   directly to main, self-approve, use an administrator bypass, weaken branch
-   protections or merge an unchecked later head.
+4. Mark the PR ready. The independent reviewer merges once its review and the
+   checks pass; the author does not merge its own PR. In all four repositories
+   (`ai-operations`, `school-skills`, `lesson-host`, `school-workflow-hub`) the
+   reviewer does this with GitHub's built-in auto-merge (Katherine, 2026-12-04:
+   "Set them up"). Right before turning it on, re-read the PR head, go ahead
+   only if it is the SHA you reviewed, and put that SHA in your review note:
+
+   ```
+   gh api -X PUT repos/kvond/<repo>/pulls/<number>/ccr/auto_merge -f merge_method=squash
+   ```
+
+   GitHub then squash-merges once the required checks pass. The ruleset
+   "main: checks must pass" names them: `tests` in `school-skills` and
+   `lesson-host`, `check` and `docker-build` in `school-workflow-hub`.
+   `ai-operations` has no required check, because `repo-checks` runs only for
+   some paths; there, wait until every check on the head has finished and
+   passed before turning auto-merge on, and if GitHub answers that the PR is
+   already mergeable, merge it directly with the same squash method and SHA.
+   A later push does not switch auto-merge off, so the author never pushes to a
+   PR that has auto-merge on; if a change is needed, switch auto-merge off
+   first (`-X DELETE` on the same path) and get a new review of the new head.
+   Do not turn auto-merge on for a PR that deletes files, changes `.github/`,
+   `CODEOWNERS`, the Slack app manifest, the retention policy or who has
+   access, or that could put student data in a public repository
+   (`ai-operations` and `school-skills` are private since 2026-12-04; check
+   that a repository is still private before merging student data into it).
+   Label it `needs-katherine`
+   and send it to Executive's decision queue; it is merged by hand after her
+   yes. The old `reviewed` label is retired and the `merge-on-reviewed`
+   workflow was deleted (Katherine, 2026-12-04): do not add the label. Never push directly to main, self-approve,
+   use an administrator bypass, weaken branch protections or merge an
+   unchecked later head.
 5. Report the concrete result, PR/commit, checks and any unverified live behavior
    to Katherine through Executive, after the merge. A merged fix is not proof of deployment, execution or delivery.
 

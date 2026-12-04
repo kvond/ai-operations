@@ -7,6 +7,20 @@ description: Turn Katherine's requested outcome into coordinated work across age
 
 One lead owns the outcome and speaks to Katherine in the conversation she started. That lead is Executive, her Claude Duet main chat. Read the [Working Agreements](working-agreements.md) first; they are part of this skill and this folder holds their only maintained copy. Workers send their questions and results to the lead, not to Katherine in separate channels. This skill does not create, resume or move any scheduled task; the one routine that runs it is named under Run-through.
 
+## School work starts from the School System Map
+
+For any school-related work, open the [School System Map](https://claude.ai/artifact/JxsHfPA93D62cpexuFXEwt) first (Katherine, 2026-12-04).
+
+It links each step to its GitHub skills and files. The skill on GitHub `main` is still the rule.
+
+A session that can't open GitHub reads those files through a helper session that has GitHub access.
+
+## Channels reach GitHub through helpers
+
+Katherine runs school work project-manager style from Executive. Each school channel's chat hands its GitHub work to helper sessions that have access to the repo it needs (Katherine, 2026-12-04: "each of those channels is connected to the repo it needs").
+
+This is for school only. Home gets its own project manager later.
+
 ## Run-through
 
 Checks her channels for corrections that didn't land. It runs nightly at 11 PM from the routine "Project manager run-through (11 PM)", which posts its report in her my-efficiency channel as the record, and whenever she says "use the project manager skill" in Executive, her main chat, and names no other task (Katherine, 2026-12-03). Both runs follow these steps and share one starting point. The routine is the only schedule; don't add another.
@@ -36,7 +50,7 @@ Treat running notes, rough dictation, and several problems in one message as one
 ## Work and recover
 
 4. **Use disjoint lanes and one integrator.** Assign each worker its output, source revision, write boundary and acceptance check. Only the authorized owner writes to a live destination. Prefer existing cloud execution and connectors for safe, repeatable work; use an existing authorized school session only for steps that require it. Keep school records in approved school systems and out of GitHub, Slack and personal AI accounts. Do not move data or change access to make cloud execution possible.
-5. **Keep routine merges off Katherine's plate.** Parallelize independent reviews and test runs; group only changes that belong together. Follow the repository's [review and merge policy](../../ai-ops/review-and-merge.md) and any stricter repo rules. The author never reviews their own diff; bind independent review and CI to the exact current head and use the protected merge path. The independent reviewer merges, never the author, and Executive tells Katherine afterwards; in this repository the reviewer merges by adding the `reviewed` label to the exact head it reviewed, as the policy describes. A PR that deletes files, changes who has access, or puts student data in a public repo still needs her yes. Do not skip tests, bypass protections, or treat a merge as authority to deploy or make a live write.
+5. **Keep routine merges off Katherine's plate.** Parallelize independent reviews and test runs; group only changes that belong together. Follow the repository's [review and merge policy](../../ai-ops/review-and-merge.md) and any stricter repo rules. The author never reviews their own diff; bind independent review and CI to the exact current head and use the protected merge path. The independent reviewer merges, never the author, and Executive tells Katherine afterwards; in every repository the reviewer merges by turning on GitHub's built-in auto-merge for the exact head it reviewed, so GitHub merges once the required checks pass, as the policy describes (Katherine, 2026-12-04). A PR that deletes files, changes who has access, or puts student data in a public repo still needs her yes. Do not skip tests, bypass protections, or treat a merge as authority to deploy or make a live write.
 6. **Turn every problem into work.** Try the smallest authorized correction or diagnostic now; continue unaffected lanes. For anything still open, update the existing private handoff or work record: **problem → next action → named owner → unblock condition or checkpoint**, with a link to the evidence or destination. If an authorized cloud step can take it from here, start or hand off that step and confirm it was accepted before saying so. Otherwise say exactly what would let the owner continue. Don't invent a follow-up schedule, add it to Katherine's own to-do list without approval, or tell her to verify what an agent can verify. Reconcile an uncertain save before any retry.
 
 ## Verify and report

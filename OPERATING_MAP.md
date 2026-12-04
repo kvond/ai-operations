@@ -1,6 +1,6 @@
 # Operating map
 
-> School skills are maintained in [kvond/school-skills](https://github.com/kvond/school-skills). This page describes handoffs, not whether jobs are enabled. Confirm live state in the saved task. During the Duet pause, Dot writes the Hub Morning School Brief; there is no fallback grade importer.
+> School skills are maintained in [kvond/school-skills](https://github.com/kvond/school-skills). This page describes handoffs, not whether jobs are enabled. Confirm live state in the saved task. Times come only from the [School System Map](https://claude.ai/artifact/JxsHfPA93D62cpexuFXEwt). There is no fallback grade importer.
 
 The whole school system on one page: what happens in what order, who may do each step, and what access it needs. It is written for any AI.
 
@@ -64,8 +64,8 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 | 1.6 | Worksheets and handouts | With 1.5 | Drafter | Read access to the lesson | [simplify-teaching-materials](https://github.com/kvond/school-skills/blob/main/skills/simplify-teaching-materials/SKILL.md) | Ready to print |
 | 1.7 | Biology lesson page: build, check, stage | After the deck is finished | Drafter | GitHub; a headless browser for checks | [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) | A staged bundle with passing checks. Staged is not live |
 | 1.8 | Biology lesson page: go live | Only after Katherine's yes for that release | Lesson site releaser | Red Clay Chrome profile with a browser extension | [lesson-site-release](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md) | "Now serving" recorded, pages checked, rollback ready |
-| 1.9 | Morning School Brief | Each school morning; time in the saved task | The saved task's owner | Building Calendar, Agenda, Grading Checklist run receipts and Open Threads | [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) | One short brief, follow-ups first |
-| 1.10 | School-day text reminders | 6:30 a.m., 7:15 a.m., 2:15 p.m. wrap | Dot | A verified texting connection | [School-day text reminders](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#school-day-text-reminders) | Only open teacher actions texted; quiet otherwise |
+| 1.9 | Morning School Brief | School days, 4:27 a.m. Eastern | Claude Duet routine, posted in her morning-school-brief channel (Katherine, December 3: "replace it don't use the old dot school brief create your own and add it to the hub") | Master Agenda, her calendar, udel mail, Grading Checklist Posted log and Ready batches, her main chat's decisions and open loops; writes one row to the "Hub morning brief" sheet | [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) | One message with Schedule, Email, Posted to Schoology, To do, Loops and Anatomy; Hub row written |
+| 1.10 | After-school brief (texts dropped) | Weekdays 2:35 p.m. | Claude Duet routine in her main chat (Katherine, December 3: "Move brief to main chat") | Her main chat, the school channels and the Grading Checklist | [School-day text reminders, step 2](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#school-day-text-reminders) | What she needs to do after school; no texts sent |
 | 1.11 | Lesson site daily check (read-only) | On demand, or according to an enabled verified task | Assigned lesson-site checker | Authorized school session | [lesson-site-release](https://github.com/kvond/school-skills/blob/main/skills/lesson-site-release/SKILL.md) | Short report only if there is a problem |
 | 1.12 | Teach and reflect | The school day | Katherine | | | Record what was taught or moved |
 | 1.13 | Update the Agenda from Katherine’s changes | On request | Agenda writer | Edit access to the Agenda | [schoology-interface §1](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#1-update-the-agenda-from-katherines-end-of-day-changes) | Reopen the exact cells and verify the requested changes |
@@ -78,7 +78,7 @@ Any AI may hold a role if it has the access in **Needs**. Where a decision or sk
 |---|---|---|---|---|---|---|
 | 2.1 | Intake sweep | One configured weekday cloud sweep, only when enabled, or an on-demand request | Coordinator | Grading Checklist’s Submission audit for Chrome intake, authorized FILES and SCANS, and Lesson Host answers from Cycle 09 | [Intake and CSV staging](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) | Write the sweep receipt to the Grading Checklist, not the Hub. Name any unchecked source |
 | 2.2 | Stage verified scores and mark the batch Ready | Same run | Coordinator | Edit access to Schoology CSV Upload and the Grading Checklist | Same skill, steps 3–4 | The CSV checked against the verified rows, then marked Ready |
-| 2.3 | Feedback and Revision Papers | Morning run; time in the saved task | Coordinator | Grading Checklist; approved private student folders | [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | A new-only packet, logged |
+| 2.3 | Feedback and Revision Papers | Every weekday 2:15 p.m. sweep, the Claude Duet routine "School: weekday sweep (2:15 PM)" (moved from the morning run by school-skills PR 32, December 4, 2026) | Claude Duet weekday sweep | Grading Checklist; approved private student folders and print location | [Write the Revision Papers](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (Grading Manager stage `paper.written`); [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | A new-only dated packet in the approved private print location, and the count in the Printables column of today's Grading Checklist **Last run date** row |
 | 2.4 | Print, hand out, collect, scan | In class | Katherine | | | Scans uploaded to the school Drive SCANS folder |
 | 2.5 | File returned scans | Dot's next intake sweep after Katherine uploads them to the school Drive SCANS folder | Coordinator | School Drive edit access to the SCANS folder (Katherine, December 3) | [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md) | Receipt logged, no duplicates |
 | 2.6 | Import the Ready batch into Schoology | The teacher’s Go or equivalent direct instruction starts the authorized afternoon Chrome run | Claude Duet | Signed-in UD Chrome on Katherine’s Windows computer | [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) | Reload the correct gradebook, read back each saved score, then log the result in the Grading Checklist. No substitute grade writer |
@@ -117,10 +117,11 @@ See [the weekly school schedule](https://github.com/kvond/optimized-system/blob/
 
 | When (Eastern) | What |
 |---|---|
-| School mornings | Morning School Brief (1.9). Other work only if assigned or an enabled task actually ran |
+| School mornings | Morning School Brief at 4:27 (1.9). Other work only if assigned or an enabled task actually ran |
 | School day | Katherine teaches (1.12) |
-| School-day afternoon | One cloud sweep if enabled (2.1); the authorized Chrome run is a separate teacher-triggered step (2.6 and 1.14) |
-| After the Chrome import check | Reconcile approved due dates, including when there is no eligible batch (1.14) |
+| Weekdays 2:15 p.m. | Intake sweep (2.1); it writes the Revision Papers (2.3); Katherine prints and hands out the packet (2.4) |
+| After the 2:15 sweep, her Go tap | The authorized Chrome run: Ready batches imported (2.6), then approved due dates reconciled, even with no eligible batch (1.14) |
+| 2:35 p.m. | After-school brief in her main chat (1.10) |
 | Evening | Apply an Agenda change only when requested (1.13) |
 | Thursday 3 p.m. | Two Week Lesson Preparation (1.1) |
 | Mon., Wed., Thu. 11 p.m. | Maintenance (3.2) |
