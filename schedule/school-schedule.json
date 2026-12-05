@@ -79,7 +79,14 @@
         "Last verified stage",
         "Uncertain writes",
         "Next AI",
-        "Dry run"
+        "Dry run",
+        "Work bucket",
+        "Attempt id",
+        "Scheduled for",
+        "Batch ref",
+        "Finished at",
+        "Route",
+        "Estimated cost"
       ],
       "note": "Rows live in the sheet, never in this repository. No student names.",
       "source": "Katherine, 2026-12-05, Decision 1 in docs/system-architecture.md"
