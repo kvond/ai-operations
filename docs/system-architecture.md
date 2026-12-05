@@ -7,7 +7,7 @@ Two marks are used throughout:
 - **[Assumption]** marks something I believe but did not verify.
 - **[Challenge]** marks a place where I think part of the plan, or an existing rule, may not hold, with my reason.
 
-Every price carries the date I read it and the page it came from, because prices and free offers change.
+Every price is an estimate and carries the date I read it and the page it came from, because prices and free offers change.
 
 ## Her ask, in her words
 
@@ -34,7 +34,7 @@ The same ask, split into the eight parts this document answers:
 | Job | A part that runs at a set time or on a request. The thirteen school jobs are listed in [`schedule/school-schedule.json`](../schedule/school-schedule.json) and shown in the [System Map](../SYSTEM_MAP.md). |
 | Occurrence | One run of a job that was due at one time, for example the intake sweep due Monday, December 7 at 2:15 p.m. |
 | Claim | A row an AI writes in the record before it starts an occurrence, so that no second AI runs the same occurrence. This is the "Each AI checks" rule in [PR 33](https://github.com/kvond/ai-operations/pull/33). |
-| Receipt | A row an AI writes in the record after an occurrence: what it did, what failed, what waits, and a link to the evidence. The required fields are already set in [`ai-ops/runtime/run_receipts.py`](../ai-ops/runtime/run_receipts.py): job, work bucket, attempt, status, start time, evidence link, result and next action. A receipt never holds student data; the code refuses one that does. |
+| Receipt | A row an AI writes in the record after an occurrence: what it did, what failed, what waits, and a link to the evidence. The required fields are already set in [`ai-ops/runtime/run_receipts.py`](../ai-ops/runtime/run_receipts.py): job, work bucket, attempt, status, start time, evidence link, result and next action. A receipt never holds student data; the code refuses one that does. This draft adds two optional fields, the route the run took and its estimated cost (Section 8). |
 | Read back | Opening the thing that was just saved and checking that it says what was meant. A save that was not read back is called uncertain. |
 | Ran, and outcome verified | Two different claims. "Ran" means a receipt exists. "Outcome verified" means someone opened the evidence the receipt links to and it shows the promised outcome. Her Working Agreement 16 separates prepared, approved, user confirmed and independently verified. |
 | Escalation | An item that needs her decision, signature, sign in or hands, because no AI may do it. |
@@ -80,13 +80,13 @@ What already exists, and what this draft adds:
 | Layer | Exists today | Added by this draft |
 | --- | --- | --- |
 | Map | Merged December 4 (PR 31). | A part card for each job: owner role, inputs, outputs, receipt and cost route (Section 5). |
-| Wake ups | Rule drafted in PR 33, not merged. | Nothing. |
+| Wake ups | Rule merged in PR 33 on December 5. | Nothing. |
 | Work | Thirteen jobs. Every one is marked runtime unverified. | Nothing changes in the jobs themselves. |
 | Record | Grading Checklist tabs: Last run date, Posted, Ready batches, Posted log, Sweep receipts. | One Runs tab and one Waiting on you tab (Decisions 1 and 2). |
 | Check | [`run_receipts.py`](../ai-ops/runtime/run_receipts.py) is written and tested but runs nowhere. | Run it on the Hub on every read (Decision 4). |
 | Troubleshooter | The nightly maintenance job describes a review. | A written playbook with bounded retries (Section 7). |
 | Escalation | The decision queue in Executive, the Claude Duet main chat, which is closing. | A Waiting on you tab (Decision 2). |
-| Change loop | [`ai-ops/review-and-merge.md`](../ai-ops/review-and-merge.md). | A required "next real run" check after each merge, and a required PR check (Decision 7). |
+| Change loop | [`ai-ops/review-and-merge.md`](../ai-ops/review-and-merge.md). | Cost weighed with whether the part works at every change; a required "next real run" check after each merge; a required PR check (Decision 7). |
 | Scans | Nothing. | A monthly scan inside the weekly review (Section 10). |
 
 ## 3. Intake: what has come in, and what she needs to do
@@ -201,7 +201,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Weekly review, Saturday 8 a.m. | Expected against observed, for the week | AI | Runs tab, GitHub | One review with owners | Review row |
 | Agenda notes, on request | Change the Agenda as she asks | AI | Her exact request | Changed cells | Cells reopened |
 
-Implementation, after PR 33 merges: add `owner_role`, `inputs`, `outputs`, `receipt_location` and `cost_route` to each job in the schedule JSON, and have [`render_map.py`](../schedule/render_map.py) print the card on the System Map. Doing this before PR 33 merges would conflict with it.
+Implementation, now that PR 33 has merged: add `owner_role`, `inputs`, `outputs`, `receipt_location`, `cost_route` and `cost_estimate` to each job in the schedule JSON, and have [`render_map.py`](../schedule/render_map.py) print the card on the System Map.
 
 ## 6. Every part functioning
 
@@ -266,11 +266,23 @@ The executor writes the handoff note and stops. The next AI with usage resumes, 
 
 ## 8. Iterative architecture: how the system changes
 
-1. **Propose.** Any AI, most often the troubleshooter or the weekly review, opens a draft PR in the repository that owns the file: `ai-operations` for the map and runtime, `school-skills` for school skills, `school-workflow-hub` for the Hub. The PR says the problem, the change, and what the next real run must show.
-2. **Review.** A second AI that did not write the PR reviews the exact head commit, as [`review-and-merge.md`](../ai-ops/review-and-merge.md) requires.
-3. **Merge.** Within standing authority and with checks passing, the reviewer merges. Otherwise it labels the PR `needs-katherine` and it becomes a Waiting on you row.
-4. **Verify.** The next real occurrence after the merge must produce a Verified receipt. The weekly review records keep, revise or reverse for each change, as Working Agreement 21 requires.
-5. **Record.** A lasting decision goes into `DECISIONS.md` by PR.
+Her answer on December 5 about the cost figures: "it has to be an estimate. but as a system refines itself cost will be a factor." So every time the system refines a part, it weighs two things: whether the part works, and what it costs. Whether it works comes first. A cheaper route that has not yet produced a Verified receipt never replaces a route that works.
+
+1. **Measure.** Each receipt carries two optional fields: the route the run took (script, chat plan, or API model) and an estimated cost for that run. For an API run, the estimate comes from the tokens the provider reports, priced from the dated table in Section 9. For a chat plan run, it is the share of the plan's usage the run took where the plan shows it, and otherwise simply "plan". For a script, it is "free tier" until a bill shows otherwise. Every estimate carries the date of the price it used.
+2. **Propose.** Any AI, most often the troubleshooter or the weekly review, opens a draft PR in the repository that owns the file: `ai-operations` for the map and runtime, `school-skills` for school skills, `school-workflow-hub` for the Hub. The PR says the problem, the change, what the next real run must show, and the part's estimated cost before and after the change.
+3. **Review.** A second AI that did not write the PR reviews the exact head commit, as [`review-and-merge.md`](../ai-ops/review-and-merge.md) requires. It checks both counts: that the part will still work, and that the cost estimate is sound.
+4. **Merge.** Within standing authority and with checks passing, the reviewer merges. Otherwise it labels the PR `needs-katherine` and it becomes a Waiting on you row.
+5. **Verify.** The next real occurrence after the merge must produce a Verified receipt, and its estimated cost is compared with the PR's estimate. The weekly review records keep, revise or reverse for each change on both counts, as Working Agreement 21 requires.
+6. **Record.** A lasting decision goes into `DECISIONS.md` by PR.
+
+### When cost alone starts a change
+
+The weekly review compares each part's estimated cost for the week, summed from its receipts, with the part's estimate in the Section 9 table. It opens a proposal to change the part's route when either of two things happens:
+
+- The part's estimated cost runs at more than double its table estimate for two weeks in a row.
+- The monthly scan finds a cheaper route that fits the part's limits.
+
+Either way, the proposal goes through the same six steps, and the old route is retired only after the new one has worked. The table's estimates are then corrected from what the receipts showed, so the estimates improve as the system runs. [Assumption: "double for two weeks" is my starting threshold, to be adjusted once real costs come in.]
 
 [Challenge: `ai-operations` has no required check, so a PR that breaks the schedule JSON could merge after a review that missed it. A required check that runs `schedule.py validate` and the receipt tests on every PR would catch this. Adding it changes `.github/`, which needs her yes. Decision 7.]
 
@@ -288,9 +300,9 @@ The executor writes the handoff note and stops. The next AI with usage resumes, 
 
 [Challenge: "lowest cost" usually means a chat plan she already pays for, not an API, because the plan fee is spent whether or not it is used. An API is cheaper only for a part that must run when no chat AI is awake, or when every plan is out of usage. So the real cost lever is which plans she keeps, not which model each part calls. Section 10 and Decision 8 follow from this.]
 
-[Challenge: a cost table goes stale. Prices and free teacher offers change every few months. Someone has to keep the table current. This design gives that job to the monthly scan, and every figure carries the date it was read.]
+Her answer, December 5, to my concern that a cost table goes stale: "it has to be an estimate. but as a system refines itself cost will be a factor." So every figure below is an estimate for choosing routes, not a quote or a bill, and carries the date it was read. The monthly scan rechecks the prices (Section 10), and the run costs reported in receipts correct the estimates over time (Section 8).
 
-### Prices, read December 5, 2026
+### Estimated prices, read December 5, 2026
 
 | Item | Price or free allowance | Source |
 | --- | --- | --- |
@@ -309,9 +321,9 @@ For scale: a morning brief with about 20,000 tokens of input and 1,500 tokens of
 
 ### Route for each part
 
-"Now" is the route in the current map. "Cheapest that fits" is my recommendation. Marginal cost means the cost beyond plans she already pays for.
+"Now" is the route in the current map. "Cheapest that fits" is my recommendation. Estimated marginal cost means the cost beyond plans she already pays for, as estimated on December 5; the costs reported in receipts replace these estimates as they come in.
 
-| Part | What limits the route | Now | Cheapest that fits | Fallback | Marginal cost a month |
+| Part | What limits the route | Now | Cheapest that fits | Fallback | Estimated marginal cost a month |
 | --- | --- | --- | --- | --- | --- |
 | Map and skills | GitHub only | Private GitHub repository | Same | None needed | $0 |
 | Wake ups | Each AI's own scheduler | Chat plans | Same | None | $0 |
@@ -345,7 +357,7 @@ Proposed new job, `savings_scan`, run monthly on the first Saturday as part of t
 
 - **Inputs:** the price table in Section 9; the plans and accounts in use; the skill and plugin catalogs; vendor pages for Anthropic, OpenAI, Google for Education, GitHub and Google Cloud.
 - **Steps:**
-  1. Recheck each price in the table and update the dates by PR.
+  1. Recheck each estimated price in the table, update the figures and dates by PR, and compare them with the run costs the receipts reported that month.
   2. Look for new offers for US K-12 teachers and for university instructors.
   3. Look for skills, tools or plugins that would move a part to a cheaper tier, for example a script that replaces an AI step.
   4. Write at most three suggestions as Waiting on you rows. Each says what it saves, what it costs, the risk, and a pick.
@@ -373,6 +385,7 @@ Nothing below was acted on.
 6. Revision Papers are mostly fixed wording (Section 9).
 7. Red Clay's Workspace edition and its AI policy are unknown (Section 10).
 8. PR 32's Runs ledger columns can move to the Grading Checklist unchanged (Decision 1).
+9. The threshold that starts a cost review, double the estimate for two weeks in a row, is a starting point (Section 8).
 
 ## 12. Tradeoffs and open decisions
 
@@ -427,12 +440,14 @@ One decision per item, so each can be asked on its own. Each has my pick and the
 
 ### Suggested order of work once she decides
 
-1. Merge PR 33 (the "Each AI checks" map rule).
-2. Apply Decision 1 to PR 32, then merge it.
-3. Add the Runs tab and the Waiting on you tab to the Grading Checklist. This changes her canonical file, so it waits on Decisions 1 and 2.
+PR 33, the "Each AI checks" map rule, merged on December 5.
+
+1. Apply Decision 1 to PR 32, then merge it.
+2. Add the Runs tab and the Waiting on you tab to the Grading Checklist. This changes her canonical file, so it waits on Decisions 1 and 2.
+3. Add the optional route and estimated cost fields to receipts in `run_receipts.py`.
 4. Port the check to the Hub (`school-workflow-hub`), following Decision 4.
-5. Add the part card fields to the schedule JSON and the System Map.
-6. Write the troubleshooting playbook into the nightly maintenance skill in `school-skills`.
+5. Add the part card fields, including the cost estimate, to the schedule JSON and the System Map.
+6. Write the troubleshooting playbook and the cost review into the nightly maintenance and weekly review skills in `school-skills`.
 7. Add `savings_scan` to the schedule.
 
 Each step is its own PR, reviewed by a second AI, and each is verified by the next real run it affects.
