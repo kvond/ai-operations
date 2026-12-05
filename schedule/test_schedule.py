@@ -62,7 +62,7 @@ class ScheduleTiming(unittest.TestCase):
         monday = self.items("2026-12-07T14:00:00-05:00", "2026-12-07T15:00:00-05:00")
         friday = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
         self.assertEqual(next(i for i in monday if i["id"] == "biology_lesson_notes")["trigger_action"], "prompt_then_reply")
-        self.assertEqual(next(i for i in friday if i["id"] == "friday_grade_letter")["trigger_action"], "prompt_then_reply")
+        self.assertEqual(next(i for i in friday if i["id"] == "friday_grade_letter")["trigger_action"], "draft_for_approval")
         self.assertNotIn("biology_lesson_notes", {i["id"] for i in friday})
 
     def test_relay_order_matches_readme_and_map(self):
@@ -80,8 +80,9 @@ class ScheduleTiming(unittest.TestCase):
         data = json.loads((HERE / "school-schedule.json").read_text())
         jobs = {j["id"]: j for j in data["jobs"]}
         self.assertEqual(jobs["schoology_chrome_run"]["trigger"]["action"], "chrome_run")
-        for job_id in ("biology_lesson_notes", "friday_grade_letter"):
-            self.assertEqual(jobs[job_id]["trigger"]["action"], "prompt_then_reply")
+        self.assertEqual(jobs["biology_lesson_notes"]["trigger"]["action"], "prompt_then_reply")
+        # Katherine, 2026-12-05: the Friday letter starts on its own and stops at drafts for her approval.
+        self.assertEqual(jobs["friday_grade_letter"]["trigger"]["action"], "draft_for_approval")
 
     def test_ledger_is_the_grading_checklist(self):
         data = json.loads((HERE / "school-schedule.json").read_text())

@@ -171,10 +171,11 @@
           "id": "notes",
           "title": "Parent and student notes",
           "state": "Prompt defined; live trigger unverified",
-          "summary": "Mon/Wed 2:15 PM: Biology lesson-note prompt and attendance request. Fri 2:30 PM: grade-letter prompt; letter entry waits until the required grade import is verified. Notes go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the browser work and gives the Mon/Wed attendance; it is not an approval of the notes. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.",
+          "summary": "Mon/Wed 2:15 PM: Biology lesson-note prompt and attendance request. Fri 2:30 PM: the grade letters draft on their own once the required grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the Mon/Wed browser work and gives the attendance; it is not an approval of the notes. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.",
           "your_part": [
-            "Reply to start the browser work and give Mon/Wed attendance; the reply is not an approval of the notes.",
-            "Check the saved notes afterward and delete any wrong note."
+            "Reply to start the Mon/Wed browser work and give attendance; the reply is not an approval of the notes.",
+            "Check the saved Mon/Wed notes afterward and delete any wrong note.",
+            "Approve or change the Friday letter drafts; nothing is entered until you approve."
           ],
           "links": [
             [
@@ -438,12 +439,14 @@
     "School days are checked against the Building Calendar and section Agenda before a school-day job runs; a closed or unreadable day is recorded as not run.",
     "December 5: The map names no specific AI for any job, only AI. Any AI with usage and the listed access may run a job, School Claude included; if it is out of usage for the day, the next AI with usage takes the job. How the next AI learns to take over, Katherine's pick: each AI checks. Every AI holds one standing wake-up that only says to read the GitHub map, and the first AI with usage that finds no claim or receipt in the Grading Checklist runs the job.",
     "December 5: The 2:30 Schoology Chrome run needs no Go tap; an AI with Chrome signed in to Schoology starts it at 2:30.",
-    "December 5: Parent notes and Friday letters go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the browser work and gives the Mon/Wed attendance.",
+    "December 5: Mon/Wed parent notes go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the browser work and gives the attendance.",
+    "December 5, her morning answers: the Friday letter starts on its own and stops at drafts; nothing is entered until she approves them. No letter the week of December 5; the first letter's date is open because December 11 is a closed day.",
+    "December 5, her morning answers: her two ChatGPT accounts may take student-record jobs (confirmed for now); student records still stay out of GitHub. The claim step stays; the nightly check of wake-up times is struck. After the Claude Duet account closes, the morning and after-school briefs post to the Hub.",
     "December 4: GitHub now holds the maintained, provider-neutral map and schedule intent; no saved triggers were installed or changed by this repository update.",
     "After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.",
     "Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.",
     "Chrome order is import, read turn-ins, eligible native zeros, then due dates.",
-    "Parent-note jobs prompt at their scheduled times; browser work starts from Katherine's reply, which gives Mon/Wed attendance, and Friday posting also waits for verified import.",
+    "Mon/Wed parent-note jobs prompt at their scheduled times and browser work starts from Katherine's reply, which gives the attendance; the Friday letter waits for verified import, then drafts on its own for her approval.",
     "Hub's Grading view is merged; its live data connection remains unverified.",
     "Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.",
     "Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.",

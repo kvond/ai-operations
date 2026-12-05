@@ -1,10 +1,10 @@
 # ChatGPT (two free accounts)
 
-Katherine has two free ChatGPT accounts and decided on 2026-12-04 that they are full executors, with the rule keeping school records out of personal AI accounts overridden for them ([DECISIONS.md](../../ai-ops/DECISIONS.md)). Account identifiers stay in the private record, never in this repository. Her labels for them are **AIHS ChatGPT** and **personal school ChatGPT**. Treat them as two executors, each with its own self-check and its own claims. They never hold the same job.
+Katherine has two free ChatGPT accounts and decided on 2026-12-04 that they are full executors, with the rule keeping school records out of personal AI accounts overridden for them ([DECISIONS.md](../../ai-ops/DECISIONS.md)). She confirmed the override in her own message on 2026-12-05: "7 confirm both for now". Account identifiers stay in the private record, never in this repository. Her labels for them are **AIHS ChatGPT** and **personal school ChatGPT**. Treat them as two executors, each with its own self-check and its own claims. They never hold the same job.
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 
-**Student records held:** the override's words reached the record through another AI's relay, and her own message with them was not found on December 5. Until Katherine confirms the override in her own message, these accounts take no job that reads or writes student records; they can draft, check and prepare work that holds none.
+**Student records:** confirmed "for now" in Katherine's own message on 2026-12-05. Once an account's self-check passes, it may take a job that reads or writes student records, with the job's listed access. Student records still never go in GitHub, Slack or this repository, and that rule is unchanged: her second December 4 quote, about student data in public repositories, was confirmed in words but not applied, because applying it would publish student records ([DECISIONS.md](../../ai-ops/DECISIONS.md), December 5, morning answers). [Challenge: these are free personal accounts. A school district usually needs a signed data agreement before a tool holds student records; whether Red Clay's agreements cover ChatGPT is not verified.]
 
 ## Start
 

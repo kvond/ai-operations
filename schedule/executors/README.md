@@ -7,7 +7,7 @@ Under Each AI checks (Katherine, 2026-12-04, 8:49 p.m.), every AI that may run s
 | School Claude | [school-claude.md](school-claude.md) | Access unverified until its self-check is recorded |
 | Claude Duet (Executive) | [duet.md](duet.md) | Access unverified until its self-check is recorded |
 | Dot | [dot.md](dot.md) | Active again once its self-check is recorded (Katherine, 2026-12-04); the SYSTEM_MAP "retired" line changes only after that |
-| ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision as relayed; no student records until she confirms the override in her own message; access and any start route unverified |
+| ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision, confirmed in her own message on 2026-12-05 ("for now"); may take student-record jobs; access and any start route unverified |
 
 Other AIs (Gemini, Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.
 
@@ -79,7 +79,7 @@ Columns: Date and time, Job, What it did, What failed, Waiting on, Link, then Oc
 1. A handed-off row comes first.
 2. Then the earliest scheduled occurrence with no done row.
 3. Skip a row another AI has claimed, unless it released the row.
-4. Skip a job that needs Katherine (a Biology page release, a PR that deletes files or changes access, or a teaching decision). Mark it Waiting on Katherine and move on. There is no Go tap: the 2:30 Chrome run starts at its time (Katherine, 2026-12-04). The Monday and Wednesday parent notes still start from her reply, which gives attendance, until she says otherwise; notes and letters go in without her approval and she checks them afterward (DECISIONS, December 4 evening).
+4. Skip a job that needs Katherine (a Biology page release, a PR that deletes files or changes access, or a teaching decision). Mark it Waiting on Katherine and move on. There is no Go tap: the 2:30 Chrome run starts at its time (Katherine, 2026-12-04). The Monday and Wednesday parent notes still start from her reply, which gives attendance, until she says otherwise; those notes go in without her approval and she checks them afterward (DECISIONS, December 4 evening). The Friday letter starts on its own and stops at drafts; nothing is entered until she approves them (DECISIONS, December 5 morning).
 5. A Dry run row never counts as a real run.
 6. When nothing runnable is left, stop and report. That is the point where a human is needed.
 
