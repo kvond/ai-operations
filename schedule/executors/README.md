@@ -68,6 +68,52 @@ Starting the next AI is not permission to skip the rules above. One executor per
 - Drive-only stages do not need the browser.
 - A file in this repository never wakes an AI. Only a route that reaches the next AI does, and each route is unverified until it has worked once and been read back.
 
+## Run ledger
+
+The ledger is the **Runs** tab of the School Workflow Checklist ([sheet](https://docs.google.com/spreadsheets/d/1HRq0gAr3QU5SMQsbPduUEdeXoD-N1bp46RNimeOD5a4/edit?gid=3#gid=3)). It is the existing record, extended with columns, not a new tracker. Rows live there and never in this repository. No student names go in it.
+
+Columns: Date and time, Job, What it did, What failed, Waiting on, Link, then Occurrence id, Executor, State (open, claimed, handed off, done, held), Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run.
+
+**Next task.** Read the ledger, then run `python3 schedule/schedule.py due --json` and `next --json`.
+1. A handed-off row comes first.
+2. Then the earliest scheduled occurrence with no done row.
+3. Skip a row another AI has claimed, unless it released the row.
+4. Skip a job that needs Katherine (Go, a reply, a decision, a release, or a PR that needs her yes). Mark it Waiting on Katherine and move on.
+5. A Dry run row never counts as a real run.
+6. When nothing runnable is left, stop and report. That is the point where a human is needed.
+
+## Relay map
+
+```mermaid
+flowchart TD
+  K["Katherine: start the next task"] --> A1["Designated AI starts<br/>School Claude by default"]
+  A1 --> SC["Self-check A1 to A9<br/>result goes in the Runs ledger"]
+  SC --> NX{"Next runnable task?<br/>handed-off row first,<br/>then earliest open occurrence"}
+  NX -->|nothing runnable| END["Stop and report<br/>Done, In progress, Waiting on you"]
+  NX -->|found| CL["Claim the row in Runs<br/>state: claimed"]
+  CL --> GATE{"Needs Katherine?"}
+  GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
+  WAIT --> NX
+  GATE -->|no| WORK["Do one stage<br/>Loop 1 plan and teach<br/>Loop 2 turn-ins and grades<br/>Loop 3 maintain"]
+  WORK --> VER["Read back the result<br/>checkpoint the stage in Runs"]
+  VER --> LIM{"Near usage limit<br/>or cannot continue?"}
+  LIM -->|no| FIN{"Job finished?"}
+  FIN -->|no| WORK
+  FIN -->|yes| MARK["Mark done in Runs"]
+  MARK --> NX
+  LIM -->|yes| HO["Write handoff row<br/>release the claim"]
+  HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT, UD Claude"]
+  NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
+  A2 --> NX
+  NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
+  SK --> NA
+  NA -->|order used up| MORN["Chain ends<br/>open work waits for the morning brief"]
+  classDef human fill:#f6d365,stroke:#8a6d00,color:#000
+  classDef stop fill:#e8e8e8,stroke:#666,color:#000
+  class GATE,WAIT human
+  class END,MORN stop
+```
+
 ## Open conflicts
 
 - **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.

@@ -71,7 +71,7 @@ def job_prompt_page(data, job):
             f'You are {ai["name"]}. Katherine started you for the school job `{job["id"]}` ({job["title"]}), {job["eastern_cadence"]}.',
             ai['note'],
             '',
-            f'1. Read schedule/executors/{ai["entry"]}.md in kvond/ai-operations on GitHub main and run its access self-check. Record the result in the existing private run record, not in GitHub.',
+            f'1. Read schedule/executors/{ai["entry"]}.md in kvond/ai-operations on GitHub main and run its access self-check. Record the result in the Runs tab of the School Workflow Checklist (the run ledger, see schedule/executors/README.md), not in GitHub.',
             f'2. Read this job in schedule/school-schedule.json and SYSTEM_MAP.md, then its linked skills on GitHub main: ' + '; '.join(x['title'] for x in job['skill_urls']) + '.',
             f'3. Trigger boundary: {TRIGGER_TEXT[job["trigger"]["action"]]}',
         ]
@@ -80,7 +80,7 @@ def job_prompt_page(data, job):
             prompt.append(f'{n}. {step}'); n += 1
         prompt += [
             f'{n}. Proof of completion: ' + ' '.join(job['completion_evidence']),
-            f'{n+1}. If you near your usage limit or cannot continue, follow the usage-limit handoff in schedule/executors/README.md: checkpoint, write the handoff, release your claim and start the next AI in the relay order ({", ".join(names[i:]) or "none left"}).',
+            f'{n+1}. If you near your usage limit or cannot continue, follow the usage-limit handoff in schedule/executors/README.md: checkpoint in the Runs ledger, write the handoff row, release your claim and start the next AI in the relay order ({", ".join(names[i:]) or "none left"}).',
             f'{n+2}. Report in Katherine\'s order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.',
         ]
         lines += [f'### {i}. {ai["name"]}', '', '```text'] + prompt + ['```', '']
