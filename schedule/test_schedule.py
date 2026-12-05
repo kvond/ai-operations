@@ -22,10 +22,10 @@ class ScheduleTiming(unittest.TestCase):
         return sched.scheduled_occurrences(self.data, sched.parse_instant(start, TZ),
                                            sched.parse_instant(end, TZ), calendar or {})
 
-    def test_thirteen_jobs_and_two_manual_jobs(self):
+    def test_thirteen_jobs_and_one_manual_job(self):
         self.assertEqual(len(self.data["jobs"]), 13)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES}
-        self.assertEqual(manual, {"schoology_chrome_run", "agenda_notes"})
+        self.assertEqual(manual, {"agenda_notes"})
 
     def test_eastern_dst_uses_local_wall_clock(self):
         winter = self.items("2026-12-04T00:00:00-05:00", "2026-12-04T23:59:00-05:00")
@@ -43,10 +43,18 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual(unknown[0]["calendar_status"], "needs_school_calendar_check")
         self.assertEqual(known[0]["calendar_status"], "verified_school_day")
 
-    def test_go_and_agenda_never_become_clock_candidates(self):
+    def test_agenda_never_becomes_a_clock_candidate(self):
         ids = {i["id"] for i in self.items("2026-12-04T00:00:00-05:00", "2026-12-11T23:59:00-05:00")}
-        self.assertNotIn("schoology_chrome_run", ids)
         self.assertNotIn("agenda_notes", ids)
+
+    def test_schoology_run_starts_at_2_30_with_no_go_tap(self):
+        friday = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
+        run = [i for i in friday if i["id"] == "schoology_chrome_run"]
+        self.assertEqual(len(run), 1)
+        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T14:30:00-05:00")
+        self.assertEqual(run[0]["trigger_action"], "chrome_run")
+        saturday = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
+        self.assertNotIn("schoology_chrome_run", {i["id"] for i in saturday})
 
     def test_parent_prompts_remain_distinct_from_execution(self):
         monday = self.items("2026-12-07T14:00:00-05:00", "2026-12-07T15:00:00-05:00")

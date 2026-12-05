@@ -132,7 +132,7 @@ def scheduled_occurrences(data, start, end, calendar):
 
 def render_occurrences(items):
     if not items:
-        return "No clock candidates in this range. Event and Go jobs have no automatic due time."
+        return "No clock candidates in this range. Event and requested jobs have no automatic due time."
     rows = []
     for item in items:
         suffix = f" through {item['window_ends']}" if "window_ends" in item else ""
