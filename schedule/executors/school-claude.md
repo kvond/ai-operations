@@ -24,7 +24,7 @@ Katherine's message starts you. Then read, in order: this file, [README rules](R
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (starts on Katherine's Go), the browser step of `biology_lesson_notes` and `friday_grade_letter` (starts on her reply), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (no separate Go when you are running the chain she started), the browser step of `biology_lesson_notes` and `friday_grade_letter` (no reply needed), and `agenda_notes` (when she asks).
 - **Hand off the rest** unless the self-check shows the access: briefs, papers, intake and maintenance usually need A3 to A6.
 
 ## Limits

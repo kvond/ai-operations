@@ -35,8 +35,8 @@ def link(label, url):
 
 TRIGGER_TEXT = {
     'authorized_work': 'Inspect the existing scheduled occurrence and private run record. This page starts nothing by itself.',
-    'prompt_then_reply': 'Send the authorized prompt only. Browser work starts from Katherine\'s reply, after its dependencies are verified.',
-    'manual_start': 'Starts only on Katherine\'s Go or an equivalent direct instruction. The planned time is a handoff time, not a timer launch.',
+    'prompt_then_work': 'Post the authorized prompt, then do the browser work without waiting for a reply, once its dependencies are verified. Katherine checks the saved notes afterward.',
+    'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
     'existing_timer_only': 'Inspect the existing Lesson Host timer window only. Do not poll, replay ticks or request a new timer.',
 }
@@ -76,6 +76,8 @@ def job_prompt_page(data, job):
             f'3. Trigger boundary: {TRIGGER_TEXT[job["trigger"]["action"]]}',
         ]
         n = 4
+        if job['trigger'].get('school_day_required'):
+            prompt.append(f'{n}. School-day check: before claiming, read the Building Calendar and the section Agenda for the date. Record the result in the Runs ledger. If the day is closed or you cannot read them, record not run and do not run the job.'); n += 1
         for step in job['startup_instructions']:
             prompt.append(f'{n}. {step}'); n += 1
         prompt += [
@@ -134,7 +136,7 @@ def map_html(data, pieces):
     css = '''
     :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#15191e;background:#fff;line-height:1.55}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:2.5rem 1.5rem 4rem}h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.04em;margin:.5rem 0}h2{font-size:1.7rem;line-height:1.2}h3{font-size:1.2rem}h4{font-size:1rem;margin-bottom:.4rem}p{max-width:85ch}a{color:#1d4e97;text-underline-offset:.15em}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ad6000;outline-offset:4px}.eyebrow{font-weight:700;color:#4b5563;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}.intro{font-size:1.1rem;color:#424b58}.note{border-left:4px solid #243351;background:#f1f4f9;padding:1rem 1.2rem;border-radius:.4rem}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.8rem 0}.tiles a{color:white;text-decoration:none;padding:1.2rem;border-radius:1rem;min-height:135px;display:flex;flex-direction:column;justify-content:space-between;background:#243351}.tiles strong{font-size:1.3rem;line-height:1.25}.tiles small{font-size:1rem;margin-top:.6rem}.tiles .l1{background:#509c47}.tiles .l2{background:#315bd7}.tiles .l3{background:#7650ce}.toolbar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1.5rem 0}.toolbar input{font:inherit;padding:.8rem 1rem;border:1px solid #bac1ce;border-radius:.6rem;flex:1;min-width:240px}.toolbar label{font-weight:700}.legend{display:flex;gap:1.3rem;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:3px;background:var(--c);margin-right:.4rem}.group,#schedule{scroll-margin-top:1rem;border:1px solid #d8dde6;border-radius:1rem;padding:1.2rem 1.5rem;margin:1.2rem 0}.group.l1{border-top:6px solid #509c47}.group.l2{border-top:6px solid #315bd7}.group.l3{border-top:6px solid #7650ce}.job,.piece{background:#f5f7fa;border:1px solid #dce1e9;border-radius:.6rem;margin:.7rem 0;padding:0 1rem}.job.l1{border-left:6px solid #509c47}.job.l2{border-left:6px solid #315bd7}.job.l3{border-left:6px solid #7650ce}summary{cursor:pointer;padding:1rem 0;font-size:1rem}summary strong{margin-right:.7rem}.when{display:inline-block;min-width:16rem;font-weight:600;margin-right:1rem}.tag{display:inline-block;color:#354254;background:#e6ebf2;border-radius:1rem;padding:.15rem .6rem;font-size:.875rem;vertical-align:middle}.job[open],.piece[open]{padding-bottom:1rem}dl{display:grid;grid-template-columns:11rem 1fr;gap:.35rem 1rem;font-size:.95rem}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}.links{display:flex;gap:.5rem;flex-wrap:wrap}.links a{padding:.35rem .7rem;border-radius:.5rem;background:#e4efff;text-decoration:none;font-size:.95rem}.your-part{border-left:4px solid #c54a35;padding:.5rem 1rem;background:#fff3f0;color:#8b2e20}.your-part ul{margin:.4rem 0}li{margin:.4rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #dce1e9;padding:.7rem}footer{color:#546071;margin-top:2rem;font-size:.9rem}.hidden{display:none!important}#noresults{padding:1rem;background:#fff3d9}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf2f8;border-radius:.6rem;font-size:.95rem}@media(max-width:760px){main{padding:1.5rem 1rem}.tiles{grid-template-columns:repeat(2,1fr)}.tiles a{min-height:120px}dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.6rem}.when{display:block;min-width:0;margin-bottom:.25rem}.group,#schedule{padding:1rem}}@media print{.toolbar{display:none}.tiles{display:none}details{break-inside:avoid}a{color:inherit}}
     '''
-    prompt = 'Read kvond/ai-operations SYSTEM_MAP.md and schedule/README.md on main. Read schedule/school-schedule.json, the current Project Manager skill and Working Agreements. Identify what is due now in America/New_York, verify school-day status, existing ownership and private completion records, then follow the linked skill for one eligible job. Do not duplicate a saved trigger or repeat completed work. Keep Go and parent-note browser steps user-triggered. Report verified outcomes and blocked prerequisites; GitHub schedule intent is not proof that a job ran.'
+    prompt = 'Read kvond/ai-operations SYSTEM_MAP.md and schedule/README.md on main. Read schedule/school-schedule.json, the current Project Manager skill and Working Agreements. Identify what is due now in America/New_York, verify school-day status, existing ownership and private completion records, then follow the linked skill for one eligible job. Do not duplicate a saved trigger or repeat completed work. Do the Chrome run and parent-note browser steps when the chain reaches them; no separate Go or reply is needed. Report verified outcomes and blocked prerequisites; GitHub schedule intent is not proof that a job ran.'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My school system · maintained GitHub map</title><style>{css}</style></head><body><main>
 <div class="eyebrow">Maintained in GitHub · Updated {esc(data['updated'])} · Eastern time</div><h1>My school system</h1><p class="intro">Tap a loop or open a piece for its trigger, access, instructions, evidence and your part in red.</p>
@@ -146,10 +148,22 @@ def map_html(data, pieces):
 {''.join(sections)}
 <section class="group" id="start"><h2>Start an AI from GitHub</h2><p>Give an AI this prompt, or use the complete startup and scheduler-setup prompts in the schedule guide.</p><pre>{esc(prompt)}</pre><p>A document cannot wake an AI by itself. A scheduler must read this manifest, bind an approved executor, verify existing triggers and read back the saved setup. No live triggers were installed or changed by this map update.</p></section>
 <section class="group" id="retired"><h2>Old Dot jobs</h2><p>Historical jobs and their replacement or remaining gap. These are not instructions to restart retired triggers.</p><table><thead><tr><th>Old job</th><th>Current route</th></tr></thead><tbody>{retired}</tbody></table></section>
+<section class="group" id="handoff"><h2>Handoff chain and ledger</h2><p>Katherine starts one AI. It works down the schedule until a human is needed, then hands off in this order: {esc(order_text(data))}. Each AI records its claim and stage in the {link(data['runtime_policy']['ledger']['name'], data['runtime_policy']['ledger']['url'])}. Rows live in that sheet, never in GitHub.</p><details class="searchable"><summary>Handoff map source (renders as a diagram on GitHub)</summary><pre>{esc(relay_source())}</pre></details></section>
 <section class="group" id="changes"><h2>Changed December 4</h2><ul>{changes}</ul></section>
 <footer>This page is generated by schedule/render_map.py from school-schedule.json and map-pieces.json. Keep GitHub as the maintained source. Last-run evidence stays in approved school records; no student records belong here. {link('Original Claude snapshot',pieces['original_artifact'])}</footer>
 </main><script>const q=document.getElementById('q'),items=[...document.querySelectorAll('.searchable')];q.addEventListener('input',()=>{{const v=q.value.toLowerCase().trim();let n=0;items.forEach(el=>{{let match=!v||(el.textContent+' '+el.id).toLowerCase().includes(v);el.classList.toggle('hidden',!match);if(match)n++;if(v&&match)el.open=true;}});document.getElementById('search-count').textContent=v?n+' matching pieces':'';document.getElementById('noresults').hidden=n>0;}});</script></body></html>
 '''
+
+def relay_source():
+    return (HERE / 'relay-map.mmd').read_text().strip()
+
+def handoff_markdown(data):
+    led = data['runtime_policy']['ledger']
+    order = order_text(data)
+    return ['', '## Handoff chain and ledger', '',
+            f'Katherine starts one AI. It works down this schedule until a human is needed. If it runs out of usage it hands off, in this order: {order}. Each AI records its claim and stage in the [{led["name"]}]({led["url"]}), the run ledger. Rows live in that sheet, never in this repository. [Entry files and rules](schedule/executors/README.md) · [Start prompt per job](schedule/jobs/).', '',
+            '```mermaid', relay_source(), '```', '',
+            'Ledger columns: ' + ', '.join(led['columns']) + '.', '']
 
 def markdown(data, pieces):
     text = ['# School systems map', '', '> Maintained schedule and workflow entry point. Updated '+data['updated']+'. Times use America/New_York.', '',
@@ -159,6 +173,7 @@ def markdown(data, pieces):
             '```mermaid', 'flowchart LR', '  L1["Loop 1 · Plan and teach"] --> L2["Loop 2 · Turn-ins and grades"]', '  L2 --> L1', '  L1 --> L3["Loop 3 · Maintain and improve"]', '  L2 --> L3', '  L3 --> L1', '  style L1 fill:#509c47,color:#fff', '  style L2 fill:#315bd7,color:#fff', '  style L3 fill:#7650ce,color:#fff', '```', '', '## Schedule', '', '| Loop | Job | Eastern time or trigger | Designated AI and prompt | Runtime evidence |', '|---|---|---|---|---|']
     for j in data['jobs']:
         text.append(f'| {EMOJI[j["loop"]]} {j["loop"]} | [{j["title"]}](schedule/README.md) (`{j["id"]}`) | {j["eastern_cadence"]} | {"Existing timer; AI inspects only" if is_timer(j) else "Relay order"} · [prompts]({job_page_path(j)}) | {state_label(j["status"]["state"])} |')
+    text += handoff_markdown(data)
     for group in pieces['groups']:
         text += ['', '## '+group['title'], '', group['summary']]
         for p in group['pieces']:

@@ -55,11 +55,33 @@
           "note": "You are Katherine's second free ChatGPT account, separate from AIHS ChatGPT. Never hold a job the other account holds. If you cannot open GitHub or the school sources, say so and hand off."
         },
         {
-          "name": "UD Claude",
+          "name": "Claude Duet (UD Claude)",
           "entry": "duet",
           "note": "Use your connectors only after confirming they open the school account, not a personal one. Hand browser steps to an AI with the signed-in Red Clay Chrome."
         }
       ]
+    },
+    "ledger": {
+      "name": "Runs tab of the School Workflow Checklist",
+      "url": "https://docs.google.com/spreadsheets/d/1HRq0gAr3QU5SMQsbPduUEdeXoD-N1bp46RNimeOD5a4/edit?gid=3#gid=3",
+      "columns": [
+        "Date and time",
+        "Job",
+        "What it did",
+        "What failed",
+        "Waiting on",
+        "Link",
+        "Occurrence id",
+        "Executor",
+        "State",
+        "Claimed at",
+        "Source cutoff",
+        "Last verified stage",
+        "Uncertain writes",
+        "Next AI",
+        "Dry run"
+      ],
+      "note": "Rows live in the sheet, never in this repository. No student names."
     }
   },
   "jobs": [
@@ -249,12 +271,12 @@
         ],
         "time": "14:15",
         "school_day_required": true,
-        "action": "prompt_then_reply"
+        "action": "prompt_then_work"
       },
       "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern; Chrome work follows Katherine's reply",
       "dependencies": [
-        "Verify Biology met and ask Katherine who was absent.",
-        "Browser execution requires her reply and approved signed-in UDEL Chrome; no per-note approval is required.",
+        "Verify Biology met and read who was absent from the school attendance source. If it cannot be read, hold notes for students whose attendance cannot be confirmed and say so in the report.",
+        "Browser execution requires approved signed-in UDEL Chrome. No reply from Katherine and no per-note approval is required; she checks the saved notes afterward.",
         "Hold affected notes until source checks and required grade posting are verified."
       ],
       "skill_urls": [
@@ -283,7 +305,7 @@
         "Use an eligible AI assigned by Katherine's current request or standing delegation with the listed approved access. No new approval is needed for already assigned work. The last-known executor is history, not an automatic fallback or permission for a competing writer.",
         "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At the clock time, prompt for attendance and say notes are ready to draft. Do not claim notes were sent. After her reply enables Chrome work, draft narrative lesson notes, apply the individual-student rules, enter without per-note approval, and read each saved note back."
+        "At the clock time, post a prompt that notes are ready to draft. Do not claim notes were sent. Without waiting for a reply, draft narrative lesson notes, apply the individual-student rules, enter without per-note approval, and read each saved note back."
       ],
       "catch_up": "Do not automatically send stale daily notes. Check today's existing notes and ask if an old lesson still needs a note.",
       "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend."
@@ -542,14 +564,14 @@
       "loop": 2,
       "trigger": {
         "type": "user_action",
-        "event": "Katherine taps Go or gives equivalent direct instruction",
+        "event": "An AI running the schedule reaches it in the chain Katherine started, or she gives a direct instruction. No separate Go.",
         "suggested_time": "14:30",
         "school_day_required": true,
-        "action": "manual_start"
+        "action": "chain_start"
       },
       "eastern_cadence": "School days around 2:30 p.m. Eastern, only after Go or equivalent instruction; not a clock launch",
       "dependencies": [
-        "Katherine's Go/direct instruction and signed-in authorized Chrome on Windows.",
+        "The schedule chain started by Katherine (no separate Go) or her direct instruction, and signed-in authorized Chrome on Windows.",
         "Import only verified Ready CSVs; no batch does not cancel the turn-in/due-date check.",
         "If a current writer is already working, resume that run; no second browser worker."
       ],
@@ -583,7 +605,7 @@
         "Use an eligible AI assigned by Katherine's current request or standing delegation with the listed approved access. No new approval is needed for already assigned work. The last-known executor is history, not an automatic fallback or permission for a competing writer.",
         "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "A 2:30 reminder may ask for Go but cannot start browser work. After Go, follow the skill order: import existing Ready batches and read back; read new turn-ins for next intake; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch."
+        "A reminder cannot start browser work. When an AI running the schedule reaches this job, with no separate Go, follow the skill order: import existing Ready batches and read back; read new turn-ins for next intake; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch."
       ],
       "catch_up": "Never infer Go from elapsed time. After interruption read the gradebook and batch status before retrying; resume the same batch/run.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly."
@@ -656,13 +678,13 @@
         ],
         "time": "14:30",
         "school_day_required": true,
-        "action": "prompt_then_reply"
+        "action": "prompt_then_work"
       },
       "eastern_cadence": "Friday, 2:30 p.m. Eastern; Chrome work after reply and verified posting",
       "dependencies": [
         "Prompt can occur on time while the grade import is still pending; do not hold the prompt itself for posting.",
         "Actual letter needs current verified Schoology grades and required import readback; otherwise hold affected notes.",
-        "Chrome execution requires Katherine's reply and approved signed-in UDEL Chrome."
+        "Chrome execution requires approved signed-in UDEL Chrome. No reply from Katherine is required."
       ],
       "skill_urls": [
         {
@@ -689,7 +711,7 @@
         "Use an eligible AI assigned by Katherine's current request or standing delegation with the listed approved access. No new approval is needed for already assigned work. The last-known executor is history, not an automatic fallback or permission for a competing writer.",
         "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At the clock time say the Friday grades letters are ready to draft and name any pending import. No attendance is needed, even if Biology met. After her reply and verified posting, enter narrative standard grades letters without per-note approval; read each saved note back."
+        "At the clock time say the Friday grades letters are ready to draft and name any pending import. No attendance is needed, even if Biology met. After verified posting, with no reply needed, enter narrative standard grades letters without per-note approval; read each saved note back."
       ],
       "catch_up": "Do not auto-send a stale letter; inspect this week's existing notes and current verified grades, then ask if late execution is still wanted.",
       "idempotency": "One letter per student/week; uncertain save holds that note rather than resending."

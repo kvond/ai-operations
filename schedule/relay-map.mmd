@@ -1,0 +1,30 @@
+flowchart TD
+  K["Katherine: start the next task"] --> A1["Designated AI starts<br/>School Claude by default"]
+  A1 --> SC["Self-check A1 to A9<br/>result goes in the Runs ledger"]
+  SC --> NX{"Next runnable task?<br/>handed-off row first,<br/>then earliest open occurrence"}
+  NX -->|nothing runnable| END["Stop and report<br/>Done, In progress, Waiting on you"]
+  NX -->|found| CAL{"School-day job?<br/>Check Building Calendar<br/>and section Agenda"}
+  CAL -->|closed or unreadable| SKIP["Record not run in Runs<br/>move to the next task"]
+  SKIP --> NX
+  CAL -->|school day or not needed| CL["Claim the row in Runs<br/>state: claimed"]
+  CL --> GATE{"Needs Katherine?<br/>Biology page release,<br/>access change, delete,<br/>teaching decision"}
+  GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
+  WAIT --> NX
+  GATE -->|no| WORK["Do one stage<br/>Loop 1 plan and teach<br/>Loop 2 turn-ins and grades<br/>Loop 3 maintain"]
+  WORK --> VER["Read back the result<br/>checkpoint the stage in Runs"]
+  VER --> LIM{"Near usage limit<br/>or cannot continue?"}
+  LIM -->|no| FIN{"Job finished?"}
+  FIN -->|no| WORK
+  FIN -->|yes| MARK["Mark done in Runs"]
+  MARK --> NX
+  LIM -->|yes| HO["Write handoff row<br/>release the claim"]
+  HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT,<br/>Claude Duet"]
+  NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
+  A2 --> NX
+  NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
+  SK --> NA
+  NA -->|order used up| MORN["Chain ends<br/>open work waits for the morning brief"]
+  classDef human fill:#f6d365,stroke:#8a6d00,color:#000
+  classDef stop fill:#e8e8e8,stroke:#666,color:#000
+  class GATE,WAIT human
+  class END,MORN,SKIP stop

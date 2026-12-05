@@ -36,9 +36,10 @@ continue from its last verified stage. Otherwise prepare the exact startup
 handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
-Preserve trigger boundaries: Go/direct instruction starts the afternoon
-Chrome run; parent-note clock jobs send prompts and Chrome work begins from
-my reply. Notes require no per-note approval. The two 2:30 Revision Paper
+Preserve trigger boundaries: when you are running the schedule I started,
+the afternoon Chrome run needs no separate Go, and parent-note jobs post their
+prompt and do the Chrome work without waiting for my reply. Notes require no
+per-note approval; I check them afterward. The two 2:30 Revision Paper
 jobs have separate sources and share one serialized packet rebuild. The
 Lesson Host feedback window is 2:15–2:59; do not invent a polling interval.
 The off API writers/tests are not the current live route. Do not activate
@@ -80,10 +81,10 @@ student records, credentials or private bindings in this repository. Use the
 existing approved private binding and handoff records.
 
 Clock jobs are not all autonomous execution: Mon/Wed and Friday parent jobs
-are prompts; browser work starts from my reply, and actual grade letters
-wait for verified posting. A prompt itself need not wait for that posting.
-The Schoology Chrome run stays Go/direct-instruction triggered, with 2:30 a
-planned handoff, not a timer launch. Agenda edits stay on request. Preserve
+are prompts followed by browser work with no reply needed, and actual grade
+letters wait for verified posting. A prompt itself need not wait for that
+posting. The Schoology Chrome run is reached in the chain I started, with
+2:30 a planned handoff, not a timer launch. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
 rather than inventing a polling frequency. Preserve one browser writer and
 serialize the two 2:30 paper jobs' shared packet rebuild.

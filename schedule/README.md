@@ -15,12 +15,12 @@ ISO weekdays are Monday `1` through Sunday `7`. A weekday is only a candidate sc
 | Trigger | Meaning |
 |---|---|
 | `clock` / `authorized_work` | Inspect the existing scheduled occurrence and authorized executor; the manifest itself starts nothing. |
-| `clock` / `prompt_then_reply` | Send the authorized parent-note prompt. Browser work starts from Katherine's reply, after its dependencies are verified. Prompt delivery and sent notes are separate outcomes. |
+| `clock` / `prompt_then_work` | Post the authorized parent-note prompt, then do the browser work without waiting for a reply, once its dependencies are verified. Prompt delivery and sent notes are separate outcomes. Katherine checks the saved notes afterward. |
 | `window` / `existing_timer_only` | Inspect the existing Lesson Host timer window, 2:15–2:59. No polling interval is asserted and no new timer is requested. |
-| `user_action` / `manual_start` | Go or equivalent direct instruction starts the Chrome run. 2:30 is its planned handoff time, not an automatic browser launch. |
+| `user_action` / `chain_start` | An AI running the schedule reaches the Chrome run in the chain Katherine started, or she gives a direct instruction. No separate Go. 2:30 is its planned handoff time, not a timer launch. |
 | `event` / `direct_request` | Make the specific requested Agenda edit; no clock occurrence exists. |
 
-Friday's prompt can be delivered while the import is pending. Actual grade letters wait for verified current grades/posting and the Chrome reply. Mon/Wed's prompt asks for attendance; entered notes need no per-note approval.
+Friday's prompt can be delivered while the import is pending. Actual grade letters wait for verified current grades/posting, not for a reply. Mon/Wed notes read absences from the attendance source, and notes for students whose attendance cannot be confirmed are held and reported. Entered notes need no per-note approval.
 
 ## Inspect due and upcoming work
 

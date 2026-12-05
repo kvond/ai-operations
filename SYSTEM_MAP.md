@@ -2,7 +2,7 @@
 
 > Maintained schedule and workflow entry point. Updated 2026-12-04. Times use America/New_York.
 
-Any authorized AI may execute an eligible job after checking its required access and the current owner. Each job names a designated AI: whichever AI Katherine starts, then the relay order (School Claude, then AIHS ChatGPT, then personal school ChatGPT, then UD Claude). Each job links to a prompt page with one start prompt per AI. Keep one writer per job and destination; this update does not install or move saved triggers.
+Any authorized AI may execute an eligible job after checking its required access and the current owner. Each job names a designated AI: whichever AI Katherine starts, then the relay order (School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet (UD Claude)). Each job links to a prompt page with one start prompt per AI. Keep one writer per job and destination; this update does not install or move saved triggers.
 
 **Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html)
 
@@ -37,6 +37,46 @@ flowchart LR
 | 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, 2:30 p.m. Eastern; Chrome work after reply and verified posting | Relay order · [prompts](schedule/jobs/friday_grade_letter.md) | Trigger reported; not verified |
 | 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Relay order · [prompts](schedule/jobs/weekly_review.md) | Trigger reported; not verified |
 | 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
+
+## Handoff chain and ledger
+
+Katherine starts one AI. It works down this schedule until a human is needed. If it runs out of usage it hands off, in this order: School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet (UD Claude). Each AI records its claim and stage in the [Runs tab of the School Workflow Checklist](https://docs.google.com/spreadsheets/d/1HRq0gAr3QU5SMQsbPduUEdeXoD-N1bp46RNimeOD5a4/edit?gid=3#gid=3), the run ledger. Rows live in that sheet, never in this repository. [Entry files and rules](schedule/executors/README.md) · [Start prompt per job](schedule/jobs/).
+
+```mermaid
+flowchart TD
+  K["Katherine: start the next task"] --> A1["Designated AI starts<br/>School Claude by default"]
+  A1 --> SC["Self-check A1 to A9<br/>result goes in the Runs ledger"]
+  SC --> NX{"Next runnable task?<br/>handed-off row first,<br/>then earliest open occurrence"}
+  NX -->|nothing runnable| END["Stop and report<br/>Done, In progress, Waiting on you"]
+  NX -->|found| CAL{"School-day job?<br/>Check Building Calendar<br/>and section Agenda"}
+  CAL -->|closed or unreadable| SKIP["Record not run in Runs<br/>move to the next task"]
+  SKIP --> NX
+  CAL -->|school day or not needed| CL["Claim the row in Runs<br/>state: claimed"]
+  CL --> GATE{"Needs Katherine?<br/>Biology page release,<br/>access change, delete,<br/>teaching decision"}
+  GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
+  WAIT --> NX
+  GATE -->|no| WORK["Do one stage<br/>Loop 1 plan and teach<br/>Loop 2 turn-ins and grades<br/>Loop 3 maintain"]
+  WORK --> VER["Read back the result<br/>checkpoint the stage in Runs"]
+  VER --> LIM{"Near usage limit<br/>or cannot continue?"}
+  LIM -->|no| FIN{"Job finished?"}
+  FIN -->|no| WORK
+  FIN -->|yes| MARK["Mark done in Runs"]
+  MARK --> NX
+  LIM -->|yes| HO["Write handoff row<br/>release the claim"]
+  HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT,<br/>Claude Duet"]
+  NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
+  A2 --> NX
+  NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
+  SK --> NA
+  NA -->|order used up| MORN["Chain ends<br/>open work waits for the morning brief"]
+  classDef human fill:#f6d365,stroke:#8a6d00,color:#000
+  classDef stop fill:#e8e8e8,stroke:#666,color:#000
+  class GATE,WAIT human
+  class END,MORN,SKIP stop
+```
+
+Ledger columns: Date and time, Job, What it did, What failed, Waiting on, Link, Occurrence id, Executor, State, Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run.
+
 
 ## Loop 1 · Plan and teach
 
@@ -74,9 +114,9 @@ At 2:20 PM, five minutes after intake, report what to finish before leaving, wha
 
 ### Agenda and Schoology updates
 
-Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the Go-triggered Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.
+Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.
 
-**Your part:** Say what moved after class. Start the 2:30 PM Chrome run with Go.
+**Your part:** Say what moved after class.
 
 [Schoology procedure](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md)
 
@@ -116,21 +156,19 @@ The existing Red Clay Apps Script posts fixed follow-ups and inline revision box
 
 Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 2:15; import in the Go run.
 
-**Your part:** Start the Chrome run with Go.
-
 [Lesson Host grading route](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/lesson-host-to-schoology.md)
 
 ### Schoology run: import, read, zeros, dates
 
-One authorized AI in Katherine's signed-in UD Chrome on Windows, started by her 2:30 PM Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
+One authorized AI in Katherine's signed-in UD Chrome on Windows, reached by an AI running the schedule, with no separate Go: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
 
-**Your part:** Keep the Windows computer on with UD Chrome open and Schoology signed in. Tap Go at 2:30 PM. Review outcomes afterward.
+**Your part:** Keep the Windows computer on with UD Chrome open and Schoology signed in. Review outcomes afterward.
 
 ### Parent and student notes
 
-Mon/Wed 2:15 PM: Biology lesson-note prompt and attendance request. Fri 2:30 PM: grade-letter prompt, with posting held until the required grade import is verified. A scheduled job cannot use Chrome; browser work starts from Katherine's reply. Enter notes for students and approved guardians in I-Tracker, reopen to verify, then Katherine reviews afterward. No per-note preapproval.
+Mon/Wed 2:15 PM: Biology lesson-note prompt. Fri 2:30 PM: grade-letter prompt, with posting held until the required grade import is verified. A scheduled clock job cannot use Chrome by itself; an AI running the schedule does the browser work without waiting for a reply. Enter notes for students and approved guardians in I-Tracker, reopen to verify, then Katherine reviews afterward. No per-note preapproval.
 
-**Your part:** Reply to start the browser work; supply Mon/Wed attendance. Check saved notes afterward.
+**Your part:** Check saved notes afterward.
 
 [Parent-note skill](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md)
 
@@ -204,14 +242,14 @@ SYSTEM_MAP.md is the entry point. school-schedule.json holds timing and trigger 
 | Check feedback on school days | 2:15 intake counts verified evidence. |
 | 5 AM grades feedback and printing | Two 2:30 Revision Paper runs; outcome still unverified. |
 | 7:10 AM school day and print list | 4:27 morning brief. |
-| 5:45 AM CSV import prep | 2:15 intake; Go-triggered import. |
+| 5:45 AM CSV import prep | 2:15 intake; import in the Chrome run. |
 | 4 AM, noon, 2 PM, 8 PM FILES sweeps | Retired; one 2:15 intake, including SCANS. |
 | 8 PM sweep heads-up | 2:15 intake alert. |
 | 2 PM after-school brief | 2:20 after-school brief. |
 | 2:15 wrap / take home / next | 2:20 after-school brief. |
 | 2:30 at-home brief | 2:20 after-school brief. |
 | Thu 3 PM two-week prep | Thursday 3 PM lesson prep. |
-| 3 PM Agenda and Schoology due dates | Agenda on request; due dates at the end of the 2:30 Go run. |
+| 3 PM Agenda and Schoology due dates | Agenda on request; due dates at the end of the Chrome run. |
 | Mon/Wed/Thu 11 PM maintenance | Daily 10:53 PM maintenance, with Saturday 8 AM review. |
 | School-day texts | Off by Katherine's choice. |
 | 6:05 AM whole-class records and teaching notes | Not configured; clarify scope before creating a replacement. |
@@ -223,13 +261,15 @@ SYSTEM_MAP.md is the entry point. school-schedule.json holds timing and trigger 
 - After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM.
 - Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.
 - Chrome order is import, read turn-ins, eligible native zeros, then due dates.
-- Parent-note jobs prompt at their scheduled times; actual browser work starts from Katherine's reply, and Friday posting waits for verified import.
+- Parent-note jobs prompt at their scheduled times; browser work no longer waits for a reply, and Friday posting waits for verified import.
 - Hub's Grading view is merged; its live data connection remains unverified.
 - Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.
 - Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.
 - Dot and School Claude schedules remain retired; no duplicate importer or automatic fallback writer is authorized.
 - The original Claude artifact is a view-only historical snapshot from this session; this GitHub copy is maintained going forward.
 - Jobs now list a designated AI (the relay order) and link to a prompt page with one start prompt per AI, replacing Claude Duet as the named runner.
+- No separate Go: when School Claude (or any AI) is running the schedule chain Katherine started, the Chrome run needs no Go. Parent-note work needs no reply; she checks afterward.
+- School days are checked against the Building Calendar and section Agenda before a school-day job runs; a closed or unreadable day is recorded as not run.
 
 ## Maintain this map
 

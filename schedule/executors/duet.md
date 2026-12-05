@@ -1,6 +1,6 @@
 # Claude Duet (Executive)
 
-Claude Duet is Katherine's main chat. Executive is its role: her one point of contact, the lead that sorts her requests and runs the workers ([NAMES.md](../../ai-ops/NAMES.md), working agreement 25). The manifest records it as last-known executor for most jobs. That is context only. It is not a requirement and not an automatic fallback.
+Claude Duet is Katherine's main chat. Katherine also calls it UD Claude (2026-12-04): same AI. Executive is its role: her one point of contact, the lead that sorts her requests and runs the workers ([NAMES.md](../../ai-ops/NAMES.md), working agreement 25). The manifest records it as last-known executor for most jobs. That is context only. It is not a requirement and not an automatic fallback.
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 

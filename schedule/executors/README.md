@@ -75,10 +75,11 @@ The ledger is the **Runs** tab of the School Workflow Checklist ([sheet](https:/
 Columns: Date and time, Job, What it did, What failed, Waiting on, Link, then Occurrence id, Executor, State (open, claimed, handed off, done, held), Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run.
 
 **Next task.** Read the ledger, then run `python3 schedule/schedule.py due --json` and `next --json`.
+0. For a school-day job, read the Building Calendar and the section Agenda for the date first, and record it in the ledger. A closed or unreadable day is recorded as not run, and the job does not run.
 1. A handed-off row comes first.
 2. Then the earliest scheduled occurrence with no done row.
 3. Skip a row another AI has claimed, unless it released the row.
-4. Skip a job that needs Katherine (Go, a reply, a decision, a release, or a PR that needs her yes). Mark it Waiting on Katherine and move on.
+4. Skip a job that needs Katherine (a Biology page release, a PR that deletes files or changes access, or a teaching decision). Mark it Waiting on Katherine and move on. There is no separate Go and no reply gate: when an AI is running the schedule she started, the Chrome run and the parent-note jobs just run, and she checks the results afterward.
 5. A Dry run row never counts as a real run.
 6. When nothing runnable is left, stop and report. That is the point where a human is needed.
 
@@ -90,8 +91,11 @@ flowchart TD
   A1 --> SC["Self-check A1 to A9<br/>result goes in the Runs ledger"]
   SC --> NX{"Next runnable task?<br/>handed-off row first,<br/>then earliest open occurrence"}
   NX -->|nothing runnable| END["Stop and report<br/>Done, In progress, Waiting on you"]
-  NX -->|found| CL["Claim the row in Runs<br/>state: claimed"]
-  CL --> GATE{"Needs Katherine?"}
+  NX -->|found| CAL{"School-day job?<br/>Check Building Calendar<br/>and section Agenda"}
+  CAL -->|closed or unreadable| SKIP["Record not run in Runs<br/>move to the next task"]
+  SKIP --> NX
+  CAL -->|school day or not needed| CL["Claim the row in Runs<br/>state: claimed"]
+  CL --> GATE{"Needs Katherine?<br/>Biology page release,<br/>access change, delete,<br/>teaching decision"}
   GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
   WAIT --> NX
   GATE -->|no| WORK["Do one stage<br/>Loop 1 plan and teach<br/>Loop 2 turn-ins and grades<br/>Loop 3 maintain"]
@@ -102,7 +106,7 @@ flowchart TD
   FIN -->|yes| MARK["Mark done in Runs"]
   MARK --> NX
   LIM -->|yes| HO["Write handoff row<br/>release the claim"]
-  HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT, UD Claude"]
+  HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT,<br/>Claude Duet"]
   NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
   A2 --> NX
   NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
@@ -111,13 +115,26 @@ flowchart TD
   classDef human fill:#f6d365,stroke:#8a6d00,color:#000
   classDef stop fill:#e8e8e8,stroke:#666,color:#000
   class GATE,WAIT human
-  class END,MORN stop
+  class END,MORN,SKIP stop
 ```
+
+## How the next AI is started
+
+Writing a handoff row does not wake anyone. Each hop needs a route that can reach the next AI. None is verified yet.
+
+| Hop | Route to try | Verified |
+|---|---|---|
+| Claude to Claude Duet | A message to Duet's session, or a saved scheduled task on Duet's account that reads the ledger for handed-off rows | No |
+| School Claude to a ChatGPT account | School Claude opens that account's chat in the signed-in browser and pastes the job's prompt from `schedule/jobs/<job_id>.md`. The chat works while the tab stays open | No |
+| A ChatGPT account to the next AI | It cannot start anything. It writes its handoff in the ledger if it can, or says so in the chat. The next AI is started by School Claude or by a dispatcher | No |
+| Any AI to Katherine | The morning brief lists what is left | n/a |
+
+**Dispatcher.** The most reliable way to keep the chain going overnight is one saved scheduled task on a Claude account. Each time it fires, it reads the ledger, finds a handed-off or unclaimed row, and starts the next AI by the routes above. It is not created. Creating it needs Katherine's approval, and the old "Schoology: Import CSV" task must be reconciled first so two writers never overlap.
 
 ## Open conflicts
 
 - **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.
-- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` is Go-started with Chrome on Windows. Katherine's Go decides who works.
+- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` is reached in the chain, with Chrome on Windows, and needs no separate Go (Katherine, 2026-12-04). Her chain-start message decides who works.
 - **Saved task.** The saved "Schoology: Import CSV" task still carries the old daily grade-posting prompt. Reconcile it before any scheduled replacement. This folder does not change it.
 
 ## Nightly relay and the next day
@@ -134,9 +151,9 @@ Katherine's ask (2026-12-04) is one start that picks up AIs in turn until the da
 1. School Claude
 2. AIHS ChatGPT
 3. personal school ChatGPT
-4. UD Claude
+4. Claude Duet (UD Claude)
 
-These are her labels for the accounts. Account identifiers stay in the private record. Dot is not a step. On the home laptop it opens School Claude, and it joins the order only if she adds it. Which entry file UD Claude uses (`duet.md` or a new one) is not settled. Until it is, UD Claude follows `duet.md` for rules and its own self-check for access.
+These are her labels for the accounts. Account identifiers stay in the private record. Dot is not a step. On the home laptop it opens School Claude, and it joins the order only if she adds it. UD Claude is Claude Duet (Katherine, 2026-12-04) and uses `duet.md`.
 
 After step 4 the chain ends. Jobs still open wait in the morning brief. The next day starts again at step 1.
 

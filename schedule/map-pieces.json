@@ -76,10 +76,9 @@
           "id": "agenda",
           "title": "Agenda and Schoology updates",
           "job_id": "agenda_notes",
-          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the Go-triggered Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.",
+          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.",
           "your_part": [
-            "Say what moved after class.",
-            "Start the 2:30 PM Chrome run with Go."
+            "Say what moved after class."
           ],
           "links": [
             [
@@ -151,9 +150,7 @@
           "title": "Lesson Host grades into Schoology",
           "state": "Outcome unverified",
           "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 2:15; import in the Go run.",
-          "your_part": [
-            "Start the Chrome run with Go."
-          ],
+          "your_part": [],
           "links": [
             [
               "Lesson Host grading route",
@@ -165,19 +162,17 @@
           "id": "import",
           "title": "Schoology run: import, read, zeros, dates",
           "job_id": "schoology_chrome_run",
-          "summary": "One authorized AI in Katherine's signed-in UD Chrome on Windows, started by her 2:30 PM Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
+          "summary": "One authorized AI in Katherine's signed-in UD Chrome on Windows, reached by an AI running the schedule, with no separate Go: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
           "your_part": [
-            "Keep the Windows computer on with UD Chrome open and Schoology signed in.",
-            "Tap Go at 2:30 PM. Review outcomes afterward."
+            "Keep the Windows computer on with UD Chrome open and Schoology signed in. Review outcomes afterward."
           ]
         },
         {
           "id": "notes",
           "title": "Parent and student notes",
           "state": "Prompt defined; live trigger unverified",
-          "summary": "Mon/Wed 2:15 PM: Biology lesson-note prompt and attendance request. Fri 2:30 PM: grade-letter prompt, with posting held until the required grade import is verified. A scheduled job cannot use Chrome; browser work starts from Katherine's reply. Enter notes for students and approved guardians in I-Tracker, reopen to verify, then Katherine reviews afterward. No per-note preapproval.",
+          "summary": "Mon/Wed 2:15 PM: Biology lesson-note prompt. Fri 2:30 PM: grade-letter prompt, with posting held until the required grade import is verified. A scheduled clock job cannot use Chrome by itself; an AI running the schedule does the browser work without waiting for a reply. Enter notes for students and approved guardians in I-Tracker, reopen to verify, then Katherine reviews afterward. No per-note preapproval.",
           "your_part": [
-            "Reply to start the browser work; supply Mon/Wed attendance.",
             "Check saved notes afterward."
           ],
           "links": [
@@ -388,7 +383,7 @@
     ],
     [
       "5:45 AM CSV import prep",
-      "2:15 intake; Go-triggered import."
+      "2:15 intake; import in the Chrome run."
     ],
     [
       "4 AM, noon, 2 PM, 8 PM FILES sweeps",
@@ -416,7 +411,7 @@
     ],
     [
       "3 PM Agenda and Schoology due dates",
-      "Agenda on request; due dates at the end of the 2:30 Go run."
+      "Agenda on request; due dates at the end of the Chrome run."
     ],
     [
       "Mon/Wed/Thu 11 PM maintenance",
@@ -440,12 +435,14 @@
     "After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM.",
     "Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.",
     "Chrome order is import, read turn-ins, eligible native zeros, then due dates.",
-    "Parent-note jobs prompt at their scheduled times; actual browser work starts from Katherine's reply, and Friday posting waits for verified import.",
+    "Parent-note jobs prompt at their scheduled times; browser work no longer waits for a reply, and Friday posting waits for verified import.",
     "Hub's Grading view is merged; its live data connection remains unverified.",
     "Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.",
     "Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.",
     "Dot and School Claude schedules remain retired; no duplicate importer or automatic fallback writer is authorized.",
     "The original Claude artifact is a view-only historical snapshot from this session; this GitHub copy is maintained going forward.",
-    "Jobs now list a designated AI (the relay order) and link to a prompt page with one start prompt per AI, replacing Claude Duet as the named runner."
+    "Jobs now list a designated AI (the relay order) and link to a prompt page with one start prompt per AI, replacing Claude Duet as the named runner.",
+    "No separate Go: when School Claude (or any AI) is running the schedule chain Katherine started, the Chrome run needs no Go. Parent-note work needs no reply; she checks afterward.",
+    "School days are checked against the Building Calendar and section Agenda before a school-day job runs; a closed or unreadable day is recorded as not run."
   ]
 }

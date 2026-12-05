@@ -4,21 +4,25 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
-## December 4, 2026: Each AI has its own entry file; any assigned AI writes the Agenda; a releasing AI starts the next
-
-Katherine, December 4: School Claude, Claude Duet and Dot each get their own directions in the schedule, so that whichever one she sends finds its own. Dot is active again once its access is verified. Takeover is by her message or standing order, not by list order. Any assigned executor may write the Agenda, one at a time (this replaces the December 1 lines that only School Claude writes it and Dot only reads it). When an AI runs out of usage partway through a job, it writes a handoff, releases the job and starts the next AI directly, so the job can finish while she sleeps; if no AI accepts, the job waits for her in the morning.
-
-Later the same day Katherine added her two free ChatGPT accounts as full executors and overrode the rule keeping school records out of personal AI accounts for them: "Full executors, I override the rule." Her ask was one run of the GitHub schedule that picks up AIs in turn until the night's work is done, then starts over the next day.
-
-Her standing order for the relay is School Claude, then AIHS ChatGPT, then personal school ChatGPT, then UD Claude. An AI that cannot be started is skipped and the next one tried, so the night's work can still reach the end of the order.
-
-What it means: [schedule/executors/](../schedule/executors/README.md) holds one file per executor and the shared self-check and usage-limit handoff. Every route for starting the next AI is unverified until it has worked once and been read back. SYSTEM_MAP's retired line for Dot changes only after Dot's self-check is recorded. This changes no saved task.
-
 ## December 4, 2026: No second Claude account; a separate review session reviews
 
 Katherine: "theres no more second claude account so remove it from merge review and system and anywhere its pointed to".
 
 What it means: the reviewer in the December 3 rule below is a separate review session (a subagent) under her one Claude account that did not write the pull request, not a second account. Once its review and the checks pass, it merges; her yes is still needed for deletions, access changes, student data in a public repo and `.github/` changes. No GitHub setting depended on a second account: the four repositories' rulesets require only passing checks. The rule lives in [`ai-ops/review-and-merge.md`](review-and-merge.md), Agreement 22 of the [Working Agreements](../skills/project-manager/working-agreements.md), step 5 of the [Project Manager skill](../skills/project-manager/SKILL.md) and the [operating map](../OPERATING_MAP.md).
+
+## December 4, 2026: Each AI has its own entry file; the chain runs without Go or replies
+
+Katherine, December 4: School Claude, Claude Duet and Dot each get their own directions in the schedule, so that whichever one she sends finds its own. She then added her two free ChatGPT accounts as full executors and overrode the rule keeping school records out of personal AI accounts for them: "Full executors, I override the rule." Her ask was one start that picks up AIs in turn until the night's work is done, then starts over the next day.
+
+1. **Order:** School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet. UD Claude and Claude Duet are the same AI. An AI that cannot be started is skipped and the next one tried. Dot is active again once its access is verified and is not a step in the order.
+2. **No separate Go, no reply gate:** "if school claude is running it it shouldn't need a go" and "I don't need to reply to anything I check after." When an AI is running the schedule she started, the Schoology Chrome run and the parent-note work just run, and she checks the results afterward. Attendance is read from the school source; notes for students whose attendance cannot be confirmed are held and reported.
+3. **Still hers to approve:** Biology page releases ("I would rather approve biology pages on the site"). Pull requests that delete files or change who has access still need her yes.
+4. **Student data in public repositories is no longer a merge gate:** "don't gate student data in public repos - I'll close them soon." The rule that student records stay out of GitHub is unchanged.
+5. **School days:** every school-day job is checked against the Building Calendar and the section Agenda first. A closed or unreadable day is recorded as not run.
+6. **Agenda:** any assigned executor may write it, one at a time. This replaces the December 1 lines that only School Claude writes it and Dot only reads it.
+7. **Ledger:** the Runs tab of the School Workflow Checklist is the run ledger. The map shows the handoff chain and links to it.
+
+What it means: [schedule/executors/](../schedule/executors/README.md) holds one file per executor, the ledger rules and the relay map. Every route for starting the next AI is unverified until it has worked once and been read back. SYSTEM_MAP's retired line for Dot changes only after Dot's self-check is recorded. The linked skills in `school-skills` still describe the Go and reply steps and need a matching change in that repository. This changes no saved task.
 
 ## December 4, 2026: Rules about individual students go in the skills
 
