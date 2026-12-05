@@ -187,9 +187,9 @@ At 2:30 PM, one AI with usage, in Katherine's signed-in UD Chrome on Windows, st
 
 ### Parent and student notes
 
-Mon/Wed 2:15 PM: Biology lesson-note prompt and attendance request. Fri 2:30 PM: grade-letter prompt; letter entry waits until the required grade import is verified. Notes go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the browser work and gives the Mon/Wed attendance; it is not an approval of the notes. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.
+Mon/Wed 2:15 PM: Biology lesson-note prompt and attendance request. Fri 2:30 PM: the grade letters draft on their own once the required grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the Mon/Wed browser work and gives the attendance; it is not an approval of the notes. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.
 
-**Your part:** Reply to start the browser work and give Mon/Wed attendance; the reply is not an approval of the notes. Check the saved notes afterward and delete any wrong note.
+**Your part:** Reply to start the Mon/Wed browser work and give attendance; the reply is not an approval of the notes. Check the saved Mon/Wed notes afterward and delete any wrong note. Approve or change the Friday letter drafts; nothing is entered until you approve.
 
 [Parent-note skill](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md)
 
