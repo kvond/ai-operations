@@ -17,6 +17,8 @@ it does not prove the job failed, and a receipt does not prove the outcome it re
         [--non-school-dates dates.json] [--format text|json]
 
 receipts.json is a JSON list of receipt objects (or {"receipts": [...]}).
+A receipt may also carry two optional fields: route (script, chat plan or API model)
+and estimated_cost (for example "$0.06 (prices 2026-12-05)", "plan" or "free tier").
 dates.json is a JSON list of YYYY-MM-DD non-school dates from the Building Calendar.
 """
 from __future__ import annotations
@@ -38,6 +40,12 @@ RUNTIMES = ('runtime_unverified', 'verified_running', 'paused', 'time_not_set')
 REQUIRED = ('job_id', 'work_bucket', 'attempt_id', 'status',
             'started_at', 'evidence_url', 'result', 'next_action')
 TIMES = ('scheduled_for', 'started_at', 'finished_at')
+# Optional cost fields: the route the run took and its estimated cost (section 8 of
+# docs/system-architecture.md, step 3 of the order of work Katherine approved on
+# 2026-12-05). Both are estimates for choosing routes, never a bill.
+ROUTES = ('script', 'chat_plan', 'api_model')
+DOLLARS = re.compile(r'\$\s*\d')
+PRICE_DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}\b')
 # Keys that would carry student-level detail. Receipts are aggregate; the job's own
 # private record holds names, IDs, scores and guardians.
 FORBIDDEN_KEY = re.compile(r'student|guardian|family|email|^(score|grade|answer)s?$', re.I)
@@ -162,12 +170,28 @@ def receipt_problems(receipt, job_ids=None, trigger='clock'):
                 problems.append(f'{key}: {error}')
     if not problems and 'finished_at' in receipt and instant(receipt['finished_at']) < instant(receipt['started_at']):
         problems.append('finished_at is before started_at')
+    if 'route' in receipt and route_name(receipt['route']) is None:
+        problems.append('route must be one of: script, chat plan, API model')
+    if 'estimated_cost' in receipt:
+        cost = receipt['estimated_cost']
+        if not isinstance(cost, str) or not cost.strip():
+            problems.append('estimated_cost must be text, such as "$0.06 (prices 2026-12-05)", "plan" or "free tier"')
+        elif DOLLARS.search(cost) and not PRICE_DATE.search(cost):
+            problems.append('estimated_cost in dollars must name the date of the price it used (YYYY-MM-DD)')
     for path, key, value in _walk(receipt):
         if FORBIDDEN_KEY.search(key):
             problems.append(f'Student-level field not allowed in a receipt: {path}')
         if isinstance(value, str) and EMAIL.search(value):
             problems.append(f'Email address not allowed in a receipt: {path}')
     return problems
+
+
+def route_name(value):
+    """Normalize a route as an AI or the Runs tab writes it; None when it is not a known route."""
+    if not isinstance(value, str):
+        return None
+    name = re.sub(r'[\s-]+', '_', value.strip().lower())
+    return name if name in ROUTES else None
 
 
 def _walk(value, path=''):
@@ -243,6 +267,8 @@ def check(jobs, receipts, now, since, non_school=frozenset()):
                 'runtime': job['runtime'],
                 'attempt_id': match['attempt_id'] if match else None,
                 'status': match['status'] if match else None,
+                'route': route_name(match.get('route')) if match else None,
+                'estimated_cost': match.get('estimated_cost') if match else None,
             })
     runs.sort(key=lambda r: (r['scheduled_for'], r['job_id']))
     unmatched = [r['attempt_id'] for r in accepted if id(r) not in used]
@@ -256,7 +282,8 @@ def check(jobs, receipts, now, since, non_school=frozenset()):
         'unfinished': [r for r in runs if r['state'] == 'unfinished'],
         'not_checked': not_checked,
         'ready_batch_receipts': [
-            {key: receipt[key] for key in ('job_id', 'batch_ref', 'attempt_id', 'status', 'started_at', 'finished_at')
+            {key: receipt[key] for key in ('job_id', 'batch_ref', 'attempt_id', 'status', 'started_at', 'finished_at',
+                                          'route', 'estimated_cost')
              if key in receipt} for _, receipt in sorted(ready_batches.items())
         ],
         'observed_unverified_receipts': observed_unverified,
