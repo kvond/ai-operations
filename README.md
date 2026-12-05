@@ -8,6 +8,7 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 
 - [System Map](SYSTEM_MAP.md) – start here to ask any eligible AI to run the school schedule.
 - [Schedule](schedule/README.md) – intended Eastern times, clock and reply triggers, required access, dependencies and proof of completion; [JSON source](schedule/school-schedule.json).
+- [System architecture draft](docs/system-architecture.md): the proposed design for intake, escalation, checks, troubleshooting, cost routing and savings scans, with open decisions. A draft for Katherine's review, not yet in effect.
 - `ai-ops/` – decisions, handoff, names, ownership and schedules, workflow contracts, runtime, Slack gateway, knowledge, runbooks and reports.
 - `skills/ai-operations-router/` – the router skill the runtime reads.
 - [Project Manager](skills/project-manager/SKILL.md) – one decision conversation, parallel work and verified handoffs. Its [Working Agreements](skills/project-manager/working-agreements.md) are the only maintained copy.
