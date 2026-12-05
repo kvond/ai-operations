@@ -1,23 +1,16 @@
-# Runs the AI operations checks on every pull request and push to main that
-# touches them. Checks only: no secrets, no school systems, no deploys.
+# Runs the AI operations checks on every pull request and every push to main.
+# Checks only: no secrets, no school systems, no deploys.
+# Katherine, 2026-12-05, Decision 7 in docs/system-architecture.md: a required
+# check on every ai-operations PR that runs the schedule validation and the
+# receipt tests. The job name `checks` is the one the ruleset requires.
 
 name: repo-checks
 
 on:
-  workflow_dispatch:   # merge-on-reviewed starts this on main after a merge
+  workflow_dispatch:
   pull_request:
-    paths:
-      - "ai-ops/**"
-      - "skills/**"
-      - "tools/skills_audit.py"
-      - ".github/workflows/repo-checks.yml"
   push:
     branches: [main]
-    paths:
-      - "ai-ops/**"
-      - "skills/**"
-      - "tools/skills_audit.py"
-      - ".github/workflows/repo-checks.yml"
 
 permissions:
   contents: read
@@ -37,7 +30,13 @@ jobs:
           python-version: "3.12"
       - name: Workflow contract definitions
         run: python ai-ops/runtime/workflow_contract.py ai-ops/workflow-contracts/definitions/*.json
-      - name: Runtime tests
+      - name: Schedule is valid
+        run: python schedule/schedule.py validate
+      - name: Schedule tests
+        run: python -m unittest schedule/test_schedule.py
+      - name: Map, prompt pages and receipt projection match the schedule
+        run: python schedule/render_map.py --check
+      - name: Runtime tests, including the run receipt tests
         run: python -m unittest discover -s ai-ops/runtime/tests
       - name: Slack gateway tests
         working-directory: ai-ops/slack-gateway
