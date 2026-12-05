@@ -48,10 +48,11 @@ that changes who has access, and one that puts student data in a public repo.
    GitHub then squash-merges once the required checks pass. The ruleset
    "main: checks must pass" names them: `tests` in `school-skills` and
    `lesson-host`, `check` and `docker-build` in `school-workflow-hub`.
-   `ai-operations` has no required check, because `repo-checks` runs only for
-   some paths; there, wait until every check on the head has finished and
-   passed before turning auto-merge on, and if GitHub answers that the PR is
-   already mergeable, merge it directly with the same squash method and SHA.
+   In `ai-operations` the required check is `checks`, from `repo-checks`,
+   which runs on every PR: schedule validation, schedule tests, the map check
+   and the runtime and receipt tests (Katherine, 2026-12-05, Decision 7 in
+   `docs/system-architecture.md`). If GitHub answers that the PR is already
+   mergeable, merge it directly with the same squash method and SHA.
    A later push does not switch auto-merge off, so the author never pushes to a
    PR that has auto-merge on; if a change is needed, switch auto-merge off
    first (`-X DELETE` on the same path) and get a new review of the new head.
