@@ -36,6 +36,7 @@ flowchart LR
 | 🟩 1 | [Two Week Lesson Preparation](schedule/README.md) (`two_week_prep`) | Thursday, 3:00 p.m. Eastern | Relay order · [prompts](schedule/jobs/two_week_prep.md) | Trigger reported; not verified |
 | 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, 2:30 p.m. Eastern; Chrome work after reply and verified posting | Relay order · [prompts](schedule/jobs/friday_grade_letter.md) | Trigger reported; not verified |
 | 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Relay order · [prompts](schedule/jobs/weekly_review.md) | Trigger reported; not verified |
+| 🟪 3 | [Savings and deals scan](schedule/README.md) (`savings_scan`) | First Saturday of each month, 8:00 a.m. Eastern, with the weekly review | Relay order · [prompts](schedule/jobs/savings_scan.md) | New; not run yet |
 | 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
 
 ## Handoff order and ledger
@@ -75,8 +76,28 @@ flowchart TD
   class END,MORN,SKIP stop
 ```
 
-Ledger columns: Date and time, Job, What it did, What failed, Waiting on, Link, Occurrence id, Executor, State, Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run.
+Ledger columns: Date and time, Job, What it did, What failed, Waiting on, Link, Occurrence id, Executor, State, Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run, Work bucket, Attempt id, Scheduled for, Batch ref, Finished at, Route, Estimated cost.
 
+## Part cards
+
+Each job's owner role, inputs, outputs, where its receipt goes and its cost route ([system architecture, sections 5 and 9](docs/system-architecture.md#5-every-part-understood)). "Runs tab" means the [Runs tab of the Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit). Costs are dated estimates; receipts that report a cost replace them as they come in.
+
+| Job | Owner role | Inputs | Outputs | Receipt | Cost route now | Cheapest that fits | Estimated cost |
+|---|---|---|---|---|---|---|---|
+| Nightly school system maintenance | AI | Runs tab, GitHub | Report, Repair PRs | Runs tab: a maintenance row; each repair is verified on its next real run | Chat plan AI | Script check first; AI only when the check shows a problem | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Morning School Brief | AI | Agenda, Calendar, Mail, Checklist counts | One brief | Runs tab row; the brief read back in its destination | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for; about 6 cents a month on the API fallback (estimated 2026-12-05) |
+| School intake and CSV staging | AI | Drive, Answers, Scans, Submission audit | CSV, Ready batches | Sweep receipts tab and today's Last run date row, each read back | Chat plan AI | Chat plan AI | $0 to a few cents a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Biology lesson-note prompt | AI after her reply | Her answer on absences, I-Tracker | Saved notes | Runs tab row; each note reopened, with entered and held counts | Chat plan AI | Chat plan AI driving her Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Biology Lesson Host inline feedback | Script (existing timer) | Production answers | Feedback rows | The existing Lesson Host timer's own receipt; feedback rows matched and read back | Script | Same | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| After-school brief | AI | Checklist, Chats | One brief | Runs tab row; the brief read back | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Biology Lesson Host Revision Papers | AI | Source work, Student folders | Papers, Packet, Printables link | Runs tab row; the packet reopened and Printables counts read back | Chat plan AI | Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run) | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Google Slides Revision Papers | AI | Source work, Student folders | Papers, Packet, Printables link | Runs tab row; the packet reopened and Printables counts read back | Chat plan AI | Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run) | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Schoology afternoon Chrome run | AI driving her Chrome | Ready batches, CSV | Saved scores, Posted log | Posted log row for each import and a Runs tab row for the run; each saved score reopened | Chat plan AI | The only route: an AI driving that Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Two Week Lesson Preparation | AI | Agenda, Calendar, Sources | Draft decks and guides, Prep handoff | Runs tab row; the readiness handoff verified | Chat plan AI | Chat plan, strongest model | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Friday Biology grades-letter prompt | AI after her reply | Schoology grades, I-Tracker | Saved letters | Runs tab row; each letter reopened | Chat plan AI | Chat plan AI driving her Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| School Operations Weekly Review | AI | Runs tab, GitHub | One review with owners | Runs tab: a review row | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Savings and deals scan | AI | Price table, Plans and accounts in use, Skill and plugin catalogs, Vendor pages | At most three suggestions, A PR updating prices | Runs tab: a scan row, and the PR that updates prices | Chat plan AI | Chat plan AI with web search, monthly | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Agenda changes on request | AI | Her exact request | Changed cells | Runs tab row; the changed cells reopened | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 
 ## Loop 1 · Plan and teach
 
@@ -261,6 +282,7 @@ If the AI running a job is out of usage for the day, the next AI with usage and 
 
 ## Recent changes
 
+- December 5: every job has a part card (owner role, inputs, outputs, receipt, cost route and dated cost estimate), the run ledger lists all 22 Runs tab columns, and a monthly savings scan runs on the first Saturday with the weekly review (steps 5 and 7 of Katherine's approved order of work).
 - December 5: claims and receipts go in the Runs tab of the Grading Checklist (Katherine, Decision 1).
 - December 5: when an AI runs out of usage, the next AI in this order takes over: School Claude, AIHS ChatGPT, personal school ChatGPT, Claude Duet (Katherine kept PR 32's order). Each job links to a prompt page with one start prompt per AI.
 - School days are checked against the Building Calendar and section Agenda before a school-day job runs; a closed or unreadable day is recorded as not run.

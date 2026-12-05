@@ -4,12 +4,15 @@
 import argparse
 from datetime import datetime, time, timedelta
 import json
+import re
 from pathlib import Path
 import sys
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 DEFAULT_SCHEDULE = Path(__file__).with_name("school-schedule.json")
 CLOCK_TYPES = {"clock", "window"}
+ROUTES = {"script", "chat_plan", "api_model"}
+CARD_FIELDS = ("owner_role", "inputs", "outputs", "receipt_location", "cost_route", "cost_estimate")
 
 
 def parse_instant(value, tz):
@@ -35,7 +38,7 @@ def load_schedule(path):
     seen = set()
     required = {"id", "title", "loop", "trigger", "eastern_cadence", "dependencies",
                 "skill_urls", "capabilities", "completion_evidence", "status",
-                "startup_instructions", "catch_up", "idempotency"}
+                "startup_instructions", "catch_up", "idempotency", *CARD_FIELDS}
     for job in data.get("jobs", []):
         label = job.get("id", "<missing id>")
         missing = required - job.keys()
@@ -64,6 +67,18 @@ def load_schedule(path):
                     errors.append(f"{label}: {field} must be HH:MM")
             if trigger["type"] == "window" and trigger.get("end", "") <= trigger.get("start", ""):
                 errors.append(f"{label}: window end must follow start on the same day")
+            week = trigger.get("week_of_month")
+            if week is not None and (type(week) is not int or week not in range(1, 6)):
+                errors.append(f"{label}: week_of_month must be 1 to 5")
+        route = job.get("cost_route", {})
+        if not isinstance(route, dict) or route.get("now") not in ROUTES:
+            errors.append(f"{label}: cost_route.now must be one of {', '.join(sorted(ROUTES))}")
+        for field in ("inputs", "outputs"):
+            if field in job and (not isinstance(job[field], list) or not job[field]):
+                errors.append(f"{label}: {field} must be a non-empty list")
+        estimate = job.get("cost_estimate", "")
+        if "$" in estimate and not re.search(r"\b\d{4}-\d{2}-\d{2}\b", estimate):
+            errors.append(f"{label}: a dollar cost_estimate needs the date its prices were read")
         if job.get("status", {}).get("runtime_verified") is not False:
             errors.append(f"{label}: this inventory must not assert a verified runtime")
         for source in job.get("skill_urls", []):
@@ -93,6 +108,8 @@ def load_calendar(path):
 def occurrence(job, day, tz, calendar):
     trigger = job["trigger"]
     if trigger["type"] not in CLOCK_TYPES or day.isoweekday() not in trigger["days"]:
+        return None
+    if trigger.get("week_of_month") and (day.day - 1) // 7 + 1 != trigger["week_of_month"]:
         return None
     school_day = calendar.get(day.isoformat())
     if trigger.get("school_day_required") and school_day is False:

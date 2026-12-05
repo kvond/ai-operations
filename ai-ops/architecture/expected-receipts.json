@@ -285,6 +285,27 @@
       "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
+      "id": "savings_scan",
+      "name": "Savings and deals scan",
+      "owner": "Assigned authorized AI",
+      "days": [
+        "sat"
+      ],
+      "time": "08:00",
+      "receipt_due_minutes": 60,
+      "work_bucket": "savings_scan",
+      "skill": "schedule/README.md",
+      "procedure_urls": [
+        "https://github.com/kvond/ai-operations/blob/main/docs/system-architecture.md#10-scans-for-savings-and-deals",
+        "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
+      ],
+      "runtime": "runtime_unverified",
+      "receipt_channel_verified": false,
+      "skip_non_school_days": false,
+      "week_of_month": 1,
+      "note": "Generated intent only. Added to the map December 5, 2026 (Katherine's approved order of work, step 7). No AI has run it yet. Verify the saved trigger and receipt path before enabling expectations."
+    },
+    {
       "id": "schoology_ready_batch_import",
       "name": "Schoology import of a Ready batch",
       "owner": "Assigned authorized AI in approved UD Chrome",

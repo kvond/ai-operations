@@ -10,7 +10,9 @@ Each AI that may run this schedule has its own entry file in [executors/](execut
 
 All times use `America/New_York`, including daylight saving changes. This manifest supplies approved timing; linked skills on GitHub `main` supply procedures. If an older skill or saved task disagrees, record the discrepancy and reconcile the actual saved task before claiming live alignment. In particular, the current after-school brief is **2:20 p.m.**, while older GitHub wording has said 2:35 or 2:15.
 
-ISO weekdays are Monday `1` through Sunday `7`. A weekday is only a candidate school day: check the Building Calendar for holidays and closures and the section Agenda for actual class meetings. Thursday prep and Saturday/nightly maintenance have their own cadence; their school-work targets still use the verified teaching calendar.
+ISO weekdays are Monday `1` through Sunday `7`. A weekday is only a candidate school day: check the Building Calendar for holidays and closures and the section Agenda for actual class meetings. Thursday prep and Saturday/nightly maintenance have their own cadence; their school-work targets still use the verified teaching calendar. A clock trigger with `week_of_month` runs only in that week of the month: `savings_scan` has `days: [6]` and `week_of_month: 1`, so it runs on the first Saturday.
+
+Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_location`, `cost_route` (`now` is `script`, `chat_plan` or `api_model`, plus the cheapest route that fits and the fallback) and `cost_estimate`. A dollar estimate names the date its prices were read. The [System Map](../SYSTEM_MAP.md#part-cards) prints the cards.
 
 | Trigger | Meaning |
 |---|---|
