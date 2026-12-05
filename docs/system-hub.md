@@ -67,7 +67,7 @@ Every change gets one comment, and the comment is one line:
 
 - The date is the Eastern date of the change. The name is the AI's canonical name, or Katherine.
 - Write a ledger line whenever the status label changes, a PR opens or merges, she answers, or a step is checked where it lands.
-- Change the status label in the same step as the ledger line.
+- Change the status label first, then write the ledger line. The ledger line is what rebuilds the page.
 - Write what you saw, not what you expect. A merge is not proof that something runs (working agreement 16).
 - Do not edit or delete earlier ledger lines. A correction is a new line.
 
@@ -79,13 +79,15 @@ Every change gets one comment, and the comment is one line:
 
 ## Rebuilding the page
 
-After you change an issue, rebuild the page and check it read back:
+The `system-hub` GitHub Action rebuilds the page each time a ledger line is written or an issue is opened, closed or reopened. Look at the page after your change; if it does not show your ledger line within a few minutes, rebuild it yourself and check it read back:
 
 ```
 python3 tools/system-hub/render.py --repo kvond/ai-operations --publish
 ```
 
-Without `--publish` the script prints the page and changes nothing. It needs only the GitHub access you already have through `gh`. If you cannot run it, say so in your report; the next AI that changes an issue rebuilds the page.
+Without `--publish` the script prints the page and changes nothing. It needs only the GitHub access you already have through `gh`.
+
+Issues opened from GitHub's New issue button start from the template in `.github/ISSUE_TEMPLATE/system-hub-issue.md`.
 
 ## Moved from Claude Duet
 

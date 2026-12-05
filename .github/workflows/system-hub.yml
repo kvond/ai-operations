@@ -1,0 +1,44 @@
+# Rebuilds the System Hub page (the open issue labelled "system hub page") when an
+# issue changes, so the page always shows where each of Katherine's issues stands.
+# Reads and writes issues in this repository only: no secrets, no school systems.
+# Katherine, 2026-12-05: "my own crm. I dont want to weigh down the school hub";
+# format and rules in docs/system-hub.md.
+#
+# Cost: one short job per ledger line, opened, closed or reopened issue, each
+# counted as at least one Actions minute. Label changes do not trigger a rebuild;
+# the ledger line written with them does.
+
+name: system-hub
+
+on:
+  workflow_dispatch:
+  issues:
+    types: [opened, closed, reopened, deleted]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: system-hub
+  cancel-in-progress: false
+
+jobs:
+  page:
+    # Skip pull request comments and changes to the page issue itself.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request == null &&
+       !contains(github.event.issue.labels.*.name, 'system hub page'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/system-hub
+      - name: Rebuild the System Hub page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/system-hub/render.py --repo "$GITHUB_REPOSITORY" --publish
