@@ -158,7 +158,7 @@ Portable roles, with one authorized executor per job and destination.
 
 ### AI that runs a job
 
-Any AI may read this schedule and prepare work. To run a job it needs usage available, that job's approved access and the current skill, and it reconciles the current owner before taking over. The map names no specific AI; School Claude is one of the AIs that can run jobs. If the AI running a job is out of usage for the day, the next AI with usage takes it. How the next AI learns to take over is a placeholder waiting on Katherine; until it is filled, no AI takes over a job on its own. Do not start a second writer or widen access. Account-specific school privacy boundaries still apply.
+Any AI may read this schedule and prepare work. To run a job it needs usage available, that job's approved access and the current skill, and it reconciles the current owner before taking over. The map names no specific AI; School Claude is one of the AIs that can run jobs. If the AI running a job is out of usage for the day, the next AI with usage takes it. Each AI holds one standing wake-up that only says to read the GitHub map. At each job time it checks the Grading Checklist for that occurrence's claim or receipt; the first AI with usage and the job's access claims and runs the job, and the others stop (Katherine, 2026-12-05). Do not start a second writer or widen access. Account-specific school privacy boundaries still apply.
 
 ### Start from GitHub
 
@@ -217,11 +217,11 @@ SYSTEM_MAP.md is the entry point. school-schedule.json holds timing and trigger 
 
 ## When an AI runs out of usage
 
-If the AI running a job is out of usage for the day, the next AI with usage and the required access takes the job (Katherine, 2026-12-05). Keep one writer per run: resolve any active owner and read the private run record before taking over, then resume rather than replay completed stages. PLACEHOLDER, waiting on Katherine's answer: how the next AI learns that it should take over. Until this placeholder is filled, the earlier rule stands and no AI takes over a job on its own.
+If the AI running a job is out of usage for the day, the next AI with usage and the required access takes the job (Katherine, 2026-12-05). How the next AI learns to take over, Katherine's pick on 2026-12-05, "Each AI checks": every AI that may run school jobs holds one standing wake-up, set to the job times on this map, whose prompt only says "read the GitHub map". At each job time every AI reads the map, then looks in the Grading Checklist, the one private run record, for that occurrence's claim or receipt. The first AI with usage and the job's access writes its claim, rereads, and runs the job only if no earlier claim or receipt is there; when it finishes it writes the receipt. Every other AI sees the claim or receipt and stops. The timetable and the job steps live only in GitHub; a wake-up holds no job of its own, and nightly maintenance checks each wake-up's times against this map. Keep one writer per run: resume from the last verified stage rather than replay completed stages. The 2:30 p.m. Schoology run still needs an AI that can work in Katherine's UD Chrome on Windows, signed in to Schoology; an AI without that access does not claim it.
 
 ## Recent changes
 
-- December 5: The map names no specific AI for any job, only AI. Any AI with usage and the listed access may run a job, School Claude included; if it is out of usage for the day, the next AI with usage takes the job. How the next AI learns to take over is a placeholder waiting on Katherine.
+- December 5: The map names no specific AI for any job, only AI. Any AI with usage and the listed access may run a job, School Claude included; if it is out of usage for the day, the next AI with usage takes the job. How the next AI learns to take over, Katherine's pick: each AI checks. Every AI holds one standing wake-up that only says to read the GitHub map, and the first AI with usage that finds no claim or receipt in the Grading Checklist runs the job.
 - December 5: The 2:30 Schoology Chrome run needs no Go tap; an AI with Chrome signed in to Schoology starts it at 2:30.
 - December 5: Parent notes and Friday letters go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the browser work and gives the Mon/Wed attendance.
 - December 4: GitHub now holds the maintained, provider-neutral map and schedule intent; no saved triggers were installed or changed by this repository update.
