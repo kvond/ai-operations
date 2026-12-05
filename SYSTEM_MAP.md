@@ -75,7 +75,7 @@ flowchart TD
   class END,MORN,SKIP stop
 ```
 
-Ledger columns: Date and time, Job, What it did, What failed, Waiting on, Link, Occurrence id, Executor, State, Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run.
+Ledger columns: Date and time, Job, What it did, What failed, Waiting on, Link, Occurrence id, Executor, State, Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run, Work bucket, Attempt id, Scheduled for, Batch ref, Finished at, Route, Estimated cost.
 
 
 ## Loop 1 · Plan and teach
