@@ -271,7 +271,7 @@ If the AI running a job is out of usage for the day, the next AI with usage and 
 - After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.
 - Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.
 - Chrome order is import, read turn-ins, eligible native zeros, then due dates.
-- Parent-note jobs prompt at their scheduled times; browser work no longer waits for a reply, and Friday posting waits for verified import.
+- Parent-note jobs prompt at their scheduled times; browser work starts from Katherine's reply, which gives Mon/Wed attendance, and Friday posting also waits for verified import.
 - Hub's Grading view is merged; its live data connection remains unverified.
 - Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.
 - Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.

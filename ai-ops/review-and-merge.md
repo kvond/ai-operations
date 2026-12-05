@@ -14,10 +14,9 @@ reviewed by a separate capable AI review session (a subagent) that did not write
 the PR. Katherine's December 4, 2026 provider-neutral correction means this role
 does not require Claude Duet or a second provider account. The reviewer still
 uses existing approved GitHub access; no new account or permission is implied. Once that review passes and the checks pass, the
-reviewer merges. Katherine is not asked; Executive tells her afterwards. Two
-kinds of PR still need her yes before merging: a PR that deletes files and one
-that changes who has access. Katherine, 2026-12-04: do not gate student data in
-public repositories; she is closing those repositories.
+reviewer merges. Katherine is not asked; Executive tells her afterwards. Three
+kinds of PR still need her yes before merging: a PR that deletes files, one
+that changes who has access, and one that puts student data in a public repo.
 
 ## Completion path
 
@@ -58,7 +57,9 @@ public repositories; she is closing those repositories.
    first (`-X DELETE` on the same path) and get a new review of the new head.
    Do not turn auto-merge on for a PR that deletes files, changes `.github/`,
    `CODEOWNERS`, the Slack app manifest, the retention policy or who has
-   access.
+   access, or that could put student data in a public repository
+   (`ai-operations` and `school-skills` are private since 2026-12-04; check
+   that a repository is still private before merging student data into it).
    Label it `needs-katherine`
    and send it to Executive's decision queue; it is merged by hand after her
    yes. The old `reviewed` label is retired and the `merge-on-reviewed`

@@ -35,7 +35,6 @@ def link(label, url):
 
 TRIGGER_TEXT = {
     'authorized_work': 'Inspect the existing scheduled occurrence and private run record. This page starts nothing by itself.',
-    'prompt_then_work': 'Post the authorized prompt, then do the browser work without waiting for a reply, once its dependencies are verified. Katherine checks the saved notes afterward.',
     'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
     'prompt_then_reply': 'Post the prompt at the clock time. Browser work starts from Katherine\'s reply, which gives attendance on Monday and Wednesday. Notes go in without her approval; she checks them afterward.',
     'chrome_run': 'At 2:30 p.m. on school days, the first AI with usage that can work in Katherine\'s UD Chrome on Windows, signed in to Schoology, starts the run. No Go tap.',

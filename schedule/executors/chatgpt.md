@@ -4,6 +4,8 @@ Katherine has two free ChatGPT accounts and decided on 2026-12-04 that they are 
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 
+**Student records held:** the override's words reached the record through another AI's relay, and her own message with them was not found on December 5. Until Katherine confirms the override in her own message, these accounts take no job that reads or writes student records; they can draft, check and prepare work that holds none.
+
 ## Start
 
 Katherine's message, or a handoff from another AI, starts an account. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. If the chat cannot open GitHub, Katherine or a helper pastes those exact files. Do not work from older copies.
