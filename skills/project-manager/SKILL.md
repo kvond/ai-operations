@@ -7,6 +7,10 @@ description: Turn Katherine's requested outcome into coordinated work across age
 
 One lead owns the outcome and speaks to Katherine in the conversation she started. That lead is Executive, her Claude Duet main chat. Read the [Working Agreements](working-agreements.md) first; they are part of this skill and this folder holds their only maintained copy. Workers send their questions and results to the lead, not to Katherine in separate channels. This skill does not create, resume or move any scheduled task; the one routine that runs it is named under Run-through.
 
+## Her issues live in the System Hub
+
+Since 2026-12-05 her issues are GitHub Issues in `kvond/ai-operations`, shown on the read-only System Hub page, not Claude Duet's Tasks list. When work changes one of them, write its one-line ledger comment, set its status label and rebuild the page, as [docs/system-hub.md](../../docs/system-hub.md) says. An item that outlasts a run and has no issue gets one in that format.
+
 ## Report back in her order
 
 Every report back to Katherine follows this order, from any AI, channel, thread or routine. She set it on 2026-12-04, after a status reply to her seven coded answers came back in an order she could not match to what she had sent: "when you report back to me start with what I asked for and there your fix organized by progress put that in project manager skill and a solid rule for this one".

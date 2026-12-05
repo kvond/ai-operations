@@ -255,6 +255,14 @@ SYSTEM_MAP.md is the entry point. school-schedule.json holds timing and trigger 
 
 [Systems map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md) · [Schedule and startup prompt](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) · [Machine-readable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json) · [School skills](https://github.com/kvond/school-skills) · [Architecture map reference](https://docs.google.com/document/d/1LZ2YKpzZ6a0_EDKUrzm_H87jPgQlhL5cPNFt5onLwq0/edit) · [Skills Map by Loop reference](https://docs.google.com/document/d/182lEE89d-tu3ekuHKHBeyiGch7R8ByU9lnbkzai6J24/edit)
 
+### System Hub
+
+Katherine's own list of her issues, separate from the Teaching Hub: one GitHub issue per item in this private repository, each with its outcome, related links, one status label and a dated ledger comment for every change. A read-only page issue shows where each one stands. It replaces Claude Duet's Tasks list and channels as the home for her issues. A school run's escalation for today still goes to the Waiting on you tab, and no student data goes in an issue.
+
+**Your part:** Open the System Hub page to see what waits on you; answer or reopen in the issue itself.
+
+[System Hub page](https://github.com/kvond/ai-operations/issues/41) · [How to write an issue](https://github.com/kvond/ai-operations/blob/main/docs/system-hub.md) · [All open issues](https://github.com/kvond/ai-operations/issues)
+
 ## Old Dot jobs
 
 | Old job | Current route or gap |
@@ -282,6 +290,7 @@ If the AI running a job is out of usage for the day, the next AI with usage and 
 
 ## Recent changes
 
+- December 5: Katherine's issues live in the System Hub: GitHub Issues in this repository, each with its outcome, related links and dated ledger, and a read-only page that shows where each stands. It replaces Claude Duet's Tasks list and channels as their home (Katherine, "continue and dots advice", taking Dot's option 1).
 - December 5: every job has a part card (owner role, inputs, outputs, receipt, cost route and dated cost estimate), the run ledger lists all 22 Runs tab columns, and a monthly savings scan runs on the first Saturday with the weekly review (steps 5 and 7 of Katherine's approved order of work).
 - December 5: claims and receipts go in the Runs tab of the Grading Checklist (Katherine, Decision 1).
 - December 5: when an AI runs out of usage, the next AI in this order takes over: School Claude, AIHS ChatGPT, personal school ChatGPT, Claude Duet (Katherine kept PR 32's order). Each job links to a prompt page with one start prompt per AI.
