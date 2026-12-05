@@ -7,7 +7,7 @@ Under Each AI checks (Katherine, 2026-12-04, 8:49 p.m.), every AI that may run s
 | School Claude | [school-claude.md](school-claude.md) | Access unverified until its self-check is recorded |
 | Claude Duet (Executive) | [duet.md](duet.md) | Access unverified until its self-check is recorded |
 | Dot | [dot.md](dot.md) | Active again once its self-check is recorded (Katherine, 2026-12-04); the SYSTEM_MAP "retired" line changes only after that |
-| ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision as relayed; no student records until she confirms the override in her own message; access and any start route unverified |
+| ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision, confirmed in her own message on 2026-12-05 ("for now"); may take student-record jobs; access and any start route unverified |
 
 Other AIs (Gemini, Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.
 

@@ -197,7 +197,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Revision Papers, two lanes, 2:30 p.m. | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
 | Schoology Chrome run, 2:30 p.m. | Import Ready CSVs, due dates, read Notifications | AI driving her Chrome | Ready batches, CSV | Saved scores, Posted log | Each saved score reopened; Posted log reconciled |
 | Two week prep, Thursday 3 p.m. | Prepare the next two lessons | AI | Agenda, calendar, sources | Draft decks and guides, prep handoff | Readiness handoff verified |
-| Friday grade letter | Weekly grade letters | AI after her reply | Schoology grades, I-Tracker | Saved letters | Each letter reopened |
+| Friday grade letter | Weekly grade letters | AI drafts; Katherine approves | Schoology grades, I-Tracker | Draft letters, then entered letters after her approval | Drafts read back; each entered letter reopened |
 | Weekly review, Saturday 8 a.m. | Expected against observed, for the week | AI | Runs tab, GitHub | One review with owners | Review row |
 | Agenda notes, on request | Change the Agenda as she asks | AI | Her exact request | Changed cells | Cells reopened |
 
@@ -355,7 +355,7 @@ For scale: a morning brief with about 20,000 tokens of input and 1,500 tokens of
 | Revision Papers, two lanes | Drive write; PDF render | AI | Script renders papers and the packet; AI only where wording needs judgment | AI for all of it | $0 |
 | Schoology Chrome run | Her signed in UD Chrome on Windows | AI | The only route: an AI driving that Chrome | Katherine by hand | $0 |
 | Two week prep | Strong reasoning; deck building | AI | Chat plan, strongest model | None | $0 |
-| Friday grade letter | Her Chrome; her reply | AI | Chat plan AI driving her Chrome | Katherine by hand | $0 |
+| Friday grade letter | Her Chrome; her approval of the drafts | AI | Chat plan AI driving her Chrome | Katherine by hand | $0 |
 | Weekly review | Records; GitHub | AI | Chat plan AI | None | $0 |
 | Agenda notes | Agenda write | AI | Chat plan AI | None | $0 |
 

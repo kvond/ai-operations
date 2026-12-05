@@ -18,11 +18,12 @@ Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_l
 |---|---|
 | `clock` / `authorized_work` | Inspect the existing scheduled occurrence and authorized executor; the manifest itself starts nothing. |
 | `clock` / `prompt_then_reply` | Post the parent-note prompt at the clock time. The browser work starts from Katherine's reply, which gives attendance on Monday and Wednesday. Notes go in without her approval, and she checks the saved notes afterward. Prompt delivery and entered notes are separate outcomes. |
+| `clock` / `draft_for_approval` | Starts on its own at the clock time once its inputs are verified, with no reply from Katherine, and stops at drafts. Nothing is entered or sent until she approves them. Used by the Friday letter. |
 | `window` / `existing_timer_only` | Inspect the existing Lesson Host timer window, 2:15–2:59. No polling interval is asserted and no new timer is requested. |
 | `clock` / `chrome_run` | At 2:30 p.m. on school days, an AI with usage and Katherine's UD Chrome signed in to Schoology starts the Chrome run; no Go tap (Katherine, 2026-12-05). Her own message can also start it. |
 | `event` / `direct_request` | Make the specific requested Agenda edit; no clock occurrence exists. |
 
-Friday's prompt can be delivered while the import is pending. Grade letters start from her reply and also wait for verified current grades and posting; whether the Friday letter, which needs no attendance, should still wait for her reply is an open question for her ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5). Mon/Wed notes use the attendance her reply gives, and notes for students whose attendance cannot be confirmed are held and reported. Entered notes need no per-note approval.
+The Friday letter starts on its own at 2:30 p.m. once grade posting is verified, with no reply from Katherine and no attendance, and stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until she approves the drafts ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5, morning answers). Mon/Wed notes start from her reply and use the attendance it gives, and notes for students whose attendance cannot be confirmed are held and reported. Entered Mon/Wed notes need no per-note approval.
 
 ## Inspect due and upcoming work
 
