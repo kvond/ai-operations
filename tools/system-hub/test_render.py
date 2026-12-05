@@ -75,6 +75,15 @@ class RenderTests(unittest.TestCase):
         self.assertIn("<details><summary>Closed in the last 14 days (1)</summary>", page)
         self.assertNotIn("Needs a status label", page)
 
+    def test_closed_list_keeps_only_the_last_14_days(self):
+        issues = [
+            issue(8, "Closed long ago, commented today", [], state="closed", closed_at="2026-11-01T12:00:00Z"),
+            issue(9, "Closed yesterday", [], state="closed", closed_at="2026-12-04T12:00:00Z"),
+        ]
+        page = render.render(issues, {}, NOW, REPO)
+        self.assertIn("Closed in the last 14 days (1)", page)
+        self.assertNotIn("issues/8)", page)
+
     def test_outcome_stops_at_next_heading_and_skips_comments(self):
         body = "### Outcome\n<!-- write the outcome -->\nPage shows every issue.\n\n### Related\n- link"
         self.assertEqual(render.outcome(body), "Page shows every issue.")
