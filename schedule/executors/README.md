@@ -129,7 +129,9 @@ Writing a handoff row does not wake anyone. Each hop needs a route that can reac
 | A ChatGPT account to the next AI | It cannot start anything. It writes its handoff in the ledger if it can, or says so in the chat. The next AI is started by School Claude or by a dispatcher | No |
 | Any AI to Katherine | The morning brief lists what is left | n/a |
 
-**Dispatcher.** The most reliable way to keep the chain going overnight is one saved scheduled task on a Claude account. Each time it fires, it reads the ledger, finds a handed-off or unclaimed row, and starts the next AI by the routes above. It is not created. Creating it needs Katherine's approval, and the old "Schoology: Import CSV" task must be reconciled first so two writers never overlap.
+**Dispatcher.** Katherine chose an API-driven dispatcher on 2026-12-04, using School Claude's reported $20/month credits. Design only, off, not funded or verified: see [dispatcher.md](dispatcher.md). Credits pay for model calls; they cannot drive Chrome or wake a free ChatGPT chat.
+
+**Alternative.** The most reliable way to keep the chain going overnight is one saved scheduled task on a Claude account. Each time it fires, it reads the ledger, finds a handed-off or unclaimed row, and starts the next AI by the routes above. It is not created. Creating it needs Katherine's approval, and the old "Schoology: Import CSV" task must be reconciled first so two writers never overlap.
 
 ## Open conflicts
 
