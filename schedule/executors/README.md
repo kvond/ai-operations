@@ -1,6 +1,6 @@
 # Executor entry files
 
-Katherine starts the school schedule by telling one AI to start it. That AI reads its own entry file here, then [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md) and [schedule/README.md](../README.md), then the [Project Manager skill](../../skills/project-manager/SKILL.md). Her message is the assignment. Nothing in this folder starts an AI, installs a trigger or picks a fallback.
+Under Each AI checks (Katherine, 2026-12-04, 8:49 p.m.), every AI that may run school jobs holds one standing wake-up that reads the GitHub map at job times, and Katherine can also start an AI herself. The AI that runs a job reads its own entry file here, then [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md) and [schedule/README.md](../README.md), then the [Project Manager skill](../../skills/project-manager/SKILL.md). The map at a job time, a handoff, or her message is the assignment. Nothing in this folder starts an AI, installs a trigger or picks a fallback.
 
 | Executor | Entry file | Status |
 |---|---|---|
@@ -70,7 +70,7 @@ Starting the next AI is not permission to skip the rules above. One executor per
 
 ## Run ledger
 
-The ledger is the **Runs** tab of the School Workflow Checklist ([sheet](https://docs.google.com/spreadsheets/d/1HRq0gAr3QU5SMQsbPduUEdeXoD-N1bp46RNimeOD5a4/edit?gid=3#gid=3)). It is the existing record, extended with columns, not a new tracker. Rows live there and never in this repository. No student names go in it.
+The ledger is the **Runs** tab of the Grading Checklist ([sheet](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit)), Katherine's one record (Decision 1, December 5, 2026). It is a tab in the existing record, not a new file. Rows live there and never in this repository. No student names go in it.
 
 Columns: Date and time, Job, What it did, What failed, Waiting on, Link, then Occurrence id, Executor, State (open, claimed, handed off, done, held), Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run.
 
@@ -79,7 +79,7 @@ Columns: Date and time, Job, What it did, What failed, Waiting on, Link, then Oc
 1. A handed-off row comes first.
 2. Then the earliest scheduled occurrence with no done row.
 3. Skip a row another AI has claimed, unless it released the row.
-4. Skip a job that needs Katherine (a Biology page release, a PR that deletes files or changes access, or a teaching decision). Mark it Waiting on Katherine and move on. There is no separate Go and no reply gate: when an AI is running the schedule she started, the Chrome run and the parent-note jobs just run, and she checks the results afterward.
+4. Skip a job that needs Katherine (a Biology page release, a PR that deletes files or changes access, or a teaching decision). Mark it Waiting on Katherine and move on. There is no Go tap: the 2:30 Chrome run starts at its time (Katherine, 2026-12-04). The Monday and Wednesday parent notes still start from her reply, which gives attendance, until she says otherwise; notes and letters go in without her approval and she checks them afterward (DECISIONS, December 4 evening).
 5. A Dry run row never counts as a real run.
 6. When nothing runnable is left, stop and report. That is the point where a human is needed.
 
@@ -87,7 +87,7 @@ Columns: Date and time, Job, What it did, What failed, Waiting on, Link, then Oc
 
 ```mermaid
 flowchart TD
-  K["Katherine: start the next task"] --> A1["Designated AI starts<br/>School Claude by default"]
+  K["A wake-up at a job time,<br/>a handoff, or Katherine"] --> A1["First AI with usage<br/>and the job's access"]
   A1 --> SC["Self-check A1 to A9<br/>result goes in the Runs ledger"]
   SC --> NX{"Next runnable task?<br/>handed-off row first,<br/>then earliest open occurrence"}
   NX -->|nothing runnable| END["Stop and report<br/>Done, In progress, Waiting on you"]
@@ -136,19 +136,19 @@ Writing a handoff row does not wake anyone. Each hop needs a route that can reac
 ## Open conflicts
 
 - **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.
-- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` is reached in the chain, with Chrome on Windows, and needs no separate Go (Katherine, 2026-12-04). Her chain-start message decides who works.
+- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` starts at 2:30 on school days, run by the first AI with usage that can work in her UD Chrome on Windows, with no Go tap (Katherine, 2026-12-04).
 - **Saved task.** The saved "Schoology: Import CSV" task still carries the old daily grade-posting prompt. Reconcile it before any scheduled replacement. This folder does not change it.
 
 ## Nightly relay and the next day
 
 Katherine's ask (2026-12-04) is one start that picks up AIs in turn until the day's work is done, then begins again the next day. There is no separate relay program. The relay is the handoff above, run in a chain:
 
-1. Katherine's start message goes to the first AI. The default order is her standing order below. A per-job change goes in the private record, and it wins over the default for that job.
+1. The first AI is the one whose wake-up claimed the job, or the one Katherine started. The default order is her standing order below. A per-job change goes in the private record, and it wins over the default for that job.
 2. That AI works until a stage boundary or its usage limit, checkpoints, releases the job and starts the next AI in her order. If the next AI cannot be started, or fails a needed check, it tries the one after it and records each skip, so a stuck step does not stop the night. Each AI that accepts does the same.
 3. The chain ends when every job for that day has verified completion, or when no AI in the order accepts. The last AI reports once under her labels. Jobs left over wait in the morning brief.
 4. **The next day starts over.** Occurrence ids carry the date, so tomorrow's jobs are new occurrences. Yesterday's unfinished work follows each job's `catch_up` rule and the saved handoff. Do not replay a finished occurrence.
 
-### Default order (Katherine, 2026-12-04)
+### Default order (Katherine, 2026-12-04; kept 2026-12-05)
 
 1. School Claude
 2. AIHS ChatGPT

@@ -25,9 +25,14 @@ private run/handoff record and the actual saved trigger before claiming a
 run. My current request or standing delegation can assign you; already
 assigned work needs no fresh approval. Resolve any active existing owner
 before claiming, and reconcile the old trigger before enabling a scheduled
-replacement. The recorded Claude Duet owner is last-known context,
-not a requirement that this provider perform every future job and not an
-automatic fallback. Use one authorized executor with the required access.
+replacement. The map names no specific AI; a recorded executor is
+last-known context, not a requirement that one provider perform every
+future job. If the AI running a job is out of usage, the next AI with
+usage takes it: at the job time, look in the Grading Checklist for this
+occurrence's claim or receipt. If none is there and you have usage and the
+job's access, write your claim, reread, and run the job only if no earlier
+claim appeared; otherwise stop. Use one authorized executor with the
+required access.
 Do not launch a second browser writer or competing packet builder.
 
 If I have assigned you execution and the required access and ownership are
@@ -36,10 +41,10 @@ continue from its last verified stage. Otherwise prepare the exact startup
 handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
-Preserve trigger boundaries: when you are running the schedule I started,
-the afternoon Chrome run needs no separate Go, and parent-note jobs post their
-prompt and do the Chrome work without waiting for my reply. Notes require no
-per-note approval; I check them afterward. The two 2:30 Revision Paper
+Preserve trigger boundaries: the afternoon Chrome run starts at 2:30 on
+school days with no Go tap, run by an AI that can work in my UD Chrome
+signed in to Schoology; parent-note clock jobs send prompts and Chrome work begins from
+my reply. Notes require no per-note approval. The two 2:30 Revision Paper
 jobs have separate sources and share one serialized packet rebuild. The
 Lesson Host feedback window is 2:15–2:59; do not invent a polling interval.
 The off API writers/tests are not the current live route. Do not activate
@@ -54,7 +59,7 @@ owner. A saved trigger or test is not a completed outcome.
 
 ## Reconcile an actual scheduler
 
-This second prompt is for an AI with scheduler inspection/write tools. GitHub files do not wake an AI by themselves. If the receiving AI cannot access the actual scheduler, its result should be a concrete setup handoff, with the manifest IDs and prompts, and a clear statement that nothing was installed. Do not create a duplicate Codex automation just because the current provider's scheduler is unavailable.
+This second prompt is for an AI with scheduler inspection/write tools. GitHub files do not wake an AI by themselves. Katherine's rule (December 5, 2026, "Each AI checks"): each AI that may run school jobs holds one standing wake-up, set to the job times on the map, whose prompt only says to read the GitHub map. No AI holds a job-specific trigger. If the receiving AI cannot access the actual scheduler, its result should be a concrete setup handoff, with the manifest IDs and prompts, and a clear statement that nothing was installed. Do not create a duplicate Codex automation just because the current provider's scheduler is unavailable.
 
 ```text
 Reconcile the actual school scheduler to schedule/school-schedule.json in
@@ -73,18 +78,19 @@ private record. Do not enable replacements before reconciling the old
 trigger and avoiding overlap. If active ownership or the target runtime is
 unresolved, prepare an exact handoff and stop dependent setup.
 
-For authorized changes you can perform, update the existing definition in
-place. Use the job's title, Eastern cadence, trigger type and copyable startup
-instructions; include its current skill URLs, dependencies, required access,
-idempotency, source cutoff and actual completion/readback checks. Do not put
+For authorized changes you can perform, keep or make one standing wake-up
+for this AI, set to the job times in the manifest, whose prompt only says:
+"Read kvond/ai-operations SYSTEM_MAP.md and follow it for the job due now."
+Retire job-specific triggers into that one wake-up rather than adding a
+second. The job steps stay in GitHub, not in the wake-up. Do not put
 student records, credentials or private bindings in this repository. Use the
 existing approved private binding and handoff records.
 
 Clock jobs are not all autonomous execution: Mon/Wed and Friday parent jobs
-are prompts followed by browser work with no reply needed, and actual grade
-letters wait for verified posting. A prompt itself need not wait for that
-posting. The Schoology Chrome run is reached in the chain I started, with
-2:30 a planned handoff, not a timer launch. Agenda edits stay on request. Preserve
+are prompts; browser work starts from my reply, and actual grade letters
+wait for verified posting. A prompt itself need not wait for that posting.
+The Schoology Chrome run starts at 2:30 on school days with no Go tap, by
+an AI that can work in my UD Chrome signed in to Schoology. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
 rather than inventing a polling frequency. Preserve one browser writer and
 serialize the two 2:30 paper jobs' shared packet rebuild.
