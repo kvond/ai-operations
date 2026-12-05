@@ -83,6 +83,9 @@ def validate_jobs(data):
                 raise ValueError(f'{jid}: days must be from {DAYS}')
             if (job['time'] is None) != (job['runtime'] == 'time_not_set'):
                 raise ValueError(f'{jid}: a clock job without a time must be marked time_not_set')
+            week = job.get('week_of_month')
+            if week is not None and (type(week) is not int or not 1 <= week <= 5):
+                raise ValueError(f'{jid}: week_of_month must be 1 to 5')
         elif job['days'] or job['time'] is not None or job['runtime'] == 'time_not_set':
             raise ValueError(f'{jid}: Ready-batch jobs cannot have clock days or a time')
         if job['time'] is not None and not re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', job['time']):
@@ -126,7 +129,8 @@ def occurrences(job, since, until, non_school=frozenset()):
     last = until.astimezone(zone).date()
     found = []
     while day <= last:
-        if DAYS[day.weekday()] in job['days'] and not (job['skip_non_school_days'] and day in non_school):
+        in_week = not job.get('week_of_month') or (day.day - 1) // 7 + 1 == job['week_of_month']
+        if DAYS[day.weekday()] in job['days'] and in_week and not (job['skip_non_school_days'] and day in non_school):
             run = datetime.combine(day, time(hour, minute), tzinfo=zone)
             if since <= run < until:
                 found.append(run)

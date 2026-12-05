@@ -432,6 +432,7 @@
     ]
   ],
   "changes": [
+    "December 5: every job has a part card (owner role, inputs, outputs, receipt, cost route and dated cost estimate), the run ledger lists all 22 Runs tab columns, and a monthly savings scan runs on the first Saturday with the weekly review (steps 5 and 7 of Katherine's approved order of work).",
     "December 5: claims and receipts go in the Runs tab of the Grading Checklist (Katherine, Decision 1).",
     "December 5: when an AI runs out of usage, the next AI in this order takes over: School Claude, AIHS ChatGPT, personal school ChatGPT, Claude Duet (Katherine kept PR 32's order). Each job links to a prompt page with one start prompt per AI.",
     "School days are checked against the Building Calendar and section Agenda before a school-day job runs; a closed or unreadable day is recorded as not run.",

@@ -24,8 +24,8 @@ class ScheduleTiming(unittest.TestCase):
         return sched.scheduled_occurrences(self.data, sched.parse_instant(start, TZ),
                                            sched.parse_instant(end, TZ), calendar or {})
 
-    def test_thirteen_jobs_and_one_manual_job(self):
-        self.assertEqual(len(self.data["jobs"]), 13)
+    def test_fourteen_jobs_and_one_manual_job(self):
+        self.assertEqual(len(self.data["jobs"]), 14)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES}
         self.assertEqual(manual, {"agenda_notes"})
 
@@ -99,8 +99,42 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual(window[0]["window_ends"], "2026-12-04T14:59:00-05:00")
 
     def test_saturday_review_has_no_schoolday_jobs(self):
-        items = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
+        items = self.items("2026-12-12T00:00:00-05:00", "2026-12-12T23:59:00-05:00")
         self.assertEqual([i["id"] for i in items], ["weekly_review", "nightly_maintenance"])
+
+    def test_savings_scan_runs_on_the_first_saturday_only(self):
+        first = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
+        self.assertEqual([i["id"] for i in first], ["savings_scan", "weekly_review", "nightly_maintenance"])
+        month = self.items("2027-01-01T00:00:00-05:00", "2027-01-31T23:59:00-05:00")
+        self.assertEqual([i["scheduled_for"] for i in month if i["id"] == "savings_scan"], ["2027-01-02T08:00:00-05:00"])
+
+    def test_every_job_has_a_part_card(self):
+        for job in self.data["jobs"]:
+            for field in sched.CARD_FIELDS:
+                self.assertTrue(job[field], f"{job['id']} {field}")
+            self.assertIn(job["cost_route"]["now"], sched.ROUTES)
+        timer = next(j for j in self.data["jobs"] if j["id"] == "lesson_host_dismissal_feedback")
+        self.assertEqual(timer["cost_route"]["now"], "script")
+
+    def test_card_fields_are_checked(self):
+        import copy, tempfile
+        bad = copy.deepcopy(self.data)
+        bad["jobs"][0]["cost_route"]["now"] = "cheap"
+        bad["jobs"][1]["cost_estimate"] = "$3 a month"
+        del bad["jobs"][2]["owner_role"]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(bad, f)
+        with self.assertRaises(ValueError) as err:
+            sched.load_schedule(f.name)
+        Path(f.name).unlink()
+        self.assertIn("cost_route.now", str(err.exception))
+        self.assertIn("date its prices were read", str(err.exception))
+        self.assertIn("missing owner_role", str(err.exception))
+
+    def test_ledger_has_the_runs_tab_columns(self):
+        columns = self.data["runtime_policy"]["ledger"]["columns"]
+        self.assertEqual(len(columns), 22)
+        self.assertEqual(columns[-2:], ["Route", "Estimated cost"])
 
     def test_offset_required_and_utc_normalized(self):
         with self.assertRaises(ValueError):

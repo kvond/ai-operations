@@ -20,7 +20,20 @@ STATES = {
     'trigger_reported_unverified': 'Trigger reported; not verified',
     'reported_broken_unverified_repair': 'Reported broken; repair unverified',
     'on_demand_runtime_unverified': 'When asked; outcome unverified',
+    'not_started': 'New; not run yet',
 }
+ROUTE_NAMES = {'script': 'Script', 'chat_plan': 'Chat plan AI', 'api_model': 'API model'}
+
+def card_fields(job):
+    route = job['cost_route']
+    return [
+        ('Owner role', job['owner_role']),
+        ('Inputs', ', '.join(job['inputs'])),
+        ('Outputs', ', '.join(job['outputs'])),
+        ('Receipt', job['receipt_location']),
+        ('Cost route', f"Now: {ROUTE_NAMES[route['now']]}. Cheapest that fits: {route['cheapest_that_fits']}. Fallback: {route['fallback']}."),
+        ('Estimated cost', job['cost_estimate']),
+    ]
 
 def state_label(state):
     return STATES.get(state, state.replace('_', ' '))
@@ -66,6 +79,7 @@ def job_prompt_page(data, job):
         lines += [f'**Who runs it:** under Each AI checks, the first AI with usage and this job\'s access that finds no claim or receipt for the occurrence in the {data["runtime_policy"]["ledger"]["name"]}. If it runs out of usage or cannot start, the next AI in this order takes over: {order_text(data)}. Katherine kept this order on December 5, 2026. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
     lines += [f'**Trigger:** {TRIGGER_TEXT[job["trigger"]["action"]]}', '',
               f'**Status:** {state_label(job["status"]["state"])}. {job["status"]["detail"]}', '',
+              '## Part card', ''] + [f'- **{k}:** {v}' for k, v in card_fields(job)] + ['',
               '## Copy the prompt for the AI you called', '']
     for i, ai in enumerate(des['order'], 1):
         prompt = [
@@ -82,7 +96,7 @@ def job_prompt_page(data, job):
         for step in job['startup_instructions']:
             prompt.append(f'{n}. {step}'); n += 1
         prompt += [
-            f'{n}. Proof of completion: ' + ' '.join(job['completion_evidence']),
+            f'{n}. Proof of completion: ' + ' '.join(job['completion_evidence']) + f' Receipt: {job["receipt_location"]}; fill Route and Estimated cost when you know them.',
             f'{n+1}. If you near your usage limit or cannot continue, follow the usage-limit handoff in schedule/executors/README.md: checkpoint in the Runs ledger, write the handoff row, release your claim and start the next AI in the relay order ({", ".join(names[i:]) or "none left"}).',
             f'{n+2}. Report in Katherine\'s order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.',
         ]
@@ -103,6 +117,7 @@ def job_detail(job):
         ('Avoid duplicates', job['idempotency']),
     ]
     out = '<dl>' + ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in fields) + '</dl>'
+    out += '<h4>Part card</h4><dl>' + ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in card_fields(job)) + '</dl>'
     out += '<h4>Job instructions</h4><ol>' + ''.join(f'<li>{esc(s)}</li>' for s in job['startup_instructions']) + '</ol>'
     if job.get('shared_packet_policy'):
         out += '<h4>Shared print packet</h4><ul>' + ''.join(f'<li>{esc(s)}</li>' for s in job['shared_packet_policy'].values()) + '</ul>'
@@ -174,6 +189,12 @@ def markdown(data, pieces):
     for j in data['jobs']:
         text.append(f'| {EMOJI[j["loop"]]} {j["loop"]} | [{j["title"]}](schedule/README.md) (`{j["id"]}`) | {j["eastern_cadence"]} | {"Existing timer; AI inspects only" if is_timer(j) else "Relay order"} · [prompts]({job_page_path(j)}) | {state_label(j["status"]["state"])} |')
     text += handoff_markdown(data)
+    led = data['runtime_policy']['ledger']
+    text += ['## Part cards', '', 'Each job\'s owner role, inputs, outputs, where its receipt goes and its cost route ([system architecture, sections 5 and 9](docs/system-architecture.md#5-every-part-understood)). "Runs tab" means the [' + led['name'] + '](' + led['url'] + '). Costs are dated estimates; receipts that report a cost replace them as they come in.', '',
+             '| Job | Owner role | Inputs | Outputs | Receipt | Cost route now | Cheapest that fits | Estimated cost |', '|---|---|---|---|---|---|---|---|']
+    for j in data['jobs']:
+        r = j['cost_route']
+        text.append(f'| {j["title"]} | {j["owner_role"]} | {", ".join(j["inputs"])} | {", ".join(j["outputs"])} | {j["receipt_location"]} | {ROUTE_NAMES[r["now"]]} | {r["cheapest_that_fits"]} | {j["cost_estimate"]} |')
     for group in pieces['groups']:
         text += ['', '## '+group['title'], '', group['summary']]
         for p in group['pieces']:
@@ -202,6 +223,7 @@ def receipt_projection(data, old):
             'procedure_urls':[s['url'] for s in job['skill_urls']],
             'runtime':'runtime_unverified', 'receipt_channel_verified':False,
             'skip_non_school_days':trigger['school_day_required'],
+            **({'week_of_month':trigger['week_of_month']} if trigger.get('week_of_month') else {}),
             'note':'Generated intent only. '+job['status']['detail']+' Verify the saved trigger and receipt path before enabling expectations.'
         })
     projected.append({'id':'schoology_ready_batch_import','name':'Schoology import of a Ready batch','owner':'Assigned authorized AI in approved UD Chrome',

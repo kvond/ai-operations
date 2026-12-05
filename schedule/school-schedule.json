@@ -152,7 +152,23 @@
         "Inspect existing jobs and records, choose one bounded improvement, and follow independent review. Do not activate the proposed overnight API writer or change a live schedule during maintenance without separate saved-task reconciliation."
       ],
       "catch_up": "Review the latest available outcomes once. Do not replay every missed nightly occurrence or rerun school jobs just to manufacture receipts.",
-      "idempotency": "One maintenance report per occurrence; resume an existing repair PR rather than opening a duplicate."
+      "idempotency": "One maintenance report per occurrence; resume an existing repair PR rather than opening a duplicate.",
+      "owner_role": "AI",
+      "inputs": [
+        "Runs tab",
+        "GitHub"
+      ],
+      "outputs": [
+        "Report",
+        "Repair PRs"
+      ],
+      "receipt_location": "Runs tab: a maintenance row; each repair is verified on its next real run",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Script check first; AI only when the check shows a problem",
+        "fallback": "AI every night"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "morning_brief",
@@ -205,7 +221,24 @@
         "Prepare Schedule, Email, Posted to Schoology, To do, Loops and Anatomy from verified sources. Write the brief and the same dated Hub row; report unknown sources plainly."
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
-      "idempotency": "One row per Eastern date; update today's row and reconcile an uncertain post before retrying."
+      "idempotency": "One row per Eastern date; update today's row and reconcile an uncertain post before retrying.",
+      "owner_role": "AI",
+      "inputs": [
+        "Agenda",
+        "Calendar",
+        "Mail",
+        "Checklist counts"
+      ],
+      "outputs": [
+        "One brief"
+      ],
+      "receipt_location": "Runs tab row; the brief read back in its destination",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "Haiku API, which needs a new mail credential: an access change"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for; about 6 cents a month on the API fallback (estimated 2026-12-05)"
     },
     {
       "id": "intake_sweep",
@@ -265,7 +298,25 @@
         "Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not open Schoology from a cloud sweep, import grades, or write Revision Papers in this run."
       ],
       "catch_up": "Resume from the last verified cutoff; later on-demand intake may recover unread work. Never assert no new work for unchecked sources.",
-      "idempotency": "Match exact section/student/assignment/source version; one current staged batch; reconcile uncertain writes before retrying."
+      "idempotency": "Match exact section/student/assignment/source version; one current staged batch; reconcile uncertain writes before retrying.",
+      "owner_role": "AI",
+      "inputs": [
+        "Drive",
+        "Answers",
+        "Scans",
+        "Submission audit"
+      ],
+      "outputs": [
+        "CSV",
+        "Ready batches"
+      ],
+      "receipt_location": "Sweep receipts tab and today's Last run date row, each read back",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "Haiku batch for scoring short answers, if a plan is out of usage"
+      },
+      "cost_estimate": "$0 to a few cents a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "biology_lesson_notes",
@@ -316,7 +367,22 @@
         "At the clock time, prompt for attendance and say notes are ready to draft. Do not claim notes were sent. After her reply enables Chrome work, draft narrative lesson notes, apply the individual-student rules, enter without her approval, and read each saved note back. Katherine checks the saved notes afterward."
       ],
       "catch_up": "Do not automatically send stale daily notes. Check today's existing notes and ask if an old lesson still needs a note.",
-      "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend."
+      "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend.",
+      "owner_role": "AI after her reply",
+      "inputs": [
+        "Her answer on absences",
+        "I-Tracker"
+      ],
+      "outputs": [
+        "Saved notes"
+      ],
+      "receipt_location": "Runs tab row; each note reopened, with entered and held counts",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI driving her Chrome",
+        "fallback": "Katherine by hand"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "lesson_host_dismissal_feedback",
@@ -369,7 +435,21 @@
         "Inspect or continue the already-authorized existing timer. The window does not specify a polling frequency and is not permission to create another timer. Follow the current fixed-feedback procedure; do not install or enable draft personalized AI follow-ups."
       ],
       "catch_up": "Within the verified existing runtime, resume unprocessed answer versions once. Outside the window, inspect and hand off; do not invent missed ticks or launch a catch-up timer.",
-      "idempotency": "Deduplicate by the existing student/answer/version keys; verify posted feedback before retrying."
+      "idempotency": "Deduplicate by the existing student/answer/version keys; verify posted feedback before retrying.",
+      "owner_role": "Script (existing timer)",
+      "inputs": [
+        "Production answers"
+      ],
+      "outputs": [
+        "Feedback rows"
+      ],
+      "receipt_location": "The existing Lesson Host timer's own receipt; feedback rows matched and read back",
+      "cost_route": {
+        "now": "script",
+        "cheapest_that_fits": "Same",
+        "fallback": "None"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "after_school_brief",
@@ -422,7 +502,22 @@
         "Post the practical actions waiting on Katherine, Ready batches not posted, notes to review and tomorrow's prep/printing. Do not wait for the 2:30 work just to describe what is already known; name pending outcomes."
       ],
       "catch_up": "Refresh today's useful brief once. Do not send historical after-school briefs.",
-      "idempotency": "One brief per Eastern day; reconcile an uncertain post before retrying."
+      "idempotency": "One brief per Eastern day; reconcile an uncertain post before retrying.",
+      "owner_role": "AI",
+      "inputs": [
+        "Checklist",
+        "Chats"
+      ],
+      "outputs": [
+        "One brief"
+      ],
+      "receipt_location": "Runs tab row; the brief read back",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "Haiku API"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "revision_papers_biology",
@@ -495,7 +590,24 @@
         "lock": "Follow the skill: if Building packet has a time less than 15 minutes old, wait 3 minutes and reread. If still fresh, keep waiting or hold; do not take over. Claim under the existing handoff/lock procedure only after the builder is finished or its ownership is explicitly resolved, and verify the claim before rebuilding.",
         "rebuild": "Rebuild in place from today's verified Revision Paper rows, including all classes once; place each Copy Report after its student's paper.",
         "readback": "Verify page count, the Printables packet hyperlink and class counts, and individual class-tab links; leave Handed out for Katherine."
-      }
+      },
+      "owner_role": "AI",
+      "inputs": [
+        "Source work",
+        "Student folders"
+      ],
+      "outputs": [
+        "Papers",
+        "Packet",
+        "Printables link"
+      ],
+      "receipt_location": "Runs tab row; the packet reopened and Printables counts read back",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run)",
+        "fallback": "AI for all of it"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "revision_papers_slides",
@@ -564,7 +676,24 @@
         "lock": "Follow the skill: if Building packet has a time less than 15 minutes old, wait 3 minutes and reread. If still fresh, keep waiting or hold; do not take over. Claim under the existing handoff/lock procedure only after the builder is finished or its ownership is explicitly resolved, and verify the claim before rebuilding.",
         "rebuild": "Rebuild in place from today's verified Revision Paper rows, including all classes once; place each Copy Report after its student's paper.",
         "readback": "Verify page count, the Printables packet hyperlink and class counts, and individual class-tab links; leave Handed out for Katherine."
-      }
+      },
+      "owner_role": "AI",
+      "inputs": [
+        "Source work",
+        "Student folders"
+      ],
+      "outputs": [
+        "Papers",
+        "Packet",
+        "Printables link"
+      ],
+      "receipt_location": "Runs tab row; the packet reopened and Printables counts read back",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run)",
+        "fallback": "AI for all of it"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "schoology_chrome_run",
@@ -622,7 +751,23 @@
         "At 2:30 the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins for next intake; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch."
       ],
       "catch_up": "If 2:30 passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run.",
-      "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly."
+      "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",
+      "owner_role": "AI driving her Chrome",
+      "inputs": [
+        "Ready batches",
+        "CSV"
+      ],
+      "outputs": [
+        "Saved scores",
+        "Posted log"
+      ],
+      "receipt_location": "Posted log row for each import and a Runs tab row for the run; each saved score reopened",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "The only route: an AI driving that Chrome",
+        "fallback": "Katherine by hand"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "two_week_prep",
@@ -679,7 +824,24 @@
         "Read the source guides before deck work; prepare the next two distinct lessons in every course and one past teaching week from the existing pointer. Keep proposed teaching changes and staged Lesson Host releases separate from live approval."
       ],
       "catch_up": "Resume the existing prep/past-week pointer rather than advancing it twice. Choose the next two distinct lessons from the current calendar, not a stale date list.",
-      "idempotency": "Reuse exact existing drafts and guides; one prep writer; update the same open pointer PR rather than creating a competing advancement."
+      "idempotency": "Reuse exact existing drafts and guides; one prep writer; update the same open pointer PR rather than creating a competing advancement.",
+      "owner_role": "AI",
+      "inputs": [
+        "Agenda",
+        "Calendar",
+        "Sources"
+      ],
+      "outputs": [
+        "Draft decks and guides",
+        "Prep handoff"
+      ],
+      "receipt_location": "Runs tab row; the readiness handoff verified",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan, strongest model",
+        "fallback": "None"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "friday_grade_letter",
@@ -728,7 +890,22 @@
         "At the clock time say the Friday grades letters are ready to draft and name any pending import. No attendance is needed, even if Biology met. After her reply and verified posting, enter narrative standard grades letters without her approval; read each saved note back. Katherine checks the saved letters afterward."
       ],
       "catch_up": "Do not auto-send a stale letter; inspect this week's existing notes and current verified grades, then ask if late execution is still wanted.",
-      "idempotency": "One letter per student/week; uncertain save holds that note rather than resending."
+      "idempotency": "One letter per student/week; uncertain save holds that note rather than resending.",
+      "owner_role": "AI after her reply",
+      "inputs": [
+        "Schoology grades",
+        "I-Tracker"
+      ],
+      "outputs": [
+        "Saved letters"
+      ],
+      "receipt_location": "Runs tab row; each letter reopened",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI driving her Chrome",
+        "fallback": "Katherine by hand"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "weekly_review",
@@ -779,7 +956,94 @@
         "Review the three loops, unresolved receipts, readiness and recurring failures. Report once in Katherine's requested order. Drive tidy is report/proposal only until its current Dot-only execution restriction is explicitly handed over and reconciled."
       ],
       "catch_up": "Review the most recent school week once; do not emit one report for every missed Saturday.",
-      "idempotency": "One review per week; continue existing fixes and decisions rather than making duplicate work."
+      "idempotency": "One review per week; continue existing fixes and decisions rather than making duplicate work.",
+      "owner_role": "AI",
+      "inputs": [
+        "Runs tab",
+        "GitHub"
+      ],
+      "outputs": [
+        "One review with owners"
+      ],
+      "receipt_location": "Runs tab: a review row",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "None"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
+    },
+    {
+      "id": "savings_scan",
+      "title": "Savings and deals scan",
+      "loop": 3,
+      "trigger": {
+        "type": "clock",
+        "days": [
+          6
+        ],
+        "week_of_month": 1,
+        "time": "08:00",
+        "school_day_required": false,
+        "action": "authorized_work"
+      },
+      "eastern_cadence": "First Saturday of each month, 8:00 a.m. Eastern, with the weekly review",
+      "dependencies": [
+        "Read the price table and route table in the system architecture (sections 9 and 10) and the month's Runs tab rows with Route and Estimated cost."
+      ],
+      "skill_urls": [
+        {
+          "title": "Savings scan design",
+          "url": "https://github.com/kvond/ai-operations/blob/main/docs/system-architecture.md#10-scans-for-savings-and-deals"
+        },
+        {
+          "title": "Improve System (weekly cost review)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
+        }
+      ],
+      "capabilities": [
+        "GitHub read; PR write for the price table",
+        "Web search and vendor pages read",
+        "Grading Checklist Runs and Waiting on you tabs write"
+      ],
+      "completion_evidence": [
+        "A scan row in the Runs tab, read back; the PR that updates prices; at most three Waiting on you rows, each with what it saves, what it costs, the risk and a pick.",
+        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
+      ],
+      "status": {
+        "state": "not_started",
+        "detail": "Added to the map December 5, 2026 (Katherine's approved order of work, step 7). No AI has run it yet.",
+        "last_known_executor": "None yet",
+        "runtime_verified": false
+      },
+      "startup_instructions": [
+        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "Any AI with usage and the listed approved access may run this job; the map names no specific AI. No new approval is needed for already assigned work. If the running AI is out of usage, the next AI with usage takes the job under the handoff rule: at the job time every AI reads the map and checks the Grading Checklist for this occurrence's claim or receipt, the first AI with usage and access claims and runs it, and the others stop. Keep one writer.",
+        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
+        "Recheck each estimated price in the table, update the figures and dates by PR, and compare them with the run costs the receipts reported that month. Look for new offers for US K-12 teachers and for university instructors, and for skills, tools or plugins that would move a part to a cheaper tier. Write at most three suggestions as Waiting on you rows.",
+        "Never buy, sign up, install, accept terms or connect an account. Suggest only."
+      ],
+      "catch_up": "Run once for the current month if the first Saturday was missed; never run twice in one month.",
+      "idempotency": "One scan per calendar month, keyed by its occurrence id; continue an open price PR rather than opening another.",
+      "owner_role": "AI",
+      "inputs": [
+        "Price table",
+        "Plans and accounts in use",
+        "Skill and plugin catalogs",
+        "Vendor pages"
+      ],
+      "outputs": [
+        "At most three suggestions",
+        "A PR updating prices"
+      ],
+      "receipt_location": "Runs tab: a scan row, and the PR that updates prices",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI with web search, monthly",
+        "fallback": "None"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "agenda_notes",
@@ -823,7 +1087,21 @@
         "Make only Katherine's specific requested Agenda changes, reopen the exact cells and verify. Do not turn this into a nightly clock job or independently launch the Schoology run."
       ],
       "catch_up": "Reconcile the latest requested change against saved cells; do not replay older instructions that a newer request superseded.",
-      "idempotency": "Match exact lesson/section/date and existing request; reread uncertain saves before changing again."
+      "idempotency": "Match exact lesson/section/date and existing request; reread uncertain saves before changing again.",
+      "owner_role": "AI",
+      "inputs": [
+        "Her exact request"
+      ],
+      "outputs": [
+        "Changed cells"
+      ],
+      "receipt_location": "Runs tab row; the changed cells reopened",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "None"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     }
   ]
 }
