@@ -300,6 +300,20 @@ Either way, the proposal goes through the same six steps, and the old route is r
 
 [Challenge: "lowest cost" usually means a chat plan she already pays for, not an API, because the plan fee is spent whether or not it is used. An API is cheaper only for a part that must run when no chat AI is awake, or when every plan is out of usage. So the real cost lever is which plans she keeps, not which model each part calls. Section 10 and Decision 8 follow from this.]
 
+### The plans she has
+
+Her words, December 5 at 3:17 a.m., after reading the first scan: "I have both of those plans and two in open ai don't forget." I read "both of those plans" as Claude for Teachers and ChatGPT for Teachers, the two free teacher plans in Section 10.
+
+| Plan | Estimated cost to her | What it adds to the system |
+| --- | --- | --- |
+| Claude for Teachers | Free to verified US K-12 educators through July 30, 2028 | Claude Code and Cowork, so it can hold a wake up and run agent work |
+| ChatGPT for Teachers | Free to verified US K-12 teachers into 2027 or 2028; the page gives both dates | Connectors to Google Drive and Canva |
+| Two OpenAI accounts | Not known to this draft | Two more AIs that can hold a wake up and take a job when another is out of usage |
+
+[Assumption: the two OpenAI accounts are the "AIHS ChatGPT" and "personal school ChatGPT" in PR 32's relay order, and one of them may be the ChatGPT for Teachers plan. Which account is which plan, and which plans she pays for, is for the monthly scan to read from each account's own billing page, not for her to look up.]
+
+Every plan with usage and the right access can hold a wake up under "Each AI checks", so each one she keeps is one more AI that can take a job when another is out of usage. The cost question is which of them takes the work first: Decision 8.
+
 Her answer, December 5, to my concern that a cost table goes stale: "it has to be an estimate. but as a system refines itself cost will be a factor." So every figure below is an estimate for choosing routes, not a quote or a bill, and carries the date it was read. The monthly scan rechecks the prices (Section 10), and the run costs reported in receipts correct the estimates over time (Section 8).
 
 ### Estimated prices, read December 5, 2026
@@ -368,12 +382,12 @@ Proposed new job, `savings_scan`, run monthly on the first Saturday as part of t
 
 Nothing below was acted on.
 
-1. **Claude for Teachers.** Free for verified US K-12 educators "entirely free through July 30, 2028", per Anthropic's November 13, 2026 update. It includes Claude Code and Cowork. Anthropic says it does not train on these conversations. Identifiable student information requires authorization from the school or district. Source: [Anthropic, Claude for Teachers](https://anthropic.com/news/claude-for-teachers).
-2. **ChatGPT for Teachers.** Free for verified US K-12 teachers and staff. The page's text says free "through June 2028" and its summary says "through June 2027", so the date must be checked before relying on it. It includes connectors to Google Drive and Canva. Verification is through a third party, SheerID. Source: [OpenAI, ChatGPT for Teachers](https://openai.com/index/chatgpt-for-teachers/).
+1. **Claude for Teachers.** Free for verified US K-12 educators "entirely free through July 30, 2028", per Anthropic's November 13, 2026 update. It includes Claude Code and Cowork. Anthropic says it does not train on these conversations. Identifiable student information requires authorization from the school or district. Source: [Anthropic, Claude for Teachers](https://anthropic.com/news/claude-for-teachers). She already has this plan (her words, December 5).
+2. **ChatGPT for Teachers.** Free for verified US K-12 teachers and staff. The page's text says free "through June 2028" and its summary says "through June 2027", so the date must be checked before relying on it. It includes connectors to Google Drive and Canva. Verification is through a third party, SheerID. Source: [OpenAI, ChatGPT for Teachers](https://openai.com/index/chatgpt-for-teachers/). She already has this plan (her words, December 5).
 3. **Gemini in Google Workspace for Education.** Select Gemini features at no added cost in the core Education editions, announced January 21, 2026. Whether she has them depends on Red Clay's edition. [Assumption: I do not know Red Clay's edition.] Source: [Google, premium AI for educators](https://blog.google/products-and-platforms/products/education/bett26-premium-ai/).
 4. **Half price batch processing.** If any part moves to the Claude API, overnight work such as scoring short answers can use Message Batches at half price.
 
-[Challenge: a free teacher plan saves money only if it can replace a paid plan she keeps for school work, and only if Red Clay allows student data in it. Claude for Teachers says plainly that identifiable student information needs school or district authorization. The first step is a check, not a sign up. Decision 8.]
+[Challenge: she already has both free teacher plans, so the saving comes from sending school work to them first and from seeing whether a paid plan goes unused. Both depend on Red Clay allowing student data in them: Claude for Teachers says plainly that identifiable student information needs school or district authorization. Decision 8.]
 
 ## 11. Assumptions in this draft
 
@@ -428,10 +442,10 @@ One decision per item, so each can be asked on its own. Each has my pick and the
 - B. No.
 - Pick A. It stops a broken schedule from merging after a review that missed it. It changes `.github/`, so it needs her yes.
 
-**Decision 8. Whether to check the free teacher plans against the plans she pays for.**
-- A. Yes, as a check only: compare Claude for Teachers and ChatGPT for Teachers with her current paid school plans, and ask Red Clay which may hold student data. No sign up.
-- B. No change.
-- Pick A. Two plans are free to verified US K-12 teachers into 2027 or 2028, and she qualifies; the only question is district permission.
+**Decision 8. Which plan takes school work first.**
+- A. Her two free teacher plans first, Claude for Teachers and ChatGPT for Teachers, with her other plans, including her two OpenAI accounts, as overflow when those are out of usage. This waits on Red Clay saying which may hold student data. The monthly scan reports any paid plan that went unused, so she can decide whether to keep it.
+- B. Keep the order PR 32 drafts.
+- Pick A. She already has both free plans, so work they take costs her nothing, and the overflow keeps jobs running when one runs out.
 
 **Decision 9. Moving Revision Paper rendering to a script.**
 - A. After one verified real run of the repaired papers, move rendering and the packet to a script and keep the AI only for wording that needs judgment.
