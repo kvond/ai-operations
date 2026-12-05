@@ -22,21 +22,61 @@ flowchart LR
 
 ## Schedule
 
-| Loop | Job | Eastern time or trigger | Runtime evidence |
-|---|---|---|---|
-| 🟪 3 | [Nightly school system maintenance](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Trigger reported; not verified |
-| 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [Biology lesson-note prompt](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; Chrome work follows Katherine's reply | Trigger reported; not verified |
-| 🟦 2 | [Biology Lesson Host inline feedback](schedule/README.md) (`lesson_host_dismissal_feedback`) | School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified | Trigger reported; not verified |
-| 🟩 1 | [After-school brief](schedule/README.md) (`after_school_brief`) | School days, 2:20 p.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [Biology Lesson Host Revision Papers](schedule/README.md) (`revision_papers_biology`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Reported broken; repair unverified |
-| 🟦 2 | [Google Slides Revision Papers](schedule/README.md) (`revision_papers_slides`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Reported broken; repair unverified |
-| 🟦 2 | [Schoology afternoon Chrome run](schedule/README.md) (`schoology_chrome_run`) | School days, 2:30 p.m. Eastern; an AI with Chrome signed in to Schoology starts it, no Go tap | Trigger reported; not verified |
-| 🟩 1 | [Two Week Lesson Preparation](schedule/README.md) (`two_week_prep`) | Thursday, 3:00 p.m. Eastern | Trigger reported; not verified |
-| 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, 2:30 p.m. Eastern; Chrome work after reply and verified posting | Trigger reported; not verified |
-| 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Trigger reported; not verified |
-| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | When asked; outcome unverified |
+| Loop | Job | Eastern time or trigger | Who runs it and prompt | Runtime evidence |
+|---|---|---|---|---|
+| 🟪 3 | [Nightly school system maintenance](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Trigger reported; not verified |
+| 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Relay order · [prompts](schedule/jobs/morning_brief.md) | Trigger reported; not verified |
+| 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger reported; not verified |
+| 🟦 2 | [Biology lesson-note prompt](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; Chrome work follows Katherine's reply | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger reported; not verified |
+| 🟦 2 | [Biology Lesson Host inline feedback](schedule/README.md) (`lesson_host_dismissal_feedback`) | School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified | Existing timer; AI inspects only · [prompts](schedule/jobs/lesson_host_dismissal_feedback.md) | Trigger reported; not verified |
+| 🟩 1 | [After-school brief](schedule/README.md) (`after_school_brief`) | School days, 2:20 p.m. Eastern | Relay order · [prompts](schedule/jobs/after_school_brief.md) | Trigger reported; not verified |
+| 🟦 2 | [Biology Lesson Host Revision Papers](schedule/README.md) (`revision_papers_biology`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_biology.md) | Reported broken; repair unverified |
+| 🟦 2 | [Google Slides Revision Papers](schedule/README.md) (`revision_papers_slides`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_slides.md) | Reported broken; repair unverified |
+| 🟦 2 | [Schoology afternoon Chrome run](schedule/README.md) (`schoology_chrome_run`) | School days, 2:30 p.m. Eastern; an AI with Chrome signed in to Schoology starts it, no Go tap | Relay order · [prompts](schedule/jobs/schoology_chrome_run.md) | Trigger reported; not verified |
+| 🟩 1 | [Two Week Lesson Preparation](schedule/README.md) (`two_week_prep`) | Thursday, 3:00 p.m. Eastern | Relay order · [prompts](schedule/jobs/two_week_prep.md) | Trigger reported; not verified |
+| 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, 2:30 p.m. Eastern; Chrome work after reply and verified posting | Relay order · [prompts](schedule/jobs/friday_grade_letter.md) | Trigger reported; not verified |
+| 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Relay order · [prompts](schedule/jobs/weekly_review.md) | Trigger reported; not verified |
+| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
+
+## Handoff order and ledger
+
+Under Each AI checks, the first AI with usage and a job's access runs it. If it runs out of usage it hands off, in this order, which Katherine kept on December 5, 2026: School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet (UD Claude). Each AI records its claim and stage in the [Runs tab of the Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit), the run ledger. Rows live in that sheet, never in this repository. [Entry files and rules](schedule/executors/README.md) · [Start prompt per job](schedule/jobs/).
+
+```mermaid
+flowchart TD
+  K["A wake-up at a job time,<br/>a handoff, or Katherine"] --> A1["First AI with usage<br/>and the job's access"]
+  A1 --> SC["Self-check A1 to A9<br/>result goes in the Runs ledger"]
+  SC --> NX{"Next runnable task?<br/>handed-off row first,<br/>then earliest open occurrence"}
+  NX -->|nothing runnable| END["Stop and report<br/>Done, In progress, Waiting on you"]
+  NX -->|found| CAL{"School-day job?<br/>Check Building Calendar<br/>and section Agenda"}
+  CAL -->|closed or unreadable| SKIP["Record not run in Runs<br/>move to the next task"]
+  SKIP --> NX
+  CAL -->|school day or not needed| CL["Claim the row in Runs<br/>state: claimed"]
+  CL --> GATE{"Needs Katherine?<br/>Biology page release,<br/>access change, delete,<br/>teaching decision"}
+  GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
+  WAIT --> NX
+  GATE -->|no| WORK["Do one stage<br/>Loop 1 plan and teach<br/>Loop 2 turn-ins and grades<br/>Loop 3 maintain"]
+  WORK --> VER["Read back the result<br/>checkpoint the stage in Runs"]
+  VER --> LIM{"Near usage limit<br/>or cannot continue?"}
+  LIM -->|no| FIN{"Job finished?"}
+  FIN -->|no| WORK
+  FIN -->|yes| MARK["Mark done in Runs"]
+  MARK --> NX
+  LIM -->|yes| HO["Write handoff row<br/>release the claim"]
+  HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT,<br/>Claude Duet"]
+  NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
+  A2 --> NX
+  NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
+  SK --> NA
+  NA -->|order used up| MORN["Chain ends<br/>open work waits for the morning brief"]
+  classDef human fill:#f6d365,stroke:#8a6d00,color:#000
+  classDef stop fill:#e8e8e8,stroke:#666,color:#000
+  class GATE,WAIT human
+  class END,MORN,SKIP stop
+```
+
+Ledger columns: Date and time, Job, What it did, What failed, Waiting on, Link, Occurrence id, Executor, State, Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run, Work bucket, Attempt id, Scheduled for, Batch ref, Finished at, Route, Estimated cost.
+
 
 ## Loop 1 · Plan and teach
 
@@ -221,6 +261,9 @@ If the AI running a job is out of usage for the day, the next AI with usage and 
 
 ## Recent changes
 
+- December 5: claims and receipts go in the Runs tab of the Grading Checklist (Katherine, Decision 1).
+- December 5: when an AI runs out of usage, the next AI in this order takes over: School Claude, AIHS ChatGPT, personal school ChatGPT, Claude Duet (Katherine kept PR 32's order). Each job links to a prompt page with one start prompt per AI.
+- School days are checked against the Building Calendar and section Agenda before a school-day job runs; a closed or unreadable day is recorded as not run.
 - December 5: The map names no specific AI for any job, only AI. Any AI with usage and the listed access may run a job, School Claude included; if it is out of usage for the day, the next AI with usage takes the job. How the next AI learns to take over, Katherine's pick: each AI checks. Every AI holds one standing wake-up that only says to read the GitHub map, and the first AI with usage that finds no claim or receipt in the Grading Checklist runs the job.
 - December 5: The 2:30 Schoology Chrome run needs no Go tap; an AI with Chrome signed in to Schoology starts it at 2:30.
 - December 5: Parent notes and Friday letters go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the browser work and gives the Mon/Wed attendance.
@@ -228,7 +271,7 @@ If the AI running a job is out of usage for the day, the next AI with usage and 
 - After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.
 - Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.
 - Chrome order is import, read turn-ins, eligible native zeros, then due dates.
-- Parent-note jobs prompt at their scheduled times; actual browser work starts from Katherine's reply, and Friday posting waits for verified import.
+- Parent-note jobs prompt at their scheduled times; browser work starts from Katherine's reply, which gives Mon/Wed attendance, and Friday posting also waits for verified import.
 - Hub's Grading view is merged; its live data connection remains unverified.
 - Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.
 - Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.

@@ -1,12 +1,14 @@
 """Behavior checks for timing and manual boundaries; no school data or services."""
 
 from datetime import datetime
+import json
 import importlib.util
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
+HERE = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("portable_school_schedule", Path(__file__).with_name("schedule.py"))
 sched = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(sched)
@@ -62,6 +64,30 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual(next(i for i in monday if i["id"] == "biology_lesson_notes")["trigger_action"], "prompt_then_reply")
         self.assertEqual(next(i for i in friday if i["id"] == "friday_grade_letter")["trigger_action"], "prompt_then_reply")
         self.assertNotIn("biology_lesson_notes", {i["id"] for i in friday})
+
+    def test_relay_order_matches_readme_and_map(self):
+        import re
+        data = json.loads((HERE / "school-schedule.json").read_text())
+        names = [x["name"] for x in data["runtime_policy"]["designated_ai"]["order"]]
+        readme = (HERE / "executors" / "README.md").read_text()
+        listed = re.findall(r"^\d\. (.+)$", readme.split("### Default order")[1].split("These are her labels")[0], re.M)
+        self.assertEqual(listed, names)
+        mermaid = (HERE / "relay-map.mmd").read_text().strip()
+        self.assertIn(mermaid, readme)
+        self.assertIn(mermaid, (HERE.parent / "SYSTEM_MAP.md").read_text())
+
+    def test_no_go_tap_and_reply_gate_kept_for_parent_notes(self):
+        data = json.loads((HERE / "school-schedule.json").read_text())
+        jobs = {j["id"]: j for j in data["jobs"]}
+        self.assertEqual(jobs["schoology_chrome_run"]["trigger"]["action"], "chrome_run")
+        for job_id in ("biology_lesson_notes", "friday_grade_letter"):
+            self.assertEqual(jobs[job_id]["trigger"]["action"], "prompt_then_reply")
+
+    def test_ledger_is_the_grading_checklist(self):
+        data = json.loads((HERE / "school-schedule.json").read_text())
+        ledger = data["runtime_policy"]["ledger"]
+        self.assertEqual(ledger["name"], "Runs tab of the Grading Checklist")
+        self.assertIn("1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI", ledger["url"])
 
     def test_two_paper_lanes_at_same_time_and_single_feedback_window(self):
         items = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")

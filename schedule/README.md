@@ -4,6 +4,8 @@
 
 The durable owner is the job and its assigned executor. The map names no specific AI as executor, and current execution is unverified. Katherine's current request or standing delegation can assign any eligible AI; already assigned work needs no fresh approval. Resolve an active existing owner before claiming, and reconcile the old trigger before enabling a scheduled replacement. This file enables no job and wakes no AI. Each AI that may run school jobs holds one standing wake-up, set to the job times here, whose prompt only says to read the GitHub map; at each job time the first AI with usage and access that finds no claim or receipt in the Grading Checklist runs the job, and the others stop (Katherine, 2026-12-05; full rule in `runtime_policy.handoff`).
 
+Each AI that may run this schedule has its own entry file in [executors/](executors/README.md): its access self-check, the jobs it can take, and what to do when it runs out of usage partway through a job.
+
 ## Times and authority
 
 All times use `America/New_York`, including daylight saving changes. This manifest supplies approved timing; linked skills on GitHub `main` supply procedures. If an older skill or saved task disagrees, record the discrepancy and reconcile the actual saved task before claiming live alignment. In particular, the current after-school brief is **2:20 p.m.**, while older GitHub wording has said 2:35 or 2:15.
@@ -13,12 +15,12 @@ ISO weekdays are Monday `1` through Sunday `7`. A weekday is only a candidate sc
 | Trigger | Meaning |
 |---|---|
 | `clock` / `authorized_work` | Inspect the existing scheduled occurrence and authorized executor; the manifest itself starts nothing. |
-| `clock` / `prompt_then_reply` | Send the authorized parent-note prompt. Browser work starts from Katherine's reply, after its dependencies are verified. Prompt delivery and sent notes are separate outcomes. |
+| `clock` / `prompt_then_reply` | Post the parent-note prompt at the clock time. The browser work starts from Katherine's reply, which gives attendance on Monday and Wednesday. Notes go in without her approval, and she checks the saved notes afterward. Prompt delivery and entered notes are separate outcomes. |
 | `window` / `existing_timer_only` | Inspect the existing Lesson Host timer window, 2:15–2:59. No polling interval is asserted and no new timer is requested. |
 | `clock` / `chrome_run` | At 2:30 p.m. on school days, an AI with usage and Katherine's UD Chrome signed in to Schoology starts the Chrome run; no Go tap (Katherine, 2026-12-05). Her own message can also start it. |
 | `event` / `direct_request` | Make the specific requested Agenda edit; no clock occurrence exists. |
 
-Friday's prompt can be delivered while the import is pending. Actual grade letters wait for verified current grades/posting and the Chrome reply. Mon/Wed's prompt asks for attendance; entered notes need no per-note approval.
+Friday's prompt can be delivered while the import is pending. Grade letters start from her reply and also wait for verified current grades and posting; whether the Friday letter, which needs no attendance, should still wait for her reply is an open question for her ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5). Mon/Wed notes use the attendance her reply gives, and notes for students whose attendance cannot be confirmed are held and reported. Entered notes need no per-note approval.
 
 ## Inspect due and upcoming work
 

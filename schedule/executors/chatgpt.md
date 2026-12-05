@@ -1,0 +1,32 @@
+# ChatGPT (two free accounts)
+
+Katherine has two free ChatGPT accounts and decided on 2026-12-04 that they are full executors, with the rule keeping school records out of personal AI accounts overridden for them ([DECISIONS.md](../../ai-ops/DECISIONS.md)). Account identifiers stay in the private record, never in this repository. Her labels for them are **AIHS ChatGPT** and **personal school ChatGPT**. Treat them as two executors, each with its own self-check and its own claims. They never hold the same job.
+
+Status: **access unverified.** Nothing in this file is a capability receipt.
+
+**Student records held:** the override's words reached the record through another AI's relay, and her own message with them was not found on December 5. Until Katherine confirms the override in her own message, these accounts take no job that reads or writes student records; they can draft, check and prepare work that holds none.
+
+## Start
+
+Katherine's message, or a handoff from another AI, starts an account. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. If the chat cannot open GitHub, Katherine or a helper pastes those exact files. Do not work from older copies.
+
+## Expected route
+
+A free account may have no connectors, no browser and no scheduled tasks. The self-check decides. Do not assume any of these.
+
+| Check | Route to try | Notes |
+|---|---|---|
+| A1 GitHub | Open the repo, or have the files pasted | |
+| A2 Private record | Whatever the existing private record needs | If it cannot be reached, you cannot claim anything |
+| A3 / A4 Drive and Sheets | Any connected Google access | Probably not available on a free plan |
+| A5 / A6 Mail, calendar, channel | Any connected access | Probably not available |
+| A7 / A8 Schoology, I-Tracker | A signed-in browser, if one exists | Probably not available; hand these to School Claude |
+| A9 Lesson Host | Read only | |
+
+## Jobs
+
+Run a job only when every item in its manifest `capabilities` passes this account's self-check, and only when no other executor holds it. A pasted file is not a verified read of the real Drive or Sheet. Without the school sources and a destination for the result, an account can still draft, check and prepare, and write a handoff for an AI that can finish the job.
+
+## Limits
+
+Free plans cap messages and can lock a chat until the limit resets. Follow the [usage-limit handoff](README.md#usage-limit-handoff) as soon as a limit is near. This account cannot be woken by a saved task, so after releasing it waits for Katherine to open it again.
