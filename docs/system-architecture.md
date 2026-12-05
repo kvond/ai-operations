@@ -1,6 +1,6 @@
-# School AI system: architecture draft
+# School AI system: architecture
 
-Draft for Katherine's review. Written overnight on December 5, 2026 by an AI working from the GitHub map, the decisions record, the schedule and the Hub's code. Nothing in this document is installed, scheduled, enabled or merged. It proposes a design. Every choice that is hers is listed, one at a time, in the last section, each with my recommended pick.
+Katherine answered the nine decisions in this design on December 5, 2026. Her answers are in the last section and in [`ai-ops/DECISIONS.md`](../ai-ops/DECISIONS.md). The design was written overnight on December 5, 2026 by an AI working from the GitHub map, the decisions record, the schedule and the Hub's code. Each step in its order of work is built as its own reviewed pull request, and no step is in effect until its pull request merges and the next real run it affects is read back.
 
 Two marks are used throughout:
 
@@ -312,7 +312,7 @@ Her words, December 5 at 3:17 a.m., after reading the first scan: "I have both o
 
 [Assumption: the two OpenAI accounts are the "AIHS ChatGPT" and "personal school ChatGPT" in PR 32's relay order, and one of them may be the ChatGPT for Teachers plan. Which account is which plan, and which plans she pays for, is for the monthly scan to read from each account's own billing page, not for her to look up.]
 
-Every plan with usage and the right access can hold a wake up under "Each AI checks", so each one she keeps is one more AI that can take a job when another is out of usage. The cost question is which of them takes the work first: Decision 8.
+Every plan with usage and the right access can hold a wake up under "Each AI checks", so each one she keeps is one more AI that can take a job when another is out of usage. The cost question is which of them takes the work first. Her answer to Decision 8 keeps the order PR 32 drafts.
 
 Her answer, December 5, to my concern that a cost table goes stale: "it has to be an estimate. but as a system refines itself cost will be a factor." So every figure below is an estimate for choosing routes, not a quote or a bill, and carries the date it was read. The monthly scan rechecks the prices (Section 10), and the run costs reported in receipts correct the estimates over time (Section 8).
 
@@ -387,7 +387,7 @@ Nothing below was acted on.
 3. **Gemini in Google Workspace for Education.** Select Gemini features at no added cost in the core Education editions, announced January 21, 2026. Whether she has them depends on Red Clay's edition. [Assumption: I do not know Red Clay's edition.] Source: [Google, premium AI for educators](https://blog.google/products-and-platforms/products/education/bett26-premium-ai/).
 4. **Half price batch processing.** If any part moves to the Claude API, overnight work such as scoring short answers can use Message Batches at half price.
 
-[Challenge: she already has both free teacher plans, so the saving comes from sending school work to them first and from seeing whether a paid plan goes unused. Both depend on Red Clay allowing student data in them: Claude for Teachers says plainly that identifiable student information needs school or district authorization. Decision 8.]
+[Challenge: she already has both free teacher plans, so the saving comes from sending school work to them first and from seeing whether a paid plan goes unused. Both depend on Red Clay allowing student data in them: Claude for Teachers says plainly that identifiable student information needs school or district authorization. Decision 8.] Her answer to Decision 8 was no, so the order PR 32 drafts stands. The monthly scan still reports any plan that went unused.
 
 ## 11. Assumptions in this draft
 
@@ -401,58 +401,69 @@ Nothing below was acted on.
 8. PR 32's Runs ledger columns can move to the Grading Checklist unchanged (Decision 1).
 9. The threshold that starts a cost review, double the estimate for two weeks in a row, is a starting point (Section 8).
 
-## 12. Tradeoffs and open decisions
+## 12. Decisions and her answers
 
-One decision per item, so each can be asked on its own. Each has my pick and the one reason that decides it.
+One decision per item, so each could be asked on its own. Each has my pick, the one reason that decides it, and her answer.
+
+Her answer, December 5, 2026, 3:22 a.m. Eastern, in this task's thread: "1 y 2 y 3 y 4 5 6 7 all y 8 no 9 y and complete the run and merge PRs." I read this as yes to my pick for Decisions 1 to 7 and 9, and no to Decision 8, so its option B stands.
 
 **Decision 1. Where claims and receipts live.**
 - A. One Runs tab in the Grading Checklist.
 - B. A Runs tab in the School Workflow Checklist, as PR 32 drafts it.
 - Pick A. She named the Grading Checklist the one record on December 1, and PR 33's rule already writes receipts there. Cost: PR 32's executor files need one path changed before it merges.
+- **Her answer:** yes, A.
 
 **Decision 2. Where escalations live after Claude Duet closes.**
 - A. A Waiting on you tab in the Grading Checklist.
 - B. Only in chat, with whichever AI she is talking to.
 - C. A list of GitHub issues.
 - Pick A. It survives any account closing, the briefs and the Hub can read it, and it stays in the one record.
+- **Her answer:** yes, A.
 
 **Decision 3. Which AI asks her the Waiting on you items.**
 - A. Whichever AI she is talking to reads the tab and asks the oldest open item first, one at a time.
 - B. One named lead account.
 - Pick A. No part of the system then depends on one account staying open.
+- **Her answer:** yes, A.
 
 **Decision 4. Where the receipt check runs.**
 - A. On the Hub, Cloud Run, computed each time it is read.
 - B. Apps Script attached to the Grading Checklist, on a timer.
 - C. GitHub Actions on a schedule.
 - Pick A. It reuses access the Hub already has, needs no new credential, and stays inside the free tier. C would need a Google credential stored in GitHub, which is an access change.
+- **Her answer:** yes, A.
 
 **Decision 5. Whether the check is a script or an AI.**
 - A. A script compares and labels; an AI explains and fixes only what the script flags.
 - B. An AI does the whole check each time.
 - Pick A. The script costs nothing, never runs out of usage, and gives the same answer every time; the AI is kept for diagnosis.
+- **Her answer:** yes, A.
 
 **Decision 6. A second route for intake when her Chrome is unavailable.**
 - A. None. The brief says "Schoology not read today" and the work waits for Chrome.
 - B. Turn on Schoology's email notifications to her school mail, and let the sweep read them only on days Chrome could not read the Notifications page.
 - Pick A for now, and revisit if Chrome misses more than two school days in a month. B goes against her December 1 rule that the sweep "only needs to go here", and it needs her to change a Schoology setting. [Assumption: Schoology can email submission notices; I did not check her settings.]
+- **Her answer:** yes, A.
 
 **Decision 7. A required check on every `ai-operations` PR.**
 - A. Yes: run `schedule.py validate` and the receipt tests on every PR before merge.
 - B. No.
 - Pick A. It stops a broken schedule from merging after a review that missed it. It changes `.github/`, so it needs her yes.
+- **Her answer:** yes, A. This is her yes for the `.github/` change.
 
 **Decision 8. Which plan takes school work first.**
 - A. Her two free teacher plans first, Claude for Teachers and ChatGPT for Teachers, with her other plans, including her two OpenAI accounts, as overflow when those are out of usage. This waits on Red Clay saying which may hold student data. The monthly scan reports any paid plan that went unused, so she can decide whether to keep it.
 - B. Keep the order PR 32 drafts.
 - Pick A. She already has both free plans, so work they take costs her nothing, and the overflow keeps jobs running when one runs out.
+- **Her answer:** no. B stands: the order PR 32 drafts, School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet.
 
 **Decision 9. Moving Revision Paper rendering to a script.**
 - A. After one verified real run of the repaired papers, move rendering and the packet to a script and keep the AI only for wording that needs judgment.
 - B. Keep the AI for all of it.
 - Pick A, but only after the current repair is verified, so that two changes are never tested at once.
+- **Her answer:** yes, A, after one verified real run of the repaired papers.
 
-### Suggested order of work once she decides
+### Order of work, approved December 5
 
 PR 33, the "Each AI checks" map rule, merged on December 5.
 
