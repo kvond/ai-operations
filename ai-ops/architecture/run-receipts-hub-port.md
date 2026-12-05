@@ -4,6 +4,12 @@ Written December 1, 2026 for suggestion 3 ("a receipt for every scheduled run, a
 
 The thread that wrote this could not open `kvond/school-workflow-hub` (the request to attach it was refused), so nothing here is checked against the Hub code or its [writer boundary](https://github.com/kvond/school-workflow-hub/blob/main/AGENTS.md). Read that boundary first.
 
+## December 5, 2026: where the Hub reads receipts
+
+Katherine approved Decision 4 of [the system architecture](../../docs/system-architecture.md) on December 5, 2026: the Hub computes the check each time the Hub or a brief reads it, and reads receipts from the **Runs** tab of the Grading Checklist, which the Hub's account can already read. Receipts are not posted into the Hub, so step 1 below is replaced by reading that tab. Steps 2 and 3 stand.
+
+Map a Runs row to a receipt by header name: `job_id` Job, `work_bucket` Work bucket, `attempt_id` Attempt id, `status` State, `started_at` Claimed at, `finished_at` Finished at, `scheduled_for` Scheduled for, `batch_ref` Batch ref, `evidence_url` Link, `result` What it did, `next_action` Waiting on, `route` Route, `estimated_cost` Estimated cost. A row marked Dry run never counts as a run.
+
 ## Hub changes, smallest first
 
 1. **Take every job's receipt.** The School Work page already takes sweep receipts through **Sweep receipt handoff** (`work_bucket` `schoology_sweep`). Let the same handoff take the other buckets in `expected-receipts.json` (`morning_brief`, `schoology_import`, `agenda_reconcile`, `system_reconcile`, `rewrite_flags`, `two_week_prep`, `github_backup`, `weekly_review`, `parent_notes`, `sis_watch`, `lesson_host_feedback`), and `job_id` plus either `scheduled_for` for clock runs or `batch_ref` for Ready-batch imports. Where the Hub's run history already has a bucket for the same job, map to it instead of adding a second name, and change the list in this repository to match. Refuse a receipt for the reasons `receipt_problems()` gives, and keep the existing **Saved and read back** confirmation.
