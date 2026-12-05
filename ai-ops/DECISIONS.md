@@ -4,6 +4,24 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 5, 2026: the school AI system design, and her answers to its nine decisions
+
+Katherine, December 5, 2026, 3:22 a.m. Eastern, in the thread for the task "Design the self-managing school AI system", answering the nine decisions in [`docs/system-architecture.md`](../docs/system-architecture.md): "1 y 2 y 3 y 4 5 6 7 all y 8 no 9 y and complete the run and merge PRs." Earlier that night she also said: "it has to be an estimate. but as a system refines itself cost will be a factor." and "I have both of those plans and two in open ai don't forget."
+
+1. **Receipts:** claims and receipts go in one Runs tab in the Grading Checklist, not in the School Workflow Checklist.
+2. **Escalations:** items that need her go in a Waiting on you tab in the Grading Checklist.
+3. **Who asks her:** whichever AI she is talking to reads that tab and asks the oldest open item first, one at a time, with a menu.
+4. **Where the check runs:** on the Hub, computed each time it is read, with the Viewer access the Hub already has.
+5. **Script and AI:** a script compares receipts with the schedule and labels each run; an AI explains and fixes only what the script flags.
+6. **Intake:** no second route for now. When her Chrome cannot read the Schoology Notifications page, the brief says so and the work waits. Revisit if Chrome misses more than two school days in a month.
+7. **Required check:** every `ai-operations` pull request runs `schedule.py validate` and the receipt tests before merge. This is her yes for that `.github/` change.
+8. **Which plan takes school work first:** no to free teacher plans first. The order PR 32 drafts stands: School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet.
+9. **Revision Papers:** after one verified real run of the repaired papers, rendering and the packet move to a script, and the AI keeps only wording that needs judgment.
+
+Costs: every price in the design is an estimate with the date it was read, and each change to a part weighs its estimated cost together with whether the part works; working comes first.
+
+What it means: the design's order of work is built one step per pull request, each reviewed by a separate AI session before merge. No step is in effect until its pull request merges and the next real run it affects is read back. The design lives in [`docs/system-architecture.md`](../docs/system-architecture.md).
+
 ## December 4, 2026 (evening): the GitHub map is the one map; no AI holds a schedule; every job says AI; no Go tap; parent notes go in without her approval
 
 Katherine's words in Executive, her Claude Duet main chat, on the evening of December 4, 2026 (Eastern time; some files date the later ones December 5, which is the UTC date):
