@@ -19,7 +19,7 @@ No student names, health, diet or money details go in this file.
 - The user's Biology course runs in 20 "cycles" from ecology through evolution, and each lesson spans 3 to 5 class days of about 90 minutes.
 - The user's students are often weak readers, reluctant to speak, and prone to copying, and many don't turn work in.
 - The user grades turn-ins through Google Slides answer boxes and a web "Lesson Host," keeps a Grading Checklist and CSV Upload sheet, and posts scores to Schoology.
-- The user uses Infinite Campus as the grade source of record and I-Tracker for family contact notes.
+- The user posts grades only to Schoology, and Infinite Campus fills from the Schoology sync; they use I-Tracker for family contact notes.
 - The user sells teaching resources on Teachers Pay Teachers and is exploring a passive, self-advertising side business.
 
 ## Communication preferences
