@@ -2,6 +2,8 @@
 
 Updated 2026-10-20. This section is the current source; older state is Git history, not an active instruction.
 
+> **Historical in part (2026-12-07).** Start from [AGENTS.md](../AGENTS.md), the [System Map](../SYSTEM_MAP.md) and the [Working Agreements](../skills/project-manager/working-agreements.md). Sections marked historical below are evidence only, not instructions.
+
 ## Current skill source — November 28, 2026
 
 For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). This supersedes all earlier Page-first, account-first, and matching-skill-backup directions below. Since 2026-12-03 the shared Working Agreements live only in [`skills/project-manager/working-agreements.md`](../skills/project-manager/working-agreements.md); the private Page is retired as a source. The actual saved tasks remain the record of what runs and when; this policy does not edit them.
@@ -46,6 +48,8 @@ Due dates and times go from the Agenda to Schoology. With Grades–IC paused, no
 
 ## Current instruction source — October 27, 16:46 UTC
 
+**Historical (superseded November 28 and December 3, 2026).** The private Page is retired as a source. GitHub is the only maintained copy of Katherine's rules ([AGENTS.md](../AGENTS.md#where-rules-live)); the agreements live in [working-agreements.md](../skills/project-manager/working-agreements.md).
+
 Katherine's private **School Operations Schedule** Page and its central **Skills**
 section are the current visible home, superseding the earlier Slack-first policy.
 The five saved/read-back child documents are **Current Working Agreements**,
@@ -84,7 +88,7 @@ Record changed, tested and live-verified separately in existing run records or F
 ## Homes
 - Decisions: [`ai-ops/DECISIONS.md`](DECISIONS.md) is the one decisions record (Katherine, 2026-12-01). Slack is not a decisions record. No student names, grades, or feedback text in Slack.
 - School skills and School Claude prompts: `kvond/school-skills`. Book skills: `kvond/personal-skills`. AI operations records, runtime and the GitHub maintenance job: `kvond/ai-operations` (private). The Hub: `kvond/school-workflow-hub`. Moved from `kvond/optimized-system` on 2026-12-02. Canonical names: `ai-ops/NAMES.md`. Agent rules: `AGENTS.md` and `CLAUDE.md`.
-- Full classroom standards: Claude Doc `Classroom System Standards — Slides, Grades, Rosters`. Do not copy those standards into another file; operational files point to it.
+- Historical (2026-12-07): full classroom standards were in the Claude Doc `Classroom System Standards — Slides, Grades, Rosters`. GitHub is now the only maintained copy of Katherine's rules ([AGENTS.md](../AGENTS.md#where-rules-live)); the Doc is not a rule source.
 - `ai-ops/decision-log/` is history only.
 
 ## Operating rules
@@ -95,29 +99,11 @@ Record changed, tested and live-verified separately in existing run records or F
 
 ## Shared working agreements — 2026-10-26
 
-The current shared agreements live in [Kathy and Dot](https://answerableteaching.slack.com/archives/C0CC18AGYR0/p1792975896161269); [October 26 additions](https://answerableteaching.slack.com/archives/C0CC18AGYR0/p1793018609938099) extend them. This is their matching GitHub backup, not another standards hierarchy. These explicit current instructions govern over conflicting older general wording above. Project procedures and course-specific rules remain in their existing skills. A repository update does not prove the Slack edit or pin succeeded.
-
-1. **Katherine governs the program.** Consult these agreements and the relevant project skill before starting a job. Retain earlier applicable instructions and respect current corrections.
-2. **Overview first.** Review existing outcomes and evidence, then identify only remaining gaps. Reuse verified work instead of rebuilding it or generating duplicates.
-3. **No invented gates.** Reuse applicable bounded approvals. Do not add optional approval holds Katherine has not requested. Respect a declined optional gate and do not ask again without material change. Required safety, privacy, source and identity checks remain.
-4. **Useful, concise communication.** Give enough context and relevant links, concrete choices for genuine decisions, and the smallest next step. Do not repeatedly surface unchanged information or completed items.
-5. **Keep completed work closed.** Reopen only when new material evidence changes it. Computer records do not establish what Katherine has done offline. Unknown is not “not done.”
-6. **Diagnose the system proactively.** Look for communication, workflow, tool or skill causes rather than relying on Katherine to diagnose them. Recommend a concrete preventive fix with expected benefit, risk and a verification plan.
-7. **Verify product names and capabilities.** Consult current official product documentation before asserting a product name, missing feature or blocker. Verify how it is used and actual access/state. Do not diagnose from workflow labels or assumptions. Say when state cannot be verified. Looking up the Google Slides Gemini workflow is Dot’s responsibility, not Katherine’s job to teach it.
-8. **Use one consistent name.** Keep the established name for the same thing across discussion, skills, files and reports. Do not proliferate aliases. Katherine’s rule: “Words are categories, and categories are filing systems.” Changing the words changes the filing system.
-9. **Finish actual outcomes.** Distinguish verified user outcomes from code, deployment or infrastructure milestones. Record the exact blocker, owner and next step for open outcomes. Instruction captured means documented, not that its underlying work is done.
-10. **One home for each kind of rule.** These shared agreements belong here. Project procedures stay in their current project skills, with matching GitHub backups where applicable. Do not create competing names, skill copies or trackers. Keep private records and student information out of public channels.
-11. **When assigned jobs finish, look for the next useful work.** If nothing is on deck, scan Slack for outstanding work, prioritizing useful cloud/background work. Check existing ownership and completed outcomes before acting. Dot does the bulk of the work; conserve Claude’s smaller subscription and delegate only architecture/agent-design problems or capability-specific needs.
-12. **Do not duplicate Claude’s routine.** Katherine reported on October 25/26 that Claude would check Slack hourly that night. That report is not independently verified execution and is not a request to create another Claude automation.
-13. **Self-audit only after priority work.** After priority student work is complete, carry out the requested read-only system audit, then follow through on bounded repairs within existing authorization. Present broader changes as proposals; obtain any genuinely required additional approval. A first pass is estimated at 30–60 minutes, excluding repairs, not guaranteed.
-14. **Keep skills in GitHub.** Superseded on November 28, 2026: read skills only from GitHub `main` (see "Current skill source" at the top of this file). Historical text follows. Whenever a skill changes, update it in GitHub. Read skills from Katherine's Claude account first; if a skill is not found there, check GitHub (`kvond/optimized-system`, `skills/`). (Katherine, 2026-11-22: "Skills should be read from the account and if not found - chek in github.") Skills are not posted or pinned in Slack (Katherine, 2026-11-22: "leave out slack from now on - fix skills with that and only in github is fine.") Reuse the canonical skill rather than competing standards. Verify the GitHub change separately; a message elsewhere does not prove it.
-15. **Use Claude Code for stalled reviews.** An unfinished independent review that stalls overnight may use Claude Code as an authorized fallback within the existing task scope and limited usage. Do not repeat completed reviews, duplicate an active reviewer or bypass denied operations or genuine safeguards.
-16. **Respect the purpose of the Roster.** The Roster is for Katherine to print, not assistant record keeping. Internal Hub processing and reconciliation records belong at the back of the existing Feedback Checklist, separate from teacher-facing printable views.
-17. **Act on diagnosed problems.** Before morning Hub reporting, freshly read these agreements and relevant channel updates. A checklist missing-IC flag requires checking the actual latest eligible work and saved IC evidence, diagnosing the Hub/Helper/IC or reporting break, and carrying out authorized recoverable fixes—not returning the same obstacle to Katherine. Preserve accepted manual completions and required safeguards; report genuine remaining decisions accurately.
-
-Instruction captured is not execution completed. Review these agreements and relevant current channel/thread instructions freshly before the morning report as well as before work.
+**Historical.** This was an October 26 copy of the shared agreements, and it had drifted. The one maintained copy is [skills/project-manager/working-agreements.md](../skills/project-manager/working-agreements.md) (Katherine, 2026-12-03). The October 26 text is in Git history.
 
 ## Scheduled-task source of truth — October 26
+
+**Historical (superseded December 4, 2026).** No AI holds a job's steps or timetable in a saved task. Each AI's wake-up only says to read the GitHub map; timing lives in [schedule/school-schedule.json](../schedule/school-schedule.json) and job steps in the linked GitHub skills ([DECISIONS.md](DECISIONS.md), December 4 evening). A saved task still shows what actually ran; see the [System Map](../SYSTEM_MAP.md).
 
 The actual saved scheduled task is canonical for its deployed instructions,
 schedule, owner and target. GitHub is its matching backup; do not create or
@@ -137,9 +123,9 @@ saved prompt is not permission to ignore them.
 Before acting or reporting, consult the [current Teaching Hub workflow update](https://answerableteaching.slack.com/archives/C0C9E488BAN/p1793108553190989) and its [matching runbook backup](workflow-contracts/school-operations-runbook.md#current-workflow-update--october-27-2026). It governs conflicting older Hub/Helper-only assumptions while preserving source, privacy, scoring, sole-writer and existing completed-work safeguards. Reuse current evidence and approvals; limit repetitive reads, broad scans and parallel work. Stop unproductive loops, reassess and choose the simplest authorized route. The separate student-work architecture is an approved target in read-only shadow testing, not a verified cutover. This reference changes no runtime schedule, pin or production state.
 
 ## Current owners and limits
-- System Review: weekly Claude Code scheduled task on Katherine's Pro plan (Sunday night ET), using `prompts/system-review.md`. No GitHub Action, Anthropic API key or Slack webhook.
+- Historical: System Review was a weekly Claude Code scheduled task on Katherine's Pro plan (Sunday night ET), using `prompts/system-review.md`. That prompt stayed in the retired `kvond/optimized-system` and is not in this repository (checked 2026-12-07). School Operations Weekly Review replaced it ([NAMES.md](NAMES.md)).
 - Schoology is the one grade destination. No AI takes any action directly in Infinite Campus. See [grade destination](#grade-destination--november-19-2026). I-Tracker remains a separate workflow.
-- Katherine authorized the October 20 daily-task split: [Hub operations](https://github.com/kvond/ai-operations/blob/main/prompts/school-hub-operations.md) at 06:30 and [Spreadsheet feedback](https://github.com/kvond/ai-operations/blob/main/prompts/school-spreadsheet-feedback.md) at 07:30 weekdays Eastern, reusing the two existing task IDs/threads. Claude retains its active spreadsheet catch-up until exact scope handback. The working extension and separate follow-up remain unchanged; the 07:00 IC helper was retired November 19, 2026. Saved scheduler readback and first execution remain distinct from these definitions. See `ai-ops/worker-registry/roles-and-schedules.md`.
+- Historical (2026-12-07): the 06:30 and 07:30 jobs below are not on the [System Map](../SYSTEM_MAP.md); see the [historical registry](worker-registry/roles-and-schedules.md). Katherine authorized the October 20 daily-task split: [Hub operations](https://github.com/kvond/ai-operations/blob/main/prompts/school-hub-operations.md) at 06:30 and [Spreadsheet feedback](https://github.com/kvond/ai-operations/blob/main/prompts/school-spreadsheet-feedback.md) at 07:30 weekdays Eastern, reusing the two existing task IDs/threads. Claude retains its active spreadsheet catch-up until exact scope handback. The working extension and separate follow-up remain unchanged; the 07:00 IC helper was retired November 19, 2026. Saved scheduler readback and first execution remain distinct from these definitions. See `ai-ops/worker-registry/roles-and-schedules.md`.
 
 ## Remote connection evidence
 - An open app/process does not establish usable remote-channel access. At the start of an active remote task, obtain a fresh device listing and one authorized read-only metadata result before reporting the connection as usable.
@@ -152,9 +138,9 @@ Before acting or reporting, consult the [current Teaching Hub workflow update](h
 
 ## Source pointers
 - Names: `ai-ops/NAMES.md`
-- Ownership/schedules: `ai-ops/worker-registry/roles-and-schedules.md`
+- Ownership/schedules: `ai-ops/worker-registry/roles-and-schedules.md` (historical registry); current timing is in `schedule/school-schedule.json`
 - Technical authorization, independent review and merge: `ai-ops/review-and-merge.md`
-- Workflow contracts: `ai-ops/workflow-contracts/INDEX.md`
+- Workflow contracts: `ai-ops/workflow-contracts/INDEX.md` (October 20 catalog, historical)
 - Historical evidence: `ai-ops/reports/` and Git history
-- Current human clarification: [Katherine's October 17 home-computer and preflight answers](https://answerableteaching.slack.com/archives/C0C8ZJ4FTAT/p1792285329701299).
+- Historical, in Slack, which is not a record of decisions ([DECISIONS.md](DECISIONS.md)): [Katherine's October 17 home-computer and preflight answers](https://answerableteaching.slack.com/archives/C0C8ZJ4FTAT/p1792285329701299).
 
