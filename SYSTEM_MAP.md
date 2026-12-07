@@ -185,7 +185,7 @@ Cycle 09 onward: one column per taught lesson day. A student with no saved answe
 
 ### Schoology run: import, read, zeros, dates
 
-At 2:30 PM, for now School Claude, in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
+At 2:30 PM, for now School Claude, in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
 
 **Your part:** Keep the Mac or Windows computer on with the school (Red Clay) Chrome open and Schoology signed in. Review outcomes afterward.
 
