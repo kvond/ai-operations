@@ -23,9 +23,11 @@ Use America/New_York, including the correct daylight saving offset.
 
 For the job I requested, inspect its startup_instructions, capabilities,
 dependencies, completion_evidence, catch_up and idempotency. Read the existing
-private run/handoff record and the actual saved trigger before claiming a
-run. My current request or standing delegation can assign you; already
-assigned work needs no fresh approval. Resolve any active existing owner
+private run/handoff record (the Runs tab of the Grading Checklist,
+https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit)
+and the actual saved trigger before claiming a run. My current request or
+standing delegation can assign you; already assigned work needs no fresh
+approval. Resolve any active existing owner
 before claiming, and reconcile the old trigger before enabling a scheduled
 replacement. The map names no specific AI; a recorded executor is
 last-known context, not a requirement that one provider perform every
