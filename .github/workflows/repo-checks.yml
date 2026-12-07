@@ -36,6 +36,8 @@ jobs:
         run: python -m unittest schedule/test_schedule.py
       - name: Map, prompt pages and receipt projection match the schedule
         run: python schedule/render_map.py --check
+      - name: System Hub page tests
+        run: python -m unittest tools/system-hub/test_render.py
       - name: Runtime tests, including the run receipt tests
         run: python -m unittest discover -s ai-ops/runtime/tests
       - name: Slack gateway tests

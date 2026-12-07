@@ -169,7 +169,12 @@ def item(issue: dict, ledger: dict[int, str]) -> list[str]:
 def render(issues: list[dict], ledger: dict[int, str], now: datetime, repo: str) -> str:
     stamp = now.astimezone(EASTERN)
     open_issues = [i for i in issues if i["state"] == "open" and not is_page(i)]
-    closed = [i for i in issues if i["state"] == "closed" and not is_page(i)]
+    # GitHub's "since" filter goes by last update, so keep only issues closed in the window.
+    window_start = (now - timedelta(days=CLOSED_WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    closed = [
+        i for i in issues
+        if i["state"] == "closed" and not is_page(i) and (i.get("closed_at") or "") >= window_start
+    ]
     open_issues.sort(key=lambda i: i["updated_at"], reverse=True)
     closed.sort(key=lambda i: i.get("closed_at") or "", reverse=True)
 
