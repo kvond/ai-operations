@@ -1,5 +1,7 @@
 # Workflow contract catalog — October 20, 2026
 
+> **Historical (October 20, 2026 catalog).** None of these 22 contracts is one of the 14 current school jobs. Current jobs, timing and triggers are in [schedule/school-schedule.json](../../schedule/school-schedule.json), shown on the [System Map](../../SYSTEM_MAP.md).
+
 This integration candidate contains **22 versioned definitions**. Read the [format](CONTRACT_FORMAT.md), the selected definition and its governing procedure before invoking anything. The catalog records requirements; valid JSON, a listed owner or a schedule reference does not establish tested capability, authority, an installed worker or completed work.
 
 The single operational schedule inventory remains outside Git at `private:scheduler-registry-20261014` (102 records at the October 14 reconciliation). Definitions preserve its exact schedule references where applicable. Resolve source/account/output references privately; do not copy the inventory or private bindings into this catalog. The canonical editable plan is `private:canonical-overnight-plan-20261014`; the [ownership guide](../worker-registry/roles-and-schedules.md) and [current handoff](../HANDOFF.md) explain its boundaries.

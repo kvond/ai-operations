@@ -1,6 +1,6 @@
 # Scheduled task skill-source reconciliation — 2026-11-22
 
-> **Superseded November 28, 2026.** For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). This file is a dated reconciliation receipt, not instructions for changing saved tasks today.
+> **Superseded November 28, 2026.** For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). This file is a dated reconciliation receipt, not instructions for changing saved tasks today. Current jobs and timing are in [schedule/school-schedule.json](../../schedule/school-schedule.json); the table below records November 22 saved tasks only.
 
 ## Boundary at the time
 

@@ -1,5 +1,7 @@
 # Account and executor map — October 14, 2026
 
+> **Historical (October 14, 2026 snapshot).** This is not the current executor map; see [schedule/executors/](../../schedule/executors/README.md) and the [System Map](../../SYSTEM_MAP.md). "UD Claude on the home Mac" below is an October 14 Claude Code observation. Since December 4, UD Claude means Claude Duet (Katherine, 2026-12-04).
+
 Account identity, data access, execution capability, workflow ownership and output readback are separate facts. This portable map uses role names only; actual account identifiers and capability receipts resolve through existing private bindings. It does not grant access, move a workflow or install a skill. The canonical editable plan and account-map destination resolve through `private:canonical-overnight-plan-20261014`.
 
 | Surface | Observed capability and current role | Limit / next requirement |
