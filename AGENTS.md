@@ -4,6 +4,8 @@ Any AI working for Katherine reads this first: Codex, ChatGPT (Dot), Claude, Mus
 
 This file only points. The rules live in the files below, so nothing here can drift from them.
 
+Names such as Runs tab, Grading Checklist, Waiting on you, System Hub, Executive, Claude Duet and AIHS ChatGPT are defined in [ai-ops/NAMES.md](ai-ops/NAMES.md).
+
 ## Read in this order
 
 1. [about-katherine.md](about-katherine.md): who Katherine is and how Katherine works.
