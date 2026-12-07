@@ -4,6 +4,21 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 7, 2026: each Claude Duet routine only points to GitHub
+
+Katherine, December 7, 2026, in the cleanup session. The question was "Your routines don't follow GitHub yet", with three choices: A, pilot one routine first; B, swap all 11 now; C, keep the long prompts and patch the stale lines. She answered: "b". Then: "make the pointer-only changes on a branch, add the dated ai-ops/DECISIONS.md entry, and open the pull request. Do not merge it."
+
+What it means:
+
+1. **A routine's prompt holds no rules.** Each of her 11 Claude Duet routines gets a short wake-up. It names the job and points to that job's page in `schedule/jobs/`. That page's "Claude Duet (UD Claude)" prompt and its linked skills on `main` are the instructions. The project manager run-through points to the Project Manager skill.
+2. **If GitHub can't be read, the run says so and stops.** It never runs from memory, an older prompt or the claude.ai map page.
+3. **Times and on/off don't change.** Two time questions stay open: the after-school brief (2:15 in the routine, 2:20 on the map) and nightly maintenance (Sunday to Thursday in the routine, daily on the map).
+4. **Each swap is made from the routine's own channel.** Claude can change a routine's prompt only from the conversation it posts into. The session that drafted this entry could not change any routine, so none has changed yet.
+
+[Challenge: the December 4 evening entry below and `schedule/START_HERE.md` say each AI holds one standing wake-up and no AI holds a job-specific trigger. These 11 routines stay job-specific, each at its own time. Only their prompts change.]
+
+Where it lives: the wake-up text and the routine-to-job table are in [`schedule/executors/duet.md`](../schedule/executors/duet.md#saved-routines). This carries out item 3 of the December 4 evening entry ("one standing wake-up whose prompt only says to read the GitHub map") for Claude Duet's routines.
+
 ## December 5, 2026 (morning): her answers to the morning report
 
 The morning report at 7:02 a.m. Eastern gave twelve items, each with a pick. Katherine answered in her main chat:
