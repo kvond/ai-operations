@@ -29,7 +29,7 @@ An entry file names the route it expects for each check. A check passes only whe
 
 | Check | What to do | Typical jobs |
 |---|---|---|
-| A1 GitHub | Read `main` of `kvond/ai-operations` and the linked skills in `kvond/school-skills`. `kvond/school-skills` is private, so a public raw-file fetch cannot read it; only a session with that repo attached, a helper session that has it, or the exact files from `main` pasted in passes (rule 7) | all |
+| A1 GitHub | Read `main` of `kvond/ai-operations` and the linked skills in `kvond/school-skills`. A run passes only if it actually reads the linked skill on `main`, through repo access, a helper session that has it, or the exact files from `main` pasted in; a run that reports the skill unreadable fails (rule 7) | all |
 | A2 Private record | Read, then write one line to, the existing private run/handoff record | all |
 | A3 School Drive and Sheets read | Open the Grading Checklist, CSV Upload and Master Agenda in the school account and name the tab you read | briefs, intake, papers, agenda |
 | A4 Checklist and CSV write | Write to the existing cell or tab the job owns, and read it back | intake, papers, agenda |
