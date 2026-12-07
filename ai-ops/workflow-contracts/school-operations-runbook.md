@@ -114,7 +114,7 @@ Apply the Current Working Agreements check fix and verify loop to each 6:30 AM, 
 
 ### Sunday Biology Parent Notes — check fix and verify
 
-Use §6 of [the current skill](#sunday-biology-parent-notes--current-skill-november-22-2026) ([direct link](https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md#6-check-fix-and-verify)). It holds the completion evidence; this runbook no longer keeps a second copy (removed 2026-12-01 because the copy had gone stale).
+Use §5, Enter and check, of [parent-notes](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md#5-enter-and-check), which replaced Sunday Biology Parent Notes (Katherine, 2026-12-02). It holds the completion evidence; this runbook no longer keeps a second copy (removed 2026-12-01 because the copy had gone stale).
 
 ### VT Decks — check fix and verify
 

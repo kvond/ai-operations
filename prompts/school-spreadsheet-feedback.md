@@ -2,7 +2,7 @@
 
 > Moved here from `kvond/optimized-system` on 2026-12-03 as a dated backup.
 
-> Superseded. Schoology is the one grade destination, and no AI acts directly in Infinite Campus (Katherine, November 19 and 28, 2026; ai-ops/working-agreements.md item 17). Keep this file as history only.
+> Superseded. Schoology is the one grade destination, and no AI acts directly in Infinite Campus (Katherine, November 19 and 28, 2026; ai-ops/working-agreements.md item 17). Keep this file as history only. Its 07:30 job is not on the [System Map](../SYSTEM_MAP.md) (checked 2026-12-07). Current jobs are in [schedule/school-schedule.json](../schedule/school-schedule.json); do not run this prompt.
 
 ## Current saved runtime task — sanitized backup
 

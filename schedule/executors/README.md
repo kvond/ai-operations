@@ -70,7 +70,7 @@ Starting the next AI is not permission to skip the rules above. One executor per
 
 ## Run ledger
 
-The ledger is the **Runs** tab of the Grading Checklist ([sheet](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit)), Katherine's one record (Decision 1, December 5, 2026). It is a tab in the existing record, not a new file. Rows live there and never in this repository. No student names go in it.
+The ledger is the **Runs** tab of the Grading Checklist ([sheet](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit)), Katherine's one record (Decision 1, December 5, 2026). It is a tab in the existing record, not a new file. Rows live there and never in this repository. No student names go in it. Its 22 columns are listed once, in `runtime_policy.ledger.columns` of [school-schedule.json](../school-schedule.json).
 
 Use the [school receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) for output fields and which tab receives each receipt. A handoff also records the last verified stage, source cutoff, uncertain writes, and next executor in the existing Runs record; those are claim/recovery details, not another receipt schema.
 
