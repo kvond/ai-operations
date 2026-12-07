@@ -35,7 +35,7 @@ Run the [access checks](README.md#access-checks) A1 to A9, but try only the ones
 This is the existing rule for missing access, applied to every step: skip the step, say which access would let it run and who holds it ([operating map, steps 2 and 3](../../OPERATING_MAP.md#how-any-ai-uses-this-map)).
 
 1. Read the files above and run the self-check. Only A1 can pass.
-2. Claim nothing. A claim needs the Runs tab (A2), and you cannot record one there ([chatgpt.md](chatgpt.md#expected-route): "If it cannot be reached, you cannot claim anything").
+2. Make no school write, so you need no claim. [AGENTS.md step 5](../../AGENTS.md#run-a-loop-when-katherine-asks) asks for a claim in the Runs tab before any school write, and you cannot record one there (A2; [chatgpt.md](chatgpt.md#expected-route): "If it cannot be reached, you cannot claim anything").
 3. Do a step only if GitHub is all its **Needs** asks for and its **Writer** role lets you hold it: for example 3.3, a draft pull request on a `claude/` or `codex/` branch, under [review and merge](../../ai-ops/review-and-merge.md). Never merge your own.
 4. Mark every other step `would need <access>`, naming the A-check and the step's Writer.
 5. Report once, in her order. A draft or a passing test is not a finished outcome.
