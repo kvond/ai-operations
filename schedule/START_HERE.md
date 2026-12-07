@@ -77,8 +77,10 @@ Match each definition to a manifest job_id and identify duplicate triggers,
 retired references and clock-versus-manual conflicts. My current request or
 standing delegation can assign an eligible AI without another approval.
 Resolve any active existing owner and record the assignment in the existing
-private record. Do not enable replacements before reconciling the old
-trigger and avoiding overlap. If active ownership or the target runtime is
+private record. Preserve paused jobs and do not resume, replace with an
+active trigger, or fold one into an active wake-up without separate
+authorization to resume that job. Do not enable replacements before
+reconciling the old trigger and avoiding overlap. If active ownership or the target runtime is
 unresolved, prepare an exact handoff and stop dependent setup.
 
 For authorized changes you can perform, keep or make one standing wake-up

@@ -140,14 +140,14 @@ Writing a handoff row does not wake anyone. Each hop needs a route that can reac
 ## Open conflicts
 
 - **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.
-- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` starts at 2:30 on school days, run by the first AI with usage that can work in her UD Chrome on Windows, with no Go tap (Katherine, 2026-12-04).
+- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` starts at 2:30 on school days, run by an eligible AI in her signed-in UD Chrome on Windows, with no Go tap (Katherine, 2026-12-04). Before writing, that AI must verify exclusive ownership under [Rule 1 above](#rules-for-every-executor).
 - **Saved task.** The saved "Schoology: Import CSV" task still carries the old daily grade-posting prompt. Reconcile it before any scheduled replacement. This folder does not change it.
 
 ## Nightly relay and the next day
 
 Katherine's ask (2026-12-04) is one start that picks up AIs in turn until the day's work is done, then begins again the next day. There is no separate relay program. The relay is the handoff above, run in a chain:
 
-1. The first AI is the one whose wake-up claimed the job, or the one Katherine started. The default order is her standing order below. A per-job change goes in the private record, and it wins over the default for that job.
+1. A wake-up claim or Katherine's direct start identifies the candidate, not an exclusive writer. Before a live write, verify exclusive ownership under [Rule 1 above](#rules-for-every-executor); otherwise hold the write. Her standing order below is the default. A per-job change goes in the private record and takes precedence for that job.
 2. That AI checkpoints, releases and follows the usage-limit handoff above. Skip only a known non-start or an explicit release; an uncertain start holds the occurrence rather than starting another worker.
 3. The chain ends when every job for that day has verified completion, or when no AI in the order accepts. The last AI reports once under her labels. Jobs left over wait in the morning brief.
 4. **The next day starts over.** Occurrence ids carry the date, so tomorrow's jobs are new occurrences. Yesterday's unfinished work follows each job's `catch_up` rule and the saved handoff. Do not replay a finished occurrence.

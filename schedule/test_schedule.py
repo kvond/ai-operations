@@ -181,11 +181,15 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual(text.count("Friday grade letters draft"), 2)
         self.assertEqual(text.count("enter nothing until I approve"), 2)
         self.assertEqual(text.count("Mon/Wed attendance prompts start Chrome work from"), 2)
+        scheduler_prompt = text.split("## Reconcile an actual scheduler", 1)[1]
+        self.assertIn("Preserve paused jobs", scheduler_prompt)
+        self.assertIn("authorization to resume that job", scheduler_prompt)
 
     def test_maintained_claim_instructions_stop_on_uncertain_exclusivity(self):
         executor = (HERE / "executors/README.md").read_text()
         self.assertIn("Sheets write-and-reread is evidence, not an atomic lock", executor)
         self.assertIn("do not try another route or start another worker", executor)
+        self.assertEqual(executor.count("verify exclusive ownership under [Rule 1 above]"), 2)
         manifest = self.data["runtime_policy"]["handoff"]
         self.assertIn("does not establish exclusive ownership", manifest)
         for job in self.data["jobs"]:
