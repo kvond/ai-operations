@@ -45,7 +45,7 @@ At 1:23 PM Eastern on December 4, 2026, Katherine wrote: "did you do all this? f
 
 ## School work starts from the School System Map
 
-For any school-related work, open the [School System Map](https://claude.ai/artifact/JxsHfPA93D62cpexuFXEwt) first (Katherine, 2026-12-04).
+For any school-related work, open the School System Map first (Katherine, 2026-12-04). That is [SYSTEM_MAP.md](../../SYSTEM_MAP.md) in this repository, the one map since her December 4 merge of pull request 31 ([decision record](../../ai-ops/DECISIONS.md)). The claude.ai School System Map page is only a view of it and can be behind (Katherine, 2026-12-07: "Fix both").
 
 It links each step to its GitHub skills and files. The skill on GitHub `main` is still the rule.
 
