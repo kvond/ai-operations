@@ -220,7 +220,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Prepare Schedule, Email, Posted to Schoology, To do, Loops and Anatomy from verified sources. Write the brief and the same dated Hub row; report unknown sources plainly."
+        "Prepare Schedule, Email, To do, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief and the same dated Hub row; report unknown sources plainly."
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One row per Eastern date; update today's row and reconcile an uncertain post before retrying.",
