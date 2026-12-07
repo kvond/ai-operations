@@ -76,7 +76,7 @@ The ledger is the **Runs** tab of the Grading Checklist ([sheet](https://docs.go
 
 Use the [school receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) for output fields and which tab receives each receipt. A handoff also records the last verified stage, source cutoff, uncertain writes, and next executor in the existing Runs record; those are claim/recovery details, not another receipt schema.
 
-**Next task.** Read the ledger, then run `python3 schedule/schedule.py due --json` and `next --json`.
+**Next task.** Read the ledger, then run `python3 schedule/schedule.py due --json` and `python3 schedule/schedule.py next --json`. Both use the current Eastern time. For another time, add `--at` with the Eastern offset, for example `--at 2026-12-08T15:00:00-05:00` (`-04:00` in daylight time). A school-day job's `calendar_status` stays `needs_school_calendar_check` until you do step 0 below: read the Building Calendar and section Agenda.
 0. For a school-day job, read the Building Calendar and the section Agenda for the date first, and record it in the ledger. A closed or unreadable day is recorded as not run, and the job does not run.
 1. A handed-off row comes first.
 2. Then the earliest scheduled occurrence with no done row.
