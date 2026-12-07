@@ -36,7 +36,7 @@ No student names, health, diet or money details go in this file.
 
 ## Recurring people
 - Eugene Matusov is the user's doctoral advisor and paper co-author.
-- Tim is the user's WilmU graduate student and their top priority among WilmU work.
+- Mentoring their WilmU graduate student is the user's top priority among WilmU work.
 - "Dot" is the user's ChatGPT agent (not a person), which posts job handoffs in their Slack.
 
 ## Interests & hobbies
