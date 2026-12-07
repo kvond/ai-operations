@@ -24,10 +24,10 @@ The school skills are in [kvond/school-skills](https://github.com/kvond/school-s
 
 Katherine's goal (2026-12-07): "my goal is to send any ai agent to github and have it run any loop I ask for". When she says "run Loop 1", "run Loop 2" or "run Loop 3", or names one job:
 
-1. Read your own entry file in [schedule/executors/](schedule/executors/README.md) and run its access self-check.
+1. Read your own entry file in [schedule/executors/](schedule/executors/README.md) and run its access self-check. If no file names you, use [other-ai.md](schedule/executors/other-ai.md).
 2. Open that loop's section of the operating map (links above) and do its steps in order, as [How any AI uses this map](OPERATING_MAP.md#how-any-ai-uses-this-map) says. A named job is on the [System Map](SYSTEM_MAP.md#schedule), with its start prompt in [schedule/jobs/](schedule/jobs/).
 3. For each step, follow its linked skill on GitHub `main`, with the access its **Needs** column names; if you are not its **Writer**, prepare only.
-4. If you lack that access, skip the step: say which access would let it run and who holds it ([operating map, steps 2 and 5](OPERATING_MAP.md#how-any-ai-uses-this-map)).
+4. If you lack that access, skip the step: say which access would let it run and who holds it ([operating map, steps 2 and 5](OPERATING_MAP.md#how-any-ai-uses-this-map)). If GitHub is all you have: read, run the self-check, draft in GitHub (a branch and draft pull request) only where the step's Writer role lets you, mark every other step `would need <access>`, claim nothing you cannot record in the Runs tab, and report ([other-ai.md](schedule/executors/other-ai.md#if-github-is-all-you-have)).
 5. Before any school write, record your claim in the Runs tab of the Grading Checklist and follow the [exclusive-writer rule](schedule/executors/README.md#rules-for-every-executor). Hand in the receipt where the [receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) says.
 6. A step that needs Katherine waits for her ([rules for every step](OPERATING_MAP.md#rules-for-every-step)).
 7. Report in [her order](skills/project-manager/SKILL.md#report-back-in-her-order).

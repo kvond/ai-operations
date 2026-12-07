@@ -10,7 +10,8 @@ supplies Katherine's approved timing; skills supply the detailed procedure.
 The earlier Claude artifact is historical source material.
 
 First read your own entry file in schedule/executors/ (School Claude,
-Claude Duet, Dot or ChatGPT) and run its access self-check. Then start by stating what
+Claude Duet, Dot or ChatGPT; other-ai.md if no file names you) and run its
+access self-check. Then start by stating what
 I asked you to handle. Inspect the schedule with:
   python3 schedule/schedule.py validate
   python3 schedule/schedule.py due --json
