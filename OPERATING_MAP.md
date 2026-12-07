@@ -24,6 +24,17 @@ A browser extension is named in **Needs** only where the step cannot be done wit
 
 Use [the current Schoology procedure](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) for grade import and due dates. The [architecture snapshot](ai-ops/architecture/overview.md) can be older than the current skill; do not use it to start jobs.
 
+## Run a loop for a day
+
+When Katherine says "run Loop N" for today, tonight, tomorrow or a date:
+
+1. **That day's jobs.** Run `python3 schedule/schedule.py due --since <date>T00:00 --at <date>T23:59 --json`, with the Eastern offset, and keep the occurrences whose `loop` is N. Without Python, read each job's `trigger` in [school-schedule.json](schedule/school-schedule.json). Add any step she names. Skip an occurrence the Runs tab already shows done; a missed one follows its `catch_up` rule ([nightly relay, step 4](schedule/executors/README.md#nightly-relay-and-the-next-day)).
+2. **School days.** A school-day job runs only after the Building Calendar and section Agenda show a school day ([run ledger, step 0](schedule/executors/README.md#run-ledger)).
+3. **On request.** A row whose **When** says "On request", "On demand" or "Only when Katherine asks" runs only when she asks for that row.
+4. **Gates.** A step whose **When** names a time, an earlier step or her yes waits for it, and your report says which gate it waits for (step 5 above; [rules for every step](#rules-for-every-step)). That includes every job on a later date. Her request starts a timed job early only where its **When** says so: 2.1 ("or an on-demand request") and 2.6 ("or Katherine's direct request").
+5. **Loop 2 with no course, section or assignment named.** The day's intake sweep (2.1) covers every in-scope section and assignment in one run ([intake step 1](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). Then take each item it found through [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#what-starts-a-grading-manager-run), from its last verified stage.
+6. **Loop 3 tonight.** Run nightly maintenance (3.2, job `nightly_maintenance`). Steps 3.3 to 3.5 follow only for what it finds: a cause the [troubleshooting playbook](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md#stopped-parts-the-troubleshooting-playbook) has sorted, or the one bounded improvement the job chooses. 3.4 and 3.5 belong to a separate review session. If it finds nothing to fix, 3.2 is the whole run: report it under Done with its proof, expected and observed outcomes compared.
+
 ## Rules for every step
 
 - Katherine decides teaching changes, releases and anything new. Questions and proposals do not authorize a step.
