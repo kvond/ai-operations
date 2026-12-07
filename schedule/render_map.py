@@ -77,7 +77,7 @@ def job_prompt_page(data, job):
     if is_timer(job):
         lines += ['**Who runs it:** no AI. This is the existing Red Clay Apps Script timer. An AI only inspects it.', '']
     else:
-        lines += [f'**Who runs it:** under Each AI checks, the first AI with usage and this job\'s access that finds no claim or receipt for the occurrence in the {data["runtime_policy"]["ledger"]["name"]}. If it runs out of usage or cannot start, the next AI in this order takes over: {order_text(data)}. Katherine kept this order on December 5, 2026. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
+        lines += [f'**Who runs it:** under Each AI checks, one eligible AI following the [exclusive-writer rule](../executors/README.md#rules-for-every-executor). A Runs row does not prove exclusivity. After a verified handoff, the order is: {order_text(data)}. Katherine kept this order on December 5, 2026. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
     lines += [f'**Trigger:** {TRIGGER_TEXT[job["trigger"]["action"]]}', '',
               f'**Status:** {state_label(job["status"]["state"])}. {job["status"]["detail"]}', '',
               '## Part card', ''] + [f'- **{k}:** {v}' for k, v in card_fields(job)] + ['',
@@ -98,7 +98,7 @@ def job_prompt_page(data, job):
             prompt.append(f'{n}. {step}'); n += 1
         prompt += [
             f'{n}. Proof of completion: ' + ' '.join(job['completion_evidence']) + f' Receipt: {job["receipt_location"]}; fill Route and Estimated cost when you know them.',
-            f'{n+1}. If you near your usage limit or cannot continue, follow the usage-limit handoff in schedule/executors/README.md: checkpoint in the Runs ledger, write the handoff row, release your claim and start the next AI in the relay order ({", ".join(names[i:]) or "none left"}).',
+            f'{n+1}. If you near your usage limit or cannot continue, follow the usage-limit handoff in schedule/executors/README.md: checkpoint in the Runs ledger and follow the verified release/start rules for the next AI in the relay order ({", ".join(names[i:]) or "none left"}).',
             f'{n+2}. Report in Katherine\'s order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.',
         ]
         lines += [f'### {i}. {ai["name"]}', '', '```text'] + prompt + ['```', '']
@@ -177,13 +177,13 @@ def handoff_markdown(data):
     led = data['runtime_policy']['ledger']
     order = order_text(data)
     return ['', '## Handoff order and ledger', '',
-            f'Under Each AI checks, the first AI with usage and a job\'s access runs it. If it runs out of usage it hands off, in this order, which Katherine kept on December 5, 2026: {order}. Each AI records its claim and stage in the [{led["name"]}]({led["url"]}), the run ledger. Rows live in that sheet, never in this repository. [Entry files and rules](schedule/executors/README.md) · [Start prompt per job](schedule/jobs/).', '',
+            f'Under Each AI checks, one eligible AI with verified ownership runs it. The verified-handoff order Katherine kept on December 5, 2026 is: {order}. Each AI records its claim and stage in the [{led["name"]}]({led["url"]}), the run ledger. Rows live in that sheet, never in this repository. [Entry files and rules](schedule/executors/README.md) · [Start prompt per job](schedule/jobs/).', '',
             '```mermaid', relay_source(), '```', '',
-            'Ledger columns: ' + ', '.join(led['columns']) + '.', '']
+            'Use the [school receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) for receipt fields and destinations.', '']
 
 def markdown(data, pieces):
     text = ['# School systems map', '', '> Maintained schedule and workflow entry point. Updated '+data['updated']+'. Times use America/New_York.', '',
-            'Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. If the AI running a job is out of usage for the day, the next AI with usage takes it. Keep one writer per job and destination; this update does not install or move saved triggers.', '',
+            'Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.', '',
             '**Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html)', '',
             'The schedule JSON is timing and trigger intent. The linked skills own procedures. Saved scheduler bindings and verified private readbacks establish runtime and outcomes; a GitHub file does neither.', '',
             '```mermaid', 'flowchart LR', '  L1["Loop 1 · Plan and teach"] --> L2["Loop 2 · Turn-ins and grades"]', '  L2 --> L1', '  L1 --> L3["Loop 3 · Maintain and improve"]', '  L2 --> L3', '  L3 --> L1', '  style L1 fill:#509c47,color:#fff', '  style L2 fill:#315bd7,color:#fff', '  style L3 fill:#7650ce,color:#fff', '```', '', '## Schedule', '', '| Loop | Job | Eastern time or trigger | Who runs it and prompt | Runtime evidence |', '|---|---|---|---|---|']

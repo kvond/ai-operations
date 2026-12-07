@@ -6,21 +6,45 @@
     {
       "automation_id": "morning-roster-check-and-submission-tidy",
       "name": "Teaching Hub operations",
-      "weekdays": ["MO", "TU", "WE", "TH", "FR"],
+      "weekdays": [
+        "MO",
+        "TU",
+        "WE",
+        "TH",
+        "FR"
+      ],
       "local_time": "06:30",
-      "prompt_file": "prompts/school-hub-operations.md",
-      "workflow_id": "school-morning-preparation-and-repair"
+      "workflow_id": "school-morning-preparation-and-repair",
+      "historical_prompt_file": "prompts/school-hub-operations.md",
+      "maintained_replacement_job_ids": [
+        "intake_sweep",
+        "morning_brief"
+      ],
+      "activate_replacement": false
     },
     {
       "automation_id": "morning-student-feedback-and-print-checklist",
       "name": "Spreadsheet feedback and print packet",
-      "weekdays": ["MO", "TU", "WE", "TH", "FR"],
+      "weekdays": [
+        "MO",
+        "TU",
+        "WE",
+        "TH",
+        "FR"
+      ],
       "local_time": "07:30",
-      "prompt_file": "prompts/school-spreadsheet-feedback.md",
       "workflow_id": "school-feedback-print-ready",
-      "independent_packet_workflow_id": "school-feedback-packet-assembly"
+      "independent_packet_workflow_id": "school-feedback-packet-assembly",
+      "historical_prompt_file": "prompts/school-spreadsheet-feedback.md",
+      "maintained_replacement_job_ids": [
+        "revision_papers_biology",
+        "revision_papers_slides"
+      ],
+      "activate_replacement": false
     }
   ],
-  "preserve": ["existing_target_threads", "notification_preferences", "working_hub_extension", "existing_0700_ic_helper", "uncertain_write_state", "claude_catchup_ownership"],
-  "acceptance": "Read back both native scheduler records after updating; configuration does not prove a completed scheduled run."
+  "acceptance": "History only. Read the exact native scheduler definitions to verify saved prompt, enabled state, and overlap. Do not activate, edit or recreate a task from this file.",
+  "historical_only": true,
+  "native_scheduler_state": "unverified",
+  "runtime_entry_point": "schedule/START_HERE.md"
 }

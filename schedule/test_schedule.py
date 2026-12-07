@@ -148,5 +148,51 @@ class ScheduleTiming(unittest.TestCase):
                 sched.load_schedule(sched.DEFAULT_SCHEDULE)
 
 
+    def test_legacy_codex_backups_cannot_be_used_as_startup_prompts(self):
+        legacy = json.loads((HERE.parent / "ai-ops/worker-registry/school-daily-tasks.json").read_text())
+        self.assertTrue(legacy["historical_only"])
+        self.assertEqual(legacy["native_scheduler_state"], "unverified")
+        self.assertEqual(legacy["runtime_entry_point"], "schedule/START_HERE.md")
+        historical_ids = {t["automation_id"] for t in legacy["tasks"]}
+        maintained_ids = {j["id"] for j in self.data["jobs"]}
+        self.assertEqual(historical_ids, {
+            "morning-roster-check-and-submission-tidy",
+            "morning-student-feedback-and-print-checklist",
+        })
+        self.assertTrue(historical_ids.isdisjoint(maintained_ids))
+        active_paths = [
+            HERE / "START_HERE.md", HERE / "README.md", HERE / "executors/README.md",
+            HERE / "school-schedule.json", HERE.parent / "AGENTS.md",
+            HERE.parent / "OPERATING_MAP.md", HERE.parent / "SYSTEM_MAP.md",
+            *sorted((HERE / "jobs").glob("*.md")),
+        ]
+        for task in legacy["tasks"]:
+            self.assertNotIn("prompt_file", task)
+            self.assertFalse(task["activate_replacement"])
+            self.assertTrue(set(task["maintained_replacement_job_ids"]) <= maintained_ids)
+            for path in active_paths:
+                with self.subTest(path=path.name, task=task["automation_id"]):
+                    text = path.read_text()
+                    self.assertNotIn(task["historical_prompt_file"], text)
+                    self.assertNotIn("https://chatgpt.com/space/", text)
+
+    def test_startup_distinguishes_friday_from_attendance_reply(self):
+        text = (HERE / "START_HERE.md").read_text()
+        self.assertEqual(text.count("Friday grade letters draft"), 2)
+        self.assertEqual(text.count("enter nothing until I approve"), 2)
+        self.assertEqual(text.count("Mon/Wed attendance prompts start Chrome work from"), 2)
+
+    def test_maintained_claim_instructions_stop_on_uncertain_exclusivity(self):
+        executor = (HERE / "executors/README.md").read_text()
+        self.assertIn("Sheets write-and-reread is evidence, not an atomic lock", executor)
+        self.assertIn("do not try another route or start another worker", executor)
+        manifest = self.data["runtime_policy"]["handoff"]
+        self.assertIn("does not establish exclusive ownership", manifest)
+        for job in self.data["jobs"]:
+            startup = " ".join(job["startup_instructions"])
+            with self.subTest(job=job["id"]):
+                self.assertIn("hold any live write whose exclusive ownership cannot be verified", startup)
+
+
 if __name__ == "__main__":
     unittest.main()

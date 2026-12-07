@@ -15,7 +15,8 @@ I asked you to handle. Inspect the schedule with:
   python3 schedule/schedule.py validate
   python3 schedule/schedule.py due --json
   python3 schedule/schedule.py next --json
-or read the JSON directly if you cannot run Python. Calendar dates are
+or read the JSON directly if you cannot run Python. Never use archived prompts,
+old Space pages or account copies as startup sources. Calendar dates are
 candidates until the actual Building Calendar and section Agenda are checked.
 Use America/New_York, including the correct daylight saving offset.
 
@@ -30,9 +31,9 @@ last-known context, not a requirement that one provider perform every
 future job. If the AI running a job is out of usage, the next AI with
 usage takes it: at the job time, look in the Grading Checklist for this
 occurrence's claim or receipt. If none is there and you have usage and the
-job's access, write your claim, reread, and run the job only if no earlier
-claim appeared; otherwise stop. Use one authorized executor with the
-required access.
+job's access, follow the exclusive-writer rule in schedule/executors/README.md.
+The Runs ledger is evidence, not a lock. Hold a live write if exclusive
+ownership of the occurrence and shared destination cannot be verified.
 Do not launch a second browser writer or competing packet builder.
 
 If I have assigned you execution and the required access and ownership are
@@ -43,8 +44,10 @@ The CLI does not itself start work or prove a missed run.
 
 Preserve trigger boundaries: the afternoon Chrome run starts at 2:30 on
 school days with no Go tap, run by an AI that can work in my UD Chrome
-signed in to Schoology; parent-note clock jobs send prompts and Chrome work begins from
-my reply. Notes require no per-note approval. The two 2:30 Revision Paper
+signed in to Schoology. Mon/Wed attendance prompts start Chrome work from
+my reply; those notes require no per-note approval. Friday grade letters draft
+automatically after verified Schoology posting; enter nothing until I approve
+the drafts. The two 2:30 Revision Paper
 jobs have separate sources and share one serialized packet rebuild. The
 Lesson Host feedback window is 2:15–2:59; do not invent a polling interval.
 The off API writers/tests are not the current live route. Do not activate
@@ -63,7 +66,7 @@ This second prompt is for an AI with scheduler inspection/write tools. GitHub fi
 
 ```text
 Reconcile the actual school scheduler to schedule/school-schedule.json in
-kvond/ai-operations. Use America/New_York and all 13 manifest jobs. Read the
+kvond/ai-operations. Use America/New_York and every manifest job. Read the
 manifest, README and each job's current linked skill. This is scheduler
 setup/reconciliation, not permission to execute grades, send parent notes,
 publish lessons or activate off/test API writers.
@@ -86,14 +89,15 @@ second. The job steps stay in GitHub, not in the wake-up. Do not put
 student records, credentials or private bindings in this repository. Use the
 existing approved private binding and handoff records.
 
-Clock jobs are not all autonomous execution: Mon/Wed and Friday parent jobs
-are prompts; browser work starts from my reply, and actual grade letters
-wait for verified posting. A prompt itself need not wait for that posting.
+Mon/Wed attendance prompts start Chrome work from my reply; those notes need
+no per-note approval. Friday grade letters draft automatically after verified
+Schoology posting; enter nothing until I approve the drafts.
 The Schoology Chrome run starts at 2:30 on school days with no Go tap, by
 an AI that can work in my UD Chrome signed in to Schoology. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
-rather than inventing a polling frequency. Preserve one browser writer and
-serialize the two 2:30 paper jobs' shared packet rebuild.
+rather than inventing a polling frequency. Follow the exclusive-writer rule
+in schedule/executors/README.md for the browser run and the shared packet
+rebuild. If exclusivity is unverified, hold that write and record the blocker.
 
 After every saved change, reopen the exact definition and read back its
 job_id, prompt, owner, timezone, trigger/cadence and enabled state. A definition

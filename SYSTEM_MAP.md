@@ -2,7 +2,7 @@
 
 > Maintained schedule and workflow entry point. Updated 2026-12-05. Times use America/New_York.
 
-Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. If the AI running a job is out of usage for the day, the next AI with usage takes it. Keep one writer per job and destination; this update does not install or move saved triggers.
+Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.
 
 **Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html)
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Handoff order and ledger
 
-Under Each AI checks, the first AI with usage and a job's access runs it. If it runs out of usage it hands off, in this order, which Katherine kept on December 5, 2026: School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet (UD Claude). Each AI records its claim and stage in the [Runs tab of the Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit), the run ledger. Rows live in that sheet, never in this repository. [Entry files and rules](schedule/executors/README.md) · [Start prompt per job](schedule/jobs/).
+Under Each AI checks, one eligible AI with verified ownership runs it. The verified-handoff order Katherine kept on December 5, 2026 is: School Claude, then AIHS ChatGPT, then personal school ChatGPT, then Claude Duet (UD Claude). Each AI records its claim and stage in the [Runs tab of the Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit), the run ledger. Rows live in that sheet, never in this repository. [Entry files and rules](schedule/executors/README.md) · [Start prompt per job](schedule/jobs/).
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,10 @@ flowchart TD
   NX -->|found| CAL{"School-day job?<br/>Check Building Calendar<br/>and section Agenda"}
   CAL -->|closed or unreadable| SKIP["Record not run in Runs<br/>move to the next task"]
   SKIP --> NX
-  CAL -->|school day or not needed| CL["Claim the row in Runs<br/>state: claimed"]
+  CAL -->|school day or not needed| EX{"Live write has verified<br/>exclusive ownership?"}
+  EX -->|unverified| HOLD["Record held write<br/>continue other work"]
+  HOLD --> NX
+  EX -->|verified or read-only| CL["Record the claim in Runs<br/>state: claimed"]
   CL --> GATE{"Needs Katherine?<br/>Biology page release,<br/>access change, delete,<br/>teaching decision"}
   GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
   WAIT --> NX
@@ -67,16 +70,17 @@ flowchart TD
   HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT,<br/>Claude Duet"]
   NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
   A2 --> NX
-  NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
+  NA -->|confirmed not started or released| SK["Record the skip,<br/>try the one after"]
+  NA -->|start uncertain| PAUSE["Hold the occurrence<br/>do not start another worker"]
   SK --> NA
   NA -->|order used up| MORN["Chain ends<br/>open work waits for the morning brief"]
   classDef human fill:#f6d365,stroke:#8a6d00,color:#000
   classDef stop fill:#e8e8e8,stroke:#666,color:#000
   class GATE,WAIT human
-  class END,MORN,SKIP stop
+  class END,HOLD,MORN,PAUSE,SKIP stop
 ```
 
-Ledger columns: Date and time, Job, What it did, What failed, Waiting on, Link, Occurrence id, Executor, State, Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run, Work bucket, Attempt id, Scheduled for, Batch ref, Finished at, Route, Estimated cost.
+Use the [school receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) for receipt fields and destinations.
 
 ## Part cards
 
@@ -219,7 +223,7 @@ Portable roles, with one authorized executor per job and destination.
 
 ### AI that runs a job
 
-Any AI may read this schedule and prepare work. To run a job it needs usage available, that job's approved access and the current skill, and it reconciles the current owner before taking over. The map names no specific AI; School Claude is one of the AIs that can run jobs. If the AI running a job is out of usage for the day, the next AI with usage takes it. Each AI holds one standing wake-up that only says to read the GitHub map. At each job time it checks the Grading Checklist for that occurrence's claim or receipt; the first AI with usage and the job's access claims and runs the job, and the others stop (Katherine, 2026-12-05). Do not start a second writer or widen access. Account-specific school privacy boundaries still apply.
+Any AI may prepare work. Execution requires approved access, the current skill, and reconciled ownership under the exclusive-writer rule in schedule/executors/README.md. An eligible writer with verified exclusivity can continue; an empty Runs row is not a lock. Hold an uncertain live write and keep other work moving. Do not widen access or start another worker while a start is uncertain.
 
 ### Start from GitHub
 
@@ -286,7 +290,7 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 
 ## When an AI runs out of usage
 
-If the AI running a job is out of usage for the day, the next AI with usage and the required access takes the job (Katherine, 2026-12-05). How the next AI learns to take over, Katherine's pick on 2026-12-05, "Each AI checks": every AI that may run school jobs holds one standing wake-up, set to the job times on this map, whose prompt only says "read the GitHub map". At each job time every AI reads the map, then looks in the Grading Checklist, the one private run record, for that occurrence's claim or receipt. The first AI with usage and the job's access writes its claim, rereads, and runs the job only if no earlier claim or receipt is there; when it finishes it writes the receipt. Every other AI sees the claim or receipt and stops. The timetable and the job steps live only in GitHub; a wake-up holds no job of its own. Katherine kept the claim step and struck the nightly check of each wake-up's times against this map (2026-12-05). Keep one writer per run: resume from the last verified stage rather than replay completed stages. The 2:30 p.m. Schoology run still needs an AI that can work in Katherine's UD Chrome on Windows, signed in to Schoology; an AI without that access does not claim it.
+Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The 2:30 p.m. Schoology run still requires Katherine's signed-in UD Chrome on Windows; both paper lanes share one serialized packet rebuild.
 
 ## Recent changes
 
@@ -295,7 +299,7 @@ If the AI running a job is out of usage for the day, the next AI with usage and 
 - December 5: claims and receipts go in the Runs tab of the Grading Checklist (Katherine, Decision 1).
 - December 5: when an AI runs out of usage, the next AI in this order takes over: School Claude, AIHS ChatGPT, personal school ChatGPT, Claude Duet (Katherine kept PR 32's order). Each job links to a prompt page with one start prompt per AI.
 - School days are checked against the Building Calendar and section Agenda before a school-day job runs; a closed or unreadable day is recorded as not run.
-- December 5: The map names no specific AI for any job, only AI. Any AI with usage and the listed access may run a job, School Claude included; if it is out of usage for the day, the next AI with usage takes the job. How the next AI learns to take over, Katherine's pick: each AI checks. Every AI holds one standing wake-up that only says to read the GitHub map, and the first AI with usage that finds no claim or receipt in the Grading Checklist runs the job.
+- December 5: The map names no specific AI. Each AI checks the private ledger and follows the exclusive-writer and verified-handoff rules before it can act. Map text does not enable or prove any scheduled job.
 - December 5: The 2:30 Schoology Chrome run needs no Go tap; an AI with Chrome signed in to Schoology starts it at 2:30.
 - December 5: Mon/Wed parent notes go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the browser work and gives the attendance.
 - December 5, her morning answers: the Friday letter starts on its own and stops at drafts; nothing is entered until she approves them. No letter the week of December 5; the first letter's date is open because December 11 is a closed day.
