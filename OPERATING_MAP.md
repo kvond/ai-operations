@@ -100,7 +100,7 @@ Start with [grading-manager](https://github.com/kvond/school-skills/blob/main/sk
 | 3.5 | Merge | After 3.4 and passing checks | The review session from 3.4, never the author ([agreement 22](skills/project-manager/working-agreements.md)) | GitHub | Same | Merged. Executive tells Katherine afterward, and she may ask for a revert |
 | 3.6 | Turn a schedule on or change it | Only after its pilot passes | The assigned scheduler owner | The chosen scheduler and approved executor bindings | [Schedule](schedule/README.md) | The existing saved task is reconciled and read back, with one executor and no duplicate trigger. GitHub defines intended triggers; the scheduler supplies runtime |
 | 3.7 | Check the next real run | After 3.5 or 3.6 | The saved task's owner | Run receipts | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Keep, revise or reverse the fix |
-| 3.8 | Drive tidy | When needed | Report-only until Katherine names a runner: any AI proposes a move list. The skill names only Dot as the mover ([System Map](SYSTEM_MAP.md#maintenance-and-weekly-review)) | School Drive | [drive-tidy](https://github.com/kvond/school-skills/blob/main/skills/drive-tidy/SKILL.md) | Every move logged; live files refused. Only Katherine empties `~delete` |
+| 3.8 | Drive tidy | When needed | Report-only for other AIs; Dot is the one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner | School Drive | [drive-tidy](https://github.com/kvond/school-skills/blob/main/skills/drive-tidy/SKILL.md) | Every move logged; live files refused. Only Katherine empties `~delete` |
 | 3.9 | GitHub maintenance | Monthly is the plan. The schedule is off in this repository; [`.github/workflows/maintenance.yml`](.github/workflows/maintenance.yml) says the job is still scheduled in the retired `kvond/optimized-system` | The GitHub Action, started by hand here; an archive or enforce run only when Katherine approves it | GitHub | [github-maintenance](https://github.com/kvond/school-skills/blob/main/skills/github-maintenance/SKILL.md) | Report read; proposals decided |
 | 3.10 | Record a decision | When Katherine decides | Any AI | GitHub | [`ai-ops/DECISIONS.md`](ai-ops/DECISIONS.md) | Merged through a PR |
 
@@ -127,7 +127,7 @@ See the [GitHub schedule](schedule/README.md) for the maintained timing, trigger
 | Weekdays 2:20 p.m. | After-school brief in her main chat (1.10) |
 | Evening | Apply an Agenda change only when requested (1.13) |
 | Thursday 3 p.m. | Two Week Lesson Preparation (1.1) |
-| Daily 10:53 p.m. | Report-only maintenance (3.2); Drive tidy only proposes moves until Katherine names a runner (3.8) |
+| Daily 10:53 p.m. | Report-only maintenance (3.2); Drive tidy is report-only for other AIs; Dot moves files only once its self-check is recorded (3.8) |
 | Saturday 8 a.m. | School Operations Weekly Review (3.2) |
 
 The afternoon Chrome run reconciles approved due dates even when there is no eligible grade batch or an import has to stop. Verify a no-batch run separately from grade-posting evidence. Do not enable the old 3 p.m. writer or any paused schedule from this map.
