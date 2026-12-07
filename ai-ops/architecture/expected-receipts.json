@@ -308,7 +308,7 @@
     {
       "id": "schoology_ready_batch_import",
       "name": "Schoology import of a Ready batch",
-      "owner": "Assigned authorized AI in approved UD Chrome",
+      "owner": "For now School Claude in the school (Red Clay) Chrome, Mac or Windows",
       "trigger": "ready_batch",
       "days": [],
       "time": null,

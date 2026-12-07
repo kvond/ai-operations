@@ -29,7 +29,7 @@
     "activates_jobs": false,
     "installs_timers": false,
     "eligible_executor": "Any AI with usage available and the required approved access, following the linked skill. The map names no specific AI for any job, only AI; School Claude is one of the AIs that can run jobs (Katherine, 2026-12-05). A provider name is not the durable job owner; a fresh approval is not needed for already assigned work.",
-    "handoff": "Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The 2:30 p.m. Schoology run still requires Katherine's signed-in UD Chrome on Windows; both paper lanes share one serialized packet rebuild.",
+    "handoff": "Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The 2:30 p.m. Schoology run is, for now, School Claude in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer (Katherine, 2026-12-07); both paper lanes share one serialized packet rebuild.",
     "claim": "Use the existing approved private handoff/run record, not a new public tracker. Record job_id, occurrence_id, executor, claim/start time, source cutoff and state. Only one active executor per job/source lane; only one browser writer and one shared packet builder.",
     "school_days": "Weekdays are candidates only. Verify Building Calendar closures, holidays, actual class meeting and section Agenda. No calendar evidence means needs_school_calendar_check, never verified school day.",
     "evidence": "A saved prompt, merged code, due candidate or passing test is not a run, posting, sent note, printed packet or live deployment. Verify actual private completion/readback.",
@@ -718,7 +718,7 @@
       },
       "eastern_cadence": "School days, 2:30 p.m. Eastern; an AI with Chrome signed in to Schoology starts it, no Go tap",
       "dependencies": [
-        "An AI with usage and approved signed-in Chrome on Windows with Schoology; no Go tap (Katherine, 2026-12-05).",
+        "For now School Claude in Katherine's school (Red Clay) Chrome on her Mac or her Windows computer, signed in to Schoology (Katherine, 2026-12-07: 'for now school claude using school browser on either machine'); no Go tap (Katherine, 2026-12-05).",
         "Import only verified Ready CSVs; no batch does not cancel the turn-in/due-date check.",
         "If a current writer is already working, resume that run; no second browser worker."
       ],
@@ -733,7 +733,7 @@
         }
       ],
       "capabilities": [
-        "Approved signed-in UD/UDEL Chrome on Windows",
+        "Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer",
         "Schoology gradebook/import access",
         "Canonical CSV Upload and private Grading Checklist read/write"
       ],
@@ -752,7 +752,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At 2:30 the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins for next intake; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch."
+        "At 2:30 the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins into Submission audit; score what it logged and import those scores in the same run, with readback; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch."
       ],
       "catch_up": "If 2:30 passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",

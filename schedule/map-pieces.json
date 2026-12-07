@@ -161,9 +161,9 @@
           "id": "import",
           "title": "Schoology run: import, read, zeros, dates",
           "job_id": "schoology_chrome_run",
-          "summary": "At 2:30 PM, one AI with usage, in Katherine's signed-in UD Chrome on Windows, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
+          "summary": "At 2:30 PM, for now School Claude, in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
           "your_part": [
-            "Keep the Windows computer on with UD Chrome open and Schoology signed in.",
+            "Keep the Mac or Windows computer on with the school (Red Clay) Chrome open and Schoology signed in.",
             "Review outcomes afterward."
           ]
         },
@@ -469,7 +469,7 @@
     "December 4: GitHub now holds the maintained, provider-neutral map and schedule intent; no saved triggers were installed or changed by this repository update.",
     "After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.",
     "Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.",
-    "Chrome order is import, read turn-ins, eligible native zeros, then due dates.",
+    "Chrome order is import, read turn-ins, score and import what it logged (December 7, 2026), eligible native zeros, then due dates.",
     "Mon/Wed parent-note jobs prompt at their scheduled times and browser work starts from Katherine's reply, which gives the attendance; the Friday letter waits for verified import, then drafts on its own for her approval.",
     "Hub's Grading view is merged; its live data connection remains unverified.",
     "Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.",

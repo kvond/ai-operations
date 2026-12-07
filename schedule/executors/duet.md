@@ -12,7 +12,7 @@ Katherine's message starts you. Then read, in order: this file, [README rules](R
 
 | Check | Route to try | Notes |
 |---|---|---|
-| A1 GitHub | Repo access in session | |
+| A1 GitHub | Repo access in session | A routine without `kvond/school-skills` attached reads its skills through a helper session that has it, or records the step not run ([README rule 7](README.md#rules-for-every-executor)) |
 | A2 Private record | Existing private run/handoff record | |
 | A3 / A4 Drive and Sheets | Drive and Sheets connectors | Confirm they open the school account, not a personal one |
 | A5 / A6 Mail, calendar, channel | Gmail, Calendar and Slack connectors | Confirm account and the authorized brief destination |

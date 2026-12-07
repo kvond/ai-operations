@@ -185,9 +185,9 @@ Cycle 09 onward: one column per taught lesson day. A student with no saved answe
 
 ### Schoology run: import, read, zeros, dates
 
-At 2:30 PM, one AI with usage, in Katherine's signed-in UD Chrome on Windows, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
+At 2:30 PM, for now School Claude, in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
 
-**Your part:** Keep the Windows computer on with UD Chrome open and Schoology signed in. Review outcomes afterward.
+**Your part:** Keep the Mac or Windows computer on with the school (Red Clay) Chrome open and Schoology signed in. Review outcomes afterward.
 
 ### Parent and student notes
 
@@ -290,7 +290,7 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 
 ## When an AI runs out of usage
 
-Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The 2:30 p.m. Schoology run still requires Katherine's signed-in UD Chrome on Windows; both paper lanes share one serialized packet rebuild.
+Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The 2:30 p.m. Schoology run is, for now, School Claude in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer (Katherine, 2026-12-07); both paper lanes share one serialized packet rebuild.
 
 ## Recent changes
 
@@ -307,7 +307,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 - December 4: GitHub now holds the maintained, provider-neutral map and schedule intent; no saved triggers were installed or changed by this repository update.
 - After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.
 - Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.
-- Chrome order is import, read turn-ins, eligible native zeros, then due dates.
+- Chrome order is import, read turn-ins, score and import what it logged (December 7, 2026), eligible native zeros, then due dates.
 - Mon/Wed parent-note jobs prompt at their scheduled times and browser work starts from Katherine's reply, which gives the attendance; the Friday letter waits for verified import, then drafts on its own for her approval.
 - Hub's Grading view is merged; its live data connection remains unverified.
 - Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.

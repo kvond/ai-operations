@@ -46,8 +46,8 @@ handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
 Preserve trigger boundaries: the afternoon Chrome run starts at 2:30 on
-school days with no Go tap, run by an AI that can work in my UD Chrome
-signed in to Schoology. Mon/Wed attendance prompts start Chrome work from
+school days with no Go tap, run for now by School Claude in my school (Red Clay)
+Chrome on my Mac or Windows computer, signed in to Schoology. Mon/Wed attendance prompts start Chrome work from
 my reply; those notes require no per-note approval. Friday grade letters draft
 automatically after verified Schoology posting; enter nothing until I approve
 the drafts. The two 2:30 Revision Paper
@@ -97,8 +97,8 @@ existing approved private binding and handoff records.
 Mon/Wed attendance prompts start Chrome work from my reply; those notes need
 no per-note approval. Friday grade letters draft automatically after verified
 Schoology posting; enter nothing until I approve the drafts.
-The Schoology Chrome run starts at 2:30 on school days with no Go tap, by
-an AI that can work in my UD Chrome signed in to Schoology. Agenda edits stay on request. Preserve
+The Schoology Chrome run starts at 2:30 on school days with no Go tap, for
+now by School Claude in my school (Red Clay) Chrome on my Mac or Windows computer, signed in to Schoology. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
 rather than inventing a polling frequency. Follow the exclusive-writer rule
 in schedule/executors/README.md for the browser run and the shared packet
