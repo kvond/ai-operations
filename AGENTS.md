@@ -20,6 +20,20 @@ This file only points. The rules live in the files below, so nothing here can dr
 
 The school skills are in [kvond/school-skills](https://github.com/kvond/school-skills/tree/main/skills), one folder each.
 
+## Run a loop when Katherine asks
+
+Katherine's goal (2026-12-07): "my goal is to send any ai agent to github and have it run any loop I ask for". When she says "run Loop 1", "run Loop 2" or "run Loop 3", or names one job:
+
+1. Read your own entry file in [schedule/executors/](schedule/executors/README.md) and run its access self-check.
+2. Open that loop's section of the operating map (links above) and do its steps in order, as [How any AI uses this map](OPERATING_MAP.md#how-any-ai-uses-this-map) says. A named job is on the [System Map](SYSTEM_MAP.md#schedule), with its start prompt in [schedule/jobs/](schedule/jobs/).
+3. For each step, follow its linked skill on GitHub `main`, with the access its **Needs** column names.
+4. If you lack that access, skip the step: say which access would let it run and who holds it ([operating map, steps 2 and 5](OPERATING_MAP.md#how-any-ai-uses-this-map)).
+5. Before any school write, record your claim in the Runs tab of the Grading Checklist and follow the [exclusive-writer rule](schedule/executors/README.md#rules-for-every-executor). Hand in the receipt where the [receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) says.
+6. A step that needs Katherine waits for her ([rules for every step](OPERATING_MAP.md#rules-for-every-step)).
+7. Report in [her order](skills/project-manager/SKILL.md#report-back-in-her-order).
+
+If you cannot open GitHub or a linked skill, get the exact files through a helper or have them pasted. Never work from memory or an old copy ([Project Manager skill](skills/project-manager/SKILL.md#school-work-starts-from-the-school-system-map)).
+
 ## Where rules live
 
 GitHub is the only maintained copy of Katherine's rules.
