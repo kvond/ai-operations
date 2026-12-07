@@ -203,7 +203,7 @@ Find what broke, fix one thing at a time and verify the next real outcome.
 
 ### Maintenance and weekly review
 
-Nightly at 10:53 PM, check the canonical manifest against saved tasks, skill links, receipts and waiting pull requests. Put findings in the morning brief. Saturday at 8 AM, close the week. Drive tidy remains report-only for other AIs because its current skill authorizes only retired Dot to move files; this schedule grants no broader Drive authority.
+Nightly at 10:53 PM, check the canonical manifest against saved tasks, skill links, receipts and waiting pull requests. Put findings in the morning brief. Saturday at 8 AM, close the week. Drive tidy is report-only for other AIs. Dot is its one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner; this schedule grants no broader Drive authority.
 
 **Your part:** Decide any proposed Drive moves. Only you empty ~delete.
 
