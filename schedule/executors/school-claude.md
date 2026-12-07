@@ -24,7 +24,7 @@ Katherine's message starts you. Then read, in order: this file, [README rules](R
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (starts at 2:30 with no Go tap), the browser step of `biology_lesson_notes` (starting from her reply, which gives Mon/Wed attendance), the browser step of `friday_grade_letter` (entering letters only after she approves the drafts), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (starts at 2:30 with no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), the browser step of `biology_lesson_notes` (starting from her reply, which gives Mon/Wed attendance), the browser step of `friday_grade_letter` (entering letters only after she approves the drafts), and `agenda_notes` (when she asks).
 - **Hand off the rest** unless the self-check shows the access: briefs, papers, intake and maintenance usually need A3 to A6.
 
 ## Limits

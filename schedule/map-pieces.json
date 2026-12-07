@@ -161,9 +161,9 @@
           "id": "import",
           "title": "Schoology run: import, read, zeros, dates",
           "job_id": "schoology_chrome_run",
-          "summary": "At 2:30 PM, one AI with usage, in Katherine's signed-in UD Chrome on Windows, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
+          "summary": "At 2:30 PM, for now School Claude, in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit for the next sweep; 3. stage and import eligible native undone-work zeros, removing Missing marks as required; 4. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
           "your_part": [
-            "Keep the Windows computer on with UD Chrome open and Schoology signed in.",
+            "Keep the Mac or Windows computer on with the school (Red Clay) Chrome open and Schoology signed in.",
             "Review outcomes afterward."
           ]
         },

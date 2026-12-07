@@ -718,7 +718,7 @@
       },
       "eastern_cadence": "School days, 2:30 p.m. Eastern; an AI with Chrome signed in to Schoology starts it, no Go tap",
       "dependencies": [
-        "An AI with usage and approved signed-in Chrome on Windows with Schoology; no Go tap (Katherine, 2026-12-05).",
+        "For now School Claude in Katherine's school (Red Clay) Chrome on her Mac or her Windows computer, signed in to Schoology (Katherine, 2026-12-07: 'for now school claude using school browser on either machine'); no Go tap (Katherine, 2026-12-05).",
         "Import only verified Ready CSVs; no batch does not cancel the turn-in/due-date check.",
         "If a current writer is already working, resume that run; no second browser worker."
       ],
@@ -733,7 +733,7 @@
         }
       ],
       "capabilities": [
-        "Approved signed-in UD/UDEL Chrome on Windows",
+        "Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer",
         "Schoology gradebook/import access",
         "Canonical CSV Upload and private Grading Checklist read/write"
       ],
