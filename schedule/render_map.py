@@ -227,7 +227,7 @@ def receipt_projection(data, old):
             **({'week_of_month':trigger['week_of_month']} if trigger.get('week_of_month') else {}),
             'note':'Generated intent only. '+job['status']['detail']+' Verify the saved trigger and receipt path before enabling expectations.'
         })
-    projected.append({'id':'schoology_ready_batch_import','name':'Schoology import of a Ready batch','owner':'Assigned authorized AI in approved UD Chrome',
+    projected.append({'id':'schoology_ready_batch_import','name':'Schoology import of a Ready batch','owner':'For now School Claude in the school (Red Clay) Chrome, Mac or Windows',
                       'trigger':'ready_batch','days':[],'time':None,'receipt_due_minutes':60,'work_bucket':'schoology_import','skill':'schedule/README.md',
                       'runtime':'runtime_unverified','receipt_channel_verified':False,'skip_non_school_days':False,
                       'note':'Event receipt by opaque Ready-batch ID inside the 2:30 Chrome run; one import per batch, never a second upload.'})
