@@ -6,7 +6,10 @@ flowchart TD
   NX -->|found| CAL{"School-day job?<br/>Check Building Calendar<br/>and section Agenda"}
   CAL -->|closed or unreadable| SKIP["Record not run in Runs<br/>move to the next task"]
   SKIP --> NX
-  CAL -->|school day or not needed| CL["Claim the row in Runs<br/>state: claimed"]
+  CAL -->|school day or not needed| EX{"Live write has verified<br/>exclusive ownership?"}
+  EX -->|unverified| HOLD["Record held write<br/>continue other work"]
+  HOLD --> NX
+  EX -->|verified or read-only| CL["Record the claim in Runs<br/>state: claimed"]
   CL --> GATE{"Needs Katherine?<br/>Biology page release,<br/>access change, delete,<br/>teaching decision"}
   GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
   WAIT --> NX
@@ -21,10 +24,11 @@ flowchart TD
   HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT,<br/>Claude Duet"]
   NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
   A2 --> NX
-  NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
+  NA -->|confirmed not started or released| SK["Record the skip,<br/>try the one after"]
+  NA -->|start uncertain| PAUSE["Hold the occurrence<br/>do not start another worker"]
   SK --> NA
   NA -->|order used up| MORN["Chain ends<br/>open work waits for the morning brief"]
   classDef human fill:#f6d365,stroke:#8a6d00,color:#000
   classDef stop fill:#e8e8e8,stroke:#666,color:#000
   class GATE,WAIT human
-  class END,MORN,SKIP stop
+  class END,HOLD,MORN,PAUSE,SKIP stop

@@ -13,8 +13,8 @@ Other AIs (Gemini, Copilot) can be added the same way, one file each. A new file
 
 ## Rules for every executor
 
-1. **One executor per job and source lane, one browser writer, one packet builder.** If the private run record shows an active owner, hold and reconcile. A later time is not permission to take over.
-2. **No automatic fallback.** A lower-ranked AI runs a job only when Katherine names it in a message, or in her standing order for that job, and the record shows the owner released the job. Being next in a list is not an assignment.
+1. **One executor per job and source lane, one browser writer, one packet builder.** For a live write, verify exclusive ownership of the occurrence and any shared destination before acting. A Runs row, a blank claim or a Sheets write-and-reread is evidence, not an atomic lock. Use the already assigned exclusive writer with competing triggers reconciled, or a proven and already authorized exclusive lock for that scope. For the two paper lanes, verify exclusivity over the shared packet before its rebuild. If another owner is active, state is uncertain, or neither exclusive path is verified, record the held write and keep unaffected or read-only work moving. A later time is not permission to take over.
+2. **No automatic fallback for an active or uncertain owner.** An eligible AI may take an unclaimed occurrence under Each AI checks, or resume a known released occurrence in the named order, only within the exclusive-writer rule above. Being next in a list is not an assignment.
 3. **Self-check first, recorded privately.** Before claiming anything, run your entry file's self-check against the access checks below. Record each result (passed, failed, not tried) in the existing private run/handoff record, with date and time. Do not record results in this repository. Run only the jobs whose manifest `capabilities` you can all meet. Assume nothing from another AI's results.
 4. **Models.** Use the lowest-cost model that reliably meets each lane's acceptance check, then escalate only the stalled lane (working agreement 25). Katherine's order for difficulty is Fable, then Opus, then Sonnet, then Haiku. The [execution ladder](../../ai-ops/worker-registry/ladder.md) puts deterministic scripts first, then a cheap API, then a background worker. Say which model fits which part when you build or change a skill.
 5. **Report in her order.** Open with what she asked, then Done, In progress, Waiting on you, leaving out empty headings.
@@ -55,9 +55,9 @@ Every executor can run out of usage partway through a job. Do not stop silently 
    access the next executor needs (A-checks):
    do not redo: sent notes, imported batches, existing papers, released lessons
    ```
-4. **Start the next AI directly.** Katherine's standing order (2026-12-04) is that a releasing executor starts the next AI itself, so a half-done job finishes while she sleeps. The next AI is the next one in the default order below, or the one she named for that job in the private record. Do not pick an AI that is not in her order. Send the start with the handoff text and the job's `occurrence_id`. The route is whatever the releasing AI can actually use, such as a message to the next AI's session, a saved task that accepts a start, or a channel the next AI is watching. No route is verified. Try one, then read back that the next AI accepted it (it records a claim in the private record). Do not count a sent message as a start.
+4. **Start the next eligible AI in order.** Try one available approved start route for that candidate. Continue to the next candidate only when there is no route, the start definitively failed, or the candidate explicitly released without writing. Record the reason for each skip. A delivered message is not acceptance; confirm the next worker's claim in the existing private record. If it is uncertain whether a route started a worker, hold that occurrence, keep the record intact and do not try another route or start another worker for it.
 5. **The next AI runs its self-check, reads the handoff and saved state, and resumes** from the last verified stage. If it fails a needed check (for example no signed-in Red Clay Chrome for a Schoology stage), it writes that into the record, releases the job and does not retry.
-6. **If no AI accepts, the job waits for morning.** Leave the handoff released and unclaimed. The next morning brief reports the paused job under In progress, with the failed or unavailable step and "Katherine names the next AI" as the next owner. Do not keep trying through the night. A scheduler or a time passing never claims a job.
+6. **If no eligible candidate accepts, or a start is uncertain, stop the relay for that occurrence.** Record the failed or uncertain step and its next owner. The morning brief reports it under In progress. Do not retry an uncertain start or clear an uncertain claim. A scheduler or time passing never claims a job.
 7. **Tell Katherine** in your report that the job was paused, at which stage, who was started and whether they accepted.
 
 Starting the next AI is not permission to skip the rules above. One executor per job, no second browser writer, and no resend of anything that may have saved.
@@ -72,7 +72,7 @@ Starting the next AI is not permission to skip the rules above. One executor per
 
 The ledger is the **Runs** tab of the Grading Checklist ([sheet](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit)), Katherine's one record (Decision 1, December 5, 2026). It is a tab in the existing record, not a new file. Rows live there and never in this repository. No student names go in it.
 
-Columns: Date and time, Job, What it did, What failed, Waiting on, Link, then Occurrence id, Executor, State (open, claimed, handed off, done, held), Claimed at, Source cutoff, Last verified stage, Uncertain writes, Next AI, Dry run.
+Use the [school receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) for output fields and which tab receives each receipt. A handoff also records the last verified stage, source cutoff, uncertain writes, and next executor in the existing Runs record; those are claim/recovery details, not another receipt schema.
 
 **Next task.** Read the ledger, then run `python3 schedule/schedule.py due --json` and `next --json`.
 0. For a school-day job, read the Building Calendar and the section Agenda for the date first, and record it in the ledger. A closed or unreadable day is recorded as not run, and the job does not run.
@@ -94,7 +94,10 @@ flowchart TD
   NX -->|found| CAL{"School-day job?<br/>Check Building Calendar<br/>and section Agenda"}
   CAL -->|closed or unreadable| SKIP["Record not run in Runs<br/>move to the next task"]
   SKIP --> NX
-  CAL -->|school day or not needed| CL["Claim the row in Runs<br/>state: claimed"]
+  CAL -->|school day or not needed| EX{"Live write has verified<br/>exclusive ownership?"}
+  EX -->|unverified| HOLD["Record held write<br/>continue other work"]
+  HOLD --> NX
+  EX -->|verified or read-only| CL["Record the claim in Runs<br/>state: claimed"]
   CL --> GATE{"Needs Katherine?<br/>Biology page release,<br/>access change, delete,<br/>teaching decision"}
   GATE -->|yes| WAIT["Mark Waiting on Katherine<br/>move to the next task"]
   WAIT --> NX
@@ -109,13 +112,14 @@ flowchart TD
   HO --> NA["Start the next AI in order<br/>AIHS ChatGPT, personal school ChatGPT,<br/>Claude Duet"]
   NA -->|accepts| A2["Next AI: self-check, read Runs,<br/>resume at last verified stage"]
   A2 --> NX
-  NA -->|cannot start| SK["Record the skip,<br/>try the one after"]
+  NA -->|confirmed not started or released| SK["Record the skip,<br/>try the one after"]
+  NA -->|start uncertain| PAUSE["Hold the occurrence<br/>do not start another worker"]
   SK --> NA
   NA -->|order used up| MORN["Chain ends<br/>open work waits for the morning brief"]
   classDef human fill:#f6d365,stroke:#8a6d00,color:#000
   classDef stop fill:#e8e8e8,stroke:#666,color:#000
   class GATE,WAIT human
-  class END,MORN,SKIP stop
+  class END,HOLD,MORN,PAUSE,SKIP stop
 ```
 
 ## How the next AI is started
@@ -136,15 +140,15 @@ Writing a handoff row does not wake anyone. Each hop needs a route that can reac
 ## Open conflicts
 
 - **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.
-- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` starts at 2:30 on school days, run by the first AI with usage that can work in her UD Chrome on Windows, with no Go tap (Katherine, 2026-12-04).
+- **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` starts at 2:30 on school days, run by an eligible AI in her signed-in UD Chrome on Windows, with no Go tap (Katherine, 2026-12-04). Before writing, that AI must verify exclusive ownership under [Rule 1 above](#rules-for-every-executor).
 - **Saved task.** The saved "Schoology: Import CSV" task still carries the old daily grade-posting prompt. Reconcile it before any scheduled replacement. This folder does not change it.
 
 ## Nightly relay and the next day
 
 Katherine's ask (2026-12-04) is one start that picks up AIs in turn until the day's work is done, then begins again the next day. There is no separate relay program. The relay is the handoff above, run in a chain:
 
-1. The first AI is the one whose wake-up claimed the job, or the one Katherine started. The default order is her standing order below. A per-job change goes in the private record, and it wins over the default for that job.
-2. That AI works until a stage boundary or its usage limit, checkpoints, releases the job and starts the next AI in her order. If the next AI cannot be started, or fails a needed check, it tries the one after it and records each skip, so a stuck step does not stop the night. Each AI that accepts does the same.
+1. A wake-up claim or Katherine's direct start identifies the candidate, not an exclusive writer. Before a live write, verify exclusive ownership under [Rule 1 above](#rules-for-every-executor); otherwise hold the write. Her standing order below is the default. A per-job change goes in the private record and takes precedence for that job.
+2. That AI checkpoints, releases and follows the usage-limit handoff above. Skip only a known non-start or an explicit release; an uncertain start holds the occurrence rather than starting another worker.
 3. The chain ends when every job for that day has verified completion, or when no AI in the order accepts. The last AI reports once under her labels. Jobs left over wait in the morning brief.
 4. **The next day starts over.** Occurrence ids carry the date, so tomorrow's jobs are new occurrences. Yesterday's unfinished work follows each job's `catch_up` rule and the saved handoff. Do not replay a finished occurrence.
 

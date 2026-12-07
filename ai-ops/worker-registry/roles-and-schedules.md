@@ -1,5 +1,7 @@
 # Workflow ownership and schedule guide
 
+> **Historical registry, not scheduling instructions.** For current startup and skill links use [Schedule startup](../../schedule/START_HERE.md) and [the maintained schedule](../../schedule/README.md). The old 06:30 and 07:30 entries, copied prompts, private ChatGPT Space pages, and account-specific instructions below are evidence only. Their presence here does not verify current native task state or authorize a run.
+
 This file records operational ownership and schedules, not skill instructions. For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/` (book skills: `kvond/personal-skills`; moved 2026-12-02). Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Actual saved tasks govern runtime. Dated configuration records below describe past state only.
 
 ## Standing boundaries
@@ -180,8 +182,8 @@ and saved-readback requirements.
 
 **Later status qualification:** Katherine subsequently reported deleting three tasks; which tasks remains unresolved. The 16:22 saved responses below are the latest verified snapshot, not proof those triggers remain enabled now. No deletion, recreation or current-state lookup is performed by this documentation update. Recheck the actual selected task before relying on its timing.
 
-The owner-visible private schedule Page is the central routine index; short timed
-triggers read that Page and then the current skill on GitHub `main` (Slack skills are retired; see the November 28 rule at the top of this file). GitHub
+In this October 27 snapshot, the private schedule Page was the routine index; short timed
+triggers then read that Page and a skill on GitHub `main` (Slack skills are retired; see the November 28 rule at the top of this file). GitHub
 mirrors the public-safe instructions and saved trigger definitions. The private
 Page URL is intentionally redacted as `{{PRIVATE_OWNER_SCHEDULE_PAGE}}`; resolve
 the existing binding in authorized private records, not from a guessed URL.
