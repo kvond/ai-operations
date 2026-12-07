@@ -1,6 +1,6 @@
 # About Katherine
 
-Snapshot of December 7, 2026, from her Claude memory. It says who she is and how she works. It holds no rules: where it differs from the [Project Manager skill](skills/project-manager/SKILL.md) or its [Working Agreements](skills/project-manager/working-agreements.md), those win.
+Snapshot of December 7, 2026, from Katherine's Claude memory. It says who Katherine is and how Katherine works. It holds no rules: where it differs from the [Project Manager skill](skills/project-manager/SKILL.md) or its [Working Agreements](skills/project-manager/working-agreements.md), those win.
 
 No student names, health, diet or money details go in this file.
 
