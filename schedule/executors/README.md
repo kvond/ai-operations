@@ -20,6 +20,8 @@ If no file names you, use [other-ai.md](other-ai.md). Other AIs (Gemini, Copilot
 4. **Models.** Use the lowest-cost model that reliably meets each lane's acceptance check, then escalate only the stalled lane (working agreement 25). Katherine's order for difficulty is Fable, then Opus, then Sonnet, then Haiku. The [execution ladder](../../ai-ops/worker-registry/ladder.md) puts deterministic scripts first, then a cheap API, then a background worker. Say which model fits which part when you build or change a skill.
 5. **Report in her order.** Open with what she asked, then Done, In progress, Waiting on you, leaving out empty headings.
 6. **Three failed reads in a row stop the job.** If a job's source, skill or map can't be read on three of its runs in a row, say so and stop running that job until Katherine says so. A Claude routine pauses itself; any other runner skips the job at its later times. Record the stop once as a Waiting on you row ([Working Agreement 11](../../skills/project-manager/working-agreements.md)); while that row is open, no AI runs the job. This is the stop rule in her Claude Duet routines (checked 2026-12-07), kept here once for every runner.
+7. **Read the skill on GitHub `main`, never a copy.** A run follows the linked skill as it is on `main`, not rules pasted into its prompt, saved in memory or remembered from an earlier run. If the run cannot read `kvond/school-skills` itself, it reads the skill through a helper session that has repo access; if it can't do that either, it does not run the step from its prompt's rules. It records the step as not run, says which access would let it run, and counts the miss under rule 6 (Katherine, December 7, 2026: "Open the PRs", after a Loop 2 audit found the 2:15 p.m. sweep running on its prompt's old rules when the skill could not be read).
+8. **Every run writes its own Runs row.** Each scheduled run, the 2:15 p.m. sweep and both 2:30 p.m. Revision Paper runs included, writes one row for itself in the [run ledger](#run-ledger) and reads it back, even when it was blocked or ran nothing. A row written by another AI or another run never stands for it. The receipt rule in [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) says what the row holds (Katherine, December 7, 2026: "Open the PRs").
 
 ## Access checks
 
@@ -27,7 +29,7 @@ An entry file names the route it expects for each check. A check passes only whe
 
 | Check | What to do | Typical jobs |
 |---|---|---|
-| A1 GitHub | Read `main` of `kvond/ai-operations` and the linked skills in `kvond/school-skills` | all |
+| A1 GitHub | Read `main` of `kvond/ai-operations` and the linked skills in `kvond/school-skills`. `kvond/school-skills` is private, so a public raw-file fetch cannot read it; only a session with that repo attached, or a helper session that has it, passes (rule 7) | all |
 | A2 Private record | Read, then write one line to, the existing private run/handoff record | all |
 | A3 School Drive and Sheets read | Open the Grading Checklist, CSV Upload and Master Agenda in the school account and name the tab you read | briefs, intake, papers, agenda |
 | A4 Checklist and CSV write | Write to the existing cell or tab the job owns, and read it back | intake, papers, agenda |
