@@ -101,7 +101,7 @@ What already exists, and what this draft adds:
 
 ### How intake runs each school day
 
-1. **2:15 p.m. intake sweep (AI).** Reads Drive, Lesson Host answers, scans, and the Submission audit rows that the Chrome run wrote from the Notifications page. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
+1. **2:15 p.m. intake sweep (AI).** For her 24-hour Loop 2 test, School Claude runs it in her school Chrome (Katherine, December 8: "School Claude does it"); a cloud 2:15 sweep only reads. It reads Schoology Notifications, School Drive FILES, Lesson Host answers, SCANS, the CSV Upload sheet and the Submission audit rows. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
 2. **2:20 p.m. after school brief (AI).** Turns the record into one short list in three groups:
    - **Taken off your plate:** what an AI did or will do today, each item linked to its receipt.
    - **Yours to do:** what only she may do, each with where and by when.

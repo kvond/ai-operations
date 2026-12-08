@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 8, 2026: School Claude writes the 2:15 intake sweep during the Loop 2 test
+
+Katherine, December 8, 2026, in her main chat, after School Claude held its intake sweep because a cloud 2:15 sweep had left partial writes with no Runs claim, asked whether School Claude should do the sweep: "School Claude does it".
+
+What it means:
+
+1. **For her 24-hour Loop 2 test, `intake_sweep`'s writer is School Claude** in her school (Red Clay) Chrome. Any cloud 2:15 sweep only reads and writes nothing.
+2. **School Claude reads every intake source in that Chrome:** Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and the Biology answers.
+3. **The rule that a cloud AI cannot open Schoology** lives in the cloud executor files (duet.md, chatgpt.md, other-ai.md), not in the job prompt that any AI reads.
+4. **Writes a cloud sweep already made** today, with no Runs claim, are not an active owner. School Claude checks each against its source, keeps what is verified, adds no duplicate row or batch, and carries on as the writer. No run edits the saved 2:15 cloud routine; that is scheduler setup owned by another channel.
+
+Where it lives: the `intake_sweep` job in [`schedule/school-schedule.json`](../schedule/school-schedule.json), [school-claude.md](../schedule/executors/school-claude.md) and the [intake skill](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
+
 ## December 8, 2026: no attendance step for Mon/Wed lesson notes
 
 Katherine, December 8, 2026, in her main chat, after School Claude stopped to ask her about attendance: "no it shouldn't ask me but the note should add (if you child was not in attendance today please note they have up to 2 weeks to make up this work)", then "then no attendance step is needed".
