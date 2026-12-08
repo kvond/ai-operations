@@ -76,7 +76,11 @@ def outcome(job, school_on, cloud_on):
         return 'ask', 'When you ask, in any AI you open.'
     if sc == 'writes':
         if school_on:
+            if cl == 'prepares' and cloud_on:
+                return 'runs', 'School Claude does it, or enters what the cloud routine got ready.'
             return 'runs', 'School Claude does it.' + (' The cloud sweep only reads.' if cl == 'reads_only' and cloud_on else '')
+        if cl == 'prepares' and cloud_on:
+            return 'part', 'Gets ready; entering it waits for School Claude.'
         return 'waits', 'Waits for School Claude. Nothing is entered; the morning brief lists it.'
     if sc == 'browser_step':
         if school_on and cloud_on:

@@ -383,7 +383,7 @@
       "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend.",
       "owner_role": "AI",
       "tracks": {
-        "school_claude": "browser_step",
+        "school_claude": "writes",
         "cloud": "prepares"
       },
       "inputs": [

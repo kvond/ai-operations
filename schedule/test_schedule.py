@@ -233,6 +233,10 @@ class Tracks(unittest.TestCase):
         self.assertEqual(o(self.jobs["friday_grade_letter"], False, True)[0], "part")
         self.assertEqual(o(self.jobs["lesson_host_dismissal_feedback"], False, False)[0], "runs")
         self.assertEqual(o(self.jobs["morning_brief"], True, False)[0], "waits")
+        # School Claude does the whole Mon/Wed notes job (school-claude.md), but only the browser step of Friday's.
+        self.assertEqual(o(self.jobs["biology_lesson_notes"], True, False)[0], "runs")
+        self.assertEqual(o(self.jobs["biology_lesson_notes"], False, True)[0], "part")
+        self.assertEqual(o(self.jobs["friday_grade_letter"], True, False)[0], "part")
 
     def test_with_both_on_only_unset_jobs_fail_to_run(self):
         states = {r["id"]: r["outcomes"]["both"]["state"] for r in self.tracks.plan(self.data)}
@@ -244,7 +248,7 @@ class Tracks(unittest.TestCase):
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertNotIn("<", blob)
         self.assertEqual(len(json.loads(blob)["rows"]), 14)
-        self.assertIn("Runs!A1:W400", page)
+        self.assertIn("Runs!A1:W'", page)
         self.assertNotIn("A2 ", blob)
 
 

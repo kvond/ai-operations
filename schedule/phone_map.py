@@ -107,12 +107,19 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const cut = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
+// Same written forms the Hub reads (hub_v2/grading.py): ISO with an offset,
+// YYYY-M-D H:MM[:SS] [AM/PM] or M/D/YYYY H:MM[:SS] [AM/PM], New York time.
 function parseRunDate(s) {
-  const m = /^(\d{4})-(\d\d)-(\d\d)(?:\s+(\d{1,2}):(\d\d)\s*(AM|PM))?/i.exec(String(s || ''));
-  if (!m) return null;
+  s = String(s || '').trim();
+  if (/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)$/i.test(s)) { const d = new Date(s); return isNaN(d) ? null : d; }
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)?)?$/i.exec(s), y, mo, da;
+  if (m) { [y, mo, da] = [m[1], m[2], m[3]]; }
+  else { m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ T]+(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)?)?$/i.exec(s); if (!m) return null; [mo, da, y] = [m[1], m[2], m[3]]; }
   let h = +(m[4] || 0); if (m[6]) { h = h % 12 + (/pm/i.test(m[6]) ? 12 : 0); }
-  return new Date(+m[1], +m[2] - 1, +m[3], h, +(m[5] || 0));
+  const d = new Date(+y, +mo - 1, +da, h, +(m[5] || 0));
+  return isNaN(d) ? null : d;
 }
+const isDry = r => /^(yes|true)$/i.test(String(r['Dry run'] || '').trim());
 function nice(d) {
   if (!d || isNaN(d)) return '';
   const now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
@@ -134,7 +141,7 @@ function cronWords(c) {
 function latestRun(id) {
   if (!runs) return null;
   let best = null;
-  for (const r of runs) if (r.Job === id) { const d = parseRunDate(r['Date and time']); if (!best || (d && d > best.d)) best = {r, d}; }
+  for (const r of runs) if (r.Job === id && !isDry(r)) { const d = parseRunDate(r['Date and time']); if (!best || (d && d > best.d)) best = {r, d}; }
   return best;
 }
 function routineFor(name) {
@@ -251,7 +258,7 @@ render();
     $('checks').innerHTML = '<li class="note">Open the page in Claude to see the self-checks.</li>';
     return;
   }
-  const RIN = {spreadsheetId: SHEET, range: 'Runs!A1:W400'};
+  const RIN = {spreadsheetId: SHEET, range: 'Runs!A1:W'};
   const runsRetry = () => mcp.callTool('Google Sheets', 'get_values', RIN).then(r => takeRuns(r.payload, r.cache)).catch(e => showErr($('runsMsg'), 'Google Sheets', e, runsRetry));
   mcp.watchTool('Google Sheets', 'get_values', RIN, ev => {
     if (ev.type === 'data') { try { takeRuns(ev.result.payload, ev.result.cache); } catch (e) { $('runsMsg').textContent = 'The Runs tab came back in a shape this page could not read.'; } }
