@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 8, 2026: one batch PR per repository, merged by Katherine once a day
+
+Katherine, December 8, 2026, in her main chat. Asked whether helpers should put the evening's fixes into one combined change per repo that she merges once from one link, instead of a PR each, she said: "Yes, batch them".
+
+What it means:
+
+1. **No PR per fix.** Each reviewed fix joins the one open batch PR for its repository (branch `claude/batch-YYYY-MM-DD`).
+2. **Katherine merges the batch,** usually at the end of the evening or the next morning. Neither the author nor the reviewer merges it, and nothing is switched to auto-merge.
+3. **Unchanged:** every fix still gets an independent review and passing checks; her yes is still needed first for deletions, access changes, `.github/` changes and student data in a public repo.
+4. **Urgent fixes:** a fix a run needs on `main` right away (School Claude reads `main`) may go as its own PR, flagged urgent in the report.
+
+This replaces the December 3 and 4 rule that the reviewer merges each PR with auto-merge. Where it lives: [review and merge](review-and-merge.md#the-daily-batch), [Project Manager skill](../skills/project-manager/SKILL.md) item 5 and agreement 22.
+
 ## December 8, 2026: School Claude writes the 2:15 intake sweep during the Loop 2 test
 
 Katherine, December 8, 2026, in her main chat, after School Claude held its intake sweep because a cloud 2:15 sweep had left partial writes with no Runs claim, asked whether School Claude should do the sweep: "School Claude does it".
