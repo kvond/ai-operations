@@ -101,7 +101,7 @@ What already exists, and what this draft adds:
 
 ### How intake runs each school day
 
-1. **2:15 p.m. intake sweep (AI).** Reads Drive, Lesson Host answers, scans, and the Submission audit rows that the Chrome run wrote from the Notifications page. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
+1. **2:15 p.m. intake sweep (AI).** For her 24-hour Loop 2 test, School Claude runs it in her school Chrome (Katherine, December 8: "School Claude does it"); a cloud 2:15 sweep only reads. It reads Schoology Notifications, School Drive FILES, Lesson Host answers, SCANS, the CSV Upload sheet and the Submission audit rows. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
 2. **2:20 p.m. after school brief (AI).** Turns the record into one short list in three groups:
    - **Taken off your plate:** what an AI did or will do today, each item linked to its receipt.
    - **Yours to do:** what only she may do, each with where and by when.
@@ -121,7 +121,7 @@ This table is built only from her existing rules. It adds no new rule.
 | Infinite Campus | No one. It fills from the Schoology sync. | November 19 and November 28 |
 | Revision Papers and the all class packet | AI | school-skills PRs 32 to 39, merged December 4 |
 | Parent notes in I-Tracker | AI enters them; she checks after | December 4, 7:15 p.m. |
-| Who was absent, for Biology notes | Katherine answers a prompt | `biology_lesson_notes` in the schedule |
+| Attendance for Biology notes | No one; no attendance step. Each Mon/Wed note ends with her 2-week make-up line | December 8: "then no attendance step is needed" |
 | Crime Scene Processing grading | Katherine | Working Agreement 18 |
 | Printing the Roster and packets, handing papers back | Katherine | Working Agreements 8 and 18 |
 | Agenda changes | AI, on her request | `agenda_notes` in the schedule |
@@ -191,7 +191,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Nightly maintenance, 10:53 p.m. | Compare expected and observed runs; repair | AI | Runs tab, GitHub | Report, repair PRs | Maintenance row; each repair verified on its next real run |
 | Morning brief, 4:27 a.m. school days | Tell her the day | AI | Agenda, calendar, mail, Checklist counts | One brief | Brief read back in its destination |
 | Intake sweep, 2:15 p.m. | Find new work, stage grades | AI | Drive, answers, scans, Submission audit | CSV, Ready batches | Sweep receipts row and Last run date row read back |
-| Biology lesson notes, Mon and Wed | Notes for absent students | AI after her reply | Her answer on absences, I-Tracker | Saved notes | Each note reopened; entered and held counts |
+| Biology lesson notes, Mon and Wed | Tell families what was and wasn't done, with her make-up line | AI, on its own | Lesson site export, I-Tracker | Saved notes | Each note reopened; entered and held counts |
 | Lesson Host dismissal feedback, 2:15 to 2:59 p.m. | Post fixed feedback | Script (existing timer) | Production answers | Feedback rows | Feedback matched and read back |
 | After school brief, 2:20 p.m. | Tell her what came in | AI | Checklist, chats | One brief | Brief read back |
 | Revision Papers, two lanes, 2:30 p.m. | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
@@ -349,7 +349,7 @@ For scale: a morning brief with about 20,000 tokens of input and 1,500 tokens of
 | Nightly maintenance | GitHub; records | AI | Script check first; AI only when the check shows a problem | AI every night | $0 |
 | Morning brief | Mail and calendar read; judgment | AI | Chat plan AI | Haiku API, which needs a new mail credential: an access change | $0; about 6 cents on the API route |
 | Intake sweep | Drive and answers; Checklist write; Notifications page through Chrome | AI | Chat plan AI | Haiku batch for scoring short answers, if a plan is out of usage | $0 to a few cents |
-| Biology lesson notes | Her Chrome; her reply | AI | Chat plan AI driving her Chrome | Katherine by hand | $0 |
+| Biology lesson notes | Her Chrome | AI | Chat plan AI driving her Chrome | Katherine by hand | $0 |
 | Lesson Host dismissal feedback | Existing Lesson Host timer | Script | Same | None | $0 |
 | After school brief | Checklist read; destination still open | AI | Chat plan AI | Haiku API | $0 |
 | Revision Papers, two lanes | Drive write; PDF render | AI | Script renders papers and the packet; AI only where wording needs judgment | AI for all of it | $0 |

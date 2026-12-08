@@ -26,8 +26,8 @@ flowchart LR
 |---|---|---|---|---|
 | 🟪 3 | [Nightly school system maintenance](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Trigger reported; not verified |
 | 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Relay order · [prompts](schedule/jobs/morning_brief.md) | Trigger reported; not verified |
-| 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger reported; not verified |
-| 🟦 2 | [Biology lesson-note prompt](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; Chrome work follows Katherine's reply | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger reported; not verified |
+| 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern; for her 24-hour Loop 2 test School Claude runs it in her school (Red Clay) Chrome | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger reported; not verified |
+| 🟦 2 | [Biology lesson notes](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; starts on its own, with no attendance step | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger reported; not verified |
 | 🟦 2 | [Biology Lesson Host inline feedback](schedule/README.md) (`lesson_host_dismissal_feedback`) | School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified | Existing timer; AI inspects only · [prompts](schedule/jobs/lesson_host_dismissal_feedback.md) | Trigger reported; not verified |
 | 🟩 1 | [After-school brief](schedule/README.md) (`after_school_brief`) | School days, 2:20 p.m. Eastern | Relay order · [prompts](schedule/jobs/after_school_brief.md) | Trigger reported; not verified |
 | 🟦 2 | [Biology Lesson Host Revision Papers](schedule/README.md) (`revision_papers_biology`) | School days, 2:30 p.m. Eastern; separate run, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_biology.md) | Reported broken; repair unverified |
@@ -90,8 +90,8 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 |---|---|---|---|---|---|---|---|
 | Nightly school system maintenance | AI | Runs tab, GitHub | Report, Repair PRs | Runs tab: a maintenance row; each repair is verified on its next real run | Chat plan AI | Script check first; AI only when the check shows a problem | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Morning School Brief | AI | Agenda, Calendar, Mail, Checklist counts | One brief | Runs tab row; the brief read back in its destination | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for; about 6 cents a month on the API fallback (estimated 2026-12-05) |
-| School intake and CSV staging | AI | Drive, Answers, Scans, Submission audit | CSV, Ready batches | Sweep receipts tab and today's Last run date row, each read back | Chat plan AI | Chat plan AI | $0 to a few cents a month beyond the plans she already pays for (estimated 2026-12-05) |
-| Biology lesson-note prompt | AI after her reply | Her answer on absences, I-Tracker | Saved notes | Runs tab row; each note reopened, with entered and held counts | Chat plan AI | Chat plan AI driving her Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| School intake and CSV staging | AI driving her Chrome | Schoology Notifications, Drive FILES, Scans, Answers, CSV Upload, Submission audit | CSV, Ready batches | Sweep receipts tab and today's Last run date row, each read back | Chat plan AI | Chat plan AI | $0 to a few cents a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Biology lesson notes | AI | Lesson site teacher-view export, I-Tracker SIS Contacts | Saved notes | Runs tab row; each note reopened, with entered and held counts | Chat plan AI | Chat plan AI driving her Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Biology Lesson Host inline feedback | Script (existing timer) | Production answers | Feedback rows | The existing Lesson Host timer's own receipt; feedback rows matched and read back | Script | Same | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | After-school brief | AI | Checklist, Chats | One brief | Runs tab row; the brief read back | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Biology Lesson Host Revision Papers | AI | Source work, Student folders | Papers, Packet, Printables link | Runs tab row; the packet reopened and Printables counts read back | Chat plan AI | Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run) | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
@@ -159,7 +159,7 @@ Print the verified dated all-class packet, hand out Revision Papers, collect com
 
 ### Intake run
 
-One 2:15 PM cloud sweep reads the Submission audit from the last Chrome run, authorized Lesson Host answers, FILES and SCANS. It cannot open Schoology. Stage verified scores in CSV Upload and Ready batches, update Sweep receipts and Last run date, and name any unread source. Write no Revision Papers. Lesson Host intake launches at Cycle 09 only; later scope follows the current skill, never all live cycles by assumption.
+2:15 PM intake. For her 24-hour Loop 2 test School Claude runs it in her school Chrome (Katherine, December 8: "School Claude does it"); any cloud 2:15 sweep only reads and writes nothing. It reads Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and authorized Lesson Host answers. Stage verified scores in CSV Upload and Ready batches, update Sweep receipts and Last run date, and name any unread source. Write no Revision Papers. Lesson Host intake launches at Cycle 09 only; later scope follows the current skill, never all live cycles by assumption.
 
 ### Revision Papers: Biology Lesson Host
 
@@ -191,9 +191,9 @@ At 2:30 PM, for now School Claude, in Katherine's signed-in school (Red Clay) Ch
 
 ### Parent and student notes
 
-Mon/Wed 2:15 PM: Biology lesson-note prompt and attendance request. Fri 2:30 PM: the grade letters draft on their own once the required grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. Her reply starts the Mon/Wed browser work and gives the attendance; it is not an approval of the notes. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.
+Mon/Wed 2:15 PM: Biology lesson notes start on their own, with no attendance step (Katherine, December 8). Fri 2:30 PM: the grade letters draft on their own once the required grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. Every Mon/Wed note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.
 
-**Your part:** Reply to start the Mon/Wed browser work and give attendance; the reply is not an approval of the notes. Check the saved Mon/Wed notes afterward and delete any wrong note. Approve or change the Friday letter drafts; nothing is entered until you approve.
+**Your part:** Check the saved Mon/Wed notes afterward and delete any wrong note. Approve or change the Friday letter drafts; nothing is entered until you approve.
 
 [Parent-note skill](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md)
 
@@ -294,7 +294,9 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 8: Mon/Wed Biology lesson notes no longer ask Katherine about attendance. Each note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Her words: "then no attendance step is needed".
 - December 8: each job has one start prompt that says what to do, for any AI. How each AI reaches its tools is in its own executor file: School Claude works only through the signed-in Red Clay Chrome (Drive, Sheets, Schoology, I-Tracker, the Biology answers sheet), never a connector; a cloud AI uses connectors on the school account and hands browser steps on. A run never edits saved routines; the old Schoology: Import CSV routine is retired (Katherine: "if school claude is doing it it needs different directions than this claude"; "Fix the files").
+- December 8: for her 24-hour Loop 2 test, School Claude is the intake sweep's writer in her school Chrome and reads Schoology Notifications, SCANS, FILES and the CSV Upload sheet there. Any cloud 2:15 sweep only reads. The rule that a cloud AI cannot open Schoology now lives in the cloud executor files, not in the job prompt.
 - December 5: Katherine's issues live in the System Hub: GitHub Issues in this repository, each with its outcome, related links and dated ledger, and a read-only page that shows where each stands. It replaces Claude Duet's Tasks list and channels as their home (Katherine, "continue and dots advice", taking Dot's option 1).
 - December 5: every job has a part card (owner role, inputs, outputs, receipt, cost route and dated cost estimate), the run ledger lists all 22 Runs tab columns, and a monthly savings scan runs on the first Saturday with the weekly review (steps 5 and 7 of Katherine's approved order of work).
 - December 5: claims and receipts go in the Runs tab of the Grading Checklist (Katherine, Decision 1).
@@ -309,7 +311,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 - After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.
 - Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.
 - Chrome order is import, read turn-ins, score and import what it logged (December 7, 2026), eligible native zeros, then due dates.
-- Mon/Wed parent-note jobs prompt at their scheduled times and browser work starts from Katherine's reply, which gives the attendance; the Friday letter waits for verified import, then drafts on its own for her approval.
+- Mon/Wed parent notes start on their own at their scheduled times, with no attendance step; the Friday letter waits for verified import, then drafts on its own for her approval.
 - Hub's Grading view is merged; its live data connection remains unverified.
 - Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.
 - Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.

@@ -40,7 +40,7 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (starts at 2:30 with no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), the browser step of `biology_lesson_notes` (starting from her reply, which gives Mon/Wed attendance), the browser step of `friday_grade_letter` (entering letters only after she approves the drafts), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 2:15 (yours for her 24-hour Loop 2 test, Katherine, December 8, 2026: "School Claude does it"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (starts at 2:30 with no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (starts on its own; no attendance step), the browser step of `friday_grade_letter` (entering letters only after she approves the drafts), and `agenda_notes` (when she asks).
 - **Revision Papers, if A3, A4 and A9 pass in this Chrome:** `revision_papers_biology` and `revision_papers_slides`.
 - **Hand off the rest** unless the self-check shows the access.
 

@@ -61,7 +61,7 @@ class ScheduleTiming(unittest.TestCase):
     def test_parent_prompts_remain_distinct_from_execution(self):
         monday = self.items("2026-12-07T14:00:00-05:00", "2026-12-07T15:00:00-05:00")
         friday = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
-        self.assertEqual(next(i for i in monday if i["id"] == "biology_lesson_notes")["trigger_action"], "prompt_then_reply")
+        self.assertEqual(next(i for i in monday if i["id"] == "biology_lesson_notes")["trigger_action"], "notes_on_own")
         self.assertEqual(next(i for i in friday if i["id"] == "friday_grade_letter")["trigger_action"], "draft_for_approval")
         self.assertNotIn("biology_lesson_notes", {i["id"] for i in friday})
 
@@ -80,7 +80,7 @@ class ScheduleTiming(unittest.TestCase):
         data = json.loads((HERE / "school-schedule.json").read_text())
         jobs = {j["id"]: j for j in data["jobs"]}
         self.assertEqual(jobs["schoology_chrome_run"]["trigger"]["action"], "chrome_run")
-        self.assertEqual(jobs["biology_lesson_notes"]["trigger"]["action"], "prompt_then_reply")
+        self.assertEqual(jobs["biology_lesson_notes"]["trigger"]["action"], "notes_on_own")
         # Katherine, 2026-12-05: the Friday letter starts on its own and stops at drafts for her approval.
         self.assertEqual(jobs["friday_grade_letter"]["trigger"]["action"], "draft_for_approval")
 
@@ -176,11 +176,11 @@ class ScheduleTiming(unittest.TestCase):
                     self.assertNotIn(task["historical_prompt_file"], text)
                     self.assertNotIn("https://chatgpt.com/space/", text)
 
-    def test_startup_distinguishes_friday_from_attendance_reply(self):
+    def test_startup_distinguishes_friday_from_mon_wed_notes(self):
         text = (HERE / "START_HERE.md").read_text()
         self.assertEqual(text.count("Friday grade letters draft"), 2)
         self.assertEqual(text.count("enter nothing until I approve"), 2)
-        self.assertEqual(text.count("Mon/Wed attendance prompts start Chrome work from"), 2)
+        self.assertEqual(text.count("Mon/Wed lesson notes start on their own with no"), 2)
         scheduler_prompt = text.split("## Reconcile an actual scheduler", 1)[1]
         self.assertIn("Preserve paused jobs", scheduler_prompt)
         self.assertIn("authorization to resume that job", scheduler_prompt)

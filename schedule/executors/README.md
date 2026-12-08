@@ -90,7 +90,7 @@ Use the [school receipt rule](https://github.com/kvond/school-skills/blob/main/s
 1. A handed-off row comes first.
 2. Then the earliest scheduled occurrence with no done row.
 3. Skip a row another AI has claimed, unless it released the row.
-4. Skip a job that needs Katherine (a Biology page release, a PR that deletes files or changes access, or a teaching decision). Mark it Waiting on Katherine and move on. There is no Go tap: the 2:30 Chrome run starts at its time (Katherine, 2026-12-04). The Monday and Wednesday parent notes still start from her reply, which gives attendance, until she says otherwise; those notes go in without her approval and she checks them afterward (DECISIONS, December 4 evening). The Friday letter starts on its own and stops at drafts; nothing is entered until she approves them (DECISIONS, December 5 morning).
+4. Skip a job that needs Katherine (a Biology page release, a PR that deletes files or changes access, or a teaching decision). Mark it Waiting on Katherine and move on. There is no Go tap: the 2:30 Chrome run starts at its time (Katherine, 2026-12-04). The Monday and Wednesday parent notes start on their own with no attendance step (Katherine, December 8, 2026: "then no attendance step is needed"); those notes go in without her approval and she checks them afterward (DECISIONS, December 4 evening). The Friday letter starts on its own and stops at drafts; nothing is entered until she approves them (DECISIONS, December 5 morning).
 5. A Dry run row never counts as a real run.
 6. When nothing runnable is left, stop and report. That is the point where a human is needed.
 

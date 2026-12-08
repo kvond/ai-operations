@@ -49,8 +49,8 @@ The CLI does not itself start work or prove a missed run.
 
 Preserve trigger boundaries: the afternoon Chrome run starts at 2:30 on
 school days with no Go tap, run for now by School Claude in my school (Red Clay)
-Chrome on my Mac or Windows computer, signed in to Schoology. Mon/Wed attendance prompts start Chrome work from
-my reply; those notes require no per-note approval. Friday grade letters draft
+Chrome on my Mac or Windows computer, signed in to Schoology. Mon/Wed lesson notes start on their own with no
+attendance step; those notes require no per-note approval. Friday grade letters draft
 automatically after verified Schoology posting; enter nothing until I approve
 the drafts. The two 2:30 Revision Paper
 jobs have separate sources and share one serialized packet rebuild. The
@@ -97,7 +97,7 @@ second. The job steps stay in GitHub, not in the wake-up. Do not put
 student records, credentials or private bindings in this repository. Use the
 existing approved private binding and handoff records.
 
-Mon/Wed attendance prompts start Chrome work from my reply; those notes need
+Mon/Wed lesson notes start on their own with no attendance step; those notes need
 no per-note approval. Friday grade letters draft automatically after verified
 Schoology posting; enter nothing until I approve the drafts.
 The Schoology Chrome run starts at 2:30 on school days with no Go tap, for

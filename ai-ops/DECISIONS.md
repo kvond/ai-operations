@@ -4,6 +4,31 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 8, 2026: School Claude writes the 2:15 intake sweep during the Loop 2 test
+
+Katherine, December 8, 2026, in her main chat, after School Claude held its intake sweep because a cloud 2:15 sweep had left partial writes with no Runs claim, asked whether School Claude should do the sweep: "School Claude does it".
+
+What it means:
+
+1. **For her 24-hour Loop 2 test, `intake_sweep`'s writer is School Claude** in her school (Red Clay) Chrome. Any cloud 2:15 sweep only reads and writes nothing.
+2. **School Claude reads every intake source in that Chrome:** Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and the Biology answers.
+3. **The rule that a cloud AI cannot open Schoology** lives in the cloud executor files (duet.md, chatgpt.md, other-ai.md), not in the job prompt that any AI reads.
+4. **Writes a cloud sweep already made** today, with no Runs claim, are not an active owner. School Claude checks each against its source, keeps what is verified, adds no duplicate row or batch, and carries on as the writer. No run edits the saved 2:15 cloud routine; that is scheduler setup owned by another channel.
+
+Where it lives: the `intake_sweep` job in [`schedule/school-schedule.json`](../schedule/school-schedule.json), [school-claude.md](../schedule/executors/school-claude.md) and the [intake skill](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
+
+## December 8, 2026: no attendance step for Mon/Wed lesson notes
+
+Katherine, December 8, 2026, in her main chat, after School Claude stopped to ask her about attendance: "no it shouldn't ask me but the note should add (if you child was not in attendance today please note they have up to 2 weeks to make up this work)", then "then no attendance step is needed".
+
+What it means:
+
+1. **No attendance step.** The Monday and Wednesday Biology lesson notes start on their own at 2:15 p.m. No AI asks her who was absent or checks attendance.
+2. **Every Mon/Wed note ends with her make-up line:** "If your child was not in attendance today, please note they have up to 2 weeks to make up this work." Because attendance isn't known, a note never says a student was present or absent; it says what was and wasn't done.
+3. **Unchanged:** the notes go in without her approval and she checks them afterward; the Friday letter is grades only, with no attendance, and stops at drafts for her approval.
+
+This replaces item 5 of the December 5 morning entry ("The Monday and Wednesday notes still start from her reply, which gives attendance"). Where it lives: the [parent-notes skill](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md) and the `biology_lesson_notes` job in [`schedule/school-schedule.json`](../schedule/school-schedule.json).
+
 ## December 7, 2026: each Claude Duet routine only points to GitHub
 
 Katherine, December 7, 2026, in the cleanup session. The question was "Your routines don't follow GitHub yet", with three choices: A, pilot one routine first; B, swap all 11 now; C, keep the long prompts and patch the stale lines. She answered: "b". Then: "make the pointer-only changes on a branch, add the dated ai-ops/DECISIONS.md entry, and open the pull request. Do not merge it."
