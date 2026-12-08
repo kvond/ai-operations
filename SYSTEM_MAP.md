@@ -4,7 +4,7 @@
 
 Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.
 
-**Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html)
+**Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html) · [Phone map with last runs](schedule/phone-map.html)
 
 The schedule JSON is timing and trigger intent. The linked skills own procedures. Saved scheduler bindings and verified private readbacks establish runtime and outcomes; a GitHub file does neither.
 
@@ -38,6 +38,30 @@ flowchart LR
 | 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Relay order · [prompts](schedule/jobs/weekly_review.md) | Trigger reported; not verified |
 | 🟪 3 | [Savings and deals scan](schedule/README.md) (`savings_scan`) | First Saturday of each month, 8:00 a.m. Eastern, with the weekly review | Relay order · [prompts](schedule/jobs/savings_scan.md) | New; not run yet |
 | 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
+
+## Tracks: which AI does what
+
+Each job by the AI that does it, and what happens when one is out. **School Claude** is Claude in Chrome in her Red Clay school Chrome (Mac or Windows), the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job's `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17), a view that reads runs live but can lag this page until it is republished.
+
+| Time | Job | School Claude | Cloud routine | If School Claude is off | If cloud routines are off |
+|---|---|---|---|---|---|
+| 4:27 AM · School days | [Morning School Brief](schedule/jobs/morning_brief.md) | — | Does it (Morning school brief) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 2:15 PM · School days | [School intake and CSV staging](schedule/jobs/intake_sweep.md) | Does it | Only reads; writes nothing (School: weekday sweep (2:15 PM)) | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
+| 2:15 PM · School days | [Biology Lesson Host inline feedback](schedule/jobs/lesson_host_dismissal_feedback.md) | — | — | Runs on its own (the Lesson Host timer). No AI needed. | Runs on its own (the Lesson Host timer). No AI needed. |
+| 2:20 PM · School days | [After-school brief](schedule/jobs/after_school_brief.md) | — | Does it (After-school brief) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 2:30 PM · School days | [Biology Lesson Host Revision Papers](schedule/jobs/revision_papers_biology.md) | Can do it if its checks pass | Does it (School: Biology Lesson Host Revision Papers (2:30 PM)) | The cloud routine does it. | School Claude can do it if its checks pass. |
+| 2:30 PM · School days | [Google Slides Revision Papers](schedule/jobs/revision_papers_slides.md) | Can do it if its checks pass | Does it (School: Google Slides Revision Papers, Forensics and A&P (2:30 PM)) | The cloud routine does it. | School Claude can do it if its checks pass. |
+| 2:30 PM · School days | [Schoology afternoon Chrome run](schedule/jobs/schoology_chrome_run.md) | Does it | — | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
+| 2:15 PM · Monday and Wednesday after Biology | [Biology lesson notes](schedule/jobs/biology_lesson_notes.md) | Does it | Gets it ready (School: daily Biology parent notes) | Gets ready; entering it waits for School Claude. | School Claude does it. |
+| 3:00 PM · Thursday | [Two Week Lesson Preparation](schedule/jobs/two_week_prep.md) | — | Does it (School: Thursday prep) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 2:30 PM · Friday | [Friday Biology grades-letter prompt](schedule/jobs/friday_grade_letter.md) | Enters it in Schoology or I-Tracker | Gets it ready (School: Friday parent notes) | Gets ready; entering it waits for School Claude. | School Claude can enter it, but getting it ready waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 8:00 AM · Saturday | [School Operations Weekly Review](schedule/jobs/weekly_review.md) | — | Does it (School: Saturday review) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 8:00 AM · First Saturday of each month | [Savings and deals scan](schedule/jobs/savings_scan.md) | — | — | No AI is set up for it yet. | No AI is set up for it yet. |
+| 10:53 PM · Daily | [Nightly school system maintenance](schedule/jobs/nightly_maintenance.md) | — | Does it (School: nightly maintenance) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| When asked · On Katherine's request | [Agenda changes on request](schedule/jobs/agenda_notes.md) | Does it | Does it | When you ask, whichever AI you are talking to does it. | When you ask, whichever AI you are talking to does it. |
+
+With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.
+
 
 ## Handoff order and ledger
 
@@ -294,6 +318,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 8: the map shows tracks, which AI does each job (School Claude in her school Chrome, a cloud routine, or the Lesson Host timer) and what runs or waits when one is out. A phone map shows each job's last run from the Runs tab and each routine's live state (Katherine asked for tracks by which AI is available, and: "I need to know how it is actually acting").
 - December 8: Mon/Wed Biology lesson notes no longer ask Katherine about attendance. Each note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Her words: "then no attendance step is needed".
 - December 8: each job has one start prompt that says what to do, for any AI. How each AI reaches its tools is in its own executor file: School Claude works only through the signed-in Red Clay Chrome (Drive, Sheets, Schoology, I-Tracker, the Biology answers sheet), never a connector; a cloud AI uses connectors on the school account and hands browser steps on. A run never edits saved routines; the old Schoology: Import CSV routine is retired (Katherine: "if school claude is doing it it needs different directions than this claude"; "Fix the files").
 - December 8: for her 24-hour Loop 2 test, School Claude is the intake sweep's writer in her school Chrome and reads Schoology Notifications, SCANS, FILES and the CSV Upload sheet there. Any cloud 2:15 sweep only reads. The rule that a cloud AI cannot open Schoology now lives in the cloud executor files, not in the job prompt.
