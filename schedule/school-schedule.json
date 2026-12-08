@@ -150,6 +150,10 @@
       "catch_up": "Review the latest available outcomes once. Do not replay every missed nightly occurrence or rerun school jobs just to manufacture receipts.",
       "idempotency": "One maintenance report per occurrence; resume an existing repair PR rather than opening a duplicate.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "runs"
+      },
       "inputs": [
         "Runs tab",
         "GitHub"
@@ -221,6 +225,10 @@
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One row per Eastern date; update today's row and reconcile an uncertain post before retrying.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "runs"
+      },
       "inputs": [
         "Agenda",
         "Calendar",
@@ -300,6 +308,10 @@
       "catch_up": "Resume from the last verified cutoff; later on-demand intake may recover unread work. Never assert no new work for unchecked sources.",
       "idempotency": "Match exact section/student/assignment/source version; one current staged batch; reconcile uncertain writes before retrying.",
       "owner_role": "AI driving her Chrome",
+      "tracks": {
+        "school_claude": "writes",
+        "cloud": "reads_only"
+      },
       "inputs": [
         "Schoology Notifications",
         "Drive FILES",
@@ -370,6 +382,10 @@
       "catch_up": "Do not automatically send stale daily notes. Check today's existing notes and ask if an old lesson still needs a note.",
       "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "browser_step",
+        "cloud": "prepares"
+      },
       "inputs": [
         "Lesson site teacher-view export",
         "I-Tracker SIS Contacts"
@@ -438,6 +454,10 @@
       "catch_up": "Within the verified existing runtime, resume unprocessed answer versions once. Outside the window, inspect and hand off; do not invent missed ticks or launch a catch-up timer.",
       "idempotency": "Deduplicate by the existing student/answer/version keys; verify posted feedback before retrying.",
       "owner_role": "Script (existing timer)",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "none"
+      },
       "inputs": [
         "Production answers"
       ],
@@ -507,6 +527,10 @@
       "catch_up": "Refresh today's useful brief once. Do not send historical after-school briefs.",
       "idempotency": "One brief per Eastern day; reconcile an uncertain post before retrying.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "runs"
+      },
       "inputs": [
         "Checklist",
         "Chats"
@@ -597,6 +621,10 @@
         "readback": "Verify page count, the Printables packet hyperlink and class counts, and individual class-tab links; leave Handed out for Katherine."
       },
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "if_access",
+        "cloud": "runs"
+      },
       "inputs": [
         "Source work",
         "Student folders"
@@ -685,6 +713,10 @@
         "readback": "Verify page count, the Printables packet hyperlink and class counts, and individual class-tab links; leave Handed out for Katherine."
       },
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "if_access",
+        "cloud": "runs"
+      },
       "inputs": [
         "Source work",
         "Student folders"
@@ -760,6 +792,10 @@
       "catch_up": "If 2:30 passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",
       "owner_role": "AI driving her Chrome",
+      "tracks": {
+        "school_claude": "writes",
+        "cloud": "none"
+      },
       "inputs": [
         "Ready batches",
         "CSV"
@@ -833,6 +869,10 @@
       "catch_up": "Resume the existing prep/past-week pointer rather than advancing it twice. Choose the next two distinct lessons from the current calendar, not a stale date list.",
       "idempotency": "Reuse exact existing drafts and guides; one prep writer; update the same open pointer PR rather than creating a competing advancement.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "runs"
+      },
       "inputs": [
         "Agenda",
         "Calendar",
@@ -900,6 +940,10 @@
       "catch_up": "Do not draft or enter a stale letter; inspect this week's existing drafts and current verified grades, then ask if late drafting is still wanted.",
       "idempotency": "One draft and at most one entered letter per student/week; an uncertain save holds that letter rather than resending.",
       "owner_role": "AI drafts; Katherine approves",
+      "tracks": {
+        "school_claude": "browser_step",
+        "cloud": "prepares"
+      },
       "inputs": [
         "Schoology grades",
         "I-Tracker"
@@ -966,6 +1010,10 @@
       "catch_up": "Review the most recent school week once; do not emit one report for every missed Saturday.",
       "idempotency": "One review per week; continue existing fixes and decisions rather than making duplicate work.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "runs"
+      },
       "inputs": [
         "Runs tab",
         "GitHub"
@@ -1035,6 +1083,10 @@
       "catch_up": "Run once for the current month if the first Saturday was missed; never run twice in one month.",
       "idempotency": "One scan per calendar month, keyed by its occurrence id; continue an open price PR rather than opening another.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "none"
+      },
       "inputs": [
         "Price table",
         "Plans and accounts in use",
@@ -1097,6 +1149,10 @@
       "catch_up": "Reconcile the latest requested change against saved cells; do not replay older instructions that a newer request superseded.",
       "idempotency": "Match exact lesson/section/date and existing request; reread uncertain saves before changing again.",
       "owner_role": "AI",
+      "tracks": {
+        "school_claude": "writes",
+        "cloud": "runs"
+      },
       "inputs": [
         "Her exact request"
       ],
