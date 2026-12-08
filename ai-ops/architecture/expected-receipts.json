@@ -85,7 +85,7 @@
     },
     {
       "id": "biology_lesson_notes",
-      "name": "Biology lesson-note prompt",
+      "name": "Biology lesson notes",
       "owner": "Assigned authorized AI",
       "days": [
         "mon",

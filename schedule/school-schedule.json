@@ -318,7 +318,7 @@
     },
     {
       "id": "biology_lesson_notes",
-      "title": "Biology lesson-note prompt",
+      "title": "Biology lesson notes",
       "loop": 2,
       "trigger": {
         "type": "clock",
@@ -328,12 +328,12 @@
         ],
         "time": "14:15",
         "school_day_required": true,
-        "action": "prompt_then_reply"
+        "action": "notes_on_own"
       },
-      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern; Chrome work follows Katherine's reply",
+      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern; starts on its own, with no attendance step",
       "dependencies": [
-        "Verify Biology met and ask Katherine who was absent.",
-        "Browser work starts from her reply and needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
+        "Verify Biology met from the section Agenda. No attendance step: do not ask Katherine who was absent (Katherine, 2026-12-08: \"then no attendance step is needed\").",
+        "Browser work needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
         "Hold affected notes until source checks and required grade posting are verified."
       ],
       "skill_urls": [
@@ -345,7 +345,7 @@
       "capabilities": [
         "Approved school records read",
         "Authorized prompt destination write",
-        "For execution after reply: signed-in UDEL Chrome with I-Tracker and Schoology"
+        "Signed-in UDEL Chrome with I-Tracker and Schoology"
       ],
       "completion_evidence": [
         "Prompt delivery is recorded separately from note execution. Each entered note is reopened to verify text, student and SIS-verified recipients; entered/held counts reported.",
@@ -362,14 +362,14 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At the clock time, prompt for attendance and say notes are ready to draft. Do not claim notes were sent. After her reply enables Chrome work, draft narrative lesson notes, apply the individual-student rules, enter without her approval, and read each saved note back. Katherine checks the saved notes afterward."
+        "At the clock time, start on your own; do not ask Katherine about attendance. Draft narrative lesson notes, apply the individual-student rules, end every note with her make-up line, \"If your child was not in attendance today, please note they have up to 2 weeks to make up this work.\", and never say a student was present or absent. Enter without her approval and read each saved note back. Katherine checks the saved notes afterward."
       ],
       "catch_up": "Do not automatically send stale daily notes. Check today's existing notes and ask if an old lesson still needs a note.",
       "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend.",
-      "owner_role": "AI after her reply",
+      "owner_role": "AI",
       "inputs": [
-        "Her answer on absences",
-        "I-Tracker"
+        "Lesson site teacher-view export",
+        "I-Tracker SIS Contacts"
       ],
       "outputs": [
         "Saved notes"

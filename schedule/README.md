@@ -17,7 +17,7 @@ Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_l
 | Trigger | Meaning |
 |---|---|
 | `clock` / `authorized_work` | Inspect the existing scheduled occurrence and authorized executor; the manifest itself starts nothing. |
-| `clock` / `prompt_then_reply` | Post the parent-note prompt at the clock time. The browser work starts from Katherine's reply, which gives attendance on Monday and Wednesday. Notes go in without her approval, and she checks the saved notes afterward. Prompt delivery and entered notes are separate outcomes. |
+| `clock` / `notes_on_own` | Starts on its own at the clock time once Biology met, with no prompt, no reply and no attendance step (Katherine, December 8, 2026: "then no attendance step is needed"). Every Mon/Wed note ends with her make-up line. Notes go in without her approval, and she checks the saved notes afterward. |
 | `clock` / `draft_for_approval` | Starts on its own at the clock time once its inputs are verified, with no reply from Katherine, and stops at drafts. Nothing is entered or sent until she approves them. Used by the Friday letter. |
 | `window` / `existing_timer_only` | Inspect the existing Lesson Host timer window, 2:15–2:59. No polling interval is asserted and no new timer is requested. |
 | `clock` / `chrome_run` | At 2:30 p.m. on school days, for now School Claude in Katherine's school (Red Clay) Chrome on her Mac or Windows computer, signed in to Schoology, starts the Chrome run (Katherine, 2026-12-07); no Go tap (Katherine, 2026-12-05). Her own message can also start it. |
