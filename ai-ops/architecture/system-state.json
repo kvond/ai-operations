@@ -444,7 +444,7 @@
       "receiver": "School Claude in the signed-in Red Clay Chrome, through the 2:30 schoology_chrome_run, is the only Schoology writer.",
       "pickup": "One route: the 2:30 schoology_chrome_run claims the occurrence in the Runs tab, imports only fills and increases, and marks the batch Posted or leaves it Ready with the reason. No Desktop Commander pickup and no second queue.",
       "steps": [
-        "Dot's intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows.",
+        "Dot’s intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows.",
         "The batch is marked Ready in the Grading Checklist with one section, one existing assignment, the batch version or cutoff and the CSV link.",
         "Retired step: Dot no longer opens School Claude with the Schoology: Import CSV prompt. The 2:30 schoology_chrome_run picks up Ready batches instead.",
         "School Claude compares each score with the saved grade, imports only fills and increases, checks the preview, confirms a routine batch that passes every check, and reopens the gradebook.",

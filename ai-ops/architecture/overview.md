@@ -86,7 +86,7 @@ Route ID: `school_claude_handoff` · Runtime: **unverified**
 
 Steps:
 
-1. Dot&\#x27;s intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows\.
+1. Dot’s intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows\.
 2. The batch is marked Ready in the Grading Checklist with one section, one existing assignment, the batch version or cutoff and the CSV link\.
 3. Retired step: Dot no longer opens School Claude with the Schoology: Import CSV prompt\. The 2:30 schoology\_chrome\_run picks up Ready batches instead\.
 4. School Claude compares each score with the saved grade, imports only fills and increases, checks the preview, confirms a routine batch that passes every check, and reopens the gradebook\.

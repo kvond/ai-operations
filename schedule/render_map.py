@@ -97,7 +97,7 @@ def job_prompt_page(data, job):
     for step in job['startup_instructions']:
         prompt.append(f'{n}. {step}'); n += 1
     prompt += [
-        f'{n}. Check what is owed first: read the job\'s sources (for example the Biology answers sheet or the Submission audit) before you ask about any write path, folder or location. If nothing is owed, record 0 in your Runs row, report it and stop.',
+        f'{n}. Check what is owed first: read the job\'s sources (for example the Biology answers sheet or the Submission audit) before you ask about any write path, folder or location. If the sources show nothing owed for a step, record 0 for it in your Runs row and report it; still do the job\'s other steps.',
         f'{n+1}. If a source cannot be read (for example Schoology Notifications), hold the work that depends on it, never enter a zero for it, and list the hold in your report; do not ask. Otherwise do what the skill says and report it. Ask Katherine only where a rule or the skill requires her answer.',
     ]
     n += 2
