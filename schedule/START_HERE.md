@@ -11,7 +11,9 @@ The earlier Claude artifact is historical source material.
 
 First read your own entry file in schedule/executors/ (School Claude,
 Claude Duet, Dot or ChatGPT; other-ai.md if no file names you) and run its
-access self-check. Then start by stating what
+access self-check. The job says what to do; your entry file says how you
+reach each tool (School Claude only through its signed-in Red Clay Chrome,
+never a connector). Use only that route. Then start by stating what
 I asked you to handle. Inspect the schedule with:
   python3 schedule/schedule.py validate
   python3 schedule/schedule.py due --json
@@ -25,11 +27,11 @@ For the job I requested, inspect its startup_instructions, capabilities,
 dependencies, completion_evidence, catch_up and idempotency. Read the existing
 private run/handoff record (the Runs tab of the Grading Checklist,
 https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit)
-and the actual saved trigger before claiming a run. My current request or
-standing delegation can assign you; already assigned work needs no fresh
-approval. Resolve any active existing owner
-before claiming, and reconcile the old trigger before enabling a scheduled
-replacement. The map names no specific AI; a recorded executor is
+before claiming a run. My current request or standing delegation can assign
+you; already assigned work needs no fresh approval. Resolve any active
+existing owner before claiming. A run never edits or reconciles a saved
+routine or trigger; that is the scheduler prompt below. The old Schoology:
+Import CSV routine is off and retired. The map names no specific AI; a recorded executor is
 last-known context, not a requirement that one provider perform every
 future job. If the AI running a job is out of usage, the next AI with
 usage takes it: at the job time, look in the Grading Checklist for this
@@ -60,7 +62,8 @@ Read saved state before retrying any send/import/paper/release. Keep school
 records and private bindings in approved school tools. Finish authorized work
 and read back the result. Report Done, In progress and Waiting on you only
 where nonempty, keeping my labels/order, with verified evidence and next
-owner. A saved trigger or test is not a completed outcome.
+owner. A saved trigger or test is not a completed outcome. If you cannot
+finish, write your Runs row and say what you did and what is left.
 ```
 
 ## Reconcile an actual scheduler

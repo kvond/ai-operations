@@ -10,6 +10,8 @@ Under Each AI checks (Katherine, 2026-12-04, 8:49 p.m.), every AI that may run s
 | ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision, confirmed in her own message on 2026-12-05 ("for now"); may take student-record jobs; access and any start route unverified |
 | Any other AI, such as a Claude Code, Codex or Gemini session | [other-ai.md](other-ai.md) | Other AI, access unverified. Grants nothing new; prepares only unless Katherine's request makes it a step's Writer |
 
+Each job's start prompt in [schedule/jobs/](../jobs/) says what to do, the same for every AI. Each entry file says how that AI reaches each tool: School Claude only through the signed-in Red Clay Chrome, never a connector; a cloud AI through connectors it has confirmed open the Red Clay account, handing browser and Red Clay Drive steps to School Claude. Any AI resumes from the HANDOFF in the Runs tab (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+
 If no file names you, use [other-ai.md](other-ai.md). Other AIs (Gemini, Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.
 
 ## Rules for every executor
@@ -22,6 +24,11 @@ If no file names you, use [other-ai.md](other-ai.md). Other AIs (Gemini, Copilot
 6. **Three failed reads in a row stop the job.** If a job's source, skill or map can't be read on three of its runs in a row, say so and stop running that job until Katherine says so. A Claude routine pauses itself; any other runner skips the job at its later times. Record the stop once as a Waiting on you row ([Working Agreement 11](../../skills/project-manager/working-agreements.md)); while that row is open, no AI runs the job. This is the stop rule in her Claude Duet routines (checked 2026-12-07), kept here once for every runner.
 7. **Read the skill on GitHub `main`, never a copy.** A run follows the linked skill as it is on `main`, not rules written into its prompt, saved in memory or remembered from an earlier run. If the run cannot read `kvond/school-skills` itself, it reads the skill through a helper session that has repo access, or works from the exact files from `main` that Katherine or a helper pastes in ([chatgpt.md](chatgpt.md#start)); if it can't do either, it does not run the step from its prompt's rules. It records the step as not run, says which access would let it run, and counts the miss under rule 6 (Katherine, December 7, 2026: "Open the PRs", after a Loop 2 audit found the 2:15 p.m. sweep running on its prompt's old rules when the skill could not be read).
 8. **Every run hands in its own receipt.** Every scheduled run, the 2:15 p.m. sweep and both 2:30 p.m. Revision Paper runs included, hands in its own receipt as the [receipt rule in scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) says (Katherine, December 7, 2026: "Open the PRs").
+9. **A run that can't finish says what it did and what is left,** in its Runs row and its report (Katherine, December 7, 2026: "if school prompt can't finish it is should say what it had done and what was left").
+10. **A run never edits a saved routine or trigger.** Routine setup is scheduler work ([START_HERE.md](../START_HERE.md)), not job work. The old "Schoology: Import CSV" routine is off and retired; the 2:30 `schoology_chrome_run` replaced it.
+11. **Check what is owed before you ask.** Read the job's sources (for example the Biology answers sheet or the Submission audit) before asking about any write path, folder or location. If nothing is owed, record 0 and report it.
+12. **An unreadable source is a hold, not a question.** If a source cannot be read (for example Schoology Notifications), hold the work that depends on it, never enter a zero for it, and report the hold with what is done and what is left.
+13. **Do what the skill says and report it.** Ask Katherine only where a rule or the skill requires her answer. A promise an AI makes in one session does not carry to the next run, so these rules live here (added December 8, 2026, after a School Claude run stopped to ask questions the skills already answered).
 
 ## Access checks
 
@@ -69,7 +76,7 @@ Starting the next AI is not permission to skip the rules above. One executor per
 ### Overnight limits
 
 - A Schoology or I-Tracker stage can only be finished by an AI with the signed-in Red Clay Chrome (checks A7 and A8) on a computer that is awake. Katherine keeps the home laptop awake. The school computer sleeps.
-- Drive-only stages do not need the browser.
+- A Drive-only stage needs Red Clay Drive: School Claude reaches it in its Chrome; another AI only through a connector it has confirmed opens the Red Clay account.
 - A file in this repository never wakes an AI. Only a route that reaches the next AI does, and each route is unverified until it has worked once and been read back.
 
 ## Run ledger
@@ -139,13 +146,13 @@ Writing a handoff row does not wake anyone. Each hop needs a route that can reac
 
 **Dispatcher.** Katherine chose an API-driven dispatcher on 2026-12-04, using School Claude's reported $20/month credits. Design only, off, not funded or verified: see [dispatcher.md](dispatcher.md). Credits pay for model calls; they cannot drive Chrome or wake a free ChatGPT chat.
 
-**Alternative.** The most reliable way to keep the chain going overnight is one saved scheduled task on a Claude account. Each time it fires, it reads the ledger, finds a handed-off or unclaimed row, and starts the next AI by the routes above. It is not created. Creating it needs Katherine's approval, and the old "Schoology: Import CSV" task must be reconciled first so two writers never overlap.
+**Alternative.** The most reliable way to keep the chain going overnight is one saved scheduled task on a Claude account. Each time it fires, it reads the ledger, finds a handed-off or unclaimed row, and starts the next AI by the routes above. It is not created. Creating it needs Katherine's approval. The old "Schoology: Import CSV" routine is off and retired (December 7, 2026) and needs nothing.
 
 ## Open conflicts
 
 - **Agenda writer.** `NAMES.md` (2026-12-01) says Dot never writes the Agenda and School Claude is the only writer. Katherine decided on 2026-12-04 that any assigned executor can write it, one at a time. See `DECISIONS.md`.
 - **School Claude's role.** The 2026-12-02 decision says it owns Schoology and school-Chrome jobs, and the 2026-12-03 note says school skills no longer give it a job. The manifest's `schoology_chrome_run` starts at 2:30 on school days, with no Go tap (Katherine, 2026-12-04). For now it is School Claude in Katherine's school (Red Clay) Chrome, signed in to Schoology, on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether School Claude can complete one full 24-hour Loop 2 cycle. Before writing, that AI must verify exclusive ownership under [Rule 1 above](#rules-for-every-executor).
-- **Saved task.** The saved "Schoology: Import CSV" task still carries the old daily grade-posting prompt. Reconcile it before any scheduled replacement. This folder does not change it.
+- **Saved task (settled December 7, 2026).** The old "Schoology: Import CSV" routine is off and retired, and nothing needs it; the 2:30 `schoology_chrome_run` does the upload. No AI edits, rewrites or reconciles it during a run.
 
 ## Nightly relay and the next day
 

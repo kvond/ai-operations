@@ -302,10 +302,12 @@ class ArchitectureMapTests(unittest.TestCase):
         self.assertNotIn('SageModeler', document)
         self.assertIn('Cycle 08', module.render_observations(self.data))
         route = module.lookup_handoff(self.data, 'school_claude_handoff')
-        self.assertIn('HOME LAPTOP', route['sender'])
-        self.assertIn('Desktop Commander', route['trigger'])
-        self.assertIn('Red Clay Chrome profile', route['receiver'])
-        self.assertIn('school computer', route['pickup'])
+        # The Import CSV pickup was retired on December 3, 2026; the 2:30
+        # schoology_chrome_run in the signed-in Red Clay Chrome replaced it.
+        self.assertIn('Retired', route['title'])
+        self.assertIn('schoology_chrome_run', route['trigger'])
+        self.assertIn('no run edits or reconciles the old routine', route['trigger'])
+        self.assertIn('Red Clay Chrome', route['receiver'])
 
     def test_one_route_through_desktop_commander_and_no_school_claude_schedule(self):
         document = module.render(self.data)
@@ -313,8 +315,8 @@ class ArchitectureMapTests(unittest.TestCase):
         self.assertNotIn('school_schedule', document)
         self.assertNotIn('2:15', document)
         self.assertIn('One route', route['pickup'])
-        self.assertIn('No scheduled School Claude pickup and no second queue', route['pickup'])
-        self.assertIn('never enters grades', route['receiver'])
+        self.assertIn('No Desktop Commander pickup and no second queue', route['pickup'])
+        self.assertIn('only Schoology writer', route['receiver'])
         self.assertEqual([e['to'] for e in self.data['topology']['edges'] if e['from'] == 'home'],
                          ['school', 'school_alt'])
         scan = module.lookup_handoff(self.data, 'returned_scan_intake')

@@ -1,6 +1,6 @@
 # School systems map
 
-> Maintained schedule and workflow entry point. Updated 2026-12-05. Times use America/New_York.
+> Maintained schedule and workflow entry point. Updated 2026-12-08. Times use America/New_York.
 
 Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.
 
@@ -294,6 +294,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 8: each job has one start prompt that says what to do, for any AI. How each AI reaches its tools is in its own executor file: School Claude works only through the signed-in Red Clay Chrome (Drive, Sheets, Schoology, I-Tracker, the Biology answers sheet), never a connector; a cloud AI uses connectors on the school account and hands browser steps on. A run never edits saved routines; the old Schoology: Import CSV routine is retired (Katherine: "if school claude is doing it it needs different directions than this claude"; "Fix the files").
 - December 5: Katherine's issues live in the System Hub: GitHub Issues in this repository, each with its outcome, related links and dated ledger, and a read-only page that shows where each stands. It replaces Claude Duet's Tasks list and channels as their home (Katherine, "continue and dots advice", taking Dot's option 1).
 - December 5: every job has a part card (owner role, inputs, outputs, receipt, cost route and dated cost estimate), the run ledger lists all 22 Runs tab columns, and a monthly savings scan runs on the first Saturday with the weekly review (steps 5 and 7 of Katherine's approved order of work).
 - December 5: claims and receipts go in the Runs tab of the Grading Checklist (Katherine, Decision 1).
