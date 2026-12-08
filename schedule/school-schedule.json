@@ -344,11 +344,10 @@
       ],
       "capabilities": [
         "Approved school records read",
-        "Authorized prompt destination write",
         "Signed-in UDEL Chrome with I-Tracker and Schoology"
       ],
       "completion_evidence": [
-        "Prompt delivery is recorded separately from note execution. Each entered note is reopened to verify text, student and SIS-verified recipients; entered/held counts reported.",
+        "Each entered note is reopened to verify text, student and SIS-verified recipients; entered/held counts reported.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
