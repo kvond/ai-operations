@@ -33,8 +33,13 @@ changes `.github/`, or puts student data in a public repo.
   creates the branch from `main` and opens the PR. Add one line per fix to the
   PR description: what it changes, the review result and the SHA reviewed.
 - **If you can push only to your own branch,** open your PR with the batch
-  branch as its base, not `main`, and say so in your report; the batch PR then
-  picks it up once it is merged into the batch branch.
+  branch as its base, not `main`, and say so in your report. Once its
+  independent review and checks pass on its exact head, the reviewer merges
+  that PR into the batch branch (never into `main`); that only adds the fix to
+  the batch, and Katherine still makes the one merge to `main`. If no batch
+  branch exists yet and you cannot create one, open your PR to `main` titled
+  `Batch YYYY-MM-DD: <repo>`: it is the day's batch PR, and later fixes that
+  day use your branch as their base.
 - **Urgent fix.** A fix that a run needs on `main` right away (School Claude
   reads `main`) may go as its own PR to `main`. Flag it as urgent in the
   report, with the link and why it can't wait for the evening batch.
