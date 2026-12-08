@@ -236,6 +236,8 @@ The rule lives in [`scheduled-school-work`](https://github.com/kvond/school-skil
 
 ## December 1, 2026 (evening): 2:15 p.m. import is for grades; Claude Duet builds the decks; one schedule file
 
+> **Superseded.** The "Schoology: Import CSV" routine named here was retired on December 3, 2026 and is off; the upload is the 2:30 `schoology_chrome_run`, for now School Claude in the school (Red Clay) Chrome (December 7, 2026). Kept as history. No AI edits or reconciles the old routine.
+
 Katherine, 6:28 p.m.: "2:15 import is for grades. Thursday 3 p.m. prep is 2 lessons ahead in all the classes." At 6:35 p.m., on the workflow map: "You build the decks, you upgrade the decks. I teach and confirm changes. And then School Claude takes an agenda update and confirms new dates and transfers to Schoology." Earlier she asked for "a schedule file in github."
 
 1. **Grades at 2:15 p.m.** The weekday 2:15 p.m. slot is the grade import, [Schoology: Import CSV](https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md), run by School Claude after the 2:00 p.m. sweep. This replaces the morning timing in the Desktop Commander entry below and in the automatic-posting entry. The saved School Claude prompt still has to be checked before cutover.
@@ -252,6 +254,8 @@ What it means: School Claude writes the Agenda notes, and every other agent read
 
 ## December 1, 2026: Desktop Commander opens School Claude; School Claude writes the Agenda; redundant checks removed
 
+> **Superseded.** The "Schoology: Import CSV" routine named here was retired on December 3, 2026 and is off; the upload is the 2:30 `schoology_chrome_run`, for now School Claude in the school (Red Clay) Chrome (December 7, 2026). Kept as history. No AI edits or reconciles the old routine.
+
 Katherine, later on December 1: "should be able to run desktop commander on this one and open up the school Claude ... It's always going to be with desktop commander if it's on the home computer. I can do it from the school computer, but I have to upload it to Claude extension, which is okay as an alternative." And: "School Claude might be the best agenda writer because I can connect it right to the agenda." And: "take out redundant checks that don't need to happen."
 
 Earlier the same day she asked "school claude has a scheduled weekdays at 2:15 pm - do you want that?", and her audit request asked that "Desktop Commander initiates the handoff from my home laptop to School Claude" and that the system "does not require me to coordinate routine AI handoffs."
@@ -266,6 +270,8 @@ What it means:
 The rules live in the [architecture](architecture/overview.md#operational-handoffs), the [ownership guide](worker-registry/roles-and-schedules.md#current-recurring-ownership), `skills/schoology-interface/SKILL.md`, `skills/sunday-biology-parent-notes/SKILL.md` and `ai-ops/NAMES.md`.
 
 ## December 1, 2026: School Claude posts Schoology grades automatically
+
+> **Superseded.** The "Schoology: Import CSV" routine named here was retired on December 3, 2026 and is off; the upload is the 2:30 `schoology_chrome_run`, for now School Claude in the school (Red Clay) Chrome (December 7, 2026). Kept as history. No AI edits or reconciles the old routine.
 
 Katherine: "do this", her answer to a note that said "You chose automatic posting" and suggested recording that decision here. Her original wording when she chose automatic posting is not in this repository; pull request 190 (merged December 1) put her authorization into the handoff.
 

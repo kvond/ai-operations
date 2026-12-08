@@ -8,6 +8,12 @@ Status: **access unverified.** Nothing in this file is a capability receipt.
 
 Katherine's message starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md) and its [Working Agreements](../../skills/project-manager/working-agreements.md), then the job's linked skill on `kvond/school-skills` `main`.
 
+A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file says how you do it.
+
+## How you reach each tool
+
+You work through connectors and repo access, not a browser of your own. Use a Drive, Sheets or mail connector only after confirming it opens Katherine's Red Clay school account; her Duet connectors may open her UD account instead, which cannot see Red Clay files. If no connector reaches Red Clay, that step is not yours: write it into the HANDOFF in the Runs tab for School Claude, which reaches Drive, Sheets, Schoology and I-Tracker through the signed-in Red Clay Chrome ([school-claude.md](school-claude.md#how-you-reach-each-tool)). Never edit or reconcile a saved routine or trigger as part of a job (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+
 ## Expected route
 
 | Check | Route to try | Notes |

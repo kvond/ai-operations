@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "authority": {
     "source": "Katherine's direct approval of the provider-neutral map and schedule on 2026-12-04",
     "canonical_schedule": "schedule/school-schedule.json",
@@ -37,27 +37,23 @@
     "receipt_registry": "The compatibility expected-receipts registry is generated from this manifest as an unverified inventory. No receipt expectation is enabled until actual saved triggers and authenticated receipt delivery/readback are verified. No legacy runtime is repurposed.",
     "designated_ai": {
       "source": "Katherine, 2026-12-04; order kept 2026-12-05",
-      "summary": "Each job names AI, not a provider. Under Each AI checks, one eligible AI runs it after the exclusive-writer check. The order below applies only to a verified handoff or an unclaimed occurrence with verified ownership. Katherine kept this order on 2026-12-05 (Decision 8 in docs/system-architecture.md). Each job links to a prompt page with one start prompt per AI.",
+      "summary": "Each job names AI, not a provider. Under Each AI checks, one eligible AI runs it after the exclusive-writer check. The order below applies only to a verified handoff or an unclaimed occurrence with verified ownership. Katherine kept this order on 2026-12-05 (Decision 8 in docs/system-architecture.md). Each job links to one start prompt that says what to do; each AI's own executor file in schedule/executors/ says how it reaches each tool (Katherine, 2026-12-08: \"if school claude is doing it it needs different directions than this claude\").",
       "order": [
         {
           "name": "School Claude",
-          "entry": "school-claude",
-          "note": "You are the Claude in Chrome extension in the Red Clay profile. Browser steps are yours only if your Schoology and I-Tracker checks pass."
+          "entry": "school-claude"
         },
         {
           "name": "AIHS ChatGPT",
-          "entry": "chatgpt",
-          "note": "You are one of Katherine's two free ChatGPT accounts. If you cannot open GitHub or the school sources, say so and hand off; never work from memory or a stale copy."
+          "entry": "chatgpt"
         },
         {
           "name": "personal school ChatGPT",
-          "entry": "chatgpt",
-          "note": "You are Katherine's second free ChatGPT account, separate from AIHS ChatGPT. Never hold a job the other account holds. If you cannot open GitHub or the school sources, say so and hand off."
+          "entry": "chatgpt"
         },
         {
           "name": "Claude Duet (UD Claude)",
-          "entry": "duet",
-          "note": "Use your connectors only after confirming they open the school account, not a personal one. Hand browser steps to an AI with the signed-in Red Clay Chrome."
+          "entry": "duet"
         }
       ]
     },
@@ -145,9 +141,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Inspect existing jobs and records, choose one bounded improvement, and follow independent review. Do not activate the proposed overnight API writer or change a live schedule during maintenance without separate saved-task reconciliation."
       ],
@@ -216,9 +212,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Prepare Schedule, Email, To do, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief and the same dated Hub row; report unknown sources plainly."
       ],
@@ -293,9 +289,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not open Schoology from a cloud sweep, import grades, or write Revision Papers in this run."
       ],
@@ -362,9 +358,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "At the clock time, prompt for attendance and say notes are ready to draft. Do not claim notes were sent. After her reply enables Chrome work, draft narrative lesson notes, apply the individual-student rules, enter without her approval, and read each saved note back. Katherine checks the saved notes afterward."
       ],
@@ -430,9 +426,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Inspect or continue the already-authorized existing timer. The window does not specify a polling frequency and is not permission to create another timer. Follow the current fixed-feedback procedure; do not install or enable draft personalized AI follow-ups."
       ],
@@ -499,9 +495,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Post the practical actions waiting on Katherine, Ready batches not posted, notes to review and tomorrow's prep/printing. Do not wait for the 2:30 work just to describe what is already known; name pending outcomes."
       ],
@@ -580,11 +576,12 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Read Biology Lesson Host first-answer rows for taught lesson days. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer."
+        "Read Biology Lesson Host first-answer rows for taught lesson days: the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs), tab `answers`, rows where Version is \"first answer\", in Red Clay Drive. Read only; never edit it. Its rules are in scheduled-school-work and vt-lesson-site. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
       "catch_up": "Resume owed papers from the last verified packet and private source versions; reuse already written papers and rebuild the same day's packet once. Do not silently count old papers as newly written.",
       "idempotency": "One paper per student/lesson or taught lesson day as the skill specifies; no second paper for a revision-only turn-in; reconcile files before recreating.",
@@ -666,11 +663,12 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Read Forensics and A&P Notes turn-ins, plus pre-Cycle-09 Biology deck turn-ins. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer."
+        "Read Forensics and A&P Notes turn-ins, plus pre-Cycle-09 Biology deck turn-ins. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
       "catch_up": "Resume owed papers from the last verified packet and private source versions; reuse already written papers and rebuild the same day's packet once. Do not silently count old papers as newly written.",
       "idempotency": "One paper per student/lesson or taught lesson day as the skill specifies; no second paper for a revision-only turn-in; reconcile files before recreating.",
@@ -748,9 +746,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "At 2:30 the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins into Submission audit; score what it logged and import those scores in the same run, with readback; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch."
       ],
@@ -821,9 +819,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Read the source guides before deck work; prepare the next two distinct lessons in every course and one past teaching week from the existing pointer. Keep proposed teaching changes and staged Lesson Host releases separate from live approval."
       ],
@@ -888,9 +886,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "At the clock time, once grade posting is verified, draft the narrative standard grades letters on your own; no reply from Katherine starts it and no attendance is needed. Stop at the drafts and add one row to the Waiting on you tab. Enter nothing in I-Tracker until Katherine approves the drafts; then enter the approved letters and read each saved letter back."
       ],
@@ -954,9 +952,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Review the three loops, unresolved receipts, readiness and recurring failures. Report once in Katherine's requested order. Drive tidy is report/proposal only until its current Dot-only execution restriction is explicitly handed over and reconciled."
       ],
@@ -1022,9 +1020,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Recheck each estimated price in the table, update the figures and dates by PR, and compare them with the run costs the receipts reported that month. Look for new offers for US K-12 teachers and for university instructors, and for skills, tools or plugins that would move a part to a cheaper tier. Write at most three suggestions as Waiting on you rows.",
         "Never buy, sign up, install, accept terms or connect an account. Suggest only."
@@ -1085,9 +1083,9 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Read this job in the canonical schedule/school-schedule.json and SYSTEM_MAP.md, then its current linked GitHub main skills. This manifest supplies timing; reconcile older conflicting task/skill wording before claiming live alignment.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Inspect the existing saved trigger, private run record and any active owner. Resolve active ownership before claiming. If replacing a scheduled executor, reconcile its previous trigger before enabling a replacement. Claim this occurrence in the existing approved private handoff record; if active ownership cannot be resolved, report the hold.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Make only Katherine's specific requested Agenda changes, reopen the exact cells and verify. Do not turn this into a nightly clock job or independently launch the Schoology run."
       ],

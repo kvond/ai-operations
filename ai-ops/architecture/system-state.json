@@ -401,7 +401,7 @@
   },
   "my_actions": {
     "summary": "Print, hand back, collect and upload scans; review posted grades",
-    "detail": "None newly required for routine work. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder. Tell School Claude your Agenda changes. Review posted grades in Schoology when you choose. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision. If the home laptop is off, you can give School Claude the Import CSV prompt at the school computer."
+    "detail": "None newly required for routine work. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder. Tell School Claude your Agenda changes. Review posted grades in Schoology when you choose. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision."
   },
   "policy_notes": [
     {
@@ -436,24 +436,24 @@
   "handoffs": [
     {
       "id": "school_claude_handoff",
-      "title": "Home laptop: Dot opens School Claude through Desktop Commander",
+      "title": "Retired: Dot opening School Claude for the Import CSV prompt",
       "runtime_state": "unverified",
-      "trigger": "After its morning intake sweep, Dot checks the CSV and marks the batch Ready in the private Grading Checklist, then uses Desktop Commander on Katherine’s home laptop to open School Claude and give it the Schoology: Import CSV prompt. This runs on Dot’s schedule; there is no separate import schedule. No Ready batch means School Claude is not opened for grades.",
-      "source": "The Ready row in the Grading Checklist and the matching tab of the canonical Schoology CSV Upload.",
-      "sender": "Dot on the HOME LAPTOP, using Desktop Commander to open Chrome in the Red Clay profile and start School Claude.",
-      "receiver": "School Claude in that signed-in Red Clay Chrome profile, the only Schoology writer. Desktop Commander only opens it; it never enters grades.",
-      "pickup": "One route: Dot opens School Claude right after marking the batch Ready. The Ready row stays the record: School Claude marks it Posted or leaves it Ready with the reason, and it imports only fills and increases, so a repeat run never posts twice. Alternative when the home laptop is off or the route is blocked: Katherine, at the school computer, gives the same prompt to the Claude extension. No scheduled School Claude pickup and no second queue.",
+      "trigger": "Retired. The Schoology: Import CSV routine was retired on December 3, 2026 and is off. The upload is now the 2:30 schoology_chrome_run in the School System Map: School Claude in the signed-in Red Clay Chrome posts Ready batches and reads them back. No AI opens School Claude for this prompt, and no run edits or reconciles the old routine.",
+      "source": "The Ready row in the Grading Checklist and the matching tab of the canonical Schoology CSV Upload, read by the 2:30 schoology_chrome_run.",
+      "sender": "None. This route is kept as history only.",
+      "receiver": "School Claude in the signed-in Red Clay Chrome, through the 2:30 schoology_chrome_run, is the only Schoology writer.",
+      "pickup": "One route: the 2:30 schoology_chrome_run claims the occurrence in the Runs tab, imports only fills and increases, and marks the batch Posted or leaves it Ready with the reason. No Desktop Commander pickup and no second queue.",
       "steps": [
-        "Dot’s intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows.",
-        "Dot marks the batch Ready in the Grading Checklist with one section, one existing assignment, the batch version or cutoff and the CSV link.",
-        "Dot uses Desktop Commander on the home laptop to open Chrome in the Red Clay profile, opens School Claude and gives it the Schoology: Import CSV prompt.",
+        "Dot's intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows.",
+        "The batch is marked Ready in the Grading Checklist with one section, one existing assignment, the batch version or cutoff and the CSV link.",
+        "Retired step: Dot no longer opens School Claude with the Schoology: Import CSV prompt. The 2:30 schoology_chrome_run picks up Ready batches instead.",
         "School Claude compares each score with the saved grade, imports only fills and increases, checks the preview, confirms a routine batch that passes every check, and reopens the gradebook.",
         "School Claude marks the batch Posted with time and counts, or leaves it Ready with the exact hold reason. Infinite Campus fills from the Schoology sync."
       ],
       "receipt": "School Claude writes the result in the same Checklist row: section, assignment, batch version, posting time (Eastern), rows posted and held, and each hold reason. Posted only after reopening the gradebook and reading back every change. A Ready batch, a pasted prompt or an open tab is not a posting.",
-      "hold": "A failed check or an uncertain save leaves the batch Ready with the reason; the next run reads the gradebook before any retry. If Dot cannot open School Claude (laptop asleep, Red Clay profile signed out, extension not answering), the batch stays Ready and the Morning School Brief names it, so Katherine can use the school-computer alternative.",
-      "teacher_action": "None. Katherine reviews posted grades in Schoology afterward. The school-computer alternative is only for a blocked home route.",
-      "acceptance": "Dot has opened School Claude through Desktop Commander and handed it the prompt with no teacher step, and that run has posted a Ready batch, read it back and marked it Posted.",
+      "hold": "A failed check or an uncertain save leaves the batch Ready with the reason; the next 2:30 run reads the gradebook before any retry. If that run cannot finish, its Runs row and report say what it did and what is left.",
+      "teacher_action": "None. Katherine reviews posted grades in Schoology afterward.",
+      "acceptance": "A 2:30 schoology_chrome_run has posted a Ready batch, read it back and marked it Posted. Nothing is accepted on this retired route.",
       "next_route": null,
       "refs": [
         {
@@ -461,11 +461,11 @@
           "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
         },
         {
-          "label": "Schoology: Import CSV prompt",
-          "url": "https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+          "label": "Schoology Chrome run: schoology-interface section 6",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
         },
         {
-          "label": "Ownership guide: School Claude session opened by Dot",
+          "label": "Ownership guide (retired School Claude rows)",
           "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership"
         },
         {
@@ -599,17 +599,17 @@
       },
       {
         "id": "school",
-        "label": "School Claude imports Ready batches",
+        "label": "School Claude imports Ready batches at the 2:30 Chrome run",
         "owner": "School Claude in the signed-in Red Clay Chrome profile",
         "runs_on": "home_laptop",
-        "ref": "https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
       },
       {
         "id": "school_alt",
-        "label": "School computer: Katherine gives School Claude the prompt (alternative)",
+        "label": "School computer: Katherine can open School Claude there (retired Import CSV prompt not used)",
         "owner": "Katherine",
         "runs_on": "school_computer",
-        "ref": "https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/schoology-import-csv.md"
+        "ref": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md"
       },
       {
         "id": "schoology",

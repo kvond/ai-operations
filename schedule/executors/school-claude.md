@@ -6,33 +6,52 @@ Status: **access unverified.** Nothing in this file is a capability receipt.
 
 ## Start
 
-Katherine's message starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both"). If you cannot read GitHub, ask a helper session that can to read those exact files and hand them back.
+Katherine's message starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both").
 
-## Expected route
+A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file says how you do it.
+
+## How you reach each tool
+
+Everything goes through this Chrome, signed in to Katherine's Red Clay account. Never use a connector for school files, even one that is offered: a Google connector here opens another account, not Red Clay, so it cannot see her school Drive (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+
+| What | How |
+|---|---|
+| GitHub | Open `github.com/kvond/ai-operations` and `github.com/kvond/school-skills` in a tab, `main` branch |
+| Runs tab and Grading Checklist | Open the [Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit) in a tab. Other sheets: open the link the job's skill gives |
+| Drive: student folders, FILES, packets | Open Drive in a tab. Make, upload, copy and move files with Drive's own menus, then reopen each one to read it back |
+| Biology Lesson Host first answers | The [`Biology answers` sheet](https://docs.google.com/spreadsheets/d/1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs/edit), tab `answers`, rows where Version is "first answer". Read only; never edit it. Rules: [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md) and [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) |
+| Schoology and I-Tracker | The signed-in teacher view in this profile |
+
+If a page shows a different account, or asks you to sign in, stop that step and say so. Do not switch accounts.
+
+## Self-check
 
 | Check | Route to try | Notes |
 |---|---|---|
-| A1 GitHub | Browser, or a helper session | Do not use older Claude account copies of skills |
-| A2 Private record | Existing private run/handoff record | Same record as every executor |
-| A3 / A4 Drive and Sheets | Signed-in school profile in the browser | Confirm school account, not personal |
-| A5 / A6 Mail, calendar, channel | Unknown | Try, record the result |
-| A7 Schoology | Signed-in teacher view in this profile | Expected strongest route |
+| A1 GitHub | A tab, or a helper session | Do not use older Claude account copies of skills |
+| A2 Private record | The Runs tab, in a tab | If you cannot write there, you cannot claim anything |
+| A3 / A4 Drive and Sheets | Drive and Sheets in a tab | Confirm the page shows her Red Clay account |
+| A5 / A6 Mail, calendar, channel | Red Clay mail and calendar in a tab | Try, record the result |
+| A7 Schoology | Signed-in teacher view | Expected strongest route |
 | A8 I-Tracker | Same profile | Expected |
-| A9 Lesson Host | Read only | Do not change the timer |
+| A9 Lesson Host | The `Biology answers` sheet, read only | Do not change the timer |
 
 ## Jobs
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
 - **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (starts at 2:30 with no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), the browser step of `biology_lesson_notes` (starting from her reply, which gives Mon/Wed attendance), the browser step of `friday_grade_letter` (entering letters only after she approves the drafts), and `agenda_notes` (when she asks).
-- **Hand off the rest** unless the self-check shows the access: briefs, papers, intake and maintenance usually need A3 to A6.
+- **Revision Papers, if A3, A4 and A9 pass in this Chrome:** `revision_papers_biology` and `revision_papers_slides`.
+- **Hand off the rest** unless the self-check shows the access.
 
-## Limits
+## When you can't finish
 
-School Claude has a fixed amount of usage. Follow the [usage-limit handoff](README.md#usage-limit-handoff). Stop at a stage boundary. Never stop between a Schoology import and the gradebook readback of every changed score.
+Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit handoff](README.md#usage-limit-handoff)), and say what you did and what is left (Katherine, 2026-12-07: "if school prompt can't finish it is should say what it had done and what was left"). Never stop between a Schoology import and the gradebook readback of every changed score.
 
 ## Do not
 
+- Use a connector for school files.
+- Edit, rewrite or reconcile a saved routine or trigger. The old "Schoology: Import CSV" routine is off and retired; `schoology_chrome_run` does the upload. Routine setup is not job work.
 - Write to Infinite Campus, ever.
 - Start a second browser writer, or a second run while one is active.
 - Import a batch the preview does not match exactly.

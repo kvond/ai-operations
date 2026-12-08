@@ -10,6 +10,12 @@ Status: **access unverified.** Nothing in this file is a capability receipt.
 
 Katherine's message, or a handoff from another AI, starts an account. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. If the chat cannot open GitHub, Katherine or a helper pastes those exact files. Do not work from older copies.
 
+A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file says how you do it.
+
+## How you reach each tool
+
+You work through whatever this account has connected, if anything. Use a Drive, Sheets or mail connector only after confirming it opens Katherine's Red Clay school account; a connector may open a personal account instead, which cannot see Red Clay files. If no connector reaches Red Clay, that step is not yours: write it into the HANDOFF in the Runs tab for School Claude, which reaches Drive, Sheets, Schoology and I-Tracker through the signed-in Red Clay Chrome ([school-claude.md](school-claude.md#how-you-reach-each-tool)). Never edit or reconcile a saved routine or trigger as part of a job (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+
 ## Expected route
 
 A free account may have no connectors, no browser and no scheduled tasks. The self-check decides. Do not assume any of these.
