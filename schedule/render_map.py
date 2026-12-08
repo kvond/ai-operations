@@ -97,6 +97,11 @@ def job_prompt_page(data, job):
     for step in job['startup_instructions']:
         prompt.append(f'{n}. {step}'); n += 1
     prompt += [
+        f'{n}. Check what is owed first: read the job\'s sources (for example the Biology answers sheet or the Submission audit) before you ask about any write path, folder or location. If nothing is owed, record 0 in your Runs row, report it and stop.',
+        f'{n+1}. If a source cannot be read (for example Schoology Notifications), hold the work that depends on it, never enter a zero for it, and list the hold in your report; do not ask. Otherwise do what the skill says and report it. Ask Katherine only where a rule or the skill requires her answer.',
+    ]
+    n += 2
+    prompt += [
         f'{n}. Proof of completion: ' + ' '.join(job['completion_evidence']) + f' Receipt: {job["receipt_location"]}; fill Route and Estimated cost when you know them.',
         f'{n+1}. If you near your usage limit or cannot continue, stop at a stage boundary and follow the usage-limit handoff in schedule/executors/README.md: write the HANDOFF in the Runs ledger, so any AI can resume from the last verified stage, and release your claim. The next AI is the one after you in the relay order ({order_text(data)}), or none.',
         f'{n+2}. End every run, finished or not, with its own Runs row and a report in Katherine\'s order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings. If the run could not finish, the row and the report say what it did and what is left (Katherine, 2026-12-07: "if school prompt can\'t finish it is should say what it had done and what was left").',

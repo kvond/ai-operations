@@ -26,6 +26,9 @@ If no file names you, use [other-ai.md](other-ai.md). Other AIs (Gemini, Copilot
 8. **Every run hands in its own receipt.** Every scheduled run, the 2:15 p.m. sweep and both 2:30 p.m. Revision Paper runs included, hands in its own receipt as the [receipt rule in scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) says (Katherine, December 7, 2026: "Open the PRs").
 9. **A run that can't finish says what it did and what is left,** in its Runs row and its report (Katherine, December 7, 2026: "if school prompt can't finish it is should say what it had done and what was left").
 10. **A run never edits a saved routine or trigger.** Routine setup is scheduler work ([START_HERE.md](../START_HERE.md)), not job work. The old "Schoology: Import CSV" routine is off and retired; the 2:30 `schoology_chrome_run` replaced it.
+11. **Check what is owed before you ask.** Read the job's sources (for example the Biology answers sheet or the Submission audit) before asking about any write path, folder or location. If nothing is owed, record 0 and report it.
+12. **An unreadable source is a hold, not a question.** If a source cannot be read (for example Schoology Notifications), hold the work that depends on it, never enter a zero for it, and report the hold with what is done and what is left.
+13. **Do what the skill says and report it.** Ask Katherine only where a rule or the skill requires her answer. A promise an AI makes in one session does not carry to the next run, so these rules live here (added December 8, 2026, after a School Claude run stopped to ask questions the skills already answered).
 
 ## Access checks
 

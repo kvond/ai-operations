@@ -44,6 +44,10 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 - **Revision Papers, if A3, A4 and A9 pass in this Chrome:** `revision_papers_biology` and `revision_papers_slides`.
 - **Hand off the rest** unless the self-check shows the access.
 
+## Before you ask
+
+Check what is owed first: read the job's sources (Biology answers, the Submission audit) before asking about any path or location; if nothing is owed, record 0 and report it. If a source cannot be read, such as Schoology Notifications, hold the work that depends on it, enter no zero for it, and report the hold; do not ask. Otherwise do what the skill says and report it. Ask Katherine only where a rule or the skill requires her answer ([rules 11 to 13](README.md#rules-for-every-executor)).
+
 ## When you can't finish
 
 Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit handoff](README.md#usage-limit-handoff)), and say what you did and what is left (Katherine, 2026-12-07: "if school prompt can't finish it is should say what it had done and what was left"). Never stop between a Schoology import and the gradebook readback of every changed score.
