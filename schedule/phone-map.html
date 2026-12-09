@@ -247,74 +247,6 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/after_school_brief.md"
   },
   {
-   "id": "revision_papers_biology",
-   "title": "Biology Lesson Host Revision Papers",
-   "loop": 2,
-   "time": "2:30 PM",
-   "when": "School days, not before 2:30 p.m. Eastern, in School Claude's Loop 2 run order",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "does it",
-   "cloud": "only reads; writes nothing",
-   "routine": "School: Biology Lesson Host Revision Papers (2:30 PM)",
-   "step": 5,
-   "your_part": "Reported broken; not yet proven fixed.",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "School Claude does it. The cloud sweep only reads."
-    },
-    "cloud": {
-     "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
-    },
-    "school": {
-     "state": "runs",
-     "text": "School Claude does it."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_biology.md"
-  },
-  {
-   "id": "revision_papers_slides",
-   "title": "Google Slides Revision Papers",
-   "loop": 2,
-   "time": "2:30 PM",
-   "when": "School days, not before 2:30 p.m. Eastern, in School Claude's Loop 2 run order",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "does it",
-   "cloud": "only reads; writes nothing",
-   "routine": "School: Google Slides Revision Papers, Forensics and A&P (2:30 PM)",
-   "step": 6,
-   "your_part": "Reported broken; not yet proven fixed.",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "School Claude does it. The cloud sweep only reads."
-    },
-    "cloud": {
-     "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
-    },
-    "school": {
-     "state": "runs",
-     "text": "School Claude does it."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_slides.md"
-  },
-  {
    "id": "schoology_chrome_run",
    "title": "Schoology afternoon Chrome run",
    "loop": 2,
@@ -347,6 +279,108 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/schoology_chrome_run.md"
+  },
+  {
+   "id": "revision_papers_biology",
+   "title": "Biology Lesson Host Revision Papers",
+   "loop": 2,
+   "time": "3:15 PM",
+   "when": "School days, 3:15 p.m. Eastern, in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback)",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "does it",
+   "cloud": "only reads; writes nothing",
+   "routine": "School: Biology Lesson Host Revision Papers (2:30 PM)",
+   "step": 5,
+   "your_part": "Reported broken; not yet proven fixed.",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "School Claude does it. The cloud sweep only reads."
+    },
+    "cloud": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    },
+    "school": {
+     "state": "runs",
+     "text": "School Claude does it."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_biology.md"
+  },
+  {
+   "id": "revision_papers_slides",
+   "title": "Google Slides Revision Papers",
+   "loop": 2,
+   "time": "3:15 PM",
+   "when": "School days, 3:15 p.m. Eastern, in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback)",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "does it",
+   "cloud": "only reads; writes nothing",
+   "routine": "School: Google Slides Revision Papers, Forensics and A&P (2:30 PM)",
+   "step": 6,
+   "your_part": "Reported broken; not yet proven fixed.",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "School Claude does it. The cloud sweep only reads."
+    },
+    "cloud": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    },
+    "school": {
+     "state": "runs",
+     "text": "School Claude does it."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_slides.md"
+  },
+  {
+   "id": "scan_growth_check",
+   "title": "Scan growth check: returned Revision Papers",
+   "loop": 2,
+   "time": "3:15 PM",
+   "when": "School days, 3:15 p.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback), right after the two Revision Paper jobs",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "does it",
+   "cloud": "",
+   "routine": "",
+   "step": 7,
+   "your_part": "",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "School Claude does it."
+    },
+    "cloud": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    },
+    "school": {
+     "state": "runs",
+     "text": "School Claude does it."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/scan_growth_check.md"
   },
   {
    "id": "biology_lesson_notes",

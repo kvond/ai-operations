@@ -194,7 +194,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Biology lesson notes, Mon and Wed | Tell families what was and wasn't done, with her make-up line | AI, on its own | Lesson site export, I-Tracker | Saved notes | Each note reopened; entered and held counts |
 | Lesson Host dismissal feedback, 2:15 to 2:59 p.m. | Post fixed feedback | Script (existing timer) | Production answers | Feedback rows | Feedback matched and read back |
 | After school brief, 2:20 p.m. | Tell her what came in | AI | Checklist, chats | One brief | Brief read back |
-| Revision Papers, two lanes, 2:30 p.m. | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
+| Revision Papers, two lanes, 3:15 p.m. (then the scan growth check) | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
 | Schoology Chrome run, 2:30 p.m. | Import Ready CSVs, due dates, read Notifications | AI driving her Chrome | Ready batches, CSV | Saved scores, Posted log | Each saved score reopened; Posted log reconciled |
 | Two week prep, Thursday 3 p.m. | Prepare the next two lessons | AI | Agenda, calendar, sources | Draft decks and guides, prep handoff | Readiness handoff verified |
 | Friday grade letter | Weekly grade letters | AI drafts; Katherine approves | Schoology grades, I-Tracker | Draft letters, then entered letters after her approval | Drafts read back; each entered letter reopened |

@@ -159,12 +159,13 @@
         "thu",
         "fri"
       ],
-      "time": "14:30",
+      "time": "15:15",
       "receipt_due_minutes": 60,
       "work_bucket": "revision_papers_biology",
       "skill": "schedule/README.md",
       "procedure_urls": [
         "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+        "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09",
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
         "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md",
         "https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md"
@@ -185,12 +186,13 @@
         "thu",
         "fri"
       ],
-      "time": "14:30",
+      "time": "15:15",
       "receipt_due_minutes": 60,
       "work_bucket": "revision_papers_slides",
       "skill": "schedule/README.md",
       "procedure_urls": [
         "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+        "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09",
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
         "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md"
       ],
@@ -198,6 +200,32 @@
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
       "note": "Generated intent only. The map reports these runs broken. Procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+    },
+    {
+      "id": "scan_growth_check",
+      "name": "Scan growth check: returned Revision Papers",
+      "owner": "Assigned authorized AI",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "time": "15:15",
+      "receipt_due_minutes": 60,
+      "work_bucket": "scan_growth_check",
+      "skill": "schedule/README.md",
+      "procedure_urls": [
+        "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09",
+        "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/STAGES.md#paper-revisions",
+        "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md",
+        "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run"
+      ],
+      "runtime": "runtime_unverified",
+      "receipt_channel_verified": false,
+      "skip_non_school_days": true,
+      "note": "Generated intent only. New on 2026-12-09 from Katherine's Loop 2 design. Its 3:15 trigger is off until she says it is on; no real run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",
