@@ -8,6 +8,8 @@ import argparse
 import html
 import json
 from pathlib import Path
+import phone_map
+import tracks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -77,6 +79,15 @@ def job_prompt_page(data, job):
         lines += ['**Who runs it:** no AI. This is the existing Red Clay Apps Script timer. An AI only inspects it.', '']
     else:
         lines += [f'**Who runs it:** under Each AI checks, one eligible AI following the [exclusive-writer rule](../executors/README.md#rules-for-every-executor). A Runs row does not prove exclusivity. After a verified handoff, the order is: {order_text(data)}. Katherine kept this order on December 5, 2026. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
+    row = next(r for r in tracks.plan(data) if r['id'] == job['id'])
+    if row['kind'] == 'clock':
+        who = []
+        if row['school_claude']:
+            who.append(f'School Claude {row["school_claude"]}.')
+        if row['cloud']:
+            who.append(f'Cloud routine{" “" + row["routine"] + "”" if row["routine"] else ""} {row["cloud"]}.')
+        who.append(f'If School Claude is off: {row["outcomes"]["cloud"]["text"]} If cloud routines are off: {row["outcomes"]["school"]["text"]}')
+        lines += ['**Tracks** ([which AI does what](../../SYSTEM_MAP.md#tracks-which-ai-does-what)): ' + ' '.join(who), '']
     lines += [f'**Trigger:** {TRIGGER_TEXT[job["trigger"]["action"]]}', '',
               f'**Status:** {state_label(job["status"]["state"])}. {job["status"]["detail"]}', '',
               '## Part card', ''] + [f'- **{k}:** {v}' for k, v in card_fields(job)] + ['',
@@ -186,14 +197,26 @@ def handoff_markdown(data):
             '```mermaid', relay_source(), '```', '',
             'Use the [school receipt rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job) for receipt fields and destinations.', '']
 
+def tracks_markdown(data, pieces):
+    rows = tracks.plan(data)
+    text = ['', '## Tracks: which AI does what', '',
+            'Each job by the AI that does it, and what happens when one is out. **School Claude** is Claude in Chrome in her Red Clay school Chrome (Mac or Windows), the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map]('+pieces['phone_artifact']+'), a view that reads runs live but can lag this page until it is republished.', '',
+            '| Time | Job | School Claude | Cloud routine | If School Claude is off | If cloud routines are off |', '|---|---|---|---|---|---|']
+    for r in rows:
+        cap = lambda x: x[:1].upper() + x[1:]
+        cloud = cap(r['cloud']) + (f' ({r["routine"]})' if r['routine'] else '')
+        text.append(f'| {r["time"]} · {r["days"]} | [{r["title"]}]({r["job_file"].replace(GITHUB, "")}) | {cap(r["school_claude"]) or "—"} | {cloud or "—"} | {r["outcomes"]["cloud"]["text"]} | {r["outcomes"]["school"]["text"]} |')
+    return text + ['', 'With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.', '']
+
 def markdown(data, pieces):
     text = ['# School systems map', '', '> Maintained schedule and workflow entry point. Updated '+data['updated']+'. Times use America/New_York.', '',
             'Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.', '',
-            '**Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html)', '',
+            '**Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html) · [Phone map with last runs](schedule/phone-map.html)', '',
             'The schedule JSON is timing and trigger intent. The linked skills own procedures. Saved scheduler bindings and verified private readbacks establish runtime and outcomes; a GitHub file does neither.', '',
             '```mermaid', 'flowchart LR', '  L1["Loop 1 · Plan and teach"] --> L2["Loop 2 · Turn-ins and grades"]', '  L2 --> L1', '  L1 --> L3["Loop 3 · Maintain and improve"]', '  L2 --> L3', '  L3 --> L1', '  style L1 fill:#509c47,color:#fff', '  style L2 fill:#315bd7,color:#fff', '  style L3 fill:#7650ce,color:#fff', '```', '', '## Schedule', '', '| Loop | Job | Eastern time or trigger | Who runs it and prompt | Runtime evidence |', '|---|---|---|---|---|']
     for j in data['jobs']:
         text.append(f'| {EMOJI[j["loop"]]} {j["loop"]} | [{j["title"]}](schedule/README.md) (`{j["id"]}`) | {j["eastern_cadence"]} | {"Existing timer; AI inspects only" if is_timer(j) else "Relay order"} · [prompts]({job_page_path(j)}) | {state_label(j["status"]["state"])} |')
+    text += tracks_markdown(data, pieces)
     text += handoff_markdown(data)
     led = data['runtime_policy']['ledger']
     text += ['## Part cards', '', 'Each job\'s owner role, inputs, outputs, where its receipt goes and its cost route ([system architecture, sections 5 and 9](docs/system-architecture.md#5-every-part-understood)). "Runs tab" means the [' + led['name'] + '](' + led['url'] + '). Costs are dated estimates; receipts that report a cost replace them as they come in.', '',
@@ -249,7 +272,10 @@ def main():
     pieces=json.loads((HERE/'map-pieces.json').read_text())
     receipt_path=ROOT/'ai-ops/architecture/expected-receipts.json'
     old=json.loads(receipt_path.read_text())
-    outputs={HERE/'system-map.html':map_html(data,pieces),ROOT/'SYSTEM_MAP.md':markdown(data,pieces),receipt_path:receipt_projection(data,old)}
+    problems=tracks.check(data)
+    if problems:
+        raise SystemExit('Tracks do not match the executor files: '+'; '.join(problems))
+    outputs={HERE/'system-map.html':map_html(data,pieces),ROOT/'SYSTEM_MAP.md':markdown(data,pieces),receipt_path:receipt_projection(data,old),HERE/'phone-map.html':phone_map.page(data)}
     for j in data['jobs']:
         outputs[ROOT/job_page_path(j)]=job_prompt_page(data,j)
     jobs_dir=ROOT/'schedule/jobs'

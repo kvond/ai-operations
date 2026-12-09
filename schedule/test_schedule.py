@@ -198,5 +198,59 @@ class ScheduleTiming(unittest.TestCase):
                 self.assertIn("hold any live write whose exclusive ownership cannot be verified", startup)
 
 
+class Tracks(unittest.TestCase):
+    """Which AI does each job, and what happens when one is out."""
+
+    @classmethod
+    def setUpClass(cls):
+        import copy, sys
+        sys.path.insert(0, str(HERE))
+        import tracks, phone_map
+        cls.tracks, cls.phone_map, cls.copy = tracks, phone_map, copy
+        cls.data = sched.load_schedule(sched.DEFAULT_SCHEDULE)
+        cls.jobs = {j["id"]: j for j in cls.data["jobs"]}
+
+    def test_tracks_match_executor_files_and_routines(self):
+        self.assertEqual(self.tracks.check(self.data), [])
+        routines = self.tracks.saved_routines()
+        self.assertEqual(routines["intake_sweep"], "School: weekday sweep (2:15 PM)")
+        self.assertEqual(len(routines), 10)
+        self.assertIn("intake_sweep", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+
+    def test_drift_is_caught(self):
+        data = self.copy.deepcopy(self.data)
+        for j in data["jobs"]:
+            if j["id"] == "schoology_chrome_run":
+                j["tracks"]["school_claude"] = "none"
+        self.assertTrue(any("schoology_chrome_run" in p for p in self.tracks.check(data)))
+        self.assertTrue(self.tracks.check(self.data, {**self.tracks.saved_routines(), "gone_job": "Old"}))
+
+    def test_chrome_jobs_wait_without_school_claude(self):
+        o = self.tracks.outcome
+        for job_id in ("intake_sweep", "schoology_chrome_run"):
+            self.assertEqual(o(self.jobs[job_id], False, True)[0], "waits")
+            self.assertEqual(o(self.jobs[job_id], True, False)[0], "runs")
+        self.assertEqual(o(self.jobs["friday_grade_letter"], False, True)[0], "part")
+        self.assertEqual(o(self.jobs["lesson_host_dismissal_feedback"], False, False)[0], "runs")
+        self.assertEqual(o(self.jobs["morning_brief"], True, False)[0], "waits")
+        # School Claude does the whole Mon/Wed notes job (school-claude.md), but only the browser step of Friday's.
+        self.assertEqual(o(self.jobs["biology_lesson_notes"], True, False)[0], "runs")
+        self.assertEqual(o(self.jobs["biology_lesson_notes"], False, True)[0], "part")
+        self.assertEqual(o(self.jobs["friday_grade_letter"], True, False)[0], "part")
+
+    def test_with_both_on_only_unset_jobs_fail_to_run(self):
+        states = {r["id"]: r["outcomes"]["both"]["state"] for r in self.tracks.plan(self.data)}
+        self.assertEqual({k for k, v in states.items() if v in ("waits", "part")}, set())
+        self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan"})
+
+    def test_phone_page_embeds_plan_safely_and_holds_no_run_data(self):
+        page = self.phone_map.page(self.data)
+        blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
+        self.assertNotIn("<", blob)
+        self.assertEqual(len(json.loads(blob)["rows"]), 14)
+        self.assertIn("Runs!A1:W'", page)
+        self.assertNotIn("A2 ", blob)
+
+
 if __name__ == "__main__":
     unittest.main()

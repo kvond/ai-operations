@@ -1,6 +1,7 @@
 {
   "updated": "2026-12-04",
   "original_artifact": "https://claude.ai/artifact/Nop4sPaa641N53KidExAfE#g-sc",
+  "phone_artifact": "https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17",
   "groups": [
     {
       "id": "loop1",
@@ -452,6 +453,7 @@
   ],
   "changes": [
     "December 9: the Teaching Hub is not part of any loop; its job is to display Katherine's agenda (\"I think you should take the hub out of it\"). Loop steps no longer read, write or check it. Waiting on her: a new private home for the student standing rules file, and whether the morning brief keeps its Hub row.",
+    "December 8: the map shows tracks, which AI does each job (School Claude in her school Chrome, a cloud routine, or the Lesson Host timer) and what runs or waits when one is out. A phone map shows each job's last run from the Runs tab and each routine's live state (Katherine asked for tracks by which AI is available, and: \"I need to know how it is actually acting\").",
     "December 8: Mon/Wed Biology lesson notes no longer ask Katherine about attendance. Each note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Her words: \"then no attendance step is needed\".",
     "December 8: each job has one start prompt that says what to do, for any AI. How each AI reaches its tools is in its own executor file: School Claude works only through the signed-in Red Clay Chrome (Drive, Sheets, Schoology, I-Tracker, the Biology answers sheet), never a connector; a cloud AI uses connectors on the school account and hands browser steps on. A run never edits saved routines; the old Schoology: Import CSV routine is retired (Katherine: \"if school claude is doing it it needs different directions than this claude\"; \"Fix the files\").",
     "December 8: for her 24-hour Loop 2 test, School Claude is the intake sweep's writer in her school Chrome and reads Schoology Notifications, SCANS, FILES and the CSV Upload sheet there. Any cloud 2:15 sweep only reads. The rule that a cloud AI cannot open Schoology now lives in the cloud executor files, not in the job prompt.",
