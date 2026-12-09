@@ -18,7 +18,7 @@ Each loop has one main worker and one how-to file (Katherine, December 8, 2026: 
 |---|---|---|---|
 | 1 · Plan and teach | School ChatGPT (AIHS ChatGPT or personal school ChatGPT) | [chatgpt.md](chatgpt.md) | Later: slot only |
 | 2 · Turn-ins and grades | School Claude, one job at a time in its [run order](school-claude.md#run-order), started by two [scheduled shortcuts](school-claude.md#scheduled-shortcut) (Sonnet for steps 1 to 4, Opus for the papers) | [school-claude.md](school-claude.md) | Now |
-| 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](duet.md) | Later: slot only |
+| 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](duet.md) | Now for one job: `nightly_maintenance` is the read-only nightly Loop 2 check (Katherine, 2026-12-09); fixes batch weekly through `weekly_review` |
 
 A slot marked later changes no job's tracks and assigns nothing. To turn a loop on: give its how-to file a Run order and a start prompt like School Claude's, move that loop's jobs' `tracks` to the worker, add `run_order` for it, and open the PR. Until then cloud routines only read and report on Loop 2 work.
 
