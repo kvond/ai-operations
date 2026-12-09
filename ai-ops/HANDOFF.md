@@ -134,7 +134,7 @@ Before acting or reporting, consult the [current Teaching Hub workflow update](h
 
 ## Open gaps
 - The morning-tabs userscript points at a missing Sheet (`1XGcv-SCueqJrSIsiMC6Y_9LpAGoeTIhnb7NSNpp3q-A`).
-- The Hub owns the Weekly Lesson Preflight implementation and Thursday packet production. The proposed Sunday ChatGPT check is read-only freshness/access validation, not another packet producer. Its activation and the separate repository's retirement still require the acceptance gates in `ai-ops/worker-registry/roles-and-schedules.md`.
+- Superseded 2026-12-09: the Hub is not part of any loop (Katherine: "I think you should take the hub out of it"), so it owns no Loop 1 step; use the [Operating map](../OPERATING_MAP.md#loop-1-plan-teach-reflect-update). Earlier text: the Hub owns the Weekly Lesson Preflight implementation and Thursday packet production. The proposed Sunday ChatGPT check is read-only freshness/access validation, not another packet producer. Its activation and the separate repository's retirement still require the acceptance gates in `ai-ops/worker-registry/roles-and-schedules.md`.
 
 ## Source pointers
 - Names: `ai-ops/NAMES.md`

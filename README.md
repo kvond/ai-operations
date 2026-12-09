@@ -23,7 +23,7 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 - Lesson Host backups and the weekly fake-student test: `kvond/lesson-host`.
 - Book skills: `kvond/personal-skills`.
 - Photo album skill: `kvond/photo-album-skills`.
-- The Hub: `kvond/school-workflow-hub`.
+- The Hub: `kvond/school-workflow-hub`. It displays Katherine's agenda and is not part of any loop (Katherine, 2026-12-09).
 - The maintained schedule: [schedule/school-schedule.json](schedule/school-schedule.json), with the [System Map](SYSTEM_MAP.md) and [startup instructions](schedule/README.md) in this repository. The older Claude artifacts are historical presentations.
 
 ## Left out on purpose

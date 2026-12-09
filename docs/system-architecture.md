@@ -225,6 +225,8 @@ A second level, **outcome checked**, applies where the outcome is cheap to reche
 
 ### Where the check runs
 
+> **The Teaching Hub is out of the loops (Katherine, 2026-12-09).** Her words: "it sounds like the hub is not really needed for any of these loops. Its real job is to just make the agenda attractive for me to display" and "I think you should take the hub out of it". No loop step reads from, writes to or depends on the Hub. Decision 4's pick below, the Hub, is withdrawn; the check has no home yet and runs nowhere, as before. See [DECISIONS.md](../ai-ops/DECISIONS.md#december-9-2026-the-teaching-hub-is-out-of-the-loops).
+
 Pick: **on the Hub, computed each time the Hub or a brief reads it** (Decision 4). The Hub's account already has Viewer access to the Grading Checklist, the Hub is written in Python like `run_receipts.py`, and computing on read needs no scheduler. It shows the result under Runs and Problems on the Hub, and the briefs read the same list. This is step 2 of the existing Hub port plan, with one change: receipts are read from the Grading Checklist's Runs tab, not posted into the Hub, because the Checklist is her one record.
 
 ### How a job stops being "Not watched"
@@ -271,7 +273,7 @@ Her answer on December 5 about the cost figures: "it has to be an estimate. but 
 1. **Measure.** Each receipt carries two optional fields: the route the run took (script, chat plan, or API model) and an estimated cost for that run. For an API run, the estimate comes from the tokens the provider reports, priced from the dated table in Section 9. For a chat plan run, it is the share of the plan's usage the run took where the plan shows it, and otherwise simply "plan". For a script, it is "free tier" until a bill shows otherwise. Every estimate carries the date of the price it used.
 2. **Propose.** Any AI, most often the troubleshooter or the weekly review, opens a draft PR in the repository that owns the file: `ai-operations` for the map and runtime, `school-skills` for school skills, `school-workflow-hub` for the Hub. The PR says the problem, the change, what the next real run must show, and the part's estimated cost before and after the change.
 3. **Review.** A second AI that did not write the PR reviews the exact head commit, as [`review-and-merge.md`](../ai-ops/review-and-merge.md) requires. It checks both counts: that the part will still work, and that the cost estimate is sound.
-4. **Merge.** Within standing authority and with checks passing, the reviewer merges. Otherwise it labels the PR `needs-katherine` and it becomes a Waiting on you row.
+4. **Merge.** Within standing authority and with checks passing, the reviewed fix joins the day's batch PR, which Katherine merges once (Katherine, December 8: "Yes, batch them"). A change that needs her yes first is labeled `needs-katherine` and becomes a Waiting on you row.
 5. **Verify.** The next real occurrence after the merge must produce a Verified receipt, and its estimated cost is compared with the PR's estimate. The weekly review records keep, revise or reverse for each change on both counts, as Working Agreement 21 requires.
 6. **Record.** A lasting decision goes into `DECISIONS.md` by PR.
 

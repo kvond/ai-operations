@@ -13,9 +13,9 @@ A new tool gets a row here before it is built. Decisions about names are recorde
 | personal school ChatGPT | Katherine's label for her second free ChatGPT account, separate from AIHS ChatGPT. Same rules and entry file; never holds a job the other account holds. Third in the relay order | |
 | Claude Duet | Katherine's main Claude account, her University of Delaware account, with channels per subject (`about-katherine.md`). UD Claude is the same AI (Katherine, 2026-12-04). Last in the relay order. Entry file `schedule/executors/duet.md` | |
 | Desktop Commander | Dot's local executor on the home laptop. Opens School Claude; never enters grades | DC |
-| Teaching Hub | Cloud Run app that reads Turn-in Forms and scores Notes and Revision | schoolwork hub, the dashboard. `school-workflow-hub` is only its repo and service name |
+| Teaching Hub | Cloud Run app whose job is to display Katherine's agenda; no loop step reads from, writes to or depends on it (Katherine, 2026-12-09: "Its real job is to just make the agenda attractive for me to display"; "I think you should take the hub out of it"). It used to read Turn-in Forms and score Notes and Revision | schoolwork hub, the dashboard. `school-workflow-hub` is only its repo and service name |
 | System Hub | Katherine's own list of her issues (her words, 2026-12-05: "my own crm"): GitHub Issues in the private `kvond/ai-operations`, one issue per item with its outcome, related links, a status label and a dated ledger, plus a read-only page, the open issue labelled `system hub page`, rebuilt by `tools/system-hub/render.py`. Replaces Claude Duet's Tasks list and channels as the home for her issues. Separate from the Teaching Hub. Format: `docs/system-hub.md` (Katherine, 2026-12-05) | issue board, Duet tasks, CRM |
-| Teaching Hub operations | Daily roster, filing and completion preparation; `prompts/school-hub-operations.md` | |
+| Teaching Hub operations | Historical: daily roster, filing and completion preparation; `prompts/school-hub-operations.md`. Not a loop step (2026-12-09) | |
 | Spreadsheet feedback | Source-backed feedback/writing reports and independent printable packets; `prompts/school-spreadsheet-feedback.md` | |
 | Feedback Pipeline | Workflows A, B, B1, B2 | grading scripts, feedback system |
 | Workflow A | Extracts student answers from Slides answer boxes | the parser, the extractor |
@@ -75,7 +75,7 @@ A new tool gets a row here before it is built. Decisions about names are recorde
 | `kvond/personal-skills` | book skills in `kvond/optimized-system` (2026-12-02, private) |
 | `kvond/optimized-system` | `kvond/answerable-skills`; old archives only after 2026-12-02 |
 | `kvond/lesson-preflight` | `kvond/Lesson-Audits` (renamed 2026-10-15); retirement candidate, not the implementation home. See the conditional retirement gate in `ai-ops/worker-registry/roles-and-schedules.md`. |
-| `kvond/school-workflow-hub` | Teaching Hub code, including Weekly Lesson Preflight / Week ahead. |
+| `kvond/school-workflow-hub` | Teaching Hub code. Display only; no loop depends on it (2026-12-09). Its Weekly Lesson Preflight / Week ahead code is not a Loop 1 step. |
 
 ## Accounts
 | Account | Use |
