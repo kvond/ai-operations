@@ -108,7 +108,7 @@ Route ID: `returned_scan_intake` · Runtime: **unverified**
 | Sender | Katherine: print, hand back, collect, scan and upload\. |
 | Receiver | Dot registers, matches, applies the approved revision or extra\-credit rule, files and updates growth evidence\. Score changes continue through school\_claude\_handoff\. |
 | Pickup | Dot’s existing weekday intake sweep reads SCANS as its own source\. There is no upload\-time trigger, so processing starts at the next sweep\. No second watcher or schedule\. |
-| Receipt | Existing Checklist and Submission audit: scan receipt/file version, received date, matched identity and lesson, processing and filing readback, separate grade target and credit basis, supported growth outputs, and linked Ready/posted receipt where applicable\. The Hub receives only its approved projection; uploaded is not processed or posted\. |
+| Receipt | Existing Checklist and Submission audit: scan receipt/file version, received date, matched identity and lesson, processing and filing readback, separate grade target and credit basis, supported growth outputs, and linked Ready/posted receipt where applicable\. Uploaded is not processed or posted\. |
 | Hold / recovery | Unknown or unreadable identity, missing original, unverified scoring target, inaccessible SCANS or uncertain save must be recorded with exact next check\. Continue independently verified scans\. No invented zero, duplicate credit, new student\-data store or repeated processing\. |
 | Teacher action | Upload the scans\. Katherine is asked only about a page that cannot be matched to a student\. |
 | Verified working when | One real uploaded scan has been registered by the next sweep, filed and read back, and any score change has posted through school\_claude\_handoff\. |
