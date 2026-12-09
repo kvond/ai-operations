@@ -1,5 +1,7 @@
 # Portable school operations
 
+> **The Teaching Hub is out of the loops (Katherine, 2026-12-09).** Her words: "it sounds like the hub is not really needed for any of these loops. Its real job is to just make the agenda attractive for me to display" and "I think you should take the hub out of it". No loop step reads from, writes to or depends on the Hub. Every instruction below to use, check, match or update the Hub is history, not a step. See [DECISIONS.md](../DECISIONS.md#december-9-2026-the-teaching-hub-is-out-of-the-loops).
+
 These school definitions preserve the current school procedures for a fresh
 executor. They are requirements, not a dispatcher, active schedule, credential
 store, new permission grant or proof of completed school work. They extend the
