@@ -24,7 +24,7 @@ flowchart LR
 
 | Loop | Job | Eastern time or trigger | Who runs it and prompt | Runtime evidence |
 |---|---|---|---|---|
-| 🟪 3 | [Nightly school system maintenance](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Trigger reported; not verified |
+| 🟪 3 | [Nightly Loop 2 check](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Trigger reported; not verified |
 | 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Relay order · [prompts](schedule/jobs/morning_brief.md) | Trigger reported; not verified |
 | 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern; for her 24-hour Loop 2 test School Claude runs it in her school (Red Clay) Chrome | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger reported; not verified |
 | 🟦 2 | [Biology lesson notes](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; starts on its own, with no attendance step | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger reported; not verified |
@@ -57,7 +57,7 @@ Each job by the AI that does it, and what happens when one is out. **School Clau
 | 2:30 PM · Friday | [Friday Biology grades-letter prompt](schedule/jobs/friday_grade_letter.md) | Enters it in Schoology or I-Tracker | Gets it ready (School: Friday parent notes) | Gets ready; entering it waits for School Claude. | School Claude can enter it, but getting it ready waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 8:00 AM · Saturday | [School Operations Weekly Review](schedule/jobs/weekly_review.md) | — | Does it (School: Saturday review) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 8:00 AM · First Saturday of each month | [Savings and deals scan](schedule/jobs/savings_scan.md) | — | — | No AI is set up for it yet. | No AI is set up for it yet. |
-| 10:53 PM · Daily | [Nightly school system maintenance](schedule/jobs/nightly_maintenance.md) | — | Does it (School: nightly maintenance) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 10:53 PM · Daily | [Nightly Loop 2 check](schedule/jobs/nightly_maintenance.md) | — | Does it (School: nightly maintenance) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | When asked · On Katherine's request | [Agenda changes on request](schedule/jobs/agenda_notes.md) | Does it | Does it | When you ask, whichever AI you are talking to does it. | When you ask, whichever AI you are talking to does it. |
 
 With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.
@@ -70,7 +70,7 @@ Each loop has one main worker and one how-to file in schedule/executors/. A slot
 |---|---|---|---|
 | 🟩 1 · Plan and teach | School ChatGPT (AIHS ChatGPT or personal school ChatGPT) | [chatgpt.md](schedule/executors/chatgpt.md) | Later (slot only). Loop 1 jobs keep their current tracks until Katherine moves them. |
 | 🟦 2 · Turn-ins and grades | School Claude | [school-claude.md](schedule/executors/school-claude.md) | Now. The only Loop 2 writer. Runs its jobs one at a time in the run order below. Cloud routines only read and report. |
-| 🟪 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](schedule/executors/duet.md) | Later (slot only). Loop 3 jobs keep their current tracks until Katherine moves them. |
+| 🟪 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](schedule/executors/duet.md) | Now. Now for one job only: nightly_maintenance is the read-only nightly Loop 2 check (Katherine, 2026-12-09). Fixes go in once a week through weekly_review. Other Loop 3 jobs keep their current tracks. |
 
 ## Loop 2 run order
 
@@ -144,7 +144,7 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 
 | Job | Owner role | Inputs | Outputs | Receipt | Cost route now | Cheapest that fits | Estimated cost |
 |---|---|---|---|---|---|---|---|
-| Nightly school system maintenance | AI | Runs tab, GitHub | Report, Repair PRs | Runs tab: a maintenance row; each repair is verified on its next real run | Chat plan AI | Script check first; AI only when the check shows a problem | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Nightly Loop 2 check | AI | Runs tab, Ready batches, Posted log, Posted tab, GitHub | Break list (no changes) | Runs tab: one check row whose "What failed" holds the break list | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Morning School Brief | AI | Agenda, Calendar, Mail, Checklist counts | One brief | Runs tab row; the brief read back in its destination | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for; about 6 cents a month on the API fallback (estimated 2026-12-05) |
 | School intake and CSV staging | AI driving her Chrome | Schoology Notifications, Drive FILES, Scans, Answers, CSV Upload, Submission audit | CSV, Ready batches | Sweep receipts tab and today's Last run date row, each read back | Chat plan AI | Chat plan AI | $0 to a few cents a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Biology lesson notes | AI | Lesson site teacher-view export, I-Tracker SIS Contacts | Saved notes | Runs tab row; each note reopened, with entered and held counts | Chat plan AI | Chat plan AI driving her Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |

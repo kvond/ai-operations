@@ -33,6 +33,31 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 - **Papers:** `revision_papers_biology` and `revision_papers_slides` are School Claude's (Katherine's Loop 2 project brief, December 9, 2026: cloud routines only read). A cloud run of either only reads and reports; it writes no paper, packet or Printables link. Both stay reported broken until a real run is verified.
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has the signed-in Red Clay Chrome, by Katherine's message.
 
+## Loop 3: nightly Loop 2 check
+
+Katherine, December 9, 2026: "I like your plan." While Loop 2 stabilizes, Loop 3 is one read-only check a night. It is the job [`nightly_maintenance`](../jobs/nightly_maintenance.md), 10:53 PM Eastern every day, run by the cloud routine "School: nightly maintenance". That time is after School Claude's Loop 2 chain (2:15 PM onward) and well before the 4:27 AM Morning School Brief, which also reads the Posted log, so the two never run together.
+
+**It changes nothing.** No score, Schoology, Drive file, sheet cell (other than this check's own Runs row), saved routine or pull request. A cloud AI cannot open Schoology, so it compares the records School Claude writes after each Schoology read-back.
+
+Steps:
+
+1. Run the access self-check above. You need GitHub and the Grading Checklist (Sheets connector on the account that opens it). If you cannot read the Checklist, write a Runs row that says so, report it, and stop.
+2. Find the day to check: the latest weekday with Loop 2 Runs rows. If the Runs tab shows no Loop 2 rows for today, check whether today was a school day (Building Calendar). Not a school day: record "no Loop 2 day" and stop.
+3. For each job in the Loop 2 run order ([school-schedule.json](../school-schedule.json) `runtime_policy.run_order`) due that day, check its Runs row:
+   - the row exists, or the job is recorded as not due;
+   - State is finished (done or held), not still claimed or blank;
+   - "What it did" and "What failed" / "Waiting on" are filled (the "did / left" rule);
+   - a stopped job has a HANDOFF with a Next AI.
+4. Check the Schoology side through the records:
+   - every Ready batch the day's `schoology_chrome_run` says it imported shows Status `Posted` in Ready batches and has a Posted log row with Rows posted;
+   - no batch is still `Ready` after a finished Chrome run without a hold reason;
+   - the Posted tab's newest posting date and counts agree with the Posted log;
+   - Sweep receipts and Last run date carry today's date if `intake_sweep` ran.
+5. List every break, one per line: job, what was expected, what the record shows, and who would fix it (School Claude for anything that needs Schoology or Chrome; a helper PR for a rule or file). Write no student names; use batch IDs and counts.
+6. Write one Runs row for the check: Job `nightly_maintenance`, "What it did" = what you checked, "What failed" = the break list (or "no breaks"), Waiting on = blank. Post the same list in the routine's channel, in Katherine's order. A clean night is one line.
+
+**Fixes go in once a week.** On Saturday, [`weekly_review`](../jobs/weekly_review.md) gathers the week's break lists, groups repeats, and drafts one batch of fixes, one PR per repo, through independent review. Breaks that need Schoology go into School Claude's next HANDOFF. Nightly fixes start only after a few clean weeks, when Katherine says so by pull request.
+
 ## Running workers
 
 As lead, split work into lanes only when it helps. Give each lane its output, source, write boundary and acceptance check. One integrator, one writer per destination. Use the lowest-cost model that meets the check (Haiku, Sonnet, Opus, then Fable for the hardest part). Workers send questions and results to you, and you ask Katherine one decision at a time.

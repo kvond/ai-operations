@@ -10,7 +10,7 @@
   "jobs": [
     {
       "id": "nightly_maintenance",
-      "name": "Nightly school system maintenance",
+      "name": "Nightly Loop 2 check",
       "owner": "Assigned authorized AI",
       "days": [
         "mon",
@@ -26,9 +26,8 @@
       "work_bucket": "nightly_maintenance",
       "skill": "schedule/README.md",
       "procedure_urls": [
-        "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md",
-        "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md",
-        "https://github.com/kvond/ai-operations/blob/main/ai-ops/review-and-merge.md"
+        "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md#loop-3-nightly-loop-2-check",
+        "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
       ],
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,

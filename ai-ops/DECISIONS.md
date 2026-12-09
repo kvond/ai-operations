@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 9, 2026: Loop 3 starts as one read-only nightly Loop 2 check
+
+Katherine, December 9, 2026, in her project chat, about the plan for a nightly Loop 3 check: "I like your plan ... can you put those plans into github, update the map and write me a scheduled prompt for claude?" (She called it Loop 1; the plan she meant is the Loop 3 nightly check, read that way and said so in the thread.)
+
+What it means:
+
+1. **While Loop 2 stabilizes, Loop 3 is one read-only check a night.** The existing `nightly_maintenance` job (10:53 PM, cloud routine "School: nightly maintenance") becomes the Nightly Loop 2 check: it compares that day's Loop 2 Runs rows with Ready batches, the Posted log and the Posted tab, and lists every break. It changes nothing.
+2. **Fixes go in once a week,** on Saturday, as one batch from that week's lists, through `weekly_review` (one PR per repo, independent review). Breaks that need Schoology go to School Claude's next HANDOFF.
+3. **Nightly fixes start only after a few clean weeks,** when Katherine says so by pull request.
+4. **The Loop 3 slot is now on for this one job.** Other Loop 3 jobs keep their tracks. The 10:53 PM time stays: after the Loop 2 chain and well before the 4:27 AM Morning School Brief.
+
+Where it lives: the `nightly_maintenance` and `weekly_review` jobs in [`schedule/school-schedule.json`](../schedule/school-schedule.json) and [duet.md, Loop 3: nightly Loop 2 check](../schedule/executors/duet.md#loop-3-nightly-loop-2-check).
+
 ## December 8, 2026: School Claude writes the 2:15 intake sweep during the Loop 2 test
 
 Katherine, December 8, 2026, in her main chat, after School Claude held its intake sweep because a cloud 2:15 sweep had left partial writes with no Runs claim, asked whether School Claude should do the sweep: "School Claude does it".

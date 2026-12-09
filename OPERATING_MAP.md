@@ -113,7 +113,7 @@ Start with [grading-manager](https://github.com/kvond/school-skills/blob/main/sk
 | # | Step | When, or after | Writer | Needs | Skill | Done when |
 |---|---|---|---|---|---|---|
 | 3.1 | Find the owner, if unclear | Before any work whose owner is unknown | Any AI | This repo | [ai-operations-router](skills/ai-operations-router/SKILL.md) | One owner and executor named |
-| 3.2 | Find problems | Daily 10:53 p.m. Eastern report-only maintenance; Saturday 8 a.m. weekly review; on demand | The saved task's owner; any AI on demand | Run receipts and this repo | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Expected and observed outcomes compared |
+| 3.2 | Find problems | Daily 10:53 p.m. Eastern read-only nightly Loop 2 check ([duet.md](schedule/executors/duet.md#loop-3-nightly-loop-2-check); Katherine, 2026-12-09); Saturday 8 a.m. weekly review, which batches the week's fixes; on demand | The saved task's owner; any AI on demand | Run receipts and this repo | [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) | Expected and observed outcomes compared |
 | 3.3 | Draft one bounded fix | After 3.2 | Drafter | GitHub; a `claude/` or `codex/` branch | [review and merge](ai-ops/review-and-merge.md) | A draft PR with passing checks and fictional-data tests |
 | 3.4 | Independent review | After 3.3 | Reviewer | GitHub | Same | The exact latest commit reviewed |
 | 3.5 | Merge | After 3.4 and passing checks | The review session from 3.4, never the author ([agreement 22](skills/project-manager/working-agreements.md)) | GitHub | Same | Merged. Executive tells Katherine afterward, and she may ask for a revert |

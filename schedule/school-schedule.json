@@ -109,8 +109,8 @@
           "loop": 3,
           "worker": "UD Claude cloud routines (Claude Duet), mainly at night",
           "how_to": "schedule/executors/duet.md",
-          "state": "later",
-          "note": "Loop 3 jobs keep their current tracks until Katherine moves them."
+          "state": "now",
+          "note": "Now for one job only: nightly_maintenance is the read-only nightly Loop 2 check (Katherine, 2026-12-09). Fixes go in once a week through weekly_review. Other Loop 3 jobs keep their current tracks."
         }
       ]
     },
@@ -160,7 +160,7 @@
   "jobs": [
     {
       "id": "nightly_maintenance",
-      "title": "Nightly school system maintenance",
+      "title": "Nightly Loop 2 check",
       "loop": 3,
       "trigger": {
         "type": "clock",
@@ -179,28 +179,24 @@
       },
       "eastern_cadence": "Daily, 10:53 p.m. Eastern",
       "dependencies": [
-        "Inspect actual private run outcomes and open loops; do not treat a missing receipt as proof of failed teaching work."
+        "Runs after the day's Loop 2 chain (2:15 p.m. onward) and before the 4:27 a.m. Morning School Brief. Do not treat a missing receipt as proof of failed teaching work."
       ],
       "skill_urls": [
         {
+          "title": "Loop 3 nightly check (duet.md)",
+          "url": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md#loop-3-nightly-loop-2-check"
+        },
+        {
           "title": "Improve System",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
-        },
-        {
-          "title": "Project Manager",
-          "url": "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md"
-        },
-        {
-          "title": "Review and merge",
-          "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/review-and-merge.md"
         }
       ],
       "capabilities": [
-        "GitHub read; branch/PR write only for an authorized bounded repair",
-        "Approved private school run records read"
+        "GitHub read",
+        "Grading Checklist read: Runs, Ready batches, Posted log, Posted, Sweep receipts, Last run date. No writes except the check's own Runs row"
       ],
       "completion_evidence": [
-        "Expected and observed outcomes compared; any repair has its own independently reviewed PR and next real-run check.",
+        "One break list for the day: every expected Loop 2 job checked against its Runs row and, for imports, the Ready batches and Posted log. Nothing changed.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -214,10 +210,10 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Inspect existing jobs and records, choose one bounded improvement, and follow independent review. Do not activate the proposed overnight API writer or change a live schedule during maintenance without separate saved-task reconciliation."
+        "Read-only check while Loop 2 stabilizes (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)). Follow the Loop 3 nightly check in schedule/executors/duet.md: compare today's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break. Change nothing: no score, Schoology, Drive, sheet cell other than your own Runs row, routine or pull request. Fixes are batched once a week by weekly_review. Nightly fixes start only when Katherine turns them on after a few clean weeks."
       ],
-      "catch_up": "Review the latest available outcomes once. Do not replay every missed nightly occurrence or rerun school jobs just to manufacture receipts.",
-      "idempotency": "One maintenance report per occurrence; resume an existing repair PR rather than opening a duplicate.",
+      "catch_up": "Check the latest school day once. Do not replay missed nights or rerun school jobs to manufacture receipts.",
+      "idempotency": "One break list per night; a rerun rewrites that night's list instead of adding a second.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
@@ -225,17 +221,19 @@
       },
       "inputs": [
         "Runs tab",
+        "Ready batches",
+        "Posted log",
+        "Posted tab",
         "GitHub"
       ],
       "outputs": [
-        "Report",
-        "Repair PRs"
+        "Break list (no changes)"
       ],
-      "receipt_location": "Runs tab: a maintenance row; each repair is verified on its next real run",
+      "receipt_location": "Runs tab: one check row whose \"What failed\" holds the break list",
       "cost_route": {
         "now": "chat_plan",
-        "cheapest_that_fits": "Script check first; AI only when the check shows a problem",
-        "fallback": "AI every night"
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "None"
       },
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
@@ -1078,7 +1076,8 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Review the three loops, unresolved receipts, readiness and recurring failures. Report once in Katherine's requested order. Drive tidy is report/proposal only until its current Dot-only execution restriction is explicitly handed over and reconciled."
+        "Review the three loops, unresolved receipts, readiness and recurring failures. Report once in Katherine's requested order. Drive tidy is report/proposal only until its current Dot-only execution restriction is explicitly handed over and reconciled.",
+        "Weekend fix batch (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)): gather the week's nightly_maintenance break lists from the Runs tab, group repeats, and draft one batch of fixes as one PR per repo, through independent review. Breaks only School Claude can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology."
       ],
       "catch_up": "Review the most recent school week once; do not emit one report for every missed Saturday.",
       "idempotency": "One review per week; continue existing fixes and decisions rather than making duplicate work.",

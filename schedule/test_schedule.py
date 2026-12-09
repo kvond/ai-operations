@@ -269,7 +269,7 @@ class Tracks(unittest.TestCase):
 
     def test_every_loop_has_a_worker_slot(self):
         loops = self.data["runtime_policy"]["loop_workers"]["loops"]
-        self.assertEqual({x["loop"]: x["state"] for x in loops}, {1: "later", 2: "now", 3: "later"})
+        self.assertEqual({x["loop"]: x["state"] for x in loops}, {1: "later", 2: "now", 3: "now"})
         self.assertEqual(self.tracks.check_loop_workers(self.data), [])
         bad = self.copy.deepcopy(self.data)
         bad["runtime_policy"]["loop_workers"]["loops"][0]["how_to"] = "schedule/executors/missing.md"
