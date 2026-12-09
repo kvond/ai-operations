@@ -73,7 +73,7 @@ Sonnet medium runs the rule-based steps, so a run shows where the directions bre
 Setup, done once by Katherine (a job run never edits them):
 
 1. In her Red Clay Chrome, open the Claude extension, choose **Sonnet** (medium effort if offered), paste the first prompt below into a new chat and save it as a shortcut named `loop2-daily`. With the clock icon, schedule it **Daily** at **2:15 PM**.
-2. Open a new chat, choose **Opus**, paste the second prompt and save it as `loop2-feedback`. Schedule it **Daily** at **3:15 PM**.
+2. Open a new chat, choose **Opus**, paste the second prompt and save it as `loop2-feedback`. Leave it unscheduled for now; when Katherine says the 3:15 trigger is on, schedule it **Daily** at **3:15 PM**.
 3. If the schedule screen shows a model, check each shortcut keeps its own. Whether a scheduled shortcut keeps the model it was saved with is not stated in the help pages; the watched test confirms it.
 4. For the watched test, run `/loop2-daily` by hand, then `/loop2-feedback` after it finishes, and watch both. If 3:15 turns out too early or too late, move the second schedule.
 
@@ -86,7 +86,7 @@ You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
-3. Run steps 1 to 4 under "Run order" in that file, one at a time. For each job, open schedule/jobs/<job>.md on main and do its start prompt, with the skills it links in kvond/school-skills on main. Never start a job before its clock time. Skip a job that is not due today, with a "not due" line. Do not run steps 5 to 7 and judge no growth; the loop2-feedback shortcut runs them on Opus.
+3. Run steps 1 to 4 under "Run order" in that file, one at a time. For each job, open schedule/jobs/<job>.md on main and do its start prompt, with the skills it links in kvond/school-skills on main. Never start a job before its clock time. Skip a job that is not due today, with a "not due" line. Do not run steps 5 to 7, and judge no growth; the loop2-feedback shortcut runs them on Opus.
 4. Claim each job in the Runs tab of the Grading Checklist before you write anything, and finish its row with what you did and what is left.
 5. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF in the Runs tab, and say what is done and what is left.
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.

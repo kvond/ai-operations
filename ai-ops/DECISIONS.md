@@ -14,7 +14,7 @@ What it means:
 2. **Opus for the 3:15 run.** Judging growth between a first and a second answer, and writing the paper that takes one revision question further, is the judgment step (her December 8 rule: "shift to opus at the revisions step"). Fable stays for building and very complicated work; Sonnet stays for the rule-based 2:15 run.
 3. **The feedback run** writes one revision question per answered slide and, once a student's second answer is in, one growth-and-writing paper on just one of those questions, for extra credit. Where students see the questions for the other slides is still her open choice on the Waiting on you tab; until then the paper prints its one question as now.
 4. **The scan growth check** (new job `scan_growth_check`) takes each returned Revision Paper scan in order: growth evaluated, filed in the student's folder, revision completion graded in the lesson's extra credit Revision Paper column, then imported into Schoology. Scans of other completion work stay with the 2:15 sweep.
-5. **The 3:15 trigger stays off** (gray on her map) until she says it is on.
+5. **The 3:15 trigger stays off** until she says it is on.
 
 Where it lives: [student-feedback, 2026-12-09](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09) and the Grading Manager paper stages in school-skills; the `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` jobs and `runtime_policy.run_order` in [`schedule/school-schedule.json`](../schedule/school-schedule.json); [school-claude.md, Scheduled shortcut](../schedule/executors/school-claude.md#scheduled-shortcut).
 
