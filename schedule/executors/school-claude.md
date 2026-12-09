@@ -65,7 +65,7 @@ Setup, done once by Katherine (a job run never edits it):
 1. In her Red Clay Chrome, open the Claude extension and paste the prompt below into a new chat.
 2. Save it as a shortcut named `loop2-daily`.
 3. Click the clock icon, choose the shortcut, set **Daily** at **2:15 PM**.
-4. Pick the model if the schedule offers one: Sonnet for daily runs; a stronger model for the first watched full test.
+4. Pick Sonnet at medium effort if the schedule offers a choice, for the daily runs and for the watched test too, so the test shows where the directions break ([rule 4](README.md#rules-for-every-executor); Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). Fixes to the directions are built with Fable.
 5. For the watched test, run `/loop2-daily` by hand once and watch it.
 
 The prompt holds no rules of its own. Everything it does comes from GitHub `main`, so a merged change reaches the next run without editing the shortcut.
