@@ -182,6 +182,7 @@ function render() {
     if (o.state in counts) counts[o.state]++;
     const lanes = [];
     if (row.kind === 'timer') lanes.push('<span class="chip tm">Lesson Host timer</span>');
+    if (row.step) lanes.push(`<span class="chip sc">Loop 2 run order: step ${row.step}</span>`);
     if (row.school_claude) lanes.push(`<span class="chip sc">School Claude ${esc(row.school_claude)}</span>`);
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
     html += `<article class="job">

@@ -30,7 +30,7 @@ You work through connectors and repo access, not a browser of your own. Use a Dr
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
 - **Natural fit, if A3 to A6 pass:** `morning_brief`, `after_school_brief`, `intake_sweep`, `two_week_prep`, `nightly_maintenance`, `weekly_review`, `agenda_notes`.
-- **Papers:** `revision_papers_biology` and `revision_papers_slides` stay reported broken until a real run is verified. One builder rebuilds the shared packet at a time.
+- **Papers:** `revision_papers_biology` and `revision_papers_slides` are School Claude's (Katherine's Loop 2 project brief, December 9, 2026: cloud routines only read). A cloud run of either only reads and reports; it writes no paper, packet or Printables link. Both stay reported broken until a real run is verified.
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has the signed-in Red Clay Chrome, by Katherine's message.
 
 ## Running workers

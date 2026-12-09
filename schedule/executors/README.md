@@ -10,6 +10,18 @@ Under Each AI checks (Katherine, 2026-12-04, 8:49 p.m.), every AI that may run s
 | ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision, confirmed in her own message on 2026-12-05 ("for now"); may take student-record jobs; access and any start route unverified |
 | Any other AI, such as a Claude Code, Codex or Gemini session | [other-ai.md](other-ai.md) | Other AI, access unverified. Grants nothing new; prepares only unless Katherine's request makes it a step's Writer |
 
+## Loop workers
+
+Each loop has one main worker and one how-to file (Katherine, December 8, 2026: "Set up the job files, how-to files and map tracks so the other two loops can slot in later with their own how-to files"). The list lives in `runtime_policy.loop_workers` of [school-schedule.json](../school-schedule.json) and prints on the [System Map](../../SYSTEM_MAP.md#loop-workers).
+
+| Loop | Main worker | How-to file | State |
+|---|---|---|---|
+| 1 · Plan and teach | School ChatGPT (AIHS ChatGPT or personal school ChatGPT) | [chatgpt.md](chatgpt.md) | Later: slot only |
+| 2 · Turn-ins and grades | School Claude, one job at a time in its [run order](school-claude.md#run-order), started by one [scheduled shortcut](school-claude.md#scheduled-shortcut) | [school-claude.md](school-claude.md) | Now |
+| 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](duet.md) | Later: slot only |
+
+A slot marked later changes no job's tracks and assigns nothing. To turn a loop on: give its how-to file a Run order and a start prompt like School Claude's, move that loop's jobs' `tracks` to the worker, add `run_order` for it, and open the PR. Until then cloud routines only read and report on Loop 2 work.
+
 Each job's start prompt in [schedule/jobs/](../jobs/) says what to do, the same for every AI. Each entry file says how that AI reaches each tool: School Claude only through the signed-in Red Clay Chrome, never a connector; a cloud AI through connectors it has confirmed open the Red Clay account, handing browser and Red Clay Drive steps to School Claude. Any AI resumes from the HANDOFF in the Runs tab (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
 
 If no file names you, use [other-ai.md](other-ai.md). Other AIs (Gemini, Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.

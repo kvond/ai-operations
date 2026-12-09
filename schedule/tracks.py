@@ -145,6 +145,7 @@ def when(job):
 def plan(data, routines=None):
     """Plain rows for every job, in time order."""
     routines = saved_routines() if routines is None else routines
+    order = run_order(data)
     rows = []
     for job in sorted(data['jobs'], key=sort_key):
         tr = job.get('tracks', {'school_claude': 'none', 'cloud': 'none'})
@@ -163,6 +164,7 @@ def plan(data, routines=None):
             'school_claude': SC_TEXT[tr['school_claude']],
             'cloud': CLOUD_TEXT[tr['cloud']],
             'routine': routines.get(job['id'], ''),
+            'step': order.index(job['id']) + 1 if job['id'] in order else 0,
             'your_part': part,
             'outcomes': {key: dict(zip(('state', 'text'), outcome(job, s, c))) for key, _, s, c in SCENARIOS},
             'job_file': f'https://github.com/kvond/ai-operations/blob/main/schedule/jobs/{job["id"]}.md',
@@ -188,9 +190,11 @@ def check(data, routines=None):
     for job_id in executor_bullet('school-claude.md', 'Natural fit'):
         if by_id.get(job_id, {}).get('school_claude') not in ('writes', 'browser_step'):
             problems.append(f'school-claude.md names {job_id} as a natural fit, but its track does not')
-    for job_id in executor_bullet('school-claude.md', 'Revision Papers'):
-        if by_id.get(job_id, {}).get('school_claude') != 'if_access':
-            problems.append(f'school-claude.md names {job_id} under Revision Papers, but its track is not if_access')
+    for job_id, tr in by_id.items():
+        if tr.get('school_claude') in ('writes', 'browser_step') and job_id not in executor_bullet('school-claude.md', 'Natural fit'):
+            problems.append(f'{job_id}: School Claude writes it, but school-claude.md does not list it as a natural fit')
+    problems += check_run_order(data)
+    problems += check_loop_workers(data)
     for job_id in executor_bullet('duet.md', 'Natural fit'):
         if by_id.get(job_id, {}).get('cloud', 'none') == 'none':
             problems.append(f'duet.md names {job_id} as a natural fit, but it has no cloud role')
@@ -209,4 +213,50 @@ def check(data, routines=None):
     for job_id in routines:
         if job_id not in ids:
             problems.append(f'duet.md routine points to unknown job {job_id}')
+    return problems
+
+
+def run_order(data):
+    """School Claude's Loop 2 chain: job ids in the order it runs them."""
+    return list(data['runtime_policy'].get('run_order', {}).get('order', []))
+
+
+def check_run_order(data):
+    """The chain holds every clock Loop 2 job School Claude writes, once; it starts at the first job's time."""
+    problems = []
+    ro = data['runtime_policy'].get('run_order')
+    if not ro:
+        return ['runtime_policy.run_order is missing']
+    jobs = {j['id']: j for j in data['jobs']}
+    order = ro['order']
+    if len(order) != len(set(order)):
+        problems.append('run_order lists a job twice')
+    for job_id in order:
+        j = jobs.get(job_id)
+        if j is None:
+            problems.append(f'run_order names unknown job {job_id}')
+            continue
+        if j['loop'] != ro['loop'] or j['tracks']['school_claude'] not in ('writes', 'browser_step'):
+            problems.append(f'run_order names {job_id}, but School Claude does not write it in Loop {ro["loop"]}')
+    for j in data['jobs']:
+        if j['loop'] == ro['loop'] and j['trigger']['type'] == 'clock' \
+                and j['tracks']['school_claude'] in ('writes', 'browser_step') and j['id'] not in order:
+            problems.append(f'{j["id"]}: School Claude writes it at a clock time, but it is not in run_order')
+    first = jobs.get(order[0]) if order else None
+    if first and ro.get('shortcut', {}).get('time') != first['trigger'].get('time'):
+        problems.append('run_order shortcut time is not the first job\'s clock time')
+    return problems
+
+
+def check_loop_workers(data):
+    """One slot per loop, each pointing to a how-to file that exists."""
+    lw = data['runtime_policy'].get('loop_workers', {}).get('loops', [])
+    problems = []
+    if sorted(x['loop'] for x in lw) != sorted(l['id'] for l in data['loops']):
+        problems.append('loop_workers needs exactly one slot per loop')
+    for x in lw:
+        if not (HERE.parent / x['how_to']).exists():
+            problems.append(f'loop {x["loop"]} how-to file {x["how_to"]} does not exist')
+        if x['state'] not in ('now', 'later'):
+            problems.append(f'loop {x["loop"]}: bad state {x["state"]}')
     return problems

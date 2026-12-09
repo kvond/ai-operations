@@ -84,7 +84,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 </footer>
 </div>
 <script type="application/json" id="data">{
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "sheet": "1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI",
  "scenarios": [
   [
@@ -117,6 +117,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "",
    "cloud": "does it",
    "routine": "Morning school brief",
+   "step": 0,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -150,6 +151,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "only reads; writes nothing",
    "routine": "School: weekday sweep (2:15 PM)",
+   "step": 1,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -183,6 +185,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "",
    "cloud": "",
    "routine": "",
+   "step": 0,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -216,6 +219,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "",
    "cloud": "does it",
    "routine": "After-school brief",
+   "step": 0,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -242,30 +246,31 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology Lesson Host Revision Papers",
    "loop": 2,
    "time": "2:30 PM",
-   "when": "School days, 2:30 p.m. Eastern",
+   "when": "School days, not before 2:30 p.m. Eastern, in School Claude's Loop 2 run order",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
-   "school_claude": "can do it if its checks pass",
-   "cloud": "does it",
+   "school_claude": "does it",
+   "cloud": "only reads; writes nothing",
    "routine": "School: Biology Lesson Host Revision Papers (2:30 PM)",
+   "step": 5,
    "your_part": "Reported broken; not yet proven fixed.",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "The cloud routine does it."
+     "text": "School Claude does it. The cloud sweep only reads."
     },
     "cloud": {
-     "state": "runs",
-     "text": "The cloud routine does it."
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude can do it if its checks pass."
+     "text": "School Claude does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_biology.md"
@@ -275,30 +280,31 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Google Slides Revision Papers",
    "loop": 2,
    "time": "2:30 PM",
-   "when": "School days, 2:30 p.m. Eastern",
+   "when": "School days, not before 2:30 p.m. Eastern, in School Claude's Loop 2 run order",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
-   "school_claude": "can do it if its checks pass",
-   "cloud": "does it",
+   "school_claude": "does it",
+   "cloud": "only reads; writes nothing",
    "routine": "School: Google Slides Revision Papers, Forensics and A&P (2:30 PM)",
+   "step": 6,
    "your_part": "Reported broken; not yet proven fixed.",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "The cloud routine does it."
+     "text": "School Claude does it. The cloud sweep only reads."
     },
     "cloud": {
-     "state": "runs",
-     "text": "The cloud routine does it."
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude can do it if its checks pass."
+     "text": "School Claude does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_slides.md"
@@ -315,6 +321,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "",
    "routine": "",
+   "step": 2,
    "your_part": "Keep the school Chrome open and signed in.",
    "outcomes": {
     "both": {
@@ -348,6 +355,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "gets it ready",
    "routine": "School: daily Biology parent notes",
+   "step": 3,
    "your_part": "You check the notes afterward.",
    "outcomes": {
     "both": {
@@ -381,6 +389,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "",
    "cloud": "does it",
    "routine": "School: Thursday prep",
+   "step": 0,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -414,6 +423,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "enters it in Schoology or I-Tracker",
    "cloud": "gets it ready",
    "routine": "School: Friday parent notes",
+   "step": 4,
    "your_part": "You approve the drafts.",
    "outcomes": {
     "both": {
@@ -447,6 +457,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "",
    "cloud": "does it",
    "routine": "School: Saturday review",
+   "step": 0,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -480,6 +491,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "",
    "cloud": "",
    "routine": "",
+   "step": 0,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -513,6 +525,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "",
    "cloud": "does it",
    "routine": "School: nightly maintenance",
+   "step": 0,
    "your_part": "",
    "outcomes": {
     "both": {
@@ -546,6 +559,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "does it",
    "routine": "",
+   "step": 0,
    "your_part": "You ask for it.",
    "outcomes": {
     "both": {
@@ -657,6 +671,7 @@ function render() {
     if (o.state in counts) counts[o.state]++;
     const lanes = [];
     if (row.kind === 'timer') lanes.push('<span class="chip tm">Lesson Host timer</span>');
+    if (row.step) lanes.push(`<span class="chip sc">Loop 2 run order: step ${row.step}</span>`);
     if (row.school_claude) lanes.push(`<span class="chip sc">School Claude ${esc(row.school_claude)}</span>`);
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
     html += `<article class="job">

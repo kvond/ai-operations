@@ -23,7 +23,11 @@ Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_l
 | `clock` / `chrome_run` | At 2:30 p.m. on school days, for now School Claude in Katherine's school (Red Clay) Chrome on her Mac or Windows computer, signed in to Schoology, starts the Chrome run (Katherine, 2026-12-07); no Go tap (Katherine, 2026-12-05). Her own message can also start it. |
 | `event` / `direct_request` | Make the specific requested Agenda edit; no clock occurrence exists. |
 
-The Friday letter starts on its own at 2:30 p.m. once grade posting is verified, with no reply from Katherine and no attendance, and stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until she approves the drafts ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5, morning answers). Mon/Wed notes start from her reply and use the attendance it gives, and notes for students whose attendance cannot be confirmed are held and reported. Entered Mon/Wed notes need no per-note approval.
+The Friday letter starts on its own at 2:30 p.m. once grade posting is verified, with no reply from Katherine and no attendance, and stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until she approves the drafts ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5, morning answers). Mon/Wed notes start on their own with no attendance step and end with her make-up line (Katherine, December 8, 2026); entered Mon/Wed notes need no per-note approval.
+
+## Loop workers and run order
+
+`runtime_policy.loop_workers` gives each loop one main worker and one how-to file: Loop 2 is School Claude now; Loop 1 (school ChatGPT) and Loop 3 (UD Claude cloud routines, mainly at night) are slots for later that assign nothing yet. `runtime_policy.run_order` is School Claude's Loop 2 chain: one job at a time, each starting when the one before it finishes and never before its own clock time, started by one daily Claude in Chrome shortcut at 2:15 p.m. The clock times above stay as the earliest start for each job. See [school-claude.md](executors/school-claude.md#run-order) and the [System Map](../SYSTEM_MAP.md#loop-2-run-order). `render_map.py --check` fails if a clock Loop 2 job School Claude writes is missing from the chain or a loop has no slot.
 
 ## Inspect due and upcoming work
 

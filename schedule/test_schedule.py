@@ -243,6 +243,36 @@ class Tracks(unittest.TestCase):
         self.assertEqual({k for k, v in states.items() if v in ("waits", "part")}, set())
         self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan"})
 
+    def test_revision_papers_are_school_claudes_and_cloud_only_reads(self):
+        for job_id in ("revision_papers_biology", "revision_papers_slides"):
+            self.assertEqual(self.jobs[job_id]["tracks"], {"school_claude": "writes", "cloud": "reads_only"})
+            self.assertEqual(self.tracks.outcome(self.jobs[job_id], False, True)[0], "waits")
+            self.assertIn(job_id, self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+
+    def test_loop2_run_order_is_one_chain_from_2_15(self):
+        ro = self.data["runtime_policy"]["run_order"]
+        self.assertEqual(ro["order"], ["intake_sweep", "schoology_chrome_run", "biology_lesson_notes",
+                                       "friday_grade_letter", "revision_papers_biology", "revision_papers_slides"])
+        self.assertEqual(ro["shortcut"]["time"], "14:15")
+        steps = {r["id"]: r["step"] for r in self.tracks.plan(self.data)}
+        self.assertEqual(steps["intake_sweep"], 1)
+        self.assertEqual(steps["morning_brief"], 0)
+        text = (HERE / "executors" / "school-claude.md").read_text()
+        listed = [line.split("`")[1] for line in text.split("## Run order", 1)[1].split("\n## ", 1)[0].splitlines()
+                  if line[:1].isdigit()]
+        self.assertEqual(listed, ro["order"])
+        bad = self.copy.deepcopy(self.data)
+        bad["runtime_policy"]["run_order"]["order"].remove("revision_papers_slides")
+        self.assertTrue(any("revision_papers_slides" in p for p in self.tracks.check_run_order(bad)))
+
+    def test_every_loop_has_a_worker_slot(self):
+        loops = self.data["runtime_policy"]["loop_workers"]["loops"]
+        self.assertEqual({x["loop"]: x["state"] for x in loops}, {1: "later", 2: "now", 3: "later"})
+        self.assertEqual(self.tracks.check_loop_workers(self.data), [])
+        bad = self.copy.deepcopy(self.data)
+        bad["runtime_policy"]["loop_workers"]["loops"][0]["how_to"] = "schedule/executors/missing.md"
+        self.assertTrue(self.tracks.check_loop_workers(bad))
+
     def test_phone_page_embeds_plan_safely_and_holds_no_run_data(self):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]

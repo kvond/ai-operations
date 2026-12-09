@@ -40,9 +40,46 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 2:15 (yours for her 24-hour Loop 2 test, Katherine, December 8, 2026: "School Claude does it"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (starts at 2:30 with no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (starts on its own; no attendance step), the browser step of `friday_grade_letter` (entering letters only after she approves the drafts), and `agenda_notes` (when she asks).
-- **Revision Papers, if A3, A4 and A9 pass in this Chrome:** `revision_papers_biology` and `revision_papers_slides`.
+- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 2:15 (yours for her 24-hour Loop 2 test, Katherine, December 8, 2026: "School Claude does it"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (starts on its own; no attendance step), the browser step of `friday_grade_letter` (entering letters only after she approves the drafts), `revision_papers_biology` and `revision_papers_slides` (yours, with A3, A4 and A9 also passing; Katherine's Loop 2 project brief, December 9, 2026: School Claude is the only Loop 2 worker and cloud routines only read; both stay reported broken until a real run is read back), and `agenda_notes` (when she asks).
 - **Hand off the rest** unless the self-check shows the access.
+
+## Run order
+
+You run one job at a time, in this order, as one chain ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)):
+
+1. `intake_sweep`, from 2:15
+2. `schoology_chrome_run`, not before 2:30
+3. `biology_lesson_notes`, Monday and Wednesday only
+4. `friday_grade_letter`, Friday only, stops at drafts
+5. `revision_papers_biology`, not before 2:30
+6. `revision_papers_slides`, right after step 5; the two share one packet
+
+Each job starts when the one before it has finished (done, held, or not due today) and never before its own clock time. A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer (2:15 to 2:59) is a script, not one of your steps.
+
+## Scheduled shortcut
+
+Katherine starts the whole chain with one saved Claude in Chrome shortcut. The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome), checked December 9, 2026). There is no school-days option, so the shortcut runs daily and the prompt checks the school day itself. Chrome must be open, in her Red Clay profile, on a computer that is awake (the home laptop stays awake; the school computer sleeps).
+
+Setup, done once by Katherine (a job run never edits it):
+
+1. In her Red Clay Chrome, open the Claude extension and paste the prompt below into a new chat.
+2. Save it as a shortcut named `loop2-daily`.
+3. Click the clock icon, choose the shortcut, set **Daily** at **2:15 PM**.
+4. Pick the model if the schedule offers one: Sonnet for daily runs; a stronger model for the first watched full test.
+5. For the watched test, run `/loop2-daily` by hand once and watch it.
+
+The prompt holds no rules of its own. Everything it does comes from GitHub `main`, so a merged change reaches the next run without editing the shortcut.
+
+```text
+You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 daily run.
+
+1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
+2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
+3. Run the jobs in the order under "Run order" in that file, one at a time. For each job, open schedule/jobs/<job>.md on main and do its start prompt, with the skills it links in kvond/school-skills on main. Never start a job before its clock time. Skip a job that is not due today, with a "not due" line.
+4. Claim each job in the Runs tab of the Grading Checklist before you write anything, and finish its row with what you did and what is left.
+5. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF in the Runs tab, and say what is done and what is left.
+6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
+```
 
 ## Before you ask
 
