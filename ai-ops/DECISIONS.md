@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 9, 2026 (night): Notifications every run, and papers as Google Docs
+
+- **Every run reads Schoology Notifications.** A turn-in from 9 a.m. on December 9 was never graded, because the catch-up run and the 3:15 run that evening did not read Notifications. Any run that does intake or the afternoon Chrome run's work, whether started by Katherine, a rerun, a catch-up or a resumed HANDOFF, reads Notifications back to the last verified cutoff (the Source cutoff of the latest Runs row that finished that read) before it scores or enters zeros. The next run logs and scores the missed turn-in first.
+- **Revision Papers are Google Docs** (Katherine, choosing "Google Docs": "1 easy"). School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist. No `render.py` or PDF step in its Chrome.
+- **Where it lives:** [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 2 and its one-time catch-up, [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) Revision Paper sub-steps, [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md), the job entries in `schedule/school-schedule.json` and [school-claude.md](../schedule/executors/school-claude.md).
+
 ## December 9, 2026 (evening): Biology IDs, changed revisions, rounding and approximate scores
 
 Katherine answered four Loop 2 questions from School Claude's first check run, each by picking an option in her Claude Duet main chat.

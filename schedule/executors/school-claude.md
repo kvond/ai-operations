@@ -19,6 +19,7 @@ Everything goes through this Chrome, signed in to Katherine's Red Clay account. 
 | GitHub | Open `github.com/kvond/ai-operations` and `github.com/kvond/school-skills` in a tab, `main` branch |
 | Runs tab and Grading Checklist | Open the [Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit) in a tab. Other sheets: open the link the job's skill gives |
 | Drive: student folders, FILES, packets | Open Drive in a tab. Make, upload, copy and move files with Drive's own menus, then reopen each one to read it back |
+| Revision Papers, Copy Reports and the print packet | Google Docs, made in this Chrome: each paper inside the student's Red Clay folder, the day's all-class packet as one Doc in School Drive FILES with each paper on a new page. Reopen each to read it back, then link it on the Grading Checklist (Submission audit, class tab, Printables). No `render.py` and no PDF here (Katherine, 2026-12-09, choosing "Google Docs": "1 easy") |
 | SCANS (returned paper scans) | The [SCANS folder](https://drive.google.com/drive/folders/1Nt3pXVXWKHb0PSzcjX7pD5gbpAVA3kn0) in her Red Clay Drive |
 | School Drive FILES | No link is recorded yet. In this Chrome, find the "Schoology files" folder in her Red Clay Drive, then record its link in your Runs row so it can be added here |
 | Master Agenda (which days were taught) | The [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit) |
