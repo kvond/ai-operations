@@ -54,30 +54,53 @@ You run one job at a time, in this order, as one chain ([Loop 2 run order](../..
 5. `revision_papers_biology`, not before 2:30
 6. `revision_papers_slides`, right after step 5; the two share one packet
 
-Each job starts when the one before it has finished (done, held, or not due today) and never before its own clock time. A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer (2:15 to 2:59) is a script, not one of your steps.
+Each job starts when the one before it has finished (done, held, or not due today) and never before its own clock time. A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer (2:15 to 2:59) is a script, not one of your steps. Steps 1 to 4 run in the `loop2-daily` shortcut on Sonnet; steps 5 and 6 run in the `loop2-papers` shortcut on Opus ([Scheduled shortcut](#scheduled-shortcut)).
 
 ## Scheduled shortcut
 
-Katherine starts the whole chain with one saved Claude in Chrome shortcut. The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome), checked December 9, 2026). There is no school-days option, so the shortcut runs daily and the prompt checks the school day itself. Chrome must be open, in her Red Clay profile, on a computer that is awake (the home laptop stays awake; the school computer sleeps).
+Katherine starts the chain with two saved Claude in Chrome shortcuts. The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). There is no school-days option, so each shortcut runs daily and its prompt checks the school day itself. Chrome must be open, in her Red Clay profile, on a computer that is awake (the home laptop stays awake; the school computer sleeps).
 
-Setup, done once by Katherine (a job run never edits it):
+Two shortcuts, because one chat keeps one model:
 
-1. In her Red Clay Chrome, open the Claude extension and paste the prompt below into a new chat.
-2. Save it as a shortcut named `loop2-daily`.
-3. Click the clock icon, choose the shortcut, set **Daily** at **2:15 PM**.
-4. Pick Sonnet at medium effort if the schedule offers a choice, for the daily runs and for the watched test too, so the test shows where the directions break ([rule 4](README.md#rules-for-every-executor); Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). Fixes to the directions are built with Fable.
-5. For the watched test, run `/loop2-daily` by hand once and watch it.
+| Shortcut | Starts | Model | Steps |
+|---|---|---|---|
+| `loop2-daily` | Daily, 2:15 PM | Sonnet, medium effort | 1 to 4: intake, Schoology run, Mon/Wed notes, Friday letter |
+| `loop2-papers` | Daily, 3:15 PM | Opus | 5 and 6: Biology and Slides Revision Papers |
 
-The prompt holds no rules of its own. Everything it does comes from GitHub `main`, so a merged change reaches the next run without editing the shortcut.
+Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them; fixes to the directions are built with Fable ([rule 4](README.md#rules-for-every-executor); Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). The Revision Paper steps run on Opus from the start, because comparing a revision with the first answer is the judgment step (Katherine, 2026-12-08: "shift to opus at the revisions step. why wait for the system to hang?"). `loop2-papers` starts only after `loop2-daily` has finished, so there is still one browser writer at a time.
+
+Setup, done once by Katherine (a job run never edits them):
+
+1. In her Red Clay Chrome, open the Claude extension, choose **Sonnet** (medium effort if offered), paste the first prompt below into a new chat and save it as a shortcut named `loop2-daily`. With the clock icon, schedule it **Daily** at **2:15 PM**.
+2. Open a new chat, choose **Opus**, paste the second prompt and save it as `loop2-papers`. Schedule it **Daily** at **3:15 PM**.
+3. If the schedule screen shows a model, check each shortcut keeps its own. Whether a scheduled shortcut keeps the model it was saved with is not stated in the help pages; the watched test confirms it.
+4. For the watched test, run `/loop2-daily` by hand, then `/loop2-papers` after it finishes, and watch both. If 3:15 turns out too early or too late, move the second schedule.
+
+The prompts hold no rules of their own. Everything they do comes from GitHub `main`, so a merged change reaches the next run without editing a shortcut.
+
+`loop2-daily` (Sonnet):
 
 ```text
-You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 daily run.
+You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 daily run, steps 1 to 4.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
-3. Run the jobs in the order under "Run order" in that file, one at a time. For each job, open schedule/jobs/<job>.md on main and do its start prompt, with the skills it links in kvond/school-skills on main. Never start a job before its clock time. Skip a job that is not due today, with a "not due" line.
+3. Run steps 1 to 4 under "Run order" in that file, one at a time. For each job, open schedule/jobs/<job>.md on main and do its start prompt, with the skills it links in kvond/school-skills on main. Never start a job before its clock time. Skip a job that is not due today, with a "not due" line. Do not run steps 5 and 6; the loop2-papers shortcut runs them on Opus.
 4. Claim each job in the Runs tab of the Grading Checklist before you write anything, and finish its row with what you did and what is left.
 5. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF in the Runs tab, and say what is done and what is left.
+6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
+```
+
+`loop2-papers` (Opus):
+
+```text
+You are School Claude, in Katherine's Red Clay school Chrome, on Opus. This is the Loop 2 Revision Papers run, steps 5 and 6.
+
+1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
+2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
+3. Open the Runs tab of the Grading Checklist. Start only when today's rows for steps 1 to 4 are finished (done, held, not due or handed off). If one is still open, wait and check again every 5 minutes, for up to 45 minutes; then write a HANDOFF saying the papers waited on that step, and stop.
+4. Run steps 5 and 6 under "Run order" in that file, in order: open schedule/jobs/revision_papers_biology.md, then schedule/jobs/revision_papers_slides.md, on main, and do each start prompt with the skills it links in kvond/school-skills on main. Hold any revision comparison you are unsure of, as student-feedback says.
+5. Claim each job in the Runs tab before you write anything, and finish its row with what you did and what is left. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF, and say what is done and what is left.
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```
 

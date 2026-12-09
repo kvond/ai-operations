@@ -87,7 +87,12 @@ Scores are staged before the Schoology import; notes and the Friday letter need 
 | 5 | [Biology Lesson Host Revision Papers](schedule/jobs/revision_papers_biology.md) (`revision_papers_biology`) | 2:30 PM | School days |
 | 6 | [Google Slides Revision Papers](schedule/jobs/revision_papers_slides.md) (`revision_papers_slides`) | 2:30 PM | School days |
 
-**Scheduled shortcut:** “loop2-daily”, daily at 2:15 PM Eastern. One saved Claude in Chrome shortcut, scheduled daily at 2:15 p.m. Eastern. The extension repeats daily, weekly, monthly or yearly, with no school-days option, so the run itself checks the school day and stops if it is not one. Katherine sets it up; a job run never edits it. How to set it up: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcut).
+**Scheduled shortcuts:** Each shortcut is a saved Claude in Chrome shortcut, scheduled daily: the extension repeats daily, weekly, monthly or yearly, with no school-days option, so each run checks the school day itself and stops if it is not one. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Katherine sets them up; a job run never edits them. How to set them up: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcut).
+
+| Shortcut | Starts | Model | Steps |
+|---|---|---|---|
+| `loop2-daily` | Daily, 2:15 PM | Sonnet, medium effort | 1, 2, 3, 4. Runs steps 1 to 4, then ends. |
+| `loop2-papers` | Daily, 3:15 PM | Opus | 5, 6. Runs the two Revision Paper jobs on Opus, because comparing a revision with the first answer is the judgment step (Katherine, 2026-12-08: "shift to opus at the revisions step. why wait for the system to hang?"). It starts only after today's steps 1 to 4 have finished rows in the Runs tab; if one is still open it waits, rechecking every 5 minutes for up to 45 minutes, then holds with a HANDOFF. |
 
 
 ## Handoff order and ledger
@@ -345,7 +350,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
-- December 9: School Claude owns both Revision Paper jobs; a cloud routine for them only reads (Katherine's Loop 2 project brief: School Claude is the only Loop 2 worker, cloud routines only read and report). School Claude runs Loop 2 as one chain, one job at a time: intake, the Schoology run, Mon/Wed notes, the Friday letter, then the two Revision Paper jobs, started by one daily Claude in Chrome shortcut at 2:15. Each loop has a worker slot and how-to file: Loop 1 school ChatGPT and Loop 3 UD Claude cloud routines are slots for later.
+- December 9: School Claude owns both Revision Paper jobs; a cloud routine for them only reads (Katherine's Loop 2 project brief: School Claude is the only Loop 2 worker, cloud routines only read and report). School Claude runs Loop 2 as one chain, one job at a time: intake, the Schoology run, Mon/Wed notes, the Friday letter, then the two Revision Paper jobs, started by two daily Claude in Chrome shortcuts: loop2-daily at 2:15 on Sonnet medium for steps 1 to 4, and loop2-papers at 3:15 on Opus for the Revision Papers (Katherine: "shift to opus at the revisions step"). Each loop has a worker slot and how-to file: Loop 1 school ChatGPT and Loop 3 UD Claude cloud routines are slots for later.
 - December 8: the map shows tracks, which AI does each job (School Claude in her school Chrome, a cloud routine, or the Lesson Host timer) and what runs or waits when one is out. A phone map shows each job's last run from the Runs tab and each routine's live state (Katherine asked for tracks by which AI is available, and: "I need to know how it is actually acting").
 - December 8: Mon/Wed Biology lesson notes no longer ask Katherine about attendance. Each note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Her words: "then no attendance step is needed".
 - December 8: each job has one start prompt that says what to do, for any AI. How each AI reaches its tools is in its own executor file: School Claude works only through the signed-in Red Clay Chrome (Drive, Sheets, Schoology, I-Tracker, the Biology answers sheet), never a connector; a cloud AI uses connectors on the school account and hands browser steps on. A run never edits saved routines; the old Schoology: Import CSV routine is retired (Katherine: "if school claude is doing it it needs different directions than this claude"; "Fix the files").

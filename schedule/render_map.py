@@ -228,8 +228,12 @@ def loops_markdown(data):
     for n, job_id in enumerate(ro['order'], 1):
         j = jobs[job_id]
         text.append(f'| {n} | [{j["title"]}](schedule/jobs/{job_id}.md) (`{job_id}`) | {tracks.clock(j["trigger"]["time"])} | {tracks.when(j).split(",")[0]} |')
-    sc = ro['shortcut']
-    text += ['', f'**Scheduled shortcut:** “{sc["name"]}”, {sc["repeat"]} at {tracks.clock(sc["time"])} Eastern. {sc["note"]} How to set it up: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcut).', '']
+    text += ['', '**Scheduled shortcuts:** ' + ro['shortcut_rule'] + ' How to set them up: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcut).', '',
+             '| Shortcut | Starts | Model | Steps |', '|---|---|---|---|']
+    for sc in ro['shortcuts']:
+        steps = ', '.join(str(ro['order'].index(x) + 1) for x in sc['steps'])
+        text.append(f'| `{sc["name"]}` | {sc["repeat"].capitalize()}, {tracks.clock(sc["time"])} | {sc["model"]} | {steps}. {sc["note"]} |')
+    text.append('')
     return text
 
 def markdown(data, pieces):

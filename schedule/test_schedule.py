@@ -253,7 +253,9 @@ class Tracks(unittest.TestCase):
         ro = self.data["runtime_policy"]["run_order"]
         self.assertEqual(ro["order"], ["intake_sweep", "schoology_chrome_run", "biology_lesson_notes",
                                        "friday_grade_letter", "revision_papers_biology", "revision_papers_slides"])
-        self.assertEqual(ro["shortcut"]["time"], "14:15")
+        self.assertEqual([(x["name"], x["time"]) for x in ro["shortcuts"]], [("loop2-daily", "14:15"), ("loop2-papers", "15:15")])
+        self.assertIn("Opus", ro["shortcuts"][1]["model"])
+        self.assertEqual(ro["shortcuts"][1]["steps"], ["revision_papers_biology", "revision_papers_slides"])
         steps = {r["id"]: r["step"] for r in self.tracks.plan(self.data)}
         self.assertEqual(steps["intake_sweep"], 1)
         self.assertEqual(steps["morning_brief"], 0)

@@ -128,12 +128,33 @@
         "revision_papers_biology",
         "revision_papers_slides"
       ],
-      "shortcut": {
-        "name": "loop2-daily",
-        "time": "14:15",
-        "repeat": "daily",
-        "note": "One saved Claude in Chrome shortcut, scheduled daily at 2:15 p.m. Eastern. The extension repeats daily, weekly, monthly or yearly, with no school-days option, so the run itself checks the school day and stops if it is not one. Katherine sets it up; a job run never edits it."
-      }
+      "shortcuts": [
+        {
+          "name": "loop2-daily",
+          "time": "14:15",
+          "repeat": "daily",
+          "model": "Sonnet, medium effort",
+          "steps": [
+            "intake_sweep",
+            "schoology_chrome_run",
+            "biology_lesson_notes",
+            "friday_grade_letter"
+          ],
+          "note": "Runs steps 1 to 4, then ends."
+        },
+        {
+          "name": "loop2-papers",
+          "time": "15:15",
+          "repeat": "daily",
+          "model": "Opus",
+          "steps": [
+            "revision_papers_biology",
+            "revision_papers_slides"
+          ],
+          "note": "Runs the two Revision Paper jobs on Opus, because comparing a revision with the first answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"). It starts only after today's steps 1 to 4 have finished rows in the Runs tab; if one is still open it waits, rechecking every 5 minutes for up to 45 minutes, then holds with a HANDOFF."
+        }
+      ],
+      "shortcut_rule": "Each shortcut is a saved Claude in Chrome shortcut, scheduled daily: the extension repeats daily, weekly, monthly or yearly, with no school-days option, so each run checks the school day itself and stops if it is not one. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Katherine sets them up; a job run never edits them."
     }
   },
   "jobs": [

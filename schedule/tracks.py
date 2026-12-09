@@ -242,9 +242,12 @@ def check_run_order(data):
         if j['loop'] == ro['loop'] and j['trigger']['type'] == 'clock' \
                 and j['tracks']['school_claude'] in ('writes', 'browser_step') and j['id'] not in order:
             problems.append(f'{j["id"]}: School Claude writes it at a clock time, but it is not in run_order')
+    shortcuts = ro.get('shortcuts', [])
+    if [x for sc in shortcuts for x in sc['steps']] != order:
+        problems.append('run_order shortcuts do not cover the order exactly once, in order')
     first = jobs.get(order[0]) if order else None
-    if first and ro.get('shortcut', {}).get('time') != first['trigger'].get('time'):
-        problems.append('run_order shortcut time is not the first job\'s clock time')
+    if first and shortcuts and shortcuts[0]['time'] != first['trigger'].get('time'):
+        problems.append('the first shortcut does not start at the first job\'s clock time')
     return problems
 
 
