@@ -4,6 +4,33 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 9, 2026: the Teaching Hub is out of the loops
+
+Katherine, December 9, 2026, in her main chat, after hearing that no Loop 2 step needs the Hub: "it sounds like the hub is not really needed for any of these loops. Its real job is to just make the agenda attractive for me to display" and then "I think you should take the hub out of it".
+
+What it means:
+
+1. **No loop step reads from, writes to or depends on the Teaching Hub.** Its job is to display her agenda. The records stay the Grading Checklist (with its Runs tab) and the CSV Upload sheet.
+2. **Taken out on December 9:** take-the-higher-score no longer checks or updates the Hub; run receipts list their statuses in the skill instead of reading the Hub repository's `RUN_HISTORY.md`; Revision Paper packets no longer update a Hub link; the due-date check, the Lesson Host import path, improve-system's pipeline and the deck renewal checklist no longer name the Hub. The Hub's Weekly Lesson Preflight code owns no Loop 1 step.
+3. **Withdrawn:** Decision 4 of December 5 (the receipt check runs on the Hub). The check has no home yet and runs nowhere, as before.
+4. **Waiting on her answers, unchanged until then:** a new private home for the student standing rules file (`records/student-standing-rules.md` in the Hub repository, read by grading-manager and parent-notes), and whether the morning brief keeps writing its Hub morning brief row and the briefs still move to the Hub when the Claude Duet account closes (December 5, "6 hub"). The old rules file stays in the Hub repository until she says to delete it.
+5. **Not changed:** the Hub repository's own code, and her own use of the Hub, such as saving Agenda changes on Hub Lessons.
+
+Where it lives: [Operating map, rules for every step](../OPERATING_MAP.md#rules-for-every-step), the Teaching Hub part of the [System Map](../SYSTEM_MAP.md), [`NAMES.md`](NAMES.md), and in `kvond/school-skills` the README, scheduled-school-work, student-feedback, schoology-interface, improve-system, vt-lesson-site and vt-skill.
+
+## December 8, 2026: one batch PR per repository, merged by Katherine once a day
+
+Katherine, December 8, 2026, in her main chat. Asked whether helpers should put the evening's fixes into one combined change per repo that she merges once from one link, instead of a PR each, she said: "Yes, batch them".
+
+What it means:
+
+1. **No PR per fix.** Each reviewed fix joins the one open batch PR for its repository (branch `claude/batch-YYYY-MM-DD`).
+2. **Katherine merges the batch,** usually at the end of the evening or the next morning. Neither the author nor the reviewer merges it, and nothing is switched to auto-merge.
+3. **Unchanged:** every fix still gets an independent review and passing checks; her yes is still needed first for deletions, access changes, `.github/` changes and student data in a public repo.
+4. **Urgent fixes:** a fix a run needs on `main` right away (School Claude reads `main`) may go as its own PR, flagged urgent in the report.
+
+This replaces the December 3 and 4 rule that the reviewer merges each PR with auto-merge. Where it lives: [review and merge](review-and-merge.md#the-daily-batch), [Project Manager skill](../skills/project-manager/SKILL.md) item 5 and agreement 22.
+
 ## December 8, 2026: School Claude writes the 2:15 intake sweep during the Loop 2 test
 
 Katherine, December 8, 2026, in her main chat, after School Claude held its intake sweep because a cloud 2:15 sweep had left partial writes with no Runs claim, asked whether School Claude should do the sweep: "School Claude does it".
@@ -71,7 +98,7 @@ Katherine, December 5, 2026, 3:22 a.m. Eastern, in the thread for the task "Desi
 1. **Receipts:** claims and receipts go in one Runs tab in the Grading Checklist, not in the School Workflow Checklist.
 2. **Escalations:** items that need her go in a Waiting on you tab in the Grading Checklist.
 3. **Who asks her:** whichever AI she is talking to reads that tab and asks the oldest open item first, one at a time, with a menu.
-4. **Where the check runs:** on the Hub, computed each time it is read, with the Viewer access the Hub already has.
+4. **Where the check runs:** on the Hub, computed each time it is read, with the Viewer access the Hub already has. Withdrawn December 9, 2026: the Hub is out of the loops (see that entry above).
 5. **Script and AI:** a script compares receipts with the schedule and labels each run; an AI explains and fixes only what the script flags.
 6. **Intake:** no second route for now. When her Chrome cannot read the Schoology Notifications page, the brief says so and the work waits. Revisit if Chrome misses more than two school days in a month.
 7. **Required check:** every `ai-operations` pull request runs `schedule.py validate` and the receipt tests before merge. This is her yes for that `.github/` change.

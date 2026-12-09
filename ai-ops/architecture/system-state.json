@@ -467,10 +467,6 @@
         {
           "label": "Ownership guide (retired School Claude rows)",
           "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership"
-        },
-        {
-          "label": "Hub writer boundary",
-          "url": "https://github.com/kvond/school-workflow-hub/blob/main/AGENTS.md"
         }
       ]
     },
@@ -489,7 +485,7 @@
         "File once in the existing approved student location and reopen; compare the original with the returned work to produce supported Growth of Concepts / Growth of Writing and update class evidence, Checklist links and any new print-ready packet.",
         "For eligible score changes, stage and check the actual CSV and the exact separate Schoology target, then mark the batch Ready; Dot opens School Claude to post it (school_claude_handoff). Record verified and held outputs in the sweep receipt."
       ],
-      "receipt": "Existing Checklist and Submission audit: scan receipt/file version, received date, matched identity and lesson, processing and filing readback, separate grade target and credit basis, supported growth outputs, and linked Ready/posted receipt where applicable. The Hub receives only its approved projection; uploaded is not processed or posted.",
+      "receipt": "Existing Checklist and Submission audit: scan receipt/file version, received date, matched identity and lesson, processing and filing readback, separate grade target and credit basis, supported growth outputs, and linked Ready/posted receipt where applicable. Uploaded is not processed or posted.",
       "hold": "Unknown or unreadable identity, missing original, unverified scoring target, inaccessible SCANS or uncertain save must be recorded with exact next check. Continue independently verified scans. No invented zero, duplicate credit, new student-data store or repeated processing.",
       "teacher_action": "Upload the scans. Katherine is asked only about a page that cannot be matched to a student.",
       "acceptance": "One real uploaded scan has been registered by the next sweep, filed and read back, and any score change has posted through school_claude_handoff.",
@@ -510,10 +506,6 @@
         {
           "label": "Whole-class evidence",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md"
-        },
-        {
-          "label": "Hub returned work map",
-          "url": "https://github.com/kvond/school-workflow-hub/blob/main/docs/SCHOOL_SYSTEM_MAP.md#returned-scan-revision-or-extra-credit-filing-and-growth"
         }
       ]
     }
@@ -634,10 +626,10 @@
       },
       {
         "id": "receipts",
-        "label": "Receipts: Grading Checklist record and Hub School Work view",
+        "label": "Receipts: Grading Checklist Runs tab and receipt tabs",
         "owner": "The worker that ran the job writes its own receipt",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/school-workflow-hub/blob/main/docs/RUN_HISTORY.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job"
       },
       {
         "id": "improve",

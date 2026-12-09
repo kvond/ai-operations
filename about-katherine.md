@@ -51,7 +51,7 @@ No student names, health, diet or money details go in this file.
 - The user is converting Biology slide lessons into student websites (the Lesson Host), modeled on Concord Consortium's five-day sequence.
 - The user runs three classroom "loops": plan and teach, turn-ins and grades, and maintain and improve, mapped on a School System Map.
 - The user is building automated student feedback (Revision Papers, Copy Reports), including an overnight batch version.
-- The user is building a "Teaching Hub" web app (repo school-workflow-hub) that shows daily lessons, to-dos and grading status.
+- The user has a "Teaching Hub" web app (repo school-workflow-hub) that shows daily lessons, to-dos and grading status. Its job is to display her agenda; no loop depends on it (Katherine, 2026-12-09: "Its real job is to just make the agenda attractive for me to display"; "I think you should take the hub out of it").
 - The user is trying to cut AI tool costs and consolidate onto one main AI system.
 - The user plans to close out Roam Research in February 2027 and needs a new home for those notes.
 
