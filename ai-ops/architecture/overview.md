@@ -22,7 +22,7 @@ flowchart TB
   schoology["Schoology: grades, assignments and due dates"]
   ic_sync["Infinite Campus: filled by the Schoology sync"]
   parent["Sunday Biology Parent Notes"]
-  receipts["Receipts: Grading Checklist record and Hub School Work view"]
+  receipts["Receipts: Grading Checklist Runs tab and receipt tabs"]
   improve["Maintain and improve through reviewed GitHub changes"]
   github -->|"current procedures"| plan
   dates -->|"current Agenda"| plan
@@ -95,7 +95,6 @@ Steps:
 - [Intake, CSV staging and import procedure](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
 - [Schoology Chrome run: schoology\-interface section 6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md)
 - [Ownership guide \(retired School Claude rows\)](https://github.com/kvond/ai-operations/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership)
-- [Hub writer boundary](https://github.com/kvond/school-workflow-hub/blob/main/AGENTS.md)
 
 ### Uploaded returned student work to processing
 
@@ -126,7 +125,6 @@ Next route: `school_claude_handoff`.
 - [Intake and CSV staging](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
 - [Student feedback skill](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md)
 - [Whole\-class evidence](https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md)
-- [Hub returned work map](https://github.com/kvond/school-workflow-hub/blob/main/docs/SCHOOL_SYSTEM_MAP.md#returned-scan-revision-or-extra-credit-filing-and-growth)
 
 Lookup from the repository root: `python3 ai-ops/runtime/architecture_map.py --handoff school_claude_handoff` or `--handoff returned_scan_intake`. Any AI with GitHub read access can read the same `handoffs` array in [system-state.json](system-state.json). This lookup does not execute anything.
 
@@ -139,7 +137,7 @@ Everything above is documented procedure. A route counts as working automation o
 | `school_claude_handoff` | No: runtime unverified | A 2:30 schoology\_chrome\_run has posted a Ready batch, read it back and marked it Posted\. Nothing is accepted on this retired route\. |
 | `returned_scan_intake` | No: runtime unverified | One real uploaded scan has been registered by the next sweep, filed and read back, and any score change has posted through school\_claude\_handoff\. |
 
-Actual work, readiness and results stay in the private Grading Checklist and Hub School Work.
+Actual work, readiness and results stay in the private Grading Checklist.
 
 Historical audit observations are retained unchanged in [system-state.json](system-state.json) under nodes and dependencies. Read them separately with `python3 ai-ops/runtime/architecture_map.py --observations`. Their timestamp is not the date of this architecture and does not certify live execution.
 

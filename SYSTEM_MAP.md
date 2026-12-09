@@ -313,7 +313,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 - Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.
 - Chrome order is import, read turn-ins, score and import what it logged (December 7, 2026), eligible native zeros, then due dates.
 - Mon/Wed parent notes start on their own at their scheduled times, with no attendance step; the Friday letter waits for verified import, then drafts on its own for her approval.
-- Hub's Grading view only displays the Grading Checklist; no loop step depends on it (December 9).
+- Hub's Grading view is display only (its connection is unverified); no loop step depends on it (December 9).
 - Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.
 - Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.
 - Dot and School Claude schedules remain retired; no duplicate importer or automatic fallback writer is authorized. Changed December 5; see above.

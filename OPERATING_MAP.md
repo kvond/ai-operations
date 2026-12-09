@@ -156,7 +156,7 @@ The afternoon Chrome run reconciles approved due dates even when there is no eli
 
 Treat these as unknown, not as done or failed.
 
-- **Hub Grading view:** [Hub PR 477](https://github.com/kvond/school-workflow-hub/pull/477) adds a view that displays Sweep receipts, Last run date, Ready batches and Posted log from the Grading Checklist. It is display only; no loop step checks or depends on it (Katherine, 2026-12-09). Workers write grading records to the Checklist, never to the Hub.
+- **Hub Grading view:** [Hub PR 477](https://github.com/kvond/school-workflow-hub/pull/477) adds a view that displays Sweep receipts, Last run date, Ready batches and Posted log from the Grading Checklist. It is display only; no loop step checks or depends on it (Katherine, 2026-12-09). Its live reader connection is unverified, and no step waits on it. Workers write grading records to the Checklist, never to the Hub.
 - **Revision Paper delivery:** merged instructions and the one-lesson writer test do not prove that either 2:30 run saved papers and a verified all-class packet in school Drive. The Batch API candidate remains off.
 - **Intake scope:** the current Lesson Host intake rule still launches at Cycle 09; the wider current/preceding-cycle rule is not evidence that every live cycle has been checked.
 

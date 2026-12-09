@@ -310,7 +310,7 @@ def eastern(value, zone=ZoneInfo('America/New_York')):
 
 
 def summary_lines(report):
-    """Short lines for the Morning School Brief and the Hub's Runs & Problems."""
+    """Short lines for the Morning School Brief."""
     lines = []
     for run in report['missing']:
         lines.append(f'No receipt from {run["name"]} for {eastern(run["scheduled_for"])} '

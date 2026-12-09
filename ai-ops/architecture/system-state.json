@@ -467,10 +467,6 @@
         {
           "label": "Ownership guide (retired School Claude rows)",
           "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/worker-registry/roles-and-schedules.md#current-recurring-ownership"
-        },
-        {
-          "label": "Hub writer boundary",
-          "url": "https://github.com/kvond/school-workflow-hub/blob/main/AGENTS.md"
         }
       ]
     },
@@ -510,10 +506,6 @@
         {
           "label": "Whole-class evidence",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md"
-        },
-        {
-          "label": "Hub returned work map",
-          "url": "https://github.com/kvond/school-workflow-hub/blob/main/docs/SCHOOL_SYSTEM_MAP.md#returned-scan-revision-or-extra-credit-filing-and-growth"
         }
       ]
     }
@@ -634,10 +626,10 @@
       },
       {
         "id": "receipts",
-        "label": "Receipts: Grading Checklist record and Hub School Work view",
+        "label": "Receipts: Grading Checklist Runs tab and receipt tabs",
         "owner": "The worker that ran the job writes its own receipt",
         "runs_on": "other",
-        "ref": "https://github.com/kvond/school-workflow-hub/blob/main/docs/RUN_HISTORY.md"
+        "ref": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job"
       },
       {
         "id": "improve",
