@@ -4,6 +4,33 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 9, 2026: Loop 2 runs on two triggers, and returned paper scans get a growth check at 3:15
+
+Katherine, December 9, 2026, 8:02 AM: "Loop 2 should have 2 triggers a 2:15 sweep followed by csv import to schoology, a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further. Additionally once students have added feedback - during this sweep ai judges how much growth occurred between first and second answer and offers the growth and writing feedback options ... what I don't know yet is if that set of directions can run off 1 trigger or it needs more." At 8:20 AM: "judge growth looks like a wrong step. Sonnet is the model for this trigger and it shouldn't be judging here. The final card should be submission to schoology. If I scan a bunch of student papers - those scans need to be evaluated for growth then stored in individual student folders and the final step - revision completions get graded. Papers on growth and writing get turned in for extra credit - th elast step still at schoology". At 8:30 AM: "Write both files".
+
+What it means:
+
+1. **Two triggers, because one Claude in Chrome chat keeps one model.** `loop2-daily` at 2:15 p.m. on Sonnet: intake, the Schoology run, Mon/Wed notes, the Friday letter. It ends at Schoology and judges no growth. `loop2-feedback` at 3:15 p.m. on Opus (renamed from `loop2-papers`): the two Revision Paper jobs, then the new scan growth check.
+2. **Opus for the 3:15 run.** Judging growth between a first and a second answer, and writing the paper that takes one revision question further, is the judgment step (her December 8 rule: "shift to opus at the revisions step"). Fable stays for building and very complicated work; Sonnet stays for the rule-based 2:15 run.
+3. **The feedback run** writes one revision question per answered slide and, once a student's second answer is in, one growth-and-writing paper on just one of those questions, for extra credit. Where students see the questions for the other slides is still her open choice on the Waiting on you tab; until then the paper prints its one question as now.
+4. **The scan growth check** (new job `scan_growth_check`) takes each returned Revision Paper scan in order: growth evaluated, filed in the student's folder, revision completion graded in the lesson's extra credit Revision Paper column, then imported into Schoology. Scans of other completion work stay with the 2:15 sweep.
+5. **The 3:15 trigger stays off** until she says it is on.
+
+Where it lives: [student-feedback, 2026-12-09](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09) and the Grading Manager paper stages in school-skills; the `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` jobs and `runtime_policy.run_order` in [`schedule/school-schedule.json`](../schedule/school-schedule.json); [school-claude.md, Scheduled shortcut](../schedule/executors/school-claude.md#scheduled-shortcut).
+
+## December 9, 2026: Loop 3 starts as one read-only nightly Loop 2 check
+
+Katherine, December 9, 2026, in her project chat, about the plan for a nightly Loop 3 check: "I like your plan ... can you put those plans into github, update the map and write me a scheduled prompt for claude?" (She called it Loop 1; the plan she meant is the Loop 3 nightly check, read that way and said so in the thread.)
+
+What it means:
+
+1. **While Loop 2 stabilizes, Loop 3 is one read-only check a night.** The existing `nightly_maintenance` job (10:53 PM, cloud routine "School: nightly maintenance") becomes the Nightly Loop 2 check: it compares that day's Loop 2 Runs rows with Ready batches, the Posted log and the Posted tab, and lists every break. It changes nothing.
+2. **Fixes go in once a week,** on Saturday, as one batch from that week's lists, through `weekly_review` (one PR per repo, independent review). Breaks that need Schoology go to School Claude's next HANDOFF.
+3. **Nightly fixes start only after a few clean weeks,** when Katherine says so by pull request.
+4. **The Loop 3 slot is now on for this one job.** Other Loop 3 jobs keep their tracks. The 10:53 PM time stays: after the Loop 2 chain and well before the 4:27 AM Morning School Brief.
+
+Where it lives: the `nightly_maintenance` and `weekly_review` jobs in [`schedule/school-schedule.json`](../schedule/school-schedule.json) and [duet.md, Loop 3: nightly Loop 2 check](../schedule/executors/duet.md#loop-3-nightly-loop-2-check).
+
 ## December 9, 2026: the Teaching Hub is out of the loops
 
 Katherine, December 9, 2026, in her main chat, after hearing that no Loop 2 step needs the Hub: "it sounds like the hub is not really needed for any of these loops. Its real job is to just make the agenda attractive for me to display" and then "I think you should take the hub out of it".

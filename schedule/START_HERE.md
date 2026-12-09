@@ -52,8 +52,9 @@ school days with no Go tap, run for now by School Claude in my school (Red Clay)
 Chrome on my Mac or Windows computer, signed in to Schoology. Mon/Wed lesson notes start on their own with no
 attendance step; those notes require no per-note approval. Friday grade letters draft
 automatically after verified Schoology posting; enter nothing until I approve
-the drafts. The two 2:30 Revision Paper
-jobs have separate sources and share one serialized packet rebuild. The
+the drafts. The two 3:15 Revision Paper
+jobs have separate sources and share one serialized packet rebuild; the 3:15
+scan growth check follows them. The
 Lesson Host feedback window is 2:15–2:59; do not invent a polling interval.
 The off API writers/tests are not the current live route. Do not activate
 them as part of this prompt.

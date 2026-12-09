@@ -88,6 +88,12 @@ def job_prompt_page(data, job):
             who.append(f'Cloud routine{" “" + row["routine"] + "”" if row["routine"] else ""} {row["cloud"]}.')
         who.append(f'If School Claude is off: {row["outcomes"]["cloud"]["text"]} If cloud routines are off: {row["outcomes"]["school"]["text"]}')
         lines += ['**Tracks** ([which AI does what](../../SYSTEM_MAP.md#tracks-which-ai-does-what)): ' + ' '.join(who), '']
+    lw = next((x for x in data['runtime_policy']['loop_workers']['loops'] if x['loop'] == job['loop']), None)
+    if lw and not is_timer(job):
+        lines += [f'**Loop {lw["loop"]} worker:** {lw["worker"]} ({"now" if lw["state"] == "now" else "later; slot only, nothing assigned yet"}). How-to: [{lw["how_to"].split("/")[-1]}](../../{lw["how_to"]}).', '']
+    if row['step']:
+        ro = data['runtime_policy']['run_order']
+        lines += [f'**Run order:** step {row["step"]} of {len(ro["order"])} in {ro["worker"]}\'s Loop {ro["loop"]} chain, one job at a time ({", then ".join("`" + x + "`" for x in ro["order"])}). {ro["rule"]} See [run order](../../SYSTEM_MAP.md#loop-2-run-order).', '']
     lines += [f'**Trigger:** {TRIGGER_TEXT[job["trigger"]["action"]]}', '',
               f'**Status:** {state_label(job["status"]["state"])}. {job["status"]["detail"]}', '',
               '## Part card', ''] + [f'- **{k}:** {v}' for k, v in card_fields(job)] + ['',
@@ -206,7 +212,29 @@ def tracks_markdown(data, pieces):
         cap = lambda x: x[:1].upper() + x[1:]
         cloud = cap(r['cloud']) + (f' ({r["routine"]})' if r['routine'] else '')
         text.append(f'| {r["time"]} · {r["days"]} | [{r["title"]}]({r["job_file"].replace(GITHUB, "")}) | {cap(r["school_claude"]) or "—"} | {cloud or "—"} | {r["outcomes"]["cloud"]["text"]} | {r["outcomes"]["school"]["text"]} |')
-    return text + ['', 'With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.', '']
+    text += ['', 'With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.', '']
+    return text + loops_markdown(data)
+
+def loops_markdown(data):
+    lw = data['runtime_policy']['loop_workers']
+    ro = data['runtime_policy']['run_order']
+    jobs = {j['id']: j for j in data['jobs']}
+    text = ['## Loop workers', '', lw['rule'] + f' Source: {lw["source"]}', '',
+            '| Loop | Main worker | How-to file | State |', '|---|---|---|---|']
+    for x in lw['loops']:
+        text.append(f'| {EMOJI[x["loop"]]} {x["loop"]} · {LOOPS[x["loop"]]} | {x["worker"]} | [{x["how_to"].split("/")[-1]}]({x["how_to"]}) | {"Now" if x["state"] == "now" else "Later (slot only)"}. {x["note"]} |')
+    text += ['', '## Loop 2 run order', '', f'{ro["worker"]} runs its Loop {ro["loop"]} jobs as one chain, one job at a time. {ro["rule"]}', '', ro['why'], '',
+             '| Step | Job | Not before | Days |', '|---|---|---|---|']
+    for n, job_id in enumerate(ro['order'], 1):
+        j = jobs[job_id]
+        text.append(f'| {n} | [{j["title"]}](schedule/jobs/{job_id}.md) (`{job_id}`) | {tracks.clock(j["trigger"]["time"])} | {tracks.when(j).split(",")[0]} |')
+    text += ['', '**Scheduled shortcuts:** ' + ro['shortcut_rule'] + ' How to set them up: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcut).', '',
+             '| Shortcut | Starts | Model | Steps |', '|---|---|---|---|']
+    for sc in ro['shortcuts']:
+        steps = ', '.join(str(ro['order'].index(x) + 1) for x in sc['steps'])
+        text.append(f'| `{sc["name"]}` | {sc["repeat"].capitalize()}, {tracks.clock(sc["time"])} | {sc["model"]} | {steps}. {sc["note"]} |')
+    text.append('')
+    return text
 
 def markdown(data, pieces):
     text = ['# School systems map', '', '> Maintained schedule and workflow entry point. Updated '+data['updated']+'. Times use America/New_York.', '',

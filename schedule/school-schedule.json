@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "authority": {
     "source": "Katherine's direct approval of the provider-neutral map and schedule on 2026-12-04",
     "canonical_schedule": "schedule/school-schedule.json",
@@ -86,12 +86,83 @@
       ],
       "note": "Rows live in the sheet, never in this repository. No student names.",
       "source": "Katherine, 2026-12-05, Decision 1 in docs/system-architecture.md"
+    },
+    "loop_workers": {
+      "source": "Katherine, 2026-12-08 (project brief): Loop 1 school ChatGPT later; Loop 2 School Claude now; Loop 3 UD Claude cloud routines, mainly at night, later. Build nothing for Loops 1 and 3 yet.",
+      "rule": "Each loop has one main worker and one how-to file in schedule/executors/. A slot marked later is a placeholder: it changes no job's tracks and assigns no work until Katherine turns that loop on by pull request.",
+      "loops": [
+        {
+          "loop": 1,
+          "worker": "School ChatGPT (AIHS ChatGPT or personal school ChatGPT)",
+          "how_to": "schedule/executors/chatgpt.md",
+          "state": "later",
+          "note": "Loop 1 jobs keep their current tracks until Katherine moves them."
+        },
+        {
+          "loop": 2,
+          "worker": "School Claude",
+          "how_to": "schedule/executors/school-claude.md",
+          "state": "now",
+          "note": "The only Loop 2 writer. Runs its jobs one at a time in the run order below. Cloud routines only read and report."
+        },
+        {
+          "loop": 3,
+          "worker": "UD Claude cloud routines (Claude Duet), mainly at night",
+          "how_to": "schedule/executors/duet.md",
+          "state": "now",
+          "note": "Now for one job only: nightly_maintenance is the read-only nightly Loop 2 check (Katherine, 2026-12-09). Fixes go in once a week through weekly_review. Other Loop 3 jobs keep their current tracks."
+        }
+      ]
+    },
+    "run_order": {
+      "loop": 2,
+      "worker": "School Claude",
+      "source": "Proposed 2026-12-09 for Katherine's approval in the ai-operations batch PR; School Claude runs one browser job at a time. The 3:15 feedback run and the scan growth check added 2026-12-09 from Katherine's Loop 2 design.",
+      "rule": "The chain starts at the first job's clock time. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
+      "why": "Scores are staged before the Schoology import; notes and the Friday letter need posted, read-back grades; the two Revision Paper jobs share one packet, so they run back to back, and they run last because they are the longest and are still reported broken. The scan growth check runs after them in the same 3:15 run, because judging growth on returned papers is judgment work on Opus and it must not race the packet rebuild (Katherine, 2026-12-09).",
+      "order": [
+        "intake_sweep",
+        "schoology_chrome_run",
+        "biology_lesson_notes",
+        "friday_grade_letter",
+        "revision_papers_biology",
+        "revision_papers_slides",
+        "scan_growth_check"
+      ],
+      "shortcuts": [
+        {
+          "name": "loop2-daily",
+          "time": "14:15",
+          "repeat": "daily",
+          "model": "Sonnet, medium effort",
+          "steps": [
+            "intake_sweep",
+            "schoology_chrome_run",
+            "biology_lesson_notes",
+            "friday_grade_letter"
+          ],
+          "note": "Runs steps 1 to 4, then ends."
+        },
+        {
+          "name": "loop2-feedback",
+          "time": "15:15",
+          "repeat": "daily",
+          "model": "Opus",
+          "steps": [
+            "revision_papers_biology",
+            "revision_papers_slides",
+            "scan_growth_check"
+          ],
+          "note": "The 3:15 feedback run on Opus (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model\"): the two Revision Paper jobs, then the scan growth check on returned papers. Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"); the 2:15 Sonnet run judges no growth. Renamed from loop2-papers on 2026-12-09. Its trigger stays off until Katherine says it is on. It starts only after today's steps 1 to 4 have finished rows in the Runs tab; if one is still open it waits, rechecking every 5 minutes for up to 45 minutes, then holds with a HANDOFF."
+        }
+      ],
+      "shortcut_rule": "Each shortcut is a saved Claude in Chrome shortcut, scheduled daily: the extension repeats daily, weekly, monthly or yearly, with no school-days option, so each run checks the school day itself and stops if it is not one. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Katherine sets them up; a job run never edits them."
     }
   },
   "jobs": [
     {
       "id": "nightly_maintenance",
-      "title": "Nightly school system maintenance",
+      "title": "Nightly Loop 2 check",
       "loop": 3,
       "trigger": {
         "type": "clock",
@@ -110,28 +181,24 @@
       },
       "eastern_cadence": "Daily, 10:53 p.m. Eastern",
       "dependencies": [
-        "Inspect actual private run outcomes and open loops; do not treat a missing receipt as proof of failed teaching work."
+        "Runs after the day's Loop 2 chain (2:15 p.m. onward) and before the 4:27 a.m. Morning School Brief. Do not treat a missing receipt as proof of failed teaching work."
       ],
       "skill_urls": [
         {
+          "title": "Loop 3 nightly check (duet.md)",
+          "url": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md#loop-3-nightly-loop-2-check"
+        },
+        {
           "title": "Improve System",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
-        },
-        {
-          "title": "Project Manager",
-          "url": "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md"
-        },
-        {
-          "title": "Review and merge",
-          "url": "https://github.com/kvond/ai-operations/blob/main/ai-ops/review-and-merge.md"
         }
       ],
       "capabilities": [
-        "GitHub read; branch/PR write only for an authorized bounded repair",
-        "Approved private school run records read"
+        "GitHub read",
+        "Grading Checklist read: Runs, Ready batches, Posted log, Posted, Sweep receipts, Last run date. No writes except the check's own Runs row"
       ],
       "completion_evidence": [
-        "Expected and observed outcomes compared; any repair has its own independently reviewed PR and next real-run check.",
+        "One break list for the day: every expected Loop 2 job checked against its Runs row and, for imports, the Ready batches and Posted log. Nothing changed.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -145,10 +212,10 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Inspect existing jobs and records, choose one bounded improvement, and follow independent review. Do not activate the proposed overnight API writer or change a live schedule during maintenance without separate saved-task reconciliation."
+        "Read-only check while Loop 2 stabilizes (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)). Follow the Loop 3 nightly check in schedule/executors/duet.md: compare today's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break. Change nothing: no score, Schoology, Drive, sheet cell other than your own Runs row, routine or pull request. Fixes are batched once a week by weekly_review. Nightly fixes start only when Katherine turns them on after a few clean weeks."
       ],
-      "catch_up": "Review the latest available outcomes once. Do not replay every missed nightly occurrence or rerun school jobs just to manufacture receipts.",
-      "idempotency": "One maintenance report per occurrence; resume an existing repair PR rather than opening a duplicate.",
+      "catch_up": "Check the latest school day once. Do not replay missed nights or rerun school jobs to manufacture receipts.",
+      "idempotency": "One break list per night; a rerun rewrites that night's list instead of adding a second.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
@@ -156,17 +223,19 @@
       },
       "inputs": [
         "Runs tab",
+        "Ready batches",
+        "Posted log",
+        "Posted tab",
         "GitHub"
       ],
       "outputs": [
-        "Report",
-        "Repair PRs"
+        "Break list (no changes)"
       ],
-      "receipt_location": "Runs tab: a maintenance row; each repair is verified on its next real run",
+      "receipt_location": "Runs tab: one check row whose \"What failed\" holds the break list",
       "cost_route": {
         "now": "chat_plan",
-        "cheapest_that_fits": "Script check first; AI only when the check shows a problem",
-        "fallback": "AI every night"
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "None"
       },
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
@@ -559,12 +628,13 @@
           4,
           5
         ],
-        "time": "14:30",
+        "time": "15:15",
         "school_day_required": true,
         "action": "authorized_work"
       },
-      "eastern_cadence": "School days, 2:30 p.m. Eastern; separate run, shared packet",
+      "eastern_cadence": "School days, 3:15 p.m. Eastern, in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback); separate job, shared packet",
       "dependencies": [
+        "School Claude in Katherine's school (Red Clay) Chrome writes the papers, the packet and the Printables links (Katherine's Loop 2 project brief, 2026-12-09: School Claude is the only Loop 2 worker, and cloud routines only read and report). A cloud routine for this job only reads and writes nothing.",
         "Verify source work, identity and approved private student folders/FILES print location.",
         "Claim only this source lane; serialize the shared packet rebuild with the other paper job."
       ],
@@ -572,6 +642,10 @@
         {
           "title": "Write Revision Papers",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        },
+        {
+          "title": "The 3:15 feedback run (student-feedback, 2026-12-09)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09"
         },
         {
           "title": "Student feedback",
@@ -607,23 +681,25 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
+        "The writer is School Claude in her school Chrome, in its Loop 2 run order (runtime_policy.run_order), in the 3:15 p.m. feedback run on Opus, after the 2:15 run's jobs have finished. Any other AI, including a saved cloud 2:30 routine, only reads and writes nothing; papers or a packet a cloud run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
         "Read Biology Lesson Host first-answer rows for taught lesson days: the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs), tab `answers`, rows where Version is \"first answer\", in Red Clay Drive. Read only; never edit it. Its rules are in scheduled-school-work and vt-lesson-site. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Follow the 3:15 feedback run in student-feedback (2026-12-09) (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The 2:15 Sonnet run judges no growth.",
         "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
       "catch_up": "Resume owed papers from the last verified packet and private source versions; reuse already written papers and rebuild the same day's packet once. Do not silently count old papers as newly written.",
-      "idempotency": "One paper per student/lesson or taught lesson day as the skill specifies; no second paper for a revision-only turn-in; reconcile files before recreating.",
+      "idempotency": "One Revision Paper per student/lesson or taught lesson day as the skill specifies, plus at most one growth-and-writing paper per student and lesson once the second answer is in; reconcile files before recreating.",
       "shared_packet_policy": {
-        "scope": "Both 2:30 jobs share one dated all-class packet; individual copies remain in approved private student folders.",
+        "scope": "Both Revision Paper jobs share one dated all-class packet; individual copies remain in approved private student folders.",
         "claim": "Confirm one exclusive builder for the shared packet under schedule/executors/README.md before rebuilding.",
         "lock": "Follow the school skill's Printables wait and readback instructions. A quiet cell or a Sheets claim is evidence, not a lock. Hold an unconfirmed rebuild; do not take over until the existing writer's release and the sole next writer are verified.",
         "rebuild": "Rebuild in place from today's verified Revision Paper rows, including all classes once; place each Copy Report after its student's paper.",
         "readback": "Verify page count, the Printables packet hyperlink and class counts, and individual class-tab links; leave Handed out for Katherine."
       },
-      "owner_role": "AI",
+      "owner_role": "AI driving her Chrome",
       "tracks": {
-        "school_claude": "if_access",
-        "cloud": "runs"
+        "school_claude": "writes",
+        "cloud": "reads_only"
       },
       "inputs": [
         "Source work",
@@ -655,12 +731,13 @@
           4,
           5
         ],
-        "time": "14:30",
+        "time": "15:15",
         "school_day_required": true,
         "action": "authorized_work"
       },
-      "eastern_cadence": "School days, 2:30 p.m. Eastern; separate run, shared packet",
+      "eastern_cadence": "School days, 3:15 p.m. Eastern, in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback); separate job, shared packet",
       "dependencies": [
+        "School Claude in Katherine's school (Red Clay) Chrome writes the papers, the packet and the Printables links (Katherine's Loop 2 project brief, 2026-12-09: School Claude is the only Loop 2 worker, and cloud routines only read and report). A cloud routine for this job only reads and writes nothing.",
         "Verify source work, identity and approved private student folders/FILES print location.",
         "Claim only this source lane; serialize the shared packet rebuild with the other paper job."
       ],
@@ -668,6 +745,10 @@
         {
           "title": "Write Revision Papers",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
+        },
+        {
+          "title": "The 3:15 feedback run (student-feedback, 2026-12-09)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09"
         },
         {
           "title": "Student feedback",
@@ -699,23 +780,25 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
+        "The writer is School Claude in her school Chrome, in its Loop 2 run order (runtime_policy.run_order), in the 3:15 p.m. feedback run on Opus, after the 2:15 run's jobs have finished. Any other AI, including a saved cloud 2:30 routine, only reads and writes nothing; papers or a packet a cloud run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
         "Read Forensics and A&P Notes turn-ins, plus pre-Cycle-09 Biology deck turn-ins. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Follow the 3:15 feedback run in student-feedback (2026-12-09) (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The 2:15 Sonnet run judges no growth.",
         "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
       "catch_up": "Resume owed papers from the last verified packet and private source versions; reuse already written papers and rebuild the same day's packet once. Do not silently count old papers as newly written.",
-      "idempotency": "One paper per student/lesson or taught lesson day as the skill specifies; no second paper for a revision-only turn-in; reconcile files before recreating.",
+      "idempotency": "One Revision Paper per student/lesson or taught lesson day as the skill specifies, plus at most one growth-and-writing paper per student and lesson once the second answer is in; reconcile files before recreating.",
       "shared_packet_policy": {
-        "scope": "Both 2:30 jobs share one dated all-class packet; individual copies remain in approved private student folders.",
+        "scope": "Both Revision Paper jobs share one dated all-class packet; individual copies remain in approved private student folders.",
         "claim": "Confirm one exclusive builder for the shared packet under schedule/executors/README.md before rebuilding.",
         "lock": "Follow the school skill's Printables wait and readback instructions. A quiet cell or a Sheets claim is evidence, not a lock. Hold an unconfirmed rebuild; do not take over until the existing writer's release and the sole next writer are verified.",
         "rebuild": "Rebuild in place from today's verified Revision Paper rows, including all classes once; place each Copy Report after its student's paper.",
         "readback": "Verify page count, the Printables packet hyperlink and class counts, and individual class-tab links; leave Handed out for Katherine."
       },
-      "owner_role": "AI",
+      "owner_role": "AI driving her Chrome",
       "tracks": {
-        "school_claude": "if_access",
-        "cloud": "runs"
+        "school_claude": "writes",
+        "cloud": "reads_only"
       },
       "inputs": [
         "Source work",
@@ -733,6 +816,101 @@
         "fallback": "AI for all of it"
       },
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
+    },
+    {
+      "id": "scan_growth_check",
+      "title": "Scan growth check: returned Revision Papers",
+      "loop": 2,
+      "trigger": {
+        "type": "clock",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "time": "15:15",
+        "school_day_required": true,
+        "action": "authorized_work"
+      },
+      "eastern_cadence": "School days, 3:15 p.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback), right after the two Revision Paper jobs",
+      "dependencies": [
+        "School Claude in Katherine's school (Red Clay) Chrome does it (Katherine's Loop 2 project brief, 2026-12-09: School Claude is the only Loop 2 worker, and cloud routines only read and report). No cloud routine runs this job.",
+        "Katherine's design, 2026-12-09: \"If I scan a bunch of student papers - those scans need to be evaluated for growth then stored in individual student folders and the final step - revision completions get graded. Papers on growth and writing get turned in for extra credit - th elast step still at schoology\". The 2:15 Sonnet run judges no growth (\"Sonnet is the model for this trigger and it shouldn't be judging here\").",
+        "Verify each scan's student, section, lesson and the Revision Paper it answers before judging or filing it.",
+        "Runs after both Revision Paper jobs have finished, so it never races the shared packet rebuild."
+      ],
+      "skill_urls": [
+        {
+          "title": "Scan growth check (student-feedback, 2026-12-09)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09"
+        },
+        {
+          "title": "Paper revision stages",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/STAGES.md#paper-revisions"
+        },
+        {
+          "title": "Grading Manager",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md"
+        },
+        {
+          "title": "The afternoon Chrome run (import)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run"
+        }
+      ],
+      "capabilities": [
+        "SCANS folder read",
+        "Private student folders write",
+        "Teacher-only Growth record Doc write",
+        "Schoology CSV Upload, Ready batches and Submission audit write",
+        "Schoology gradebook import and readback in her school Chrome"
+      ],
+      "completion_evidence": [
+        "Each new scan file and version matched once, its growth compared (or held) in the Growth record, filed once in the student's folder and reopened, with one Submission audit row naming SCANS as its Source.",
+        "Each Revision Paper completion score read back in the lesson's `<lesson> · Revision Paper` extra credit column, its batch marked Ready only after the CSV check, then imported and read back in the Schoology gradebook, or left Ready for the next 2:30 p.m. Chrome run with the reason.",
+        "Read back the Runs row with actual start/finish, scans found, growth checked, held comparisons (student, lesson, slide), scores staged and posted. A configured trigger or passing test is not proof of execution."
+      ],
+      "status": {
+        "state": "not_started",
+        "detail": "New on 2026-12-09 from Katherine's Loop 2 design. Its 3:15 trigger is off until she says it is on; no real run yet.",
+        "last_known_executor": "none yet",
+        "runtime_verified": false
+      },
+      "startup_instructions": [
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
+        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
+        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed filing, scores or imports. Keep student data, bindings and claims in approved school tools, never this repository.",
+        "The writer is School Claude in her school Chrome, the last job of the 3:15 p.m. feedback run on Opus, after both Revision Paper jobs. Any other AI only reads and writes nothing.",
+        "Do the scan growth check in student-feedback (2026-12-09), in order: match each new Revision Paper scan in SCANS once; evaluate growth against the answer the paper was written from and add a Growth record row, holding any comparison you are unsure of; store the scan once in the student's own folder and add its Submission audit row; grade the revision completion in the lesson's `<lesson> · Revision Paper` extra credit column (completion, not correctness; growth never changes a score); last, check the batch, mark it Ready and import it into Schoology with readback. Scans of other completion work stay with the 2:15 sweep.",
+        "First count the new Revision Paper scans. If none, record 0 in the Runs row and report it.",
+        "If the import can't run, leave the batch Ready for the next 2:30 p.m. Chrome run and say so. Your executor file says how you reach SCANS, Drive, Sheets and Schoology."
+      ],
+      "catch_up": "Start from the last verified scan cutoff; a scan already matched, filed or scored is never judged, filed or scored twice. Finish an interrupted scan from its last verified stage.",
+      "idempotency": "One growth comparison, one filed copy, one Submission audit row and one score per scan file and version; keep the higher score and never lower one in Schoology.",
+      "owner_role": "AI driving her Chrome",
+      "tracks": {
+        "school_claude": "writes",
+        "cloud": "none"
+      },
+      "inputs": [
+        "Revision Paper scans in SCANS",
+        "The answers each paper was written from",
+        "Student folders"
+      ],
+      "outputs": [
+        "Growth record rows",
+        "Filed scans",
+        "Revision Paper extra credit scores in Schoology"
+      ],
+      "receipt_location": "Runs tab row; the filed scans reopened, the Ready batch and the Schoology gradebook read back",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Opus in her Claude in Chrome plan for the growth judgment; scripts only for matching file names, after one verified real run",
+        "fallback": "AI for all of it"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-09)"
     },
     {
       "id": "schoology_chrome_run",
@@ -1005,7 +1183,8 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Review the three loops, unresolved receipts, readiness and recurring failures. Report once in Katherine's requested order. Drive tidy is report/proposal only until its current Dot-only execution restriction is explicitly handed over and reconciled."
+        "Review the three loops, unresolved receipts, readiness and recurring failures. Report once in Katherine's requested order. Drive tidy is report/proposal only until its current Dot-only execution restriction is explicitly handed over and reconciled.",
+        "Weekend fix batch (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)): gather the week's nightly_maintenance break lists from the Runs tab, group repeats, and draft one batch of fixes as one PR per repo, through independent review. Breaks only School Claude can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology."
       ],
       "catch_up": "Review the most recent school week once; do not emit one report for every missed Saturday.",
       "idempotency": "One review per week; continue existing fixes and decisions rather than making duplicate work.",

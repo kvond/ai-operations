@@ -24,8 +24,8 @@ class ScheduleTiming(unittest.TestCase):
         return sched.scheduled_occurrences(self.data, sched.parse_instant(start, TZ),
                                            sched.parse_instant(end, TZ), calendar or {})
 
-    def test_fourteen_jobs_and_one_manual_job(self):
-        self.assertEqual(len(self.data["jobs"]), 14)
+    def test_fifteen_jobs_and_one_manual_job(self):
+        self.assertEqual(len(self.data["jobs"]), 15)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES}
         self.assertEqual(manual, {"agenda_notes"})
 
@@ -91,10 +91,10 @@ class ScheduleTiming(unittest.TestCase):
         self.assertIn("1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI", ledger["url"])
 
     def test_two_paper_lanes_at_same_time_and_single_feedback_window(self):
-        items = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
+        items = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:30:00-05:00")
         papers = [i for i in items if i["id"].startswith("revision_papers_")]
         self.assertEqual(len(papers), 2)
-        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T14:30:00-05:00" for i in papers))
+        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T15:15:00-05:00" for i in papers))
         window = [i for i in items if i["id"] == "lesson_host_dismissal_feedback"]
         self.assertEqual(len(window), 1)
         self.assertEqual(window[0]["window_ends"], "2026-12-04T14:59:00-05:00")
@@ -243,11 +243,55 @@ class Tracks(unittest.TestCase):
         self.assertEqual({k for k, v in states.items() if v in ("waits", "part")}, set())
         self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan"})
 
+    def test_revision_papers_are_school_claudes_and_cloud_only_reads(self):
+        for job_id in ("revision_papers_biology", "revision_papers_slides"):
+            self.assertEqual(self.jobs[job_id]["tracks"], {"school_claude": "writes", "cloud": "reads_only"})
+            self.assertEqual(self.tracks.outcome(self.jobs[job_id], False, True)[0], "waits")
+            self.assertIn(job_id, self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+
+    def test_loop2_run_order_is_one_chain_from_2_15(self):
+        ro = self.data["runtime_policy"]["run_order"]
+        self.assertEqual(ro["order"], ["intake_sweep", "schoology_chrome_run", "biology_lesson_notes",
+                                       "friday_grade_letter", "revision_papers_biology", "revision_papers_slides",
+                                       "scan_growth_check"])
+        self.assertEqual([(x["name"], x["time"]) for x in ro["shortcuts"]], [("loop2-daily", "14:15"), ("loop2-feedback", "15:15")])
+        self.assertIn("Opus", ro["shortcuts"][1]["model"])
+        self.assertEqual(ro["shortcuts"][1]["steps"], ["revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
+        steps = {r["id"]: r["step"] for r in self.tracks.plan(self.data)}
+        self.assertEqual(steps["intake_sweep"], 1)
+        self.assertEqual(steps["morning_brief"], 0)
+        text = (HERE / "executors" / "school-claude.md").read_text()
+        listed = [line.split("`")[1] for line in text.split("## Run order", 1)[1].split("\n## ", 1)[0].splitlines()
+                  if line[:1].isdigit()]
+        self.assertEqual(listed, ro["order"])
+        bad = self.copy.deepcopy(self.data)
+        bad["runtime_policy"]["run_order"]["order"].remove("revision_papers_slides")
+        self.assertTrue(any("revision_papers_slides" in p for p in self.tracks.check_run_order(bad)))
+
+    def test_scan_growth_check_is_last_in_the_3_15_feedback_run(self):
+        # Katherine, 2026-12-09: scans are judged for growth, filed, graded, then imported; not in the 2:15 Sonnet run.
+        job = self.jobs["scan_growth_check"]
+        self.assertEqual(job["trigger"]["time"], "15:15")
+        self.assertEqual(job["tracks"], {"school_claude": "writes", "cloud": "none"})
+        self.assertFalse(job["status"]["runtime_verified"])
+        ro = self.data["runtime_policy"]["run_order"]
+        self.assertEqual(ro["order"][-1], "scan_growth_check")
+        self.assertNotIn("scan_growth_check", ro["shortcuts"][0]["steps"])
+        self.assertIn("scan_growth_check", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+
+    def test_every_loop_has_a_worker_slot(self):
+        loops = self.data["runtime_policy"]["loop_workers"]["loops"]
+        self.assertEqual({x["loop"]: x["state"] for x in loops}, {1: "later", 2: "now", 3: "now"})
+        self.assertEqual(self.tracks.check_loop_workers(self.data), [])
+        bad = self.copy.deepcopy(self.data)
+        bad["runtime_policy"]["loop_workers"]["loops"][0]["how_to"] = "schedule/executors/missing.md"
+        self.assertTrue(self.tracks.check_loop_workers(bad))
+
     def test_phone_page_embeds_plan_safely_and_holds_no_run_data(self):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertNotIn("<", blob)
-        self.assertEqual(len(json.loads(blob)["rows"]), 14)
+        self.assertEqual(len(json.loads(blob)["rows"]), 15)
         self.assertIn("Runs!A1:W'", page)
         self.assertNotIn("A2 ", blob)
 

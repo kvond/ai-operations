@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-09",
   "original_artifact": "https://claude.ai/artifact/Nop4sPaa641N53KidExAfE#g-sc",
   "phone_artifact": "https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17",
   "groups": [
@@ -126,7 +126,7 @@
           "id": "revbio",
           "title": "Revision Papers: Biology Lesson Host",
           "job_id": "revision_papers_biology",
-          "summary": "At 2:30 PM, use the student-feedback skill to write each eligible student's Revision Paper from taught Lesson Host day answers. Reuse an existing matching paper, save and reopen individual private copies, then add them to the day's one all-class packet. Inline Lesson Host feedback remains separate.",
+          "summary": "At 3:15 PM, in the feedback run on Opus, use the student-feedback skill to write each eligible student's Revision Paper from taught Lesson Host day answers. Reuse an existing matching paper, save and reopen individual private copies, then add them to the day's one all-class packet. Inline Lesson Host feedback remains separate. Once a student's revised answer is in, growth is judged and one growth-and-writing paper takes one revision question further, for extra credit.",
           "your_part": [
             "Print and hand out the verified packet."
           ]
@@ -135,9 +135,18 @@
           "id": "revslides",
           "title": "Revision Papers: Google Slides",
           "job_id": "revision_papers_slides",
-          "summary": "At 2:30 PM, write papers from verified Notes turn-ins in Forensics and A&P, plus pre-Cycle-09 Biology when in scope. Add Copy Reports when required by the skill. Use the same all-class packet and serialize packet rebuilding; do not create duplicate papers. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
+          "summary": "At 3:15 PM, in the feedback run on Opus, write papers from verified Notes turn-ins in Forensics and A&P, plus pre-Cycle-09 Biology when in scope. Add Copy Reports when required by the skill. Use the same all-class packet and serialize packet rebuilding; do not create duplicate papers. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
           "your_part": [
             "Print and hand out the verified packet."
+          ]
+        },
+        {
+          "id": "scangrowth",
+          "title": "Scan growth check: returned papers",
+          "job_id": "scan_growth_check",
+          "summary": "At 3:15 PM, last in the feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column, then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
+          "your_part": [
+            "Scan returned papers into SCANS."
           ]
         },
         {
@@ -396,7 +405,7 @@
     ],
     [
       "5 AM grades feedback and printing",
-      "Two 2:30 Revision Paper runs; outcome still unverified."
+      "Two Revision Paper jobs, now at 3:15 on Opus with the scan growth check; outcome still unverified."
     ],
     [
       "7:10 AM school day and print list",
@@ -452,6 +461,8 @@
     ]
   ],
   "changes": [
+    "December 9: Loop 2 runs on two triggers. loop2-daily at 2:15 on Sonnet ends at the Schoology import and judges no growth; loop2-feedback at 3:15 on Opus (renamed from loop2-papers) writes the Revision Papers, then runs the new scan growth check: returned paper scans are judged for growth, filed in student folders, graded for revision completion as extra credit, and imported into Schoology (Katherine: \"those scans need to be evaluated for growth then stored in individual student folders\"). The 3:15 trigger stays off until she says it is on.",
+    "December 9: School Claude owns both Revision Paper jobs; a cloud routine for them only reads (Katherine's Loop 2 project brief: School Claude is the only Loop 2 worker, cloud routines only read and report). School Claude runs Loop 2 as one chain, one job at a time: intake, the Schoology run, Mon/Wed notes, the Friday letter, then the two Revision Paper jobs, started by two daily Claude in Chrome shortcuts: loop2-daily at 2:15 on Sonnet medium for steps 1 to 4, and loop2-papers (now loop2-feedback) at 3:15 on Opus for the Revision Papers (Katherine: \"shift to opus at the revisions step\"). Each loop has a worker slot and how-to file: Loop 1 school ChatGPT and Loop 3 UD Claude cloud routines are slots for later.",
     "December 9: the Teaching Hub is not part of any loop; its job is to display Katherine's agenda (\"I think you should take the hub out of it\"). Loop steps no longer read, write or check it. Waiting on her: a new private home for the student standing rules file, and whether the morning brief keeps its Hub row.",
     "December 8: the map shows tracks, which AI does each job (School Claude in her school Chrome, a cloud routine, or the Lesson Host timer) and what runs or waits when one is out. A phone map shows each job's last run from the Runs tab and each routine's live state (Katherine asked for tracks by which AI is available, and: \"I need to know how it is actually acting\").",
     "December 8: Mon/Wed Biology lesson notes no longer ask Katherine about attendance. Each note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Her words: \"then no attendance step is needed\".",

@@ -51,7 +51,7 @@ a{color:var(--cl)}
 .title{font-weight:700;margin:0}
 .lanes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{font-size:13px;padding:3px 10px;border-radius:12px;white-space:nowrap}
-.chip.sc{background:var(--scbg);color:var(--sc)}.chip.cl{background:var(--clbg);color:var(--cl)}.chip.tm{background:var(--panel);color:var(--ok)}
+.chip.sc{background:var(--scbg);color:var(--sc)}.chip.cl{background:var(--clbg);color:var(--cl)}.chip.tm{background:var(--panel);color:var(--ok)}.chip.lp{background:var(--panel);color:var(--soft)}
 .out{margin:4px 0;padding-left:10px;border-left:4px solid var(--ok)}
 .out.waits,.out.part{border-color:var(--wait)}.out.waits{background:var(--waitbg)}
 .out.unset{border-color:var(--soft);color:var(--soft)}
@@ -64,6 +64,7 @@ a{color:var(--cl)}
 .note{color:var(--soft);font-size:14px}
 .btn{font:inherit;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--cl);background:transparent;color:var(--cl);cursor:pointer}
 .checks{list-style:none;padding:0;margin:8px 0}.checks li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.loops{list-style:none;padding:0;margin:8px 0 0}.loops li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.loops .lat{color:var(--soft)}
 footer{margin-top:36px;color:var(--soft);font-size:14px}
 @media(max-width:520px){.job{grid-template-columns:minmax(0,1fr)}.t{font-size:18px}.t small{display:inline;margin-left:6px}}
 </style>
@@ -78,6 +79,10 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 <div class="seg" id="seg" role="group" aria-label="Which AI is on"></div>
 <div class="tally" id="tally"></div>
 </div>
+
+<h2>Loops</h2>
+<p class="note">Each loop has one main worker and one how-to file.</p>
+<ul class="loops" id="loops"></ul>
 
 <div id="plan"></div>
 
@@ -182,6 +187,8 @@ function render() {
     if (o.state in counts) counts[o.state]++;
     const lanes = [];
     if (row.kind === 'timer') lanes.push('<span class="chip tm">Lesson Host timer</span>');
+    lanes.push(`<span class="chip lp">Loop ${esc(row.loop)}</span>`);
+    if (row.step) lanes.push(`<span class="chip sc">Loop 2 run order: step ${row.step}</span>`);
     if (row.school_claude) lanes.push(`<span class="chip sc">School Claude ${esc(row.school_claude)}</span>`);
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
     html += `<article class="job">
@@ -196,6 +203,7 @@ function render() {
       </div></article>`;
   }
   $('plan').innerHTML = html;
+  $('loops').innerHTML = (D.loops || []).map(l => `<li><b>Loop ${esc(l.loop)} · ${esc(l.title)}</b> <span class="${l.state === 'now' ? 'st-done' : 'lat'}">${l.state === 'now' ? 'On now' : 'Later'}</span><br>${esc(l.worker)}. ${esc(l.note)} <a href="${esc(l.how_to)}">How-to</a></li>`).join('');
   $('tally').textContent = `${counts.runs} run · ${counts.part} run in part · ${counts.waits} wait`;
   $('seg').innerHTML = D.scenarios.map(s => `<button type="button" data-k="${esc(s[0])}" aria-pressed="${s[0] === scen}">${esc(s[1])}</button>`).join('');
 }
@@ -290,6 +298,8 @@ def page(data):
         'sheet': data['runtime_policy']['ledger']['url'].split('/d/')[1].split('/')[0],
         'scenarios': [[k, label] for k, label, _, _ in tracks.SCENARIOS],
         'rows': tracks.plan(data),
+        'loops': [dict(loop=x['loop'], title=next(l['title'] for l in data['loops'] if l['id'] == x['loop']), worker=x['worker'], state=x['state'], note=x['note'],
+                       how_to='https://github.com/kvond/ai-operations/blob/main/' + x['how_to']) for x in data['runtime_policy']['loop_workers']['loops']],
     }
     blob = json.dumps(plan, ensure_ascii=False, indent=1).replace('<', '\\u003c')
     return TEMPLATE.replace('__PLAN__', blob)
