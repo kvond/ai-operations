@@ -271,7 +271,7 @@ def render(data):
     lines += [f"| `{route['id']}` | No: runtime {md(route['runtime_state'])} | {md(route['acceptance'])} |"
               for route in data.get('handoffs', [])]
     lines += ['',
-              'Actual work, readiness and results stay in the private Grading Checklist and Hub School Work.', '',
+              'Actual work, readiness and results stay in the private Grading Checklist.', '',
               'Historical audit observations are retained unchanged in [system-state.json](system-state.json) under nodes and dependencies. Read them separately with `python3 ai-ops/runtime/architecture_map.py --observations`. Their timestamp is not the date of this architecture and does not certify live execution.', '',
               '## Update the same architecture', '',
               'The machine-readable topology and handoffs are in [system-state.json](system-state.json). The [renderer](../runtime/architecture_map.py) and [tests](../runtime/tests/test_architecture_map.py) generate and check this view. Use the reviewed PR process; do not change individual assignments here.', '',

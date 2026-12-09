@@ -225,6 +225,8 @@ A second level, **outcome checked**, applies where the outcome is cheap to reche
 
 ### Where the check runs
 
+> **The Teaching Hub is out of the loops (Katherine, 2026-12-09).** Her words: "it sounds like the hub is not really needed for any of these loops. Its real job is to just make the agenda attractive for me to display" and "I think you should take the hub out of it". No loop step reads from, writes to or depends on the Hub. Decision 4's pick below, the Hub, is withdrawn; the check has no home yet and runs nowhere, as before. See [DECISIONS.md](../ai-ops/DECISIONS.md#december-9-2026-the-teaching-hub-is-out-of-the-loops).
+
 Pick: **on the Hub, computed each time the Hub or a brief reads it** (Decision 4). The Hub's account already has Viewer access to the Grading Checklist, the Hub is written in Python like `run_receipts.py`, and computing on read needs no scheduler. It shows the result under Runs and Problems on the Hub, and the briefs read the same list. This is step 2 of the existing Hub port plan, with one change: receipts are read from the Grading Checklist's Runs tab, not posted into the Hub, because the Checklist is her one record.
 
 ### How a job stops being "Not watched"

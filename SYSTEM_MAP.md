@@ -247,11 +247,11 @@ Master Agenda holds lessons and dates. Grading Checklist holds verified batches,
 
 [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit) · [Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit) · [CSV Upload](https://docs.google.com/spreadsheets/d/1Vi-WHFI6pOWZQPg9ZfBiZQAUm4PwJpn5R4htgoAhOfs/edit) · [Workflow Checklist](https://docs.google.com/spreadsheets/d/1HRq0gAr3QU5SMQsbPduUEdeXoD-N1bp46RNimeOD5a4/edit)
 
-### Teaching Hub and Lesson Host
+### Teaching Hub (display only) and Lesson Host
 
-Hub includes lessons, morning brief and a collapsed Grading view that reads the Checklist's Sweep receipts, Last run date, Ready batches and Posted log. Workers write to the Checklist, not to Hub receipts. The new Grading connection's URL and reader access still need live verification. Lesson Host is the Red Clay Apps Script web app; a staged or merged rebuild is not automatically live.
+The Teaching Hub's job is to display Katherine's agenda (Katherine, December 9, 2026: "Its real job is to just make the agenda attractive for me to display"; "I think you should take the hub out of it"). No loop step reads from, writes to or depends on it; its Grading view only displays the Grading Checklist. Workers write to the Grading Checklist, its Runs tab and the CSV Upload sheet. Two Hub ties wait on her answers: the student standing rules file still lives in the Hub repository, and the morning brief still writes its Hub morning brief row. Lesson Host is the Red Clay Apps Script web app; a staged or merged rebuild is not automatically live.
 
-[Hub repository](https://github.com/kvond/school-workflow-hub) · [Grading view change](https://github.com/kvond/school-workflow-hub/pull/477) · [Lesson Host](https://github.com/kvond/lesson-host)
+[Hub repository](https://github.com/kvond/school-workflow-hub) · [Lesson Host](https://github.com/kvond/lesson-host)
 
 ### GitHub and this map
 
@@ -294,6 +294,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 9: the Teaching Hub is not part of any loop; its job is to display Katherine's agenda ("I think you should take the hub out of it"). Loop steps no longer read, write or check it. Waiting on her: a new private home for the student standing rules file, and whether the morning brief keeps its Hub row.
 - December 8: Mon/Wed Biology lesson notes no longer ask Katherine about attendance. Each note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Her words: "then no attendance step is needed".
 - December 8: each job has one start prompt that says what to do, for any AI. How each AI reaches its tools is in its own executor file: School Claude works only through the signed-in Red Clay Chrome (Drive, Sheets, Schoology, I-Tracker, the Biology answers sheet), never a connector; a cloud AI uses connectors on the school account and hands browser steps on. A run never edits saved routines; the old Schoology: Import CSV routine is retired (Katherine: "if school claude is doing it it needs different directions than this claude"; "Fix the files").
 - December 8: for her 24-hour Loop 2 test, School Claude is the intake sweep's writer in her school Chrome and reads Schoology Notifications, SCANS, FILES and the CSV Upload sheet there. Any cloud 2:15 sweep only reads. The rule that a cloud AI cannot open Schoology now lives in the cloud executor files, not in the job prompt.
@@ -312,7 +313,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 - Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.
 - Chrome order is import, read turn-ins, score and import what it logged (December 7, 2026), eligible native zeros, then due dates.
 - Mon/Wed parent notes start on their own at their scheduled times, with no attendance step; the Friday letter waits for verified import, then drafts on its own for her approval.
-- Hub's Grading view is merged; its live data connection remains unverified.
+- Hub's Grading view is display only (its connection is unverified); no loop step depends on it (December 9).
 - Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.
 - Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.
 - Dot and School Claude schedules remain retired; no duplicate importer or automatic fallback writer is authorized. Changed December 5; see above.

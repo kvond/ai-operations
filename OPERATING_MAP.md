@@ -50,6 +50,7 @@ When Katherine says "run Loop N" for today, tonight, tomorrow or a date:
 - Schoology is the one grade destination. No AI acts in Infinite Campus; it fills from the Schoology sync.
 - Student and family records stay in school tools: never in GitHub, Slack or a personal AI account. The one exception is Katherine's: her two ChatGPT accounts may take jobs that read or write student records, which she confirmed "for now" in her own message on 2026-12-05 (see `schedule/executors/chatgpt.md`). Student records still never go in GitHub or Slack. A second exception: a standing rule Katherine gives about one student may go in the skill that acts on it, by first name, in a private repository only, with no grades, IDs, health or family details (Katherine, 2026-12-04; [storage rules](ai-ops/privacy-rules/storage.md)).
 - No publishing, sending, deleting or changing a canonical file without a standing rule or Katherine's approval. The standing rules are named in the steps below.
+- No step reads from, writes to or depends on the Teaching Hub. Its job is to display Katherine's agenda (Katherine, 2026-12-09: "Its real job is to just make the agenda attractive for me to display"; "I think you should take the hub out of it"). The records are the Grading Checklist (with its Runs tab) and the CSV Upload sheet. Two ties wait on her answers and stay as they are until then: the student standing rules file in the Hub repository's `records/` folder, and the morning brief's Hub row (1.9).
 - Tests use fictional students only.
 - No new rubric criteria, scales or tallies. Use Katherine's own measures.
 - The November 2 book hold stands: no automated chapter or manuscript writes.
@@ -155,7 +156,7 @@ The afternoon Chrome run reconciles approved due dates even when there is no eli
 
 Treat these as unknown, not as done or failed.
 
-- **Hub Grading view:** [Hub PR 477](https://github.com/kvond/school-workflow-hub/pull/477) adds a view that reads Sweep receipts, Last run date, exactly Ready batches and Posted log from the Grading Checklist. Workers still write grading records to the Checklist, never to the Hub. The live reader connection, correct Checklist URL and Viewer sharing remain unverified.
+- **Hub Grading view:** [Hub PR 477](https://github.com/kvond/school-workflow-hub/pull/477) adds a view that displays Sweep receipts, Last run date, Ready batches and Posted log from the Grading Checklist. It is display only; no loop step checks or depends on it (Katherine, 2026-12-09). Its live reader connection is unverified, and no step waits on it. Workers write grading records to the Checklist, never to the Hub.
 - **Revision Paper delivery:** merged instructions and the one-lesson writer test do not prove that either 2:30 run saved papers and a verified all-class packet in school Drive. The Batch API candidate remains off.
 - **Intake scope:** the current Lesson Host intake rule still launches at Cycle 09; the wider current/preceding-cycle rule is not evidence that every live cycle has been checked.
 
