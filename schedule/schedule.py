@@ -52,6 +52,10 @@ def load_schedule(path):
         trigger = job.get("trigger", {})
         if trigger.get("type") not in CLOCK_TYPES | {"user_action", "event", "off"}:
             errors.append(f"{label}: invalid trigger type")
+        if trigger.get("action") == "folded":
+            target = next((j for j in data.get("jobs", []) if j.get("id") == trigger.get("folded_into")), None)
+            if trigger.get("type") != "off" or not target or target.get("trigger", {}).get("type") not in CLOCK_TYPES:
+                errors.append(f"{label}: a folded job must be off and name the clock job it runs inside as folded_into")
         if trigger.get("type") in CLOCK_TYPES:
             days = trigger.get("days", [])
             if not days or any(type(d) is not int or d not in range(1, 8) for d in days):

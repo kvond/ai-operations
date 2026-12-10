@@ -1,6 +1,6 @@
 # School systems map
 
-> Maintained schedule and workflow entry point. Updated 2026-12-09. Times use America/New_York.
+> Maintained schedule and workflow entry point. Updated 2026-12-10. Times use America/New_York.
 
 Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.
 
@@ -24,7 +24,8 @@ flowchart LR
 
 | Loop | Job | Eastern time or trigger | Who runs it and prompt | Runtime evidence |
 |---|---|---|---|---|
-| 🟪 3 | [Nightly Loop 2 check](schedule/README.md) (`nightly_maintenance`) | Daily, 10:53 p.m. Eastern | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Trigger reported; not verified |
+| 🟪 3 | [Nightly Loop 2 check](schedule/README.md) (`nightly_maintenance`) | Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was daily, 10:53 p.m. Eastern) | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Folded into the overnight review |
+| 🟪 3 | [Overnight review](schedule/README.md) (`overnight_review`) | Nightly, 11:00 p.m. Eastern; Saturdays add the weekly review; the 1st of each month adds the skill prune | Relay order · [prompts](schedule/jobs/overnight_review.md) | New; not run yet |
 | 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Relay order · [prompts](schedule/jobs/morning_brief.md) | Trigger reported; not verified |
 | 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern; for her 24-hour Loop 2 test School Claude runs it in her school (Red Clay) Chrome | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger reported; not verified |
 | 🟦 2 | [Biology lesson notes](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; starts on its own, with no attendance step | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger reported; not verified |
@@ -36,13 +37,13 @@ flowchart LR
 | 🟦 2 | [Schoology afternoon Chrome run](schedule/README.md) (`schoology_chrome_run`) | School days, 2:30 p.m. Eastern; an AI with Chrome signed in to Schoology starts it, no Go tap | Relay order · [prompts](schedule/jobs/schoology_chrome_run.md) | Trigger reported; not verified |
 | 🟩 1 | [Two Week Lesson Preparation](schedule/README.md) (`two_week_prep`) | Thursday, 3:00 p.m. Eastern | Relay order · [prompts](schedule/jobs/two_week_prep.md) | Trigger reported; not verified |
 | 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, 2:30 p.m. Eastern; starts on its own once grade posting is verified and stops at drafts for Katherine | Relay order · [prompts](schedule/jobs/friday_grade_letter.md) | Trigger reported; not verified |
-| 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Saturday, 8:00 a.m. Eastern | Relay order · [prompts](schedule/jobs/weekly_review.md) | Trigger reported; not verified |
-| 🟪 3 | [Savings and deals scan](schedule/README.md) (`savings_scan`) | First Saturday of each month, 8:00 a.m. Eastern, with the weekly review | Relay order · [prompts](schedule/jobs/savings_scan.md) | New; not run yet |
+| 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern) | Relay order · [prompts](schedule/jobs/weekly_review.md) | Folded into the overnight review |
+| 🟪 3 | [Savings and deals scan](schedule/README.md) (`savings_scan`) | First Saturday of each month, 8:00 a.m. Eastern | Relay order · [prompts](schedule/jobs/savings_scan.md) | New; not run yet |
 | 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
 
 ## Tracks: which AI does what
 
-Each job by the AI that does it, and what happens when one is out. **School Claude** is Claude in Chrome in her Red Clay school Chrome (Mac or Windows), the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job's `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 10:53 PM nightly check republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").
+Each job by the AI that does it, and what happens when one is out. **School Claude** is Claude in Chrome in her Red Clay school Chrome (Mac or Windows), the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job's `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 11 PM overnight review republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").
 
 | Time | Job | School Claude | Cloud routine | If School Claude is off | If cloud routines are off |
 |---|---|---|---|---|---|
@@ -56,11 +57,12 @@ Each job by the AI that does it, and what happens when one is out. **School Clau
 | 2:15 PM · Monday and Wednesday after Biology | [Biology lesson notes](schedule/jobs/biology_lesson_notes.md) | Does it | — | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
 | 3:00 PM · Thursday | [Two Week Lesson Preparation](schedule/jobs/two_week_prep.md) | — | Does it (School: Thursday prep) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 2:30 PM · Friday | [Friday Biology grades-letter prompt](schedule/jobs/friday_grade_letter.md) | Does it | — | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
-| 8:00 AM · Saturday | [School Operations Weekly Review](schedule/jobs/weekly_review.md) | — | Does it (School: Saturday review) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 8:00 AM · First Saturday of each month | [Savings and deals scan](schedule/jobs/savings_scan.md) | — | — | No AI is set up for it yet. | No AI is set up for it yet. |
-| 10:53 PM · Daily | [Nightly Loop 2 check](schedule/jobs/nightly_maintenance.md) | — | Does it (School: nightly maintenance) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 11:00 PM · Nightly | [Overnight review](schedule/jobs/overnight_review.md) | — | Does it (Overnight review (11 PM)) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | When asked · On Katherine's request | [Agenda changes on request](schedule/jobs/agenda_notes.md) | Does it | Does it | When you ask, whichever AI you are talking to does it. | When you ask, whichever AI you are talking to does it. |
+| Off · Folded into overnight_review (11:00 p.m.) on December 10 | [Nightly Loop 2 check](schedule/jobs/nightly_maintenance.md) | — | — | Folded into `overnight_review`; it runs as part of that job, not on its own. | Folded into `overnight_review`; it runs as part of that job, not on its own. |
 | Off · Off since December 9 | [After-school brief](schedule/jobs/after_school_brief.md) | — | — | Off. Katherine turned it off; no AI runs it. | Off. Katherine turned it off; no AI runs it. |
+| Off · Folded into overnight_review (11:00 p.m.) on December 10 | [School Operations Weekly Review](schedule/jobs/weekly_review.md) | — | — | Folded into `overnight_review`; it runs as part of that job, not on its own. | Folded into `overnight_review`; it runs as part of that job, not on its own. |
 
 With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.
 
@@ -72,7 +74,7 @@ Each loop has one main worker and one how-to file in schedule/executors/. A slot
 |---|---|---|---|
 | 🟩 1 · Plan and teach | School ChatGPT (AIHS ChatGPT or personal school ChatGPT) | [chatgpt.md](schedule/executors/chatgpt.md) | Later (slot only). Loop 1 jobs keep their current tracks until Katherine moves them. |
 | 🟦 2 · Turn-ins and grades | School Claude | [school-claude.md](schedule/executors/school-claude.md) | Now. The only Loop 2 writer. Runs its jobs one at a time in the run order below. Cloud routines only read and report. |
-| 🟪 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](schedule/executors/duet.md) | Now. Now for one job only: nightly_maintenance is the read-only nightly Loop 2 check (Katherine, 2026-12-09). Fixes go in once a week through weekly_review. Other Loop 3 jobs keep their current tracks. |
+| 🟪 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](schedule/executors/duet.md) | Now. Now for one job: overnight_review, the 11 PM nightly run led by the Project Manager skill. It checks Loop 2 every night, runs the project manager run-through, adds the weekly review on Saturdays and the skill prune on the 1st, and leaves a LAST NIGHT row for the morning brief (Katherine, 2026-12-10: "dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?"; "Yes, build it"). nightly_maintenance and weekly_review are folded into it. Other Loop 3 jobs keep their current tracks. |
 
 ## Loop 2 run order
 
@@ -147,8 +149,9 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 
 | Job | Owner role | Inputs | Outputs | Receipt | Cost route now | Cheapest that fits | Estimated cost |
 |---|---|---|---|---|---|---|---|
-| Nightly Loop 2 check | AI | Runs tab, Ready batches, Posted log, Posted tab, GitHub | Break list (no changes), Live School System Map matches main | Runs tab: one check row whose "What failed" holds the break list | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
-| Morning School Brief | AI | Agenda, Calendar, Mail, Checklist counts | One brief | Runs tab row; the brief read back in its destination | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for; about 6 cents a month on the API fallback (estimated 2026-12-05) |
+| Nightly Loop 2 check | AI | Runs tab, Ready batches, Posted log, Posted tab, GitHub | Break list (no changes), Live School System Map matches main | Runs tab: the overnight_review row for the night | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Overnight review | AI | Runs tab, Ready batches, Posted log, Posted tab, Waiting on you tab, Claude Duet channels, GitHub | LAST NIGHT row for the morning brief, Break list, Batch pull request per repo when fixes are needed, Live School System Map matches main | Runs tab: one overnight_review row whose "What did" starts with LAST NIGHT: | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-10) |
+| Morning School Brief | AI | Agenda, Calendar, Mail, Checklist counts, overnight_review Runs row (LAST NIGHT) | One brief | Runs tab row; the brief read back in its destination | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for; about 6 cents a month on the API fallback (estimated 2026-12-05) |
 | School intake and CSV staging | AI driving her Chrome | Schoology Notifications, Drive FILES, Scans, Answers, CSV Upload, Submission audit | CSV, Ready batches | Sweep receipts tab and today's Last run date row, each read back | Chat plan AI | Chat plan AI | $0 to a few cents a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Biology lesson notes | AI | Lesson site teacher-view export, I-Tracker SIS Contacts | Saved notes | Runs tab row; each note reopened, with entered and held counts | Chat plan AI | Chat plan AI driving her Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Biology Lesson Host inline feedback | Script (existing timer) | Production answers | Feedback rows | The existing Lesson Host timer's own receipt; feedback rows matched and read back | Script | Same | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
@@ -159,7 +162,7 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 | Schoology afternoon Chrome run | AI driving her Chrome | Ready batches, CSV | Saved scores, Posted log | Posted log row for each import and a Runs tab row for the run; each saved score reopened | Chat plan AI | The only route: an AI driving that Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Two Week Lesson Preparation | AI | Agenda, Calendar, Sources | Draft decks and guides, Prep handoff | Runs tab row; the readiness handoff verified | Chat plan AI | Chat plan, strongest model | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Friday Biology grades-letter prompt | AI drafts; Katherine approves | Schoology grades, I-Tracker | Draft letters for her approval | Runs tab row; the drafts read back, and each approved letter reopened after entry | Chat plan AI | Chat plan AI driving her Chrome | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
-| School Operations Weekly Review | AI | Runs tab, GitHub | One review with owners | Runs tab: a review row | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| School Operations Weekly Review | AI | Runs tab, GitHub | One review with owners | Runs tab: the overnight_review row for the night | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Savings and deals scan | AI | Price table, Plans and accounts in use, Skill and plugin catalogs, Vendor pages | At most three suggestions, A PR updating prices | Runs tab: a scan row, and the PR that updates prices | Chat plan AI | Chat plan AI with web search, monthly | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Agenda changes on request | AI | Her exact request | Changed cells | Runs tab row; the changed cells reopened | Chat plan AI | Chat plan AI | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 
@@ -191,7 +194,7 @@ Build decks, teacher guides and worksheets together. Build the Biology page from
 
 ### Morning school brief
 
-School-day schedule, mail needing you, tasks, Loop actions and the A&P lesson/deck. Read the Checklist Posted log and Ready batches; distinguish verified posted grades from waiting batches. Include overnight maintenance findings and the verified print list.
+School-day schedule, mail needing you, tasks, Loop actions and the A&P lesson/deck. Read the Checklist Posted log and Ready batches; distinguish verified posted grades from waiting batches. Include the Last night part from the overnight review's LAST NIGHT row, and the verified print list.
 
 ### After-school brief
 
@@ -267,11 +270,11 @@ Mon/Wed 2:15 PM: Biology lesson notes start on their own, with no attendance ste
 
 Find what broke, fix one thing at a time and verify the next real outcome.
 
-### Maintenance and weekly review
+### Overnight review
 
-Nightly at 10:53 PM, check the canonical manifest against saved tasks, skill links, receipts and waiting pull requests. Put findings in the morning brief. Saturday at 8 AM, close the week. Drive tidy is report-only for other AIs. Dot is its one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner; this schedule grants no broader Drive authority.
+Nightly at 11 PM, one run led by the project manager skill: check the day's Loop 2 records for breaks, check her corrections landed in the skills, and keep the live map current. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune. Findings go in the morning brief's Last night part. Drive tidy is report-only for other AIs. Dot is its one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner; this schedule grants no broader Drive authority.
 
-**Your part:** Decide any proposed Drive moves. Only you empty ~delete.
+**Your part:** Read Last night in the morning brief and merge any batch pull request it lists. Decide any proposed Drive moves. Only you empty ~delete.
 
 [Weekly review and improvement](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) · [Drive tidy](https://github.com/kvond/school-skills/blob/main/skills/drive-tidy/SKILL.md)
 
@@ -349,7 +352,7 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 | 2:30 at-home brief | Off; the after-school brief was dropped December 9, 2026. |
 | Thu 3 PM two-week prep | Thursday 3 PM lesson prep. |
 | 3 PM Agenda and Schoology due dates | Agenda on request; due dates at the end of the 2:30 Chrome run. |
-| Mon/Wed/Thu 11 PM maintenance | Daily 10:53 PM maintenance, with Saturday 8 AM review. |
+| Mon/Wed/Thu 11 PM maintenance | Nightly 11 PM overnight review; Saturdays add the weekly review. |
 | School-day texts | Off by Katherine's choice. |
 | 6:05 AM whole-class records and teaching notes | Not configured; clarify scope before creating a replacement. |
 | 9 PM current-work board refresh | Dropped; Open Threads board is not used. |

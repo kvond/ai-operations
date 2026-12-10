@@ -69,6 +69,8 @@ def outcome(job, school_on, cloud_on):
     """
     k = kind(job)
     if k == 'off':
+        if job['trigger'].get('action') == 'folded':
+            return 'unset', f"Folded into `{job['trigger']['folded_into']}`; it runs as part of that job, not on its own."
         return 'unset', 'Off. Katherine turned it off; no AI runs it.'
     if k == 'timer':
         return 'runs', 'Runs on its own (the Lesson Host timer). No AI needed.'
