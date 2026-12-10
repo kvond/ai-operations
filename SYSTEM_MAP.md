@@ -331,7 +331,7 @@ SYSTEM_MAP.md is the entry point. school-schedule.json holds timing and trigger 
 
 ### System Hub
 
-Katherine's own list of her issues, separate from the Teaching Hub: one GitHub issue per item in this private repository, each with its outcome, related links, one status label and a dated ledger comment for every change. A read-only page issue shows where each one stands. It replaces Claude Duet's Tasks list and channels as the home for her issues. A school run's escalation for today still goes to the Waiting on you tab, and no student data goes in an issue.
+Katherine's own list of her issues, separate from the Teaching Hub: one GitHub issue per item in this public repository (checked 2026-12-10), each with its outcome, related links, one status label and a dated ledger comment for every change. A read-only page issue shows where each one stands. It replaces Claude Duet's Tasks list and channels as the home for her issues. A school run's escalation for today still goes to the Waiting on you tab, and no student data goes in an issue.
 
 **Your part:** Open the System Hub page to see what waits on you; answer or reopen in the issue itself.
 

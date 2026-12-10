@@ -4,11 +4,11 @@ Katherine, December 5, 2026: "provide outcomes all related info and ledger under
 
 ## Where it lives
 
-- **The issues** are the issues of this private repository, `kvond/ai-operations`. One issue is one item with an outcome to reach: a project, a fix, a setup step, a question she has to settle.
+- **The issues** are the issues of this public repository (checked 2026-12-10), `kvond/ai-operations`. One issue is one item with an outcome to reach: a project, a fix, a setup step, a question she has to settle.
 - **The page** is the open issue labelled `system hub page`. Its body is rebuilt from the issues by `tools/system-hub/render.py`. It is read only: anything typed into it is replaced at the next rebuild.
 - **Pull requests** stay pull requests. An issue links to the PRs that move it; a PR is not an issue.
 
-The page costs nothing to host. It is private because the repository is private, and Katherine opens it in GitHub on her phone or computer. The Teaching Hub does not read GitHub, so the System Hub is not built into it, and the School Hub stays as it is.
+The page costs nothing to host. It is public because the repository is public (checked 2026-12-10), and Katherine opens it in GitHub on her phone or computer. The Teaching Hub does not read GitHub, so the System Hub is not built into it, and the School Hub stays as it is.
 
 ## What does not go here
 

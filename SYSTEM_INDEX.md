@@ -4,7 +4,7 @@
 
 **Consolidation is partial, not a complete backup.** The reference inventory below began on November 13, 2026.
 
-This private repository is the common system home. The separate book repository is [kvond/Answerable-Teaching](https://github.com/kvond/Answerable-Teaching); its manuscript and active Claude work were not changed. Dated snapshots preserve earlier Pages and diagrams. They are not current instructions.
+This public repository (checked 2026-12-10) is the common system home. The separate book repository is [kvond/Answerable-Teaching](https://github.com/kvond/Answerable-Teaching); its manuscript and active Claude work were not changed. Dated snapshots preserve earlier Pages and diagrams. They are not current instructions.
 
 ## Start here
 
@@ -111,5 +111,5 @@ Katherine deleted the separate `kvond/scheduled-runs` repository on November 13,
 
 Repository privacy was changed from public to private November 13 after explicit approval of GitHub's Advanced Security/Dependabot warning. GitHub settings and connector metadata both verified private visibility. Claude's installed GitHub app was verified configured for all current and future repositories, with code read/write; no new app access was granted by this task. That configuration is not a claim that a fresh Claude task successfully read these new files.
 
-Student records, identifiable feedback, identity mappings, raw chats, health/financial history, credentials and private runtime records remain outside this bundle, even though the repository is private. Originals are preserved. No manuscript edits, school release, grades, printouts, scheduler changes or deletions occurred.
+Student records, identifiable feedback, identity mappings, raw chats, health/financial history, credentials and private runtime records remain outside this bundle. This repository, kvond/ai-operations, is public (checked 2026-12-10). Originals are preserved. No manuscript edits, school release, grades, printouts, scheduler changes or deletions occurred.
 
