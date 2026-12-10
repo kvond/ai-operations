@@ -4,7 +4,7 @@ UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Del
 
 Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
 
-**Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses the sign-in or warns about it, stop that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, she asks the district; the next option is to run that step by hand in her Red Clay Chrome ([rule 9](README.md#rules-for-every-executor)).
+**District sign-ins:** Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (December 10, 2026). If a Red Clay page refuses the sign-in or warns about it, stop at that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, she runs that step by hand in her Red Clay Chrome ([rule 9](README.md#rules-for-every-executor)).
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 
@@ -57,14 +57,14 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 You run one job at a time, in this order, as one chain across the day ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The intake and the feedback runs are in the morning, because students often finish work late at night or over the weekend, and feedback should be ready the next morning. The family notes stay after school, because they describe that day's class (Katherine, December 9, 2026: "1 split"):
 
 1. `intake_sweep`, from 7:30 AM, when Katherine starts `loop2-daily`, or earlier
-2. `schoology_chrome_run`, right after step 1
+2. `schoology_chrome_run`, right after step 1; on Fridays it ends with the roster check (schoology-interface §6 step 6)
 3. `revision_papers_biology`, from 8:30 AM, when Katherine starts `loop2-feedback`, or earlier, and only after step 2 has finished: Biology follow-ups in the Lesson Host follow-ups sheet, and papers only at the end of each cycle
 4. `revision_papers_slides`, right after step 3; the two share one packet
 5. `scan_growth_check`, right after step 4: returned Revision Paper scans, growth, filing, extra credit score, Schoology
 6. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
 7. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
 
-Each job starts when the one before it has finished (done, held, or not due today). A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer is a script, not one of your steps. Steps 1 and 2 run in the 7:30 AM `loop2-daily` shortcut on Sonnet; steps 3 to 5 in the 8:30 AM `loop2-feedback` shortcut on Opus; steps 6 and 7 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). The Sonnet runs judge no growth (Katherine, December 9, 2026: "Sonnet is the model for this trigger and it shouldn't be judging here").
+Each job starts when the one before it has finished (done, held, or not due today). A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer is a script, not one of your steps. Steps 1 and 2 run in the 7:30 AM `loop2-daily` shortcut on Sonnet; steps 3 to 5 in the 8:30 AM `loop2-feedback` shortcut on Opus; steps 6 and 7 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Loop 2 shortcuts](#loop-2-shortcuts)). The Sonnet runs judge no growth (Katherine, December 9, 2026: "Sonnet is the model for this trigger and it shouldn't be judging here").
 
 **A second run the same day redoes nothing.** Katherine may start a shortcut more than once in a day. Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
 

@@ -305,7 +305,7 @@ class Tracks(unittest.TestCase):
         for s in ro["shortcuts"]:
             self.assertIn("stays gray", s["note"])
         self.assertIn("UD Chrome on her work computer", ro["shortcut_rule"])
-        self.assertIn("Unchecked", ro["shortcut_rule"])
+        self.assertIn("chose not to ask the district", ro["shortcut_rule"])
         self.assertIn("last verified cutoff", ro["shortcut_rule"])
         # A second run the same day (Run now, then the scheduled one) redoes nothing.
         self.assertIn("nothing new since", ro["shortcut_rule"])

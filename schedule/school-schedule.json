@@ -168,7 +168,7 @@
           "starts": "By hand, 2:15 PM"
         }
       ],
-      "shortcut_rule": "Each run is a saved Claude in Chrome shortcut in her UD Chrome on her work computer. It moved there from her district-managed Red Clay Chrome on 2026-12-10, after that Chrome made her press Allow about 100 times in 20 minutes and she paused all School Claude tasks (Katherine, 2026-12-10: \"I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open\"). Unchecked: nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. For now Katherine runs each one by hand: loop2-daily at 7:30 a.m., loop2-feedback at 8:30 a.m. and loop2-notes at 2:15 p.m., because the Claude in Chrome extension in her UD Chrome profile showed no scheduling (no clock icon) on either of her accounts on 2026-12-10. She first scheduled them at those times in her Red Clay Chrome (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may start any of them earlier. Each run checks the school day itself and stops if it is not one. A run starts only when she starts it; one she skips is picked up by the next run's read-back. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Every run reads back to the last verified cutoff. A second start of the same shortcut that day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them."
+      "shortcut_rule": "Each run is a saved Claude in Chrome shortcut in her UD Chrome on her work computer. It moved there from her district-managed Red Clay Chrome on 2026-12-10, after that Chrome made her press Allow about 100 times in 20 minutes and she paused all School Claude tasks (Katherine, 2026-12-10: \"I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open\"). Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (2026-12-10); if a Red Clay page refuses or warns about the sign-in, the run stops at that step and brings her one decision. For now Katherine runs each one by hand: loop2-daily at 7:30 a.m., loop2-feedback at 8:30 a.m. and loop2-notes at 2:15 p.m., because the Claude in Chrome extension in her UD Chrome profile showed no scheduling (no clock icon) on either of her accounts on 2026-12-10. She first scheduled them at those times in her Red Clay Chrome (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may start any of them earlier. Each run checks the school day itself and stops if it is not one. A run starts only when she starts it; one she skips is picked up by the next run's read-back. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Every run reads back to the last verified cutoff. A second start of the same shortcut that day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them."
     }
   },
   "jobs": [
@@ -1032,7 +1032,8 @@
       "dependencies": [
         "For now UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, 2026-12-10: 'I can access the ud claude and browser from my work computer'); no Go tap (Katherine, 2026-12-05).",
         "Import only verified Ready CSVs; no batch does not cancel the turn-in/due-date check.",
-        "If a current writer is already working, resume that run; no second browser worker."
+        "If a current writer is already working, resume that run; no second browser worker.",
+        "Fridays, after the due dates, the roster check (schoology-interface §6 step 6): compare the Schoology and Infinite Campus rosters with the Grading Checklist course tabs and the CSV Upload, add new students, flag any who left, remove no one (Katherine, 2026-12-10)."
       ],
       "skill_urls": [
         {
@@ -1051,7 +1052,8 @@
       ],
       "completion_evidence": [
         "Each saved score reopened/read back; turned-in rows recorded; due dates reopened; Posted log, Ready batch statuses, Last run date and Posted tab reconciled.",
-        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
+        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution.",
+        "On Fridays, the roster counts (sections checked, students added, held for an ID, flagged as left, rosters that disagreed, whether Infinite Campus was read) in the Runs row, with no student names."
       ],
       "status": {
         "state": "trigger_not_set",

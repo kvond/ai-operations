@@ -88,7 +88,7 @@ Starting the next AI is not permission to skip the rules above. One executor per
 
 ### Overnight limits
 
-- A Schoology or I-Tracker stage can only be finished by an AI with a Chrome signed in to Red Clay Schoology (checks A7 and A8) on a computer that is awake. Since December 10, 2026 that is UD Chrome on her work computer, which she keeps open during the school day (Katherine, 2026-12-10: "so it can automatically start from that computer which I will have open"). Unchecked: nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile.
+- A Schoology or I-Tracker stage can only be finished by an AI with a Chrome signed in to Red Clay Schoology (checks A7 and A8) on a computer that is awake. Since December 10, 2026 that is UD Chrome on her work computer, which she keeps open during the school day (Katherine, 2026-12-10: "so it can automatically start from that computer which I will have open"). Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (2026-12-10); if a Red Clay page refuses or warns, the run stops at that step and brings her one decision.
 - A Drive-only stage needs Red Clay Drive: UD Chrome reaches it in its Chrome; another AI only through a connector it has confirmed opens the Red Clay account.
 - A file in this repository never wakes an AI. Only a route that reaches the next AI does, and each route is unverified until it has worked once and been read back.
 

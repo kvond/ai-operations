@@ -4,6 +4,16 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026 (afternoon): Friday roster check; she won't ask the district; the Hub is agenda and lessons only
+
+Katherine, December 10, 2026, in her main chat, answering one recommendation at a time with "Approve".
+
+What it means:
+
+1. **A Friday roster check in the 7:30 run.** On Fridays `schoology_chrome_run` ends with a roster check: it compares the Schoology and Infinite Campus rosters (Infinite Campus read only) with the Grading Checklist course tabs and the CSV Upload, adds new students, flags any who left on the Submission audit and Waiting on you tabs, and removes no one. Counts go in the Runs row, with no student names. Where it lives: [schoology-interface §6 step 6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run), `schoology_chrome_run` in [school-schedule.json](../schedule/school-schedule.json) and [school-claude.md](../schedule/executors/school-claude.md#run-order).
+2. **She chose not to ask the district** whether Red Clay sign-ins are allowed in a personal Chrome profile. The rule stays: if a Red Clay page refuses or warns about the sign-in in UD Chrome, the run stops at that step and brings her one decision, now recommending she runs that step by hand in her Red Clay Chrome. This replaces point 5 of the UD Chrome entry below. Where it lives: [school-claude.md](../schedule/executors/school-claude.md), [NAMES.md](NAMES.md), `shortcut_rule` in school-schedule.json and schoology-interface §6.
+3. **The Hub page is the agenda and lessons only** (her words, December 9: its "real job is to just make the agenda attractive for me to display"). The morning brief, Runs & Problems, Evidence and Work views come off the Hub. Where it lives: kvond/school-workflow-hub `AGENTS.md`.
+
 ## December 10, 2026 (later): the three Loop 2 shortcuts run by hand
 
 Reported in her main chat on December 10, 2026: the Claude in Chrome extension in her UD Chrome profile shows no scheduling (no clock icon) on either of her accounts.
@@ -25,7 +35,7 @@ What it means:
 2. **Same jobs, times and models.** The three shortcuts keep their names: `loop2-daily` at 7:30 a.m. on Sonnet, `loop2-feedback` at 8:30 a.m. on Opus, `loop2-notes` at 2:15 p.m. on Sonnet. Only the first line of each prompt changes. All three stay gray on the map until she says each one is set in UD Chrome.
 3. **Same entry file.** `schedule/executors/school-claude.md` keeps its name, so the saved shortcuts that point to it still find it. Its setup steps and prompts now name UD Chrome.
 4. **The School Claude tasks stay paused**, so only one Chrome runs Loop 2.
-5. **Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses or warns, the run stops that step and offers one decision: recommended, she asks the district; the next option, she runs that step by hand in her Red Clay Chrome.
+5. **Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses or warns, the run stops that step and offers one decision: recommended, she asks the district; the next option, she runs that step by hand in her Red Clay Chrome. (Changed the same afternoon: she chose not to ask the district; see the entry above.)
 
 Where it lives: [school-claude.md](../schedule/executors/school-claude.md), [NAMES.md](NAMES.md), the [operating map](../OPERATING_MAP.md#loop-2-take-in-work-give-feedback-revise-grade), `schedule/school-schedule.json` and the generated map.
 
