@@ -16,7 +16,7 @@ You work through connectors and repo access, not a browser of your own. Use a Dr
 
 ## What a cloud routine reaches (checked 2026-12-10)
 
-Checked from a UD Claude cloud session with the same connectors her three Loop 2 routines carry. Metadata reads only; no student file was opened.
+Checked from a UD Claude cloud session with the same connectors her three Loop 2 routines carry. Metadata reads, then the three December 10 tests below; one returned scan was read, and nothing from it was copied anywhere.
 
 | Item | Result |
 |---|---|
