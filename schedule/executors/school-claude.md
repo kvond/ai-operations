@@ -1,6 +1,6 @@
 # UD Chrome (Loop 2 Chrome worker)
 
-UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its shortcut prompts call it UD Claude. It may run on either computer: her work Windows computer or her home Mac (Katherine, December 10, 2026: "it could and should be either computer", as recorded in the "loop 2 grading" routine prompt; [decision](../../ai-ops/DECISIONS.md#december-10-2026-loop-2-may-run-in-ud-chrome-on-either-computer-the-api-is-ud-claudes)). The work computer is open during the school day, so Loop 2's scheduled shortcuts start there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
+UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its prompts call it UD Claude. It may run on either computer: her work Windows computer or her home Mac (Katherine, December 10, 2026: "it could and should be either computer", as recorded in the "loop 2 grading" routine prompt; [decision](../../ai-ops/DECISIONS.md#december-10-2026-loop-2-may-run-in-ud-chrome-on-either-computer-the-api-is-ud-claudes)). The work computer is open during the school day, so Loop 2's Chrome runs start there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
 
 Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
 
@@ -71,29 +71,27 @@ Each job starts when the one before it has finished (done, held, or not due toda
 
 ## Scheduled shortcuts
 
-Two saved Claude in Chrome shortcuts in her UD Chrome. The extension saves a prompt as a shortcut (a `/` command) and can schedule it from a clock icon ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome), checked December 9, 2026), but on December 10 her extension showed no clock icon, so for now a run starts when Katherine starts it. The old `loop2-feedback` shortcut is retired: its work is the Loop 2 cloud run.
+Two named runs. `loop2 closure` is a prompt Katherine types in her main chat in the Claude app; the main chat drives her UD Chrome through the Claude extension (Katherine, 2026-12-10: "change it to loop2 closure"; it ran this way on 2026-12-10 as "run loop2"). `loop2-notes` is a saved Claude in Chrome shortcut in her UD Chrome. The extension saves a prompt as a shortcut (a `/` command) and can schedule it from a clock icon ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome), checked December 9, 2026), but on December 10 her extension showed no clock icon, so for now a shortcut runs when Katherine starts it. The old `loop2-feedback` shortcut is retired: its work is the Loop 2 cloud run.
 
-| Shortcut | Starts | Model | Steps |
+| Run | Starts | Model | Steps |
 |---|---|---|---|
-| `loop2 closure` | After the cloud run's rows are finished, about 8:30 AM; Katherine starts it | Sonnet, medium effort | 1: the short Schoology run |
+| `loop2 closure` | After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat | Her main chat's model | 1: the short Schoology run |
 | `loop2-notes` | Daily, 2:15 PM, once it can be scheduled | Sonnet, medium effort | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
 **The computer must be awake**, with Chrome open in her UD profile, on either computer (work Windows or home Mac). If both are connected, use the work Windows one.
 
-Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them (Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). **Both stay gray on the map until Katherine says each one is set in her UD Chrome.**
+Sonnet medium runs the rule-based steps of the `loop2-notes` shortcut, so a run shows where the directions break instead of working around them (Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). **`loop2-notes` stays gray on the map until Katherine says it is set in her UD Chrome.**
 
 Setup, done once by Katherine (a job run never edits them):
 
-1. In her UD Chrome profile, check that Red Clay Schoology and Red Clay Drive are signed in, then open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2 closure` prompt below into a new chat and save it as a shortcut named `loop2 closure`, replacing the older prompt.
-2. Open a new chat, choose **Sonnet**, paste the `loop2-notes` prompt and save it as `loop2-notes` (unchanged from before).
+1. `loop2 closure` needs no setup: nothing is saved in the extension. In her UD Chrome profile, keep Red Clay Schoology and Red Clay Drive signed in and the Claude extension connected.
+2. In the Claude extension, open a new chat, choose **Sonnet** (medium effort if offered), paste the `loop2-notes` prompt and save it as `loop2-notes` (unchanged from before).
 3. Delete or stop the `loop2-feedback` shortcut.
-4. Each school morning, once the cloud run's rows are finished (about 8:30 AM), run `loop2 closure`.
-
-**How Katherine starts it:** she types **loop2 closure** in her main chat in the Claude app, with Chrome open and the Claude extension connected ("run loop2" means the same). The main chat drives her Chrome and follows the `loop2 closure` prompt below; saving it as an extension shortcut is optional (Katherine, 2026-12-10: "change it to loop2 closure").
+4. Each school morning, once the cloud run's rows are finished (about 8:30 AM), Katherine types **loop2 closure** in her main chat, with Chrome open ("run loop2" means the same). The main chat drives her Chrome and follows the `loop2 closure` prompt below.
 
 The prompts hold no rules of their own. Everything they do comes from GitHub `main`.
 
-`loop2 closure` (Sonnet, after the cloud run):
+`loop2 closure` (typed in her main chat, after the cloud run):
 
 ```text
 You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and Drive. This is the Loop 2 Schoology run, step 1. The Loop 2 cloud run has already read turn-ins, written papers and staged scores.
