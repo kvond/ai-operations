@@ -93,7 +93,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 <div id="routMsg" class="note"></div>
 
 <footer>
-<p><b>UD Chrome</b> is Claude in Chrome in your UD Chrome profile on your work computer, signed in to Red Clay Schoology and Drive. It is the only AI that can open Schoology, I-Tracker and your school Drive.</p>
+<p><b>UD Chrome</b> is your Chrome, signed in to Red Clay Schoology and Drive: your UD Chrome on your work computer or your Mac's Chrome, whichever is awake. It is the only AI that can open Schoology, I-Tracker and your school Drive. To start Loop 2, send <b>run loop2</b> in your main chat; after 2:15 on Mon, Wed and Fri, send <b>run notes</b>. A helper drives your Chrome and reports back there.</p>
 <p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets).</p>
 <p>Rules live on GitHub: <a href="https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md">full system map</a> · <a href="https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit">Runs tab</a></p>
 </footer>

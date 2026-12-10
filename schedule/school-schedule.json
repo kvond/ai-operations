@@ -139,8 +139,8 @@
             "intake_sweep",
             "schoology_chrome_run"
           ],
-          "note": "The morning grade run: read new turn-ins from Schoology Notifications back to the last verified cutoff, SCANS, Lesson Host answers and the CSV sheet, stage scores, then import them into Schoology and read them back. It judges no growth. Katherine scheduled it for 7:30 a.m. and may press Run now earlier (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). Because it reads back to the last verified cutoff, it catches work turned in overnight or over the weekend whenever it starts. Moved from 2:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). She set it in her Red Clay Chrome on 2026-12-09 and paused it there on 2026-12-10 (Katherine: \"I paised all tasks on school claude\"). It runs by hand for now (no clock icon in her UD Chrome). Its trigger box stays gray until Katherine says she has saved it in her UD Chrome.",
-          "starts": "By hand, 7:30 AM, or earlier"
+          "note": "The morning grade run: read new turn-ins from Schoology Notifications back to the last verified cutoff, SCANS, Lesson Host answers and the CSV sheet, stage scores, then import them into Schoology and read them back. It judges no growth. Katherine scheduled it for 7:30 a.m. and may press Run now earlier (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). Because it reads back to the last verified cutoff, it catches work turned in overnight or over the weekend whenever it starts. Moved from 2:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). She set it in her Red Clay Chrome on 2026-12-09 and paused it there on 2026-12-10 (Katherine: \"I paised all tasks on school claude\"). It runs by hand for now (no clock icon in her UD Chrome). Since 2026-12-10 (afternoon) it is the fallback: her \"run loop2\" message in her main chat starts a helper that runs these steps in her connected Chrome, the import included. Its trigger box stays gray until Katherine says she has saved it in her UD Chrome.",
+          "starts": "Fallback: by hand, 7:30 AM, or earlier"
         },
         {
           "name": "loop2-feedback",
@@ -152,8 +152,8 @@
             "revision_papers_slides",
             "scan_growth_check"
           ],
-          "note": "The feedback run on Opus: the two Revision Paper jobs, then the scan growth check on returned papers, so papers are ready to print in the morning. Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"). Katherine scheduled it, now for 8:30 a.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"), and may press Run now earlier, after loop2-daily has finished (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). It starts work only when today's loop2-daily rows are finished in the Runs tab; if one is missing or still open it waits, rechecking every 5 minutes for up to 45 minutes, then writes a HANDOFF saying it waited on that step, and stops. Moved from 3:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). She set it in her Red Clay Chrome on 2026-12-09 and paused it there on 2026-12-10 (Katherine: \"I paised all tasks on school claude\"). It runs by hand for now (no clock icon in her UD Chrome). Its trigger box stays gray until Katherine says she has saved it in her UD Chrome.",
-          "starts": "By hand, 8:30 AM, or earlier after loop2-daily"
+          "note": "The feedback run on Opus: the two Revision Paper jobs, then the scan growth check on returned papers, so papers are ready to print in the morning. Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"). Katherine scheduled it, now for 8:30 a.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"), and may press Run now earlier, after loop2-daily has finished (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). It starts work only when today's loop2-daily rows are finished in the Runs tab; if one is missing or still open it waits, rechecking every 5 minutes for up to 45 minutes, then writes a HANDOFF saying it waited on that step, and stops. Moved from 3:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). She set it in her Red Clay Chrome on 2026-12-09 and paused it there on 2026-12-10 (Katherine: \"I paised all tasks on school claude\"). It runs by hand for now (no clock icon in her UD Chrome). Since 2026-12-10 (afternoon) it is the fallback: the same \"run loop2\" helper runs these steps right after the loop2-daily steps. Its trigger box stays gray until Katherine says she has saved it in her UD Chrome.",
+          "starts": "Fallback: by hand, 8:30 AM, or earlier after loop2-daily"
         },
         {
           "name": "loop2-notes",
@@ -164,11 +164,11 @@
             "biology_lesson_notes",
             "friday_grade_letter"
           ],
-          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Scheduled daily at 2:15 p.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). The extension has no school-days option, so on a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says she has set it.",
-          "starts": "By hand, 2:15 PM"
+          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Since 2026-12-10 (afternoon) she starts it by sending \"run notes\" in her main chat after 2:15 p.m. on Monday, Wednesday or Friday; it never starts on its own, because a scheduled run may not use her Chrome. This shortcut is the fallback. It was first planned daily at 2:15 p.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). The extension has no school-days option, so on a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says she has set it.",
+          "starts": "Fallback: by hand, 2:15 PM"
         }
       ],
-      "shortcut_rule": "Each run is a saved Claude in Chrome shortcut in her UD Chrome on her work computer. It moved there from her district-managed Red Clay Chrome on 2026-12-10, after that Chrome made her press Allow about 100 times in 20 minutes and she paused all School Claude tasks (Katherine, 2026-12-10: \"I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open\"). Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (2026-12-10); if a Red Clay page refuses or warns about the sign-in, the run stops at that step and brings her one decision. For now Katherine runs each one by hand: loop2-daily at 7:30 a.m., loop2-feedback at 8:30 a.m. and loop2-notes at 2:15 p.m., because the Claude in Chrome extension in her UD Chrome profile showed no scheduling (no clock icon) on either of her accounts on 2026-12-10. She first scheduled them at those times in her Red Clay Chrome (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may start any of them earlier. Each run checks the school day itself and stops if it is not one. A run starts only when she starts it; one she skips is picked up by the next run's read-back. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Every run reads back to the last verified cutoff. A second start of the same shortcut that day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them."
+      "shortcut_rule": "Since 2026-12-10 (afternoon) Loop 2 usually starts from her Claude Duet main chat (Katherine, 2026-12-10: \"Approve\"): she sends \"run loop2\" on a school day and a helper drives her connected Chrome (her UD Chrome on the work computer or her home Mac's Chrome, whichever is awake and signed in to Red Clay) through steps 1 to 5, the CSV import included; she sends \"run notes\" after 2:15 p.m. on Monday, Wednesday or Friday for steps 6 and 7. Notes never start on their own, because a scheduled run may not use her Chrome. The shortcuts below are the fallback, run in the side panel, which cannot attach the import file. Each run is a saved Claude in Chrome shortcut in her UD Chrome on her work computer. It moved there from her district-managed Red Clay Chrome on 2026-12-10, after that Chrome made her press Allow about 100 times in 20 minutes and she paused all School Claude tasks (Katherine, 2026-12-10: \"I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open\"). Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (2026-12-10); if a Red Clay page refuses or warns about the sign-in, the run stops at that step and brings her one decision. For now Katherine runs each one by hand: loop2-daily at 7:30 a.m., loop2-feedback at 8:30 a.m. and loop2-notes at 2:15 p.m., because the Claude in Chrome extension in her UD Chrome profile showed no scheduling (no clock icon) on either of her accounts on 2026-12-10. She first scheduled them at those times in her Red Clay Chrome (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may start any of them earlier. Each run checks the school day itself and stops if it is not one. A run starts only when she starts it; one she skips is picked up by the next run's read-back. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Every run reads back to the last verified cutoff. A second start of the same shortcut that day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them."
     }
   },
   "jobs": [
@@ -430,9 +430,9 @@
         "time": "07:30",
         "school_day_required": true,
         "action": "authorized_work",
-        "started_by": "Shortcut loop2-daily, which Katherine runs by hand at 7:30 a.m., or earlier"
+        "started_by": "Katherine's \"run loop2\" in her Claude Duet main chat (a helper drives her connected Chrome); fallback: shortcut loop2-daily by hand at 7:30 a.m."
       },
-      "eastern_cadence": "School days, 7:30 a.m. Eastern, first in UD Chrome's morning grade run (shortcut loop2-daily, which Katherine runs by hand, or earlier); it reads back to the last verified cutoff, so work turned in late at night or over the weekend is in",
+      "eastern_cadence": "School days, 7:30 a.m. Eastern, first in UD Chrome's morning grade run (started by her \"run loop2\" in her main chat; fallback: shortcut loop2-daily by hand); it reads back to the last verified cutoff, so work turned in late at night or over the weekend is in",
       "dependencies": [
         "For her 24-hour Loop 2 test the writer is UD Chrome, on her work computer (Katherine, 2026-12-10: \"I can access the ud claude and browser from my work computer\"). Any cloud sweep only reads and writes nothing.",
         "Read the last verified cutoff and Chrome-written Submission audit rows.",
@@ -514,9 +514,9 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "notes_on_own",
-        "started_by": "Shortcut loop2-notes, which Katherine runs by hand at 2:15 p.m.; the run checks the day itself"
+        "started_by": "Katherine's \"run notes\" in her Claude Duet main chat after 2:15 p.m. on Monday, Wednesday or Friday (a helper drives her connected Chrome); fallback: shortcut loop2-notes by hand; the run checks the day itself"
       },
-      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (shortcut loop2-notes, run by hand), because the note is about that day's class; no per-note approval and no attendance step",
+      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes by hand), because the note is about that day's class; no per-note approval and no attendance step",
       "dependencies": [
         "Verify Biology met from the section Agenda. No attendance step: do not ask Katherine who was absent (Katherine, 2026-12-08: \"then no attendance step is needed\").",
         "Browser work needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
@@ -719,7 +719,7 @@
         "time": "08:30",
         "school_day_required": true,
         "action": "authorized_work",
-        "started_by": "Shortcut loop2-feedback, which Katherine runs by hand at 8:30 a.m., or earlier after loop2-daily"
+        "started_by": "Katherine's \"run loop2\" in her Claude Duet main chat, right after the loop2-daily steps; fallback: shortcut loop2-feedback by hand at 8:30 a.m., after loop2-daily"
       },
       "eastern_cadence": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (shortcut loop2-feedback, which Katherine runs by hand, or earlier after the grade run), so papers are ready to print in the morning; separate job, shared packet",
       "dependencies": [
@@ -830,7 +830,7 @@
         "time": "08:30",
         "school_day_required": true,
         "action": "authorized_work",
-        "started_by": "Shortcut loop2-feedback, which Katherine runs by hand at 8:30 a.m., or earlier after loop2-daily"
+        "started_by": "Katherine's \"run loop2\" in her Claude Duet main chat, right after the loop2-daily steps; fallback: shortcut loop2-feedback by hand at 8:30 a.m., after loop2-daily"
       },
       "eastern_cadence": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (shortcut loop2-feedback, which Katherine runs by hand, or earlier after the grade run), so papers are ready to print in the morning; separate job, shared packet",
       "dependencies": [
@@ -930,7 +930,7 @@
         "time": "08:30",
         "school_day_required": true,
         "action": "authorized_work",
-        "started_by": "Shortcut loop2-feedback, which Katherine runs by hand at 8:30 a.m., or earlier after loop2-daily"
+        "started_by": "Katherine's \"run loop2\" in her Claude Duet main chat, right after the loop2-daily steps; fallback: shortcut loop2-feedback by hand at 8:30 a.m., after loop2-daily"
       },
       "eastern_cadence": "School days, 8:30 a.m. Eastern, last job in UD Chrome's Loop 2 feedback run on Opus (shortcut loop2-feedback, run by hand), right after the two Revision Paper jobs",
       "dependencies": [
@@ -1026,9 +1026,9 @@
         "time": "07:30",
         "school_day_required": true,
         "action": "chrome_run",
-        "started_by": "Shortcut loop2-daily, which Katherine runs by hand at 7:30 a.m., or earlier"
+        "started_by": "Katherine's \"run loop2\" in her Claude Duet main chat (a helper drives her connected Chrome); fallback: shortcut loop2-daily by hand at 7:30 a.m."
       },
-      "eastern_cadence": "School days, right after intake in the same 7:30 a.m. grade run (or earlier, when Katherine starts it by hand); no Go tap",
+      "eastern_cadence": "School days, right after intake in the same 7:30 a.m. grade run (started by her \"run loop2\" in her main chat, or by hand as the fallback); no Go tap",
       "dependencies": [
         "For now UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, 2026-12-10: 'I can access the ud claude and browser from my work computer'); no Go tap (Katherine, 2026-12-05).",
         "Import only verified Ready CSVs; no batch does not cancel the turn-in/due-date check.",
@@ -1066,7 +1066,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At 7:30 a.m. (or earlier, when Katherine starts it by hand), right after intake, the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins into Submission audit; score what it logged and import those scores in the same run, with readback; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
+        "At 7:30 a.m. (started by her \"run loop2\" in her main chat, or by hand as the fallback), right after intake, the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins into Submission audit; score what it logged and import those scores in the same run, with readback; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
       ],
       "catch_up": "If the morning run time passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before it scores or enters zeros.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",
@@ -1181,9 +1181,9 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "draft_for_approval",
-        "started_by": "Shortcut loop2-notes, which Katherine runs by hand at 2:15 p.m.; the run checks the day itself"
+        "started_by": "Katherine's \"run notes\" in her Claude Duet main chat after 2:15 p.m. on Monday, Wednesday or Friday (a helper drives her connected Chrome); fallback: shortcut loop2-notes by hand; the run checks the day itself"
       },
-      "eastern_cadence": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (shortcut loop2-notes, run by hand); drafts once the morning grade posting is verified and stops at drafts for Katherine",
+      "eastern_cadence": "Friday, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes by hand); drafts once the morning grade posting is verified and stops at drafts for Katherine",
       "dependencies": [
         "Actual letter needs current verified Schoology grades and required import readback; otherwise hold affected letters and name the pending import.",
         "Starts on its own with no reply from Katherine. No attendance is needed, even if Biology met.",

@@ -292,9 +292,16 @@ class Tracks(unittest.TestCase):
                          [("loop2-daily", "07:30", "daily"), ("loop2-feedback", "08:30", "daily"),
                           ("loop2-notes", "14:15", "daily")])
         # 2026-12-10: her UD Chrome shows no clock icon, so Katherine runs all three by hand at their times.
+        # Later 2026-12-10: "run loop2" and "run notes" in her main chat start a helper; the shortcuts are the fallback.
         for s in ro["shortcuts"]:
-            self.assertTrue(s["starts"].startswith("By hand"), s["name"])
+            self.assertTrue(s["starts"].startswith("Fallback: by hand"), s["name"])
         self.assertIn("runs each one by hand", ro["shortcut_rule"])
+        self.assertIn('"run loop2"', ro["shortcut_rule"])
+        self.assertIn('"run notes"', ro["shortcut_rule"])
+        self.assertIn("cannot attach the import file", ro["shortcut_rule"])
+        claude_md = (HERE / "executors" / "school-claude.md").read_text()
+        self.assertIn("## How Loop 2 starts", claude_md)
+        self.assertIn("Notes never start on their own", claude_md)
         self.assertIn("no clock icon", (HERE / "executors" / "school-claude.md").read_text())
         self.assertIn("Opus", ro["shortcuts"][1]["model"])
         self.assertNotIn("Opus", ro["shortcuts"][2]["model"])

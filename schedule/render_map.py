@@ -55,9 +55,9 @@ def link(label, url):
 TRIGGER_TEXT = {
     'authorized_work': 'Inspect the existing scheduled occurrence and private run record. This page starts nothing by itself.',
     'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
-    'notes_on_own': 'Starts on its own at the clock time once Biology met, with no prompt, no reply and no attendance step (Katherine, 2026-12-08). Notes go in without her approval; she checks them afterward.',
-    'draft_for_approval': 'Starts on its own at the clock time once its inputs are verified, with no reply from Katherine. It stops at drafts: nothing is entered or sent until Katherine approves them.',
-    'chrome_run': 'On school days, right after intake in the 7:30 a.m. morning run, which Katherine starts by hand for now, or earlier (Katherine, 2026-12-09), UD Chrome does the run on her work computer, signed in to Red Clay Schoology, for now (Katherine, 2026-12-10). No Go tap.',
+    'notes_on_own': 'Starts when Katherine sends "run notes" in her main chat after 2:15 p.m. on a note day (Katherine, 2026-12-10); once Biology met, it needs no other prompt, no reply and no attendance step (Katherine, 2026-12-08). Notes go in without her approval; she checks them afterward.',
+    'draft_for_approval': 'Starts when Katherine sends "run notes" in her main chat after 2:15 p.m. on Friday (Katherine, 2026-12-10), once its inputs are verified. It stops at drafts: nothing is entered or sent until Katherine approves them.',
+    'chrome_run': 'On school days, right after intake, in the morning run Katherine starts by sending "run loop2" in her main chat (Katherine, 2026-12-10): a helper drives her connected Chrome (her UD Chrome on the work computer or her home Mac\'s Chrome), signed in to Red Clay Schoology, and imports the CSV by file upload. Fallback: the side-panel shortcut, which cannot attach the file. No Go tap.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
     'off': 'Off. Katherine turned this job off and its routine is switched off. Nothing starts it; do not run it.',
     'folded': 'Folded into `overnight_review`, the 11 PM overnight review (Katherine, 2026-12-10: "Yes, build it"). Nothing starts it on its own; do not run it. A run started for it writes one Runs row, "not run: folded into overnight_review", and stops.',

@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026 (2 PM): Loop 2 starts from "run loop2" and "run notes" in her main chat
+
+Katherine, December 10, 2026, in her main chat. Her main chat asked: "You'd just send "run loop2" here, from your phone or anywhere, and I take it from there. The one thing on your side is that the computer with your signed-in Chrome has to be awake with Chrome open, so a helper can reach it. My pick: approve it." She answered "Approve".
+
+What it means:
+
+1. **Morning: "run loop2".** On a school day she sends `run loop2` in her Claude Duet main chat. The main chat starts one helper, the Loop 2 helper, which drives her connected Chrome through Claude in Chrome (her UD Chrome on the work computer or her home Mac's Chrome, whichever is awake and signed in to Red Clay) and runs steps 1 to 5: intake, the Schoology Chrome run with the CSV import by file upload, then the Revision Papers and the scan growth check.
+2. **Afternoon: "run notes".** After 2:15 p.m. on Monday, Wednesday or Friday she sends `run notes`, and a helper runs steps 6 and 7. Notes never start on their own, because a scheduled run may not use her Chrome.
+3. **Same rules:** a Runs claim before any write, one Chrome writer at a time, read back to the last verified cutoff, and one report back to her main chat with what was done and what is left.
+4. **The side-panel shortcuts are the fallback.** The side panel cannot attach a file in Schoology's Import wizard (Runs tab, December 10, 2026), so a side-panel run stages its batch `Ready` and the next helper run imports it.
+
+Where it lives: [school-claude.md, How Loop 2 starts](../schedule/executors/school-claude.md#how-loop-2-starts-run-loop2-and-run-notes-katherine-december-10-2026), [NAMES.md](NAMES.md), `runtime_policy.run_order` and the Loop 2 jobs in [school-schedule.json](../schedule/school-schedule.json), the [operating map](../OPERATING_MAP.md#loop-2-take-in-work-give-feedback-revise-grade), and in kvond/school-skills: schoology-interface, scheduled-school-work and grading-manager.
+
 ## December 10, 2026 (afternoon): Friday roster check; she won't ask the district; the Hub is agenda and lessons only
 
 Katherine, December 10, 2026, in her main chat, answering one recommendation at a time with "Approve".
