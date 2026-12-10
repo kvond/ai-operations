@@ -40,7 +40,7 @@ changes `.github/`, or puts student data in a public repo.
   branch exists yet and you cannot create one, open your PR to `main` titled
   `Batch YYYY-MM-DD: <repo>`: it is the day's batch PR, and later fixes that
   day use your branch as their base.
-- **Urgent fix.** A fix that a run needs on `main` right away (School Claude
+- **Urgent fix.** A fix that a run needs on `main` right away (UD Chrome
   reads `main`) may go as its own PR to `main`. Flag it as urgent in the
   report, with the link and why it can't wait for the evening batch.
 - **Report** "Added to today's batch: <link>" instead of a merge.

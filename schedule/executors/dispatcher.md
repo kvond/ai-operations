@@ -2,7 +2,7 @@
 
 Status: **proposed, off.** Nothing here is installed, scheduled or funded as a verified receipt. It needs Katherine's yes, and an independent review of the exact code before it runs.
 
-Katherine said on 2026-12-04 that School Claude has $20 a month in API credits. Not yet confirmed: whether that is a Console API balance (the Chrome extension itself runs on her plan, not on API credits). The budget ceiling stays [$1/day and $20/month](../../ai-ops/cost-routing/budget.md).
+The API access is UD Claude's, not School Claude's (Katherine, 2026-12-10: "also school claude idn't have an api but ud claude does"). On 2026-12-04 this file recorded that School Claude has $20 a month in API credits; that figure stays as history, now unconfirmed for which account. She gave no amount or budget for UD Claude's API. The Chrome extension itself runs on her plan, not on API credits. The proposed budget ceiling stays [$1/day and $20/month](../../ai-ops/cost-routing/budget.md); it is not funded.
 
 ## What it does
 
@@ -11,13 +11,13 @@ One small program on a timer. Each run:
 1. Check the stop switch and the budget ledger. If either says stop, end.
 2. Read the Runs tab ([ledger](README.md#run-ledger)). Pick the next task by the README rule: school-day check, handed-off rows, then earliest open occurrence. Skip claimed rows and jobs that need Katherine.
 3. If the job needs only Drive, Sheets, mail or calendar, claim it and run the model step with the lowest sufficient model ([ladder](../../ai-ops/worker-registry/ladder.md)). Verify, read back, release the claim.
-4. If the job needs Schoology or I-Tracker, write a handoff row naming School Claude. Dot opens School Claude on the home laptop. The dispatcher never drives Chrome.
+4. If the job needs Schoology or I-Tracker, write a handoff row naming UD Chrome, the only Schoology writer since 2026-12-10 ([school-claude.md](school-claude.md)). Dot opened School Claude on the home laptop; School Claude is paused (2026-12-10), and who starts UD Chrome for a handed-off row is not decided. The dispatcher never drives Chrome.
 5. If the model step hits a limit, write the handoff row and start the next AI in [the order](README.md#nightly-relay-and-the-next-day) by its verified route. Skip AIs that cannot start. End when the order is used up.
 
 ## What credits cannot do
 
 - Drive Chrome, Schoology or I-Tracker.
-- Wake a free ChatGPT account. Those hops still go through School Claude or Katherine.
+- Wake a free ChatGPT account. Those hops still go through UD Chrome (School Claude until 2026-12-10) or Katherine.
 
 ## Guardrails
 
@@ -32,5 +32,5 @@ One small program on a timer. Each run:
 
 - Where it runs (a GitHub Action, a saved task, or Katherine's laptop) and who holds the key.
 - How it gets read/write access to the Runs tab without a personal login.
-- Whether the $20 is a Console balance.
+- What API balance UD Claude's account has. The 2026-12-04 "$20 a month" is unconfirmed for which account.
 - The private run record location.

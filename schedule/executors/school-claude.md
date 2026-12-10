@@ -1,6 +1,6 @@
 # UD Chrome (Loop 2 Chrome worker)
 
-UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile on her work computer, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its shortcut prompts call it UD Claude. The work computer is open during the school day, so Loop 2's scheduled shortcuts start there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
+UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its shortcut prompts call it UD Claude. It may run on either computer: her work Windows computer or her home Mac (Katherine, December 10, 2026: "it could and should be either computer", as recorded in the "loop 2 grading" routine prompt; [decision](../../ai-ops/DECISIONS.md#december-10-2026-loop-2-may-run-in-ud-chrome-on-either-computer-the-api-is-ud-claudes)). The work computer is open during the school day, so Loop 2's scheduled shortcuts start there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
 
 Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
 
@@ -68,9 +68,11 @@ Each job starts when the one before it has finished (done, held, or not due toda
 
 **A second run the same day redoes nothing.** Katherine may press Run now before a scheduled time, so a shortcut can run twice in one day. Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
 
+**Name the computer.** In each Runs row, write in Executor which computer the run used: work Windows or home Mac (from the "loop 2 grading" routine prompt, 2026-12-10).
+
 ## Scheduled shortcuts
 
-Katherine starts the chain with three saved Claude in Chrome shortcuts, each scheduled daily in her UD Chrome on her work computer. She first set them in her Red Clay Chrome (Katherine, December 9, 2026: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). There is no school-days option, so each shortcut runs daily and its prompt checks the school day itself. She can press **Run now** on a scheduled task to start it earlier.
+Katherine starts the chain with three saved Claude in Chrome shortcuts, each scheduled daily in her UD Chrome on her work computer. She first set them in her Red Clay Chrome (Katherine, December 9, 2026: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). There is no school-days option, so each shortcut runs daily and its prompt checks the school day itself. She can press **Run now** on a scheduled task to start it earlier. What exists on December 10, 2026 is different: three saved Claude routines for the same steps (see [Saved routines](#saved-routines-december-10-2026)).
 
 | Shortcut | Starts | Model | Steps |
 |---|---|---|---|
@@ -80,7 +82,7 @@ Katherine starts the chain with three saved Claude in Chrome shortcuts, each sch
 
 Every run reads back to the last verified cutoff (the Runs tab and Schoology Notifications), so it catches work turned in overnight or over the weekend whenever it starts. The intake and feedback runs are in the morning because students often finish work late at night or over the weekend (Katherine, December 9, 2026: "1 split"). Until December 9, 2026 the runs were at 2:15 and 3:15 PM.
 
-**The computer must be awake.** A scheduled shortcut runs only if the computer with her UD Chrome is awake, with Chrome open in her UD profile, at its time (7:30 AM, 8:30 AM and 2:15 PM). If it is asleep or closed, the run does not start; the next run's catch-up picks up from the Runs tab.
+**The computer must be awake.** A scheduled run works only if a computer with her UD Chrome is awake, with Chrome open in her UD profile, at its time (7:30 AM, 8:30 AM and 2:15 PM). It may be either computer: her work Windows computer or her home Mac. If both are connected, use the work Windows one (the "loop 2 grading" routine's rule). If neither is awake with Chrome open, the run does not start, or it stops; the next run's catch-up picks up from the Runs tab.
 
 Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them; fixes to the directions are built with Fable ([rule 4](README.md#rules-for-every-executor); Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). The feedback run is on Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: "shift to opus at the revisions step. why wait for the system to hang?"). One chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time, so there is one browser writer. **All three stay gray on the map until Katherine says each one is set in her UD Chrome.** `loop2-daily` and `loop2-feedback` were on in her Red Clay Chrome from December 9 until she paused them on December 10.
 
@@ -134,6 +136,25 @@ You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to R
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```
 
+## Saved routines (December 10, 2026)
+
+The section above says three shortcuts in her UD Chrome start Loop 2. What exists on December 10, 2026 is different: three saved Claude routines on her UD Claude account, created that day. They run in the cloud. Each reaches her Chrome through Claude in Chrome. These facts were read from the routine records on December 10, 2026.
+
+| Routine | Starts | Steps |
+|---|---|---|
+| `loop 2 grading` | Weekdays, 7:30 AM ET | 1 and 2 |
+| `loop 2 feedback` | Weekdays, 8:30 AM ET, on Opus | 3 to 5. It waits up to 45 minutes for steps 1 and 2 to finish |
+| `loop2 notes` | Daily, 2:15 PM ET | 6 and 7. On days other than Monday, Wednesday and Friday it writes one Runs row and stops |
+
+- All three prompts read this file on `main`. Otherwise they match the shortcut prompts above.
+- `loop 2 grading` starts with a step 0: load the Claude in Chrome tools and call `list_connected_browsers`. If no browser is connected, stop and notify Katherine. If two are, use the work Windows one. Confirm the Red Clay account before any write. Write in each Runs row's Executor which computer it ran on (work Windows or home Mac). Its prompt also says Chrome may be open on either computer (Katherine, 2026-12-10: "it could and should be either computer"), and "Never download a file (for example a CSV export) to her computer; read sheets on screen or in an HTML view."
+- The `loop 2 feedback` prompt says "in Katherine's UD Chrome on her work computer". The `loop2 notes` prompt also says "on her work computer".
+- A routine's prompt can be changed only from the channel it posts into ([duet.md](duet.md#saved-routines)).
+
+**Unverified.** None of the three has yet done a real Loop 2 run that reached a browser.
+
+**Only one starter.** Only one starter should run Loop 2: the shortcuts above or these routines. If both run, the Runs-tab claim keeps one writer: when a job's row today is still open, the second run writes one Runs row saying another run is working, and stops ([Run order](#run-order)). Which starter runs Loop 2 is Katherine's call. This file does not choose.
+
 ## Before you ask
 
 Check what is owed first: read the job's sources (Biology answers, the Submission audit) before asking about any path or location; if nothing is owed, record 0 and report it. If a source cannot be read, such as Schoology Notifications, hold the work that depends on it, enter no zero for it, and report the hold; do not ask. Otherwise do what the skill says and report it. Ask Katherine only where a rule or the skill requires her answer ([rules 11 to 13](README.md#rules-for-every-executor)).
@@ -149,4 +170,5 @@ Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit hand
 - Write to Infinite Campus, ever.
 - Start a second browser writer, or a second run while one is active.
 - Import a batch the preview does not match exactly.
+- Download a file to her computer (for example a CSV export). Read sheets on screen or in an HTML view (from the "loop 2 grading" routine prompt, 2026-12-10). The Schoology import attaches a CSV file ([scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), intake step 6). Whether that file may be saved to her computer is not decided. If the import cannot go on without it, hold the import, write it in the Runs row and follow it with one decision for Katherine ([rule 9](README.md#rules-for-every-executor)).
 - Treat a configured trigger, a time, or a passing test as a completed run.

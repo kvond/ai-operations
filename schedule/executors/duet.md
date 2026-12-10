@@ -30,7 +30,7 @@ You work through connectors and repo access, not a browser of your own. Use a Dr
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
 - **Natural fit, if A3 to A6 pass:** `morning_brief`, `two_week_prep`, `overnight_review`, `agenda_notes`.
-- **Loop 2 is not yours:** every Loop 2 job is UD Chrome's: the Claude in Chrome extension in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive, with its own shortcuts (Katherine, December 9, 2026: "all of loop 2 is on school claide"; moved from School Claude to UD Chrome on December 10). A cloud routine like you is not UD Chrome, even though both use her UD Claude account. That covers the 7:30 a.m. sweep and Schoology run, the 8:30 a.m. Revision Papers and scan growth check, and the 2:15 p.m. Mon/Wed and Friday notes. If a saved routine still wakes you for one of them, write one Runs row saying "not run: Loop 2 is UD Chrome's" and stop; write no score, note, paper, packet or Printables link.
+- **Loop 2 is not yours:** every Loop 2 job is UD Chrome's: the Claude in Chrome extension in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive, with its own shortcuts (Katherine, December 9, 2026: "all of loop 2 is on school claide"; moved from School Claude to UD Chrome on December 10). A cloud routine like you is not UD Chrome, even though both use her UD Claude account. That covers the 7:30 a.m. sweep and Schoology run, the 8:30 a.m. Revision Papers and scan growth check, and the 2:15 p.m. Mon/Wed and Friday notes. If a saved routine still wakes you for one of them with the wake-up below, write one Runs row saying "not run: Loop 2 is UD Chrome's" and stop; write no score, note, paper, packet or Printables link. This does not cover the three Loop 2 routines saved on December 10, 2026 (`loop 2 grading`, `loop 2 feedback`, `loop2 notes`, in [Saved routines](#saved-routines)). They run as UD Claude, reach her UD Chrome through Claude in Chrome, and follow [school-claude.md](school-claude.md#saved-routines-december-10-2026), not this file.
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has a Chrome signed in to Red Clay Schoology (UD Chrome), by Katherine's message.
 
 ## Loop 3: overnight review
@@ -97,13 +97,18 @@ As lead, split work into lanes only when it helps. Give each lane its output, so
 
 Katherine's Claude Duet routines only point to GitHub (Katherine, 2026-12-07: "b"; see the [decision](../../ai-ops/DECISIONS.md#december-7-2026-each-claude-duet-routine-only-points-to-github)). Each routine's prompt is the wake-up below. The rules live on the job page and its skills, never in the prompt. A routine keeps its own time and on/off. The after-school brief routine is off; Katherine dropped it on December 9, 2026.
 
-The table lists the routines that still do a job on the map. Five more are still saved from before Loop 2 moved to the Chrome worker (School Claude, now UD Chrome), and are no longer on the map (Katherine, December 9, 2026: "all of loop 2 is on school claide"): School: weekday sweep (2:15 PM), School: daily Biology parent notes, the two Revision Papers routines (their titles still say 2:30 PM; UD Chrome now makes papers at 8:30 AM), and School: Friday parent notes. Whether to switch them off is Katherine's choice. Until then, a run of one of them stops as **Loop 2 is not yours** says above.
+The first three rows of the table are the routines that still do a job on the map. Five more are still saved from before Loop 2 moved to the Chrome worker (School Claude, now UD Chrome), and are no longer on the map (Katherine, December 9, 2026: "all of loop 2 is on school claide"): School: weekday sweep (2:15 PM), School: daily Biology parent notes, the two Revision Papers routines (their titles still say 2:30 PM; UD Chrome now makes papers at 8:30 AM), and School: Friday parent notes. Whether to switch them off is Katherine's choice. Until then, a run of one of them stops as **Loop 2 is not yours** says above.
 
 | Routine | Points to |
 |---|---|
 | Morning school brief | [`morning_brief`](../jobs/morning_brief.md) |
 | School: Thursday prep | [`two_week_prep`](../jobs/two_week_prep.md) |
 | Overnight review (11 PM) | [`overnight_review`](../jobs/overnight_review.md) |
+| loop 2 grading (weekdays 7:30 AM) | Loop 2 steps 1 and 2 in [school-claude.md](school-claude.md#saved-routines-december-10-2026) |
+| loop 2 feedback (weekdays 8:30 AM) | Loop 2 steps 3 to 5 in [school-claude.md](school-claude.md#saved-routines-december-10-2026) |
+| loop2 notes (daily 2:15 PM) | Loop 2 steps 6 and 7 in [school-claude.md](school-claude.md#saved-routines-december-10-2026) |
+
+The last three rows are the Loop 2 routines saved on December 10, 2026. They are not on the map. They do not use the wake-up below and do not follow this file: they run as UD Claude and follow school-claude.md. Which starter runs Loop 2, these routines or the UD Chrome shortcuts, is Katherine's call.
 
 Three older routines are still saved until Katherine has seen one good overnight review; then the coordinator pauses them (Katherine, December 10, 2026: "Yes, build it"): School: nightly maintenance, School: Saturday review and Project manager run-through (11 PM). Their jobs are folded into `overnight_review`, so a run of one of them writes one Runs row, "not run: folded into overnight_review", posts nothing and stops. The coordinator saves the Overnight review routine in the same sitting as this merge, so no night goes without Loop 3. The Monthly skill prune routine is already switched off.
 

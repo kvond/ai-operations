@@ -101,7 +101,7 @@ What already exists, and what this draft adds:
 
 ### How intake runs each school day
 
-1. **Morning intake sweep (AI), 7:30 a.m., or earlier when Katherine presses Run now.** School Claude runs it in her school Chrome (Katherine, December 8: "School Claude does it"), in the morning so work students finish late at night or over the weekend is in (Katherine, December 9: "1 split"; it was 2:15 p.m.). Cloud routines only read. It reads Schoology Notifications, School Drive FILES, Lesson Host answers, SCANS, the CSV Upload sheet and the Submission audit rows. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
+1. **Morning intake sweep (AI), 7:30 a.m., or earlier when Katherine presses Run now.** UD Chrome runs it, signed in to Red Clay (Katherine, December 10: "I can access the ud claude and browser from my work computer"); School Claude ran it in her school Chrome until she paused it on December 10 (Katherine, December 8: "School Claude does it"). It runs in the morning so work students finish late at night or over the weekend is in (Katherine, December 9: "1 split"; it was 2:15 p.m.). Cloud routines only read. It reads Schoology Notifications, School Drive FILES, Lesson Host answers, SCANS, the CSV Upload sheet and the Submission audit rows. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
 2. **The 2:20 p.m. after school brief is off** (Katherine dropped it December 9, 2026). It turned the record into one short list in three groups:
    - **Taken off your plate:** what an AI did or will do today, each item linked to its receipt.
    - **Yours to do:** what only she may do, each with where and by when.
