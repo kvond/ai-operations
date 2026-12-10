@@ -4,6 +4,17 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026 (later): the three Loop 2 shortcuts run by hand
+
+Reported in her main chat on December 10, 2026: the Claude in Chrome extension in her UD Chrome profile shows no scheduling (no clock icon) on either of her accounts.
+
+What it means:
+
+1. **Katherine runs each shortcut by hand for now:** `loop2-daily` at 7:30 a.m., `loop2-feedback` at 8:30 a.m. once `loop2-daily` has finished, and `loop2-notes` at 2:15 p.m. She may start any of them earlier.
+2. **A run starts only when she starts it.** One she skips or starts late is picked up by the next run, which reads back from the last verified cutoff in the Runs tab. The old "computer must be awake at its time" rule no longer applies.
+3. **Same jobs, models and prompts.** Only the timing words change, in [school-claude.md](../schedule/executors/school-claude.md#loop-2-shortcuts), `school-schedule.json` and the skills that named the times. The trigger boxes stay gray until she says each shortcut is saved in UD Chrome.
+4. **If a clock icon appears later,** the shortcuts can be scheduled at the same times once she says so.
+
 ## December 10, 2026: Loop 2 moves to UD Chrome on her work computer
 
 Katherine, December 10, 2026, in her main chat, after School Claude in her district-managed Red Clay Chrome made her press Allow about 100 times in 20 minutes: "I paised all tasks on school claude" and "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open". She approved updating the directions ("Approve").
@@ -61,7 +72,7 @@ Where it lives: `overnight_review` in [`schedule/school-schedule.json`](../sched
 - **Loop 2 moves to the morning** (Katherine, December 9: "one issue - students often finish work over the weekend - late Sunday night or do homework late at night I wonder if these should really run at 6:15 and 7:15 in the morning then I could have feedback ready for them", then "1 split"). Intake and the Schoology import run first in the morning on Sonnet (`loop2-daily`), the two Revision Paper jobs and the scan growth check run after it on Opus (`loop2-feedback`), and the Mon/Wed notes and the Friday letter run after school on Sonnet (`loop2-notes`), because they describe that day's class.
 - **Scheduled at 7:30 a.m., 8:30 a.m. and 2:15 p.m., with Run now for earlier** (Katherine, December 9: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). Earlier that evening she had chosen to start each run by hand ("yes for now it seems better to run manually - that helps me feel like I know what is happening"); School Claude needs a schedule, so Run now keeps her in charge of timing. The shortcuts run daily and each prompt checks the school day itself. A second run the same day writes "nothing new since <cutoff>" instead of redoing work, and the feedback run waits up to 45 minutes for the grade run, then hands off. Every run reads back to the last verified cutoff. The computer with her Red Clay Chrome must be awake at each time. The 7:30 and 8:30 triggers are on; the 2:15 one stays gray until she says she has set it.
 - **Lesson Host day zeros:** the morning sweep counts the lesson day taught on the previous school day as ended, so students have until the next morning's run to save a first answer. This follows from the morning time; Katherine can change it.
-- **Where it lives:** [school-claude.md, Run order and Scheduled shortcuts](../schedule/executors/school-claude.md#scheduled-shortcuts), `runtime_policy.run_order` in [school-schedule.json](../schedule/school-schedule.json), the [System Map](../SYSTEM_MAP.md#loop-2-run-order), and in kvond/school-skills: scheduled-school-work, lesson-host-to-schoology, schoology-interface §6, student-feedback and grading-manager.
+- **Where it lives:** [school-claude.md, Run order and Scheduled shortcuts](../schedule/executors/school-claude.md#loop-2-shortcuts), `runtime_policy.run_order` in [school-schedule.json](../schedule/school-schedule.json), the [System Map](../SYSTEM_MAP.md#loop-2-run-order), and in kvond/school-skills: scheduled-school-work, lesson-host-to-schoology, schoology-interface §6, student-feedback and grading-manager.
 
 ## December 10, 2026: all of Loop 2 on School Claude, and the live map kept current
 
@@ -99,7 +110,7 @@ What it means:
 4. **The scan growth check** (new job `scan_growth_check`) takes each returned Revision Paper scan in order: growth evaluated, filed in the student's folder, revision completion graded in the lesson's extra credit Revision Paper column, then imported into Schoology. Scans of other completion work stay with the 2:15 sweep.
 5. **The 3:15 trigger stays off** until she says it is on.
 
-Where it lives: [student-feedback, 2026-12-09](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09) and the Grading Manager paper stages in school-skills; the `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` jobs and `runtime_policy.run_order` in [`schedule/school-schedule.json`](../schedule/school-schedule.json); [school-claude.md, Scheduled shortcut](../schedule/executors/school-claude.md#scheduled-shortcuts).
+Where it lives: [student-feedback, 2026-12-09](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09) and the Grading Manager paper stages in school-skills; the `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` jobs and `runtime_policy.run_order` in [`schedule/school-schedule.json`](../schedule/school-schedule.json); [school-claude.md, Scheduled shortcut](../schedule/executors/school-claude.md#loop-2-shortcuts).
 
 ## December 9, 2026: Loop 3 starts as one read-only nightly Loop 2 check
 

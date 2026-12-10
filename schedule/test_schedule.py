@@ -291,8 +291,11 @@ class Tracks(unittest.TestCase):
         self.assertEqual([(x["name"], x["time"], x["repeat"]) for x in ro["shortcuts"]],
                          [("loop2-daily", "07:30", "daily"), ("loop2-feedback", "08:30", "daily"),
                           ("loop2-notes", "14:15", "daily")])
-        self.assertIn("Run now", ro["shortcuts"][0]["starts"])
-        self.assertIn("Run now", ro["shortcuts"][1]["starts"])
+        # 2026-12-10: her UD Chrome shows no clock icon, so Katherine runs all three by hand at their times.
+        for s in ro["shortcuts"]:
+            self.assertTrue(s["starts"].startswith("By hand"), s["name"])
+        self.assertIn("runs each one by hand", ro["shortcut_rule"])
+        self.assertIn("no clock icon", (HERE / "executors" / "school-claude.md").read_text())
         self.assertIn("Opus", ro["shortcuts"][1]["model"])
         self.assertNotIn("Opus", ro["shortcuts"][2]["model"])
         self.assertEqual(ro["shortcuts"][0]["steps"], ["intake_sweep", "schoology_chrome_run"])
@@ -306,7 +309,7 @@ class Tracks(unittest.TestCase):
         self.assertIn("last verified cutoff", ro["shortcut_rule"])
         # A second run the same day (Run now, then the scheduled one) redoes nothing.
         self.assertIn("nothing new since", ro["shortcut_rule"])
-        prompts = (HERE / "executors" / "school-claude.md").read_text().split("## Scheduled shortcuts", 1)[1].split("```text")[1:]
+        prompts = (HERE / "executors" / "school-claude.md").read_text().split("## Loop 2 shortcuts", 1)[1].split("```text")[1:]
         self.assertEqual(len(prompts), 3)
         self.assertTrue(all("nothing new since <cutoff>" in prompt for prompt in prompts))
         steps = {r["id"]: r["step"] for r in self.tracks.plan(self.data)}

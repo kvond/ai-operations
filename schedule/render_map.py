@@ -57,7 +57,7 @@ TRIGGER_TEXT = {
     'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
     'notes_on_own': 'Starts on its own at the clock time once Biology met, with no prompt, no reply and no attendance step (Katherine, 2026-12-08). Notes go in without her approval; she checks them afterward.',
     'draft_for_approval': 'Starts on its own at the clock time once its inputs are verified, with no reply from Katherine. It stops at drafts: nothing is entered or sent until Katherine approves them.',
-    'chrome_run': 'On school days, right after intake in the 7:30 a.m. morning run, or earlier when Katherine presses Run now (Katherine, 2026-12-09), UD Chrome does the run on her work computer, signed in to Red Clay Schoology, for now (Katherine, 2026-12-10). No Go tap.',
+    'chrome_run': 'On school days, right after intake in the 7:30 a.m. morning run, which Katherine starts by hand for now, or earlier (Katherine, 2026-12-09), UD Chrome does the run on her work computer, signed in to Red Clay Schoology, for now (Katherine, 2026-12-10). No Go tap.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
     'off': 'Off. Katherine turned this job off and its routine is switched off. Nothing starts it; do not run it.',
     'folded': 'Folded into `overnight_review`, the 11 PM overnight review (Katherine, 2026-12-10: "Yes, build it"). Nothing starts it on its own; do not run it. A run started for it writes one Runs row, "not run: folded into overnight_review", and stops.',
@@ -234,7 +234,7 @@ def loops_markdown(data):
     for n, job_id in enumerate(ro['order'], 1):
         j = jobs[job_id]
         text.append(f'| {n} | [{j["title"]}](schedule/jobs/{job_id}.md) (`{job_id}`) | {tracks.clock(j["trigger"]["time"])} | {tracks.when(j).split(",")[0]} |')
-    text += ['', '**Shortcuts:** ' + ro['shortcut_rule'] + ' How to set them up: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcuts).', '',
+    text += ['', '**Shortcuts:** ' + ro['shortcut_rule'] + ' How to set them up: [school-claude.md](schedule/executors/school-claude.md#loop-2-shortcuts).', '',
              '| Shortcut | Starts | Model | Steps |', '|---|---|---|---|']
     for sc in ro['shortcuts']:
         steps = ', '.join(str(ro['order'].index(x) + 1) for x in sc['steps'])

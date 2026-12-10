@@ -36,7 +36,7 @@ YOUR_PART = {
     'draft_for_approval': 'You approve the drafts.',
     'direct_request': 'You ask for it.',
     'notes_on_own': 'You check the notes afterward.',
-    'chrome_run': 'Keep her UD Chrome open on her work computer, signed in to Red Clay.',
+    'chrome_run': 'Keep your UD Chrome open on your work computer, signed in to Red Clay, and run the shortcut at its time.',
 }
 NEXT_AI = 'AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab.'
 
