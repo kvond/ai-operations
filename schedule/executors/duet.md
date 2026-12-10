@@ -51,20 +51,20 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 ## Loop 2: cloud run
 
-One routine, `loop 2 grading`, on her UD Claude account, on Opus, with no time set: Katherine runs it by hand from her Scheduled page each school morning, usually about 7:30 AM ET (Katherine, December 10, 2026, night: no 6:30 a.m. run, her "Approve"; earlier the same day: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). It does the Loop 2 work so that her Chrome only does the Schoology step, which starts when she sends `run loop2`. A cloud routine cannot reach Chrome.
+One routine, `loop 2 grading`, on her UD Claude account, weekdays at 6:30 AM ET, on Opus (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). It does the Loop 2 work so that UD Chrome only does the Schoology step.
 
 1. Run the self-check above. You need GitHub, the Grading Checklist and the CSV Upload (Sheets connector) and her Red Clay Drive (Google Drive connector, which must show her Red Clay account). If one fails, write one Runs row naming it, and stop.
-2. Check today is a school day (Building Calendar and the section Agenda). If not, or you cannot tell, write one Runs row and stop.
+2. Note whether today is a school day (the section Agenda in the Master Agenda) in your Runs row, but run either way on a weekday (Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run"). On a weekday with no school, skip only what needs a class that day: no zeros for that day (nothing was assigned or due; zeros for earlier taught days follow the usual rule), papers go in the next school day's packet, and the import waits for the next "loop2 closure".
 3. Run these jobs in order, each from its page on `main` with the skills it links: [`intake_sweep`](../jobs/intake_sweep.md), [`revision_papers_biology`](../jobs/revision_papers_biology.md), [`revision_papers_slides`](../jobs/revision_papers_slides.md), [`scan_growth_check`](../jobs/scan_growth_check.md). Before each, read today's Runs rows: a finished row means only new work since its cutoff ("nothing new since <cutoff>" otherwise); an open row means another run is working, so stop.
 4. Where you find turn-ins: School Drive FILES and the `Schoology Google Drive Assignments` folders (one folder per course, one subfolder per assignment; each student's copy is owned by her), files changed since the last verified cutoff; SCANS; `Biology answers`; Submission audit rows UD Chrome logged. A copy saved within seconds of being created is untouched: it is not a turn-in.
 5. Papers and the packet are Google Docs you make with the Drive connector. Biology follow-ups go in Submission audit as Row type `Biology follow-up`, Status `Staged`; UD Chrome copies them into the private Lesson Host sheet, which you cannot write. When a scan cannot be moved into a student folder, copy it there and leave the original in SCANS.
 6. Stage every score in the CSV Upload and mark each batch Ready last. Never open Schoology or I-Tracker; never import.
 7. If you run low on usage, stop at a stage boundary and write the HANDOFF in the Runs tab.
 
-Wake-up for the `loop 2 grading` routine (Katherine pastes it from the routine's channel; Opus; no time set, she runs it by hand):
+Wake-up for the `loop 2 grading` routine (Katherine pastes it from the routine's channel; Opus; weekdays 6:30 AM):
 
 ```text
-You are UD Claude, the Loop 2 cloud run. Katherine has started you for Loop 2's work: intake, Revision Papers, the scan growth check and staging.
+You are UD Claude, the Loop 2 cloud run. Katherine's saved schedule has woken you for Loop 2's work: intake, Revision Papers, the scan growth check and staging.
 
 Your instructions are on GitHub, not in this prompt.
 1. Open kvond/ai-operations on main: schedule/executors/duet.md, section "Loop 2: cloud run". Follow it exactly, with the job pages and skills it links in kvond/school-skills on main.

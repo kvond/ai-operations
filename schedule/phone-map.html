@@ -83,7 +83,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 <div id="routMsg" class="note"></div>
 
 <footer>
-<p><b>UD Chrome</b> is your Chrome, signed in to Red Clay Schoology and Drive: your UD Chrome on your work computer or your Mac's Chrome, whichever is awake. It is the only AI that can open Schoology, I-Tracker and your school Drive. Nothing in Loop 2 starts on its own. Each school morning, run your Scheduled task <b>loop 2 grading</b> by hand (the cloud does the reading, papers and staging). When it has finished, open Chrome and send <b>run loop2</b> in your main chat: a helper drives your Chrome for the Schoology import, file upload included. After 2:15 on Mon, Wed and Fri, send <b>run notes</b>.</p>
+<p><b>UD Chrome</b> is Claude in Chrome in your UD Chrome profile on your work computer, signed in to Red Clay Schoology and Drive. It is the only AI that can open Schoology, I-Tracker and your school Drive.</p>
 <p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets).</p>
 <p>Rules live on GitHub: <a href="https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md">full system map</a> · <a href="https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit">Runs tab</a></p>
 </footer>
@@ -148,9 +148,9 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "id": "intake_sweep",
    "title": "School intake and CSV staging",
    "loop": 2,
-   "time": "7:30 AM",
-   "when": "School days, first in the Loop 2 cloud run (routine loop 2 grading, Opus), which Katherine starts by hand in the morning",
-   "days": "School days",
+   "time": "6:30 AM",
+   "when": "Weekdays, school or not, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Opus)",
+   "days": "Weekdays",
    "group": "School days",
    "kind": "clock",
    "school_claude": "",
@@ -182,9 +182,9 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "id": "revision_papers_biology",
    "title": "Biology Lesson Host follow-ups and end-of-cycle papers",
    "loop": 2,
-   "time": "7:30 AM",
-   "when": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, started by hand in the morning), so papers are ready to print in the morning",
-   "days": "School days",
+   "time": "6:30 AM",
+   "when": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning",
+   "days": "Weekdays",
    "group": "School days",
    "kind": "clock",
    "school_claude": "",
@@ -216,9 +216,9 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "id": "revision_papers_slides",
    "title": "Google Slides Revision Papers",
    "loop": 2,
-   "time": "7:30 AM",
-   "when": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, started by hand in the morning), so papers are ready to print in the morning",
-   "days": "School days",
+   "time": "6:30 AM",
+   "when": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning",
+   "days": "Weekdays",
    "group": "School days",
    "kind": "clock",
    "school_claude": "",
@@ -250,9 +250,9 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "id": "scan_growth_check",
    "title": "Scan growth check: returned Revision Papers",
    "loop": 2,
-   "time": "7:30 AM",
-   "when": "School days, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, started by hand in the morning), right after the two Revision Paper jobs",
-   "days": "School days",
+   "time": "6:30 AM",
+   "when": "Weekdays, school or not, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs",
+   "days": "Weekdays",
    "group": "School days",
    "kind": "clock",
    "school_claude": "",
@@ -285,7 +285,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Schoology morning Chrome run",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, after the Loop 2 cloud run has marked its batches Ready, when Katherine sends \"run loop2\" in her main chat",
+   "when": "School days, after the Loop 2 cloud run has marked its batches Ready, about 8:30 a.m.",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -293,7 +293,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 1,
-   "your_part": "After the cloud run you started has finished, keep Chrome open and signed in to Red Clay, and send \"run loop2\" in your main chat.",
+   "your_part": "Keep her UD Chrome open on her work computer, signed in to Red Clay.",
    "outcomes": {
     "both": {
      "state": "runs",
@@ -353,7 +353,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology lesson notes",
    "loop": 2,
    "time": "2:15 PM",
-   "when": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes), because the note is about that day's class",
+   "when": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class",
    "days": "Monday and Wednesday after Biology",
    "group": "Some days of the week",
    "kind": "clock",
@@ -361,7 +361,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 2,
-   "your_part": "Send \"run notes\" in your main chat after 2:15 on Mon and Wed; check the notes afterward.",
+   "your_part": "You check the notes afterward.",
    "outcomes": {
     "both": {
      "state": "runs",
@@ -421,7 +421,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Friday Biology grades-letter prompt",
    "loop": 2,
    "time": "2:15 PM",
-   "when": "Friday, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes)",
+   "when": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes)",
    "days": "Friday",
    "group": "Some days of the week",
    "kind": "clock",
@@ -429,7 +429,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 3,
-   "your_part": "Send \"run notes\" in your main chat after 2:15 on Friday, then approve the drafts.",
+   "your_part": "You approve the drafts.",
    "outcomes": {
     "both": {
      "state": "runs",

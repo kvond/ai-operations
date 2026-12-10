@@ -1,34 +1,20 @@
-# Loop 2 Chrome worker (the Loop 2 helper, in her connected Chrome)
+# UD Chrome (Loop 2 Chrome worker)
 
-UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its shortcut prompts call it UD Claude. It may run on either computer: her work Windows computer or her home Mac (Katherine, December 10, 2026: "it could and should be either computer", as recorded in the "loop 2 grading" routine prompt; [decision](../../ai-ops/DECISIONS.md#december-10-2026-loop-2-may-run-in-ud-chrome-on-either-computer-the-api-is-ud-claudes)). The work computer is open during the school day, so Loop 2 usually runs there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
-
-Since December 10, 2026 (night), nothing in Loop 2 starts on its own. Each school morning Katherine starts the Loop 2 cloud run by hand (her Scheduled task `loop 2 grading`, which does the reading, papers and staging in the cloud and cannot reach Chrome), then sends `run loop2` in her main chat; her main chat starts the **Loop 2 helper**, which drives her connected Chrome for the Schoology step. After 2:15 PM on Monday, Wednesday or Friday she sends `run notes` for the notes. The side-panel shortcuts are the fallback. Everything in this file applies to every route the same way; "this Chrome" means the Chrome the run works in.
+UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its prompts call it UD Claude. It may run on either computer: her work Windows computer or her home Mac (Katherine, December 10, 2026: "it could and should be either computer", as recorded in the "loop 2 grading" routine prompt; [decision](../../ai-ops/DECISIONS.md#december-10-2026-loop-2-may-run-in-ud-chrome-on-either-computer-the-api-is-ud-claudes)). The work computer is open during the school day, so Loop 2's Chrome runs start there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
 
 Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
 
-**Browser Claude, not the desktop app.** Loop 2 runs in the Claude in Chrome extension in her Chrome, on either computer, never through the Claude desktop app (Katherine, December 10, 2026: "and its better to use browser claude then desktop app claude to have access on both computers"; her work computer has no desktop app). A Scheduled task is a cloud routine and cannot reach Chrome (a December 10 test of `loop 2 grading` showed no Claude in Chrome tools), so every Chrome step starts when Katherine sends `run loop2` or `run notes`, or uses a side-panel shortcut.
+**Browser Claude, not the desktop app.** Loop 2 runs in the Claude in Chrome extension in her Chrome, on either computer, never through the Claude desktop app (Katherine, December 10, 2026: "and its better to use browser claude then desktop app claude to have access on both computers"; her work computer has no desktop app). How a run starts on a schedule is still open: her extension shows no clock icon (December 10), and the saved cloud routines cannot reach Chrome ([Saved routines](#saved-routines-december-10-2026)). Until a schedule that works is found, a run starts when Katherine starts it in the extension.
 
-**District question settled:** Katherine chose not to ask the district (December 10, 2026); the district allows Red Clay student data in her UD Claude account. If a page refuses the Red Clay sign-in or warns about it, stop that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, run that step by hand in her Red Clay Chrome; the next option is to try again from the other computer ([rule 9](README.md#rules-for-every-executor)).
+**Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses the sign-in or warns about it, stop that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, she asks the district; the next option is to run that step by hand in her Red Clay Chrome ([rule 9](README.md#rules-for-every-executor)).
 
 **Since December 10, 2026 you do only the Schoology step of Loop 2** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). The Loop 2 cloud run ([duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run)) reads turn-ins, writes Revision Papers, judges growth, stages scores and marks batches Ready before you start. You import, read back, mark Posted, enter zeros, reconcile due dates, copy the staged Biology follow-ups into the private Lesson Host sheet, handle turn-ins with no Drive copy, and run the 2:15 PM notes.
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 
-## How Loop 2 starts (Katherine, December 10, 2026)
-
-Katherine starts each step herself, then asks her main chat to check it (Katherine, December 10, 2026: "id rather manually rin them the ask you"; her "Approve" to no 6:30 a.m. run, the same night). Nothing in Loop 2 starts on its own.
-
-1. **The cloud run, by hand:** each school morning she runs her Scheduled task `loop 2 grading` from her Scheduled page. It has no time set. It reads turn-ins, writes Revision Papers, runs the scan growth check, stages scores and marks batches Ready ([duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run)). It cannot reach Chrome.
-2. **The Schoology step: `run loop2` in her main chat**, after the cloud run's Runs rows are finished. The main chat starts the **Loop 2 helper**, which drives her connected Chrome through Claude in Chrome (her UD Chrome on the work computer or her home Mac's Chrome, whichever is connected and signed in to Red Clay) and does the Schoology Chrome run, including the import: it attaches the CSV in Schoology's Import wizard by file upload.
-3. **The notes: `run notes` in her main chat**, after 2:15 PM on Monday, Wednesday or Friday. The same helper does the notes run. Notes never start on their own.
-4. **The Scheduled tasks `loop 2 feedback` and `loop2 notes` stay off.** Their work is the cloud run and `run notes`; a cloud routine cannot reach Chrome.
-5. **Fallback: the side panel.** The [Loop 2 shortcuts](#loop-2-shortcuts) below still work in the Claude extension's side panel. The side panel cannot attach a file in the Import wizard (Runs tab, December 10, 2026), so a side-panel run stages its batch `Ready` and stops before the import.
-6. **Same rules for every route:** claim each job in the Runs tab before writing, one Chrome writer at a time (if another run holds a job, stop and say so), read back to the last verified cutoff, and end with what was done and what is left.
-7. **If no Chrome is reachable,** or it is not signed in to Red Clay, the run writes nothing, records "not run: no Chrome signed in to Red Clay" in the Runs tab if it can, and says the one step: open Chrome on the work computer or the Mac, signed in to Red Clay, and send `run loop2` again.
-
 ## Start
 
-Katherine starts you: `run loop2` or `run notes` in her main chat, which starts the Loop 2 helper, or, as the fallback, a shortcut in the side panel. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both").
+Katherine's message starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both").
 
 A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file says how you do it.
 
@@ -71,41 +57,41 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 ## Run order
 
-You run one job at a time, in this order ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The Loop 2 cloud run goes first, when Katherine starts it in the morning, and marks its batches Ready; you start after its Runs rows are finished (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"):
+You run one job at a time, in this order ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The Loop 2 cloud run goes first, from 6:30 AM, and marks its batches Ready; you start after its Runs rows are finished (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"):
 
-1. `schoology_chrome_run`, after the cloud run's rows are finished, when Katherine sends `run loop2`: import Ready batches, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
+1. `schoology_chrome_run`, after the cloud run's rows are finished, about 8:30 AM: import Ready batches, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
 2. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
 3. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
 
-Each job starts when the one before it has finished (done, held, or not due today). If the cloud run's rows are not finished, wait and check every 5 minutes for up to 45 minutes, then import whatever is Ready and write in your Runs row what was not. A job that is not due today gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on. The Lesson Host feedback timer is a script, not one of your steps. Step 1 runs in the `loop2-daily` shortcut on Sonnet; steps 2 and 3 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). You judge no growth.
+Each job starts when the one before it has finished (done, held, or not due today). If the cloud run's rows are not finished, wait and check every 5 minutes for up to 45 minutes, then import whatever is Ready and write in your Runs row what was not. A job that is not due today gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on. The Lesson Host feedback timer is a script, not one of your steps. Step 1 runs in the `loop2 closure` shortcut on Sonnet; steps 2 and 3 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). You judge no growth.
 
 **A second run the same day redoes nothing.** Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
 
 **Name the computer.** In each Runs row, write in Executor which computer the run used: work Windows or home Mac (from the "loop 2 grading" routine prompt, 2026-12-10).
 
-## Loop 2 shortcuts
+## Scheduled shortcuts
 
-The fallback when `run loop2` or `run notes` cannot run: two saved Claude in Chrome shortcuts in her UD Chrome. The extension saves a prompt as a shortcut (a `/` command) and can schedule it from a clock icon ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome), checked December 9, 2026), but on December 10 her extension showed no clock icon, so a run starts when Katherine starts it. The old `loop2-feedback` shortcut is retired: its work is the Loop 2 cloud run.
+Two named runs. `loop2 closure` is a prompt Katherine types in her main chat in the Claude app; the main chat drives her UD Chrome through the Claude extension (Katherine, 2026-12-10: "change it to loop2 closure"; it ran this way on 2026-12-10 as "run loop2"). `loop2-notes` is a saved Claude in Chrome shortcut in her UD Chrome. The extension saves a prompt as a shortcut (a `/` command) and can schedule it from a clock icon ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome), checked December 9, 2026), but on December 10 her extension showed no clock icon, so for now a shortcut runs when Katherine starts it. The old `loop2-feedback` shortcut is retired: its work is the Loop 2 cloud run.
 
-| Shortcut | Starts | Model | Steps |
+| Run | Starts | Model | Steps |
 |---|---|---|---|
-| `loop2-daily` | Fallback for `run loop2`: after the cloud run's rows are finished; Katherine starts it | Sonnet, medium effort | 1: the short Schoology run |
-| `loop2-notes` | Fallback for `run notes`: after 2:15 PM; Katherine starts it | Sonnet, medium effort | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
+| `loop2 closure` | After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat | Her main chat's model | 1: the short Schoology run |
+| `loop2-notes` | Daily, 2:15 PM, once it can be scheduled | Sonnet, medium effort | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
 **The computer must be awake**, with Chrome open in her UD profile, on either computer (work Windows or home Mac). If both are connected, use the work Windows one.
 
-Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them (Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). **Both stay gray on the map until Katherine says each one is set in her UD Chrome.**
+Sonnet medium runs the rule-based steps of the `loop2-notes` shortcut, so a run shows where the directions break instead of working around them (Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). **`loop2-notes` stays gray on the map until Katherine says it is set in her UD Chrome.**
 
 Setup, done once by Katherine (a job run never edits them):
 
-1. In her UD Chrome profile, check that Red Clay Schoology and Red Clay Drive are signed in, then open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2-daily` prompt below into a new chat and save it as a shortcut named `loop2-daily`, replacing the older prompt.
-2. Open a new chat, choose **Sonnet**, paste the `loop2-notes` prompt and save it as `loop2-notes` (unchanged from before).
+1. `loop2 closure` needs no setup: nothing is saved in the extension. In her UD Chrome profile, keep Red Clay Schoology and Red Clay Drive signed in and the Claude extension connected.
+2. In the Claude extension, open a new chat, choose **Sonnet** (medium effort if offered), paste the `loop2-notes` prompt and save it as `loop2-notes` (unchanged from before).
 3. Delete or stop the `loop2-feedback` shortcut.
-4. Only when `run loop2` cannot run: once the cloud run's rows are finished, run `loop2-daily`. It stops before the import, because the side panel cannot attach a file.
+4. Each school morning, once the cloud run's rows are finished (about 8:30 AM), Katherine types **loop2 closure** in her main chat, with Chrome open ("run loop2" means the same). The main chat drives her Chrome and follows the `loop2 closure` prompt below.
 
 The prompts hold no rules of their own. Everything they do comes from GitHub `main`.
 
-`loop2-daily` (Sonnet, after the cloud run):
+`loop2 closure` (typed in her main chat, after the cloud run):
 
 ```text
 You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and Drive. This is the Loop 2 Schoology run, step 1. The Loop 2 cloud run has already read turn-ins, written papers and staged scores.
@@ -137,11 +123,11 @@ Three Claude routines were saved on her UD Claude account on December 10, 2026. 
 
 | Routine | Now |
 |---|---|
-| `loop 2 grading` | The Loop 2 cloud run, with the wake-up in [duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run). Katherine runs it by hand each school morning; its 6:30 AM time comes off (Katherine turns it off on her Scheduled page). It does not look for a Chrome |
-| `loop 2 feedback` | Retired: its work is the cloud run. It stays off |
-| `loop2 notes` | Stays off: a December 10 test of `loop 2 grading` showed a cloud routine has no Claude in Chrome tools, so it cannot reach her Chrome. Notes start when she sends `run notes` |
+| `loop 2 grading` | The Loop 2 cloud run: weekdays 6:30 AM, Opus, with the wake-up in [duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run). It no longer looks for a Chrome. Until Katherine switches its time, model and prompt, it keeps its old step 0, which stops when no Chrome is connected |
+| `loop 2 feedback` | Retired: its work is the cloud run. Katherine turns it off |
+| `loop2 notes` | Unchanged. It is meant to reach her Chrome through Claude in Chrome for steps 2 and 3; on December 10 a test of `loop 2 grading` showed a cloud routine had no Claude in Chrome tools, so whether it can reach Chrome is unverified |
 
-A routine's prompt can be changed only from the channel it posts into ([duet.md](duet.md#saved-routines)). **Only one starter per step:** `run notes` or the `loop2-notes` shortcut, not both; the Runs-tab claim keeps one writer if both run.
+A routine's prompt can be changed only from the channel it posts into ([duet.md](duet.md#saved-routines)). **Only one starter per step:** the `loop2-notes` shortcut or the `loop2 notes` routine, not both; the Runs-tab claim keeps one writer if both run.
 
 ## Before you ask
 

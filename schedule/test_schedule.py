@@ -41,7 +41,13 @@ class ScheduleTiming(unittest.TestCase):
 
     def test_verified_closure_suppresses_school_jobs_only(self):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})
-        self.assertEqual([i["id"] for i in items], ["overnight_review"])
+        # Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run":
+        # the Loop 2 cloud run's four jobs run on a weekday with no school; the Chrome steps do not.
+        self.assertEqual([i["id"] for i in items],
+                         ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check", "overnight_review"])
+        for i in items[:4]:
+            self.assertEqual(i["calendar_status"], "not_required")
+            self.assertIn("Weekdays with no school still run", {j["id"]: j for j in self.data["jobs"]}[i["id"]]["startup_instructions"][0])
 
     def test_unknown_school_calendar_is_not_verified(self):
         unknown = self.items("2026-12-04T04:00:00-05:00", "2026-12-04T05:00:00-05:00")
@@ -96,10 +102,10 @@ class ScheduleTiming(unittest.TestCase):
         self.assertIn("1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI", ledger["url"])
 
     def test_two_paper_lanes_at_same_time_and_single_feedback_window(self):
-        morning = self.items("2026-12-04T07:00:00-05:00", "2026-12-04T08:00:00-05:00")
+        morning = self.items("2026-12-04T06:00:00-05:00", "2026-12-04T07:00:00-05:00")
         papers = [i for i in morning if i["id"].startswith("revision_papers_")]
         self.assertEqual(len(papers), 2)
-        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T07:30:00-05:00" for i in papers))
+        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T06:30:00-05:00" for i in papers))
         items = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:30:00-05:00")
         window = [i for i in items if i["id"] == "lesson_host_dismissal_feedback"]
         self.assertEqual(len(window), 1)
@@ -204,8 +210,7 @@ class ScheduleTiming(unittest.TestCase):
         text = (HERE / "START_HERE.md").read_text()
         self.assertEqual(text.count("Friday grade letters draft"), 2)
         self.assertEqual(text.count("enter nothing until I approve"), 2)
-        self.assertEqual(text.count("Mon/Wed lesson notes run when I send \"run notes\""), 2)
-        self.assertEqual(text.count("Nothing in Loop 2 starts on its own") + text.count("nothing in Loop 2 starts on its own"), 2)
+        self.assertEqual(text.count("Mon/Wed lesson notes start on their own with no"), 2)
         scheduler_prompt = text.split("## Reconcile an actual scheduler", 1)[1]
         self.assertIn("Preserve paused jobs", scheduler_prompt)
         self.assertIn("authorization to resume that job", scheduler_prompt)
@@ -284,14 +289,13 @@ class Tracks(unittest.TestCase):
         # does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve".
         ro = self.data["runtime_policy"]["run_order"]
         cloud = ro["cloud_run"]
-        self.assertEqual((cloud["routine"], cloud["time"], cloud["model"]), ("loop 2 grading", "by hand", "Opus"))
-        # Katherine, 2026-12-10 (night): "Approve" to no 6:30 a.m. run; she starts it by hand.
+        self.assertEqual((cloud["routine"], cloud["time"], cloud["model"]), ("loop 2 grading", "06:30", "Opus"))
         self.assertEqual(cloud["steps"], ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
         self.assertEqual(cloud["steps"][-1], "scan_growth_check")
         for job_id in cloud["steps"]:
             job = self.jobs[job_id]
             self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "runs"})
-            self.assertEqual(job["trigger"]["time"], "07:30")
+            self.assertEqual(job["trigger"]["time"], "06:30")
             self.assertEqual(self.tracks.outcome(job, True, False)[0], "waits")
             self.assertIn(job_id, self.tracks.executor_bullet("duet.md", "Natural fit"))
         self.assertFalse(self.jobs["scan_growth_check"]["status"]["runtime_verified"])
@@ -303,19 +307,18 @@ class Tracks(unittest.TestCase):
         ro = self.data["runtime_policy"]["run_order"]
         self.assertEqual(ro["order"], ["schoology_chrome_run", "biology_lesson_notes", "friday_grade_letter"])
         self.assertEqual([(x["name"], x["time"]) for x in ro["shortcuts"]],
-                         [("loop2-daily", "08:30"), ("loop2-notes", "14:15")])
-        self.assertIn("Run now", ro["shortcuts"][0]["starts"])
+                         [("loop2 closure", "08:30"), ("loop2-notes", "14:15")])
+        self.assertIn("main chat", ro["shortcuts"][0]["starts"])
         self.assertNotIn("Opus", ro["shortcuts"][0]["model"] + ro["shortcuts"][1]["model"])
         self.assertEqual(ro["shortcuts"][0]["steps"], ["schoology_chrome_run"])
         self.assertEqual(ro["shortcuts"][1]["steps"], ["biology_lesson_notes", "friday_grade_letter"])
         for s in ro["shortcuts"]:
             self.assertIn("stays gray", s["note"])
-        for phrase in ("run loop2", "run notes", "Notes never start on their own", "\"loop 2 grading\"", "cannot attach the import file", "cannot reach Chrome"):
-            self.assertIn(phrase, ro["shortcut_rule"])
-        self.assertIn("chose not to ask the district", ro["shortcut_rule"])
+        self.assertIn("UD Chrome on her work computer", ro["shortcut_rule"])
+        self.assertIn("Unchecked", ro["shortcut_rule"])
         self.assertIn("last verified cutoff", ro["shortcut_rule"])
         self.assertIn("nothing new since", ro["shortcut_rule"])
-        prompts = (HERE / "executors" / "school-claude.md").read_text().split("## Loop 2 shortcuts", 1)[1].split("```text")[1:]
+        prompts = (HERE / "executors" / "school-claude.md").read_text().split("## Scheduled shortcuts", 1)[1].split("```text")[1:]
         self.assertEqual(len(prompts), 2)
         self.assertTrue(all("nothing new since <cutoff>" in prompt for prompt in prompts))
         steps = {r["id"]: r["step"] for r in self.tracks.plan(self.data)}

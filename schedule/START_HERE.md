@@ -47,15 +47,14 @@ continue from its last verified stage. Otherwise prepare the exact startup
 handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
-Preserve trigger boundaries: nothing in Loop 2 starts on its own. Each school morning I start the Loop 2 cloud run
-(my Scheduled task "loop 2 grading") by hand; after it has marked its batches Ready I send
-"run loop2", and the Loop 2 helper drives my connected Chrome, signed in to Red Clay Schoology,
-for the Schoology Chrome run, with no Go tap. Mon/Wed lesson notes run when I send "run notes"
-after 2:15 p.m., with no attendance step; those notes require no per-note approval.
-Friday grade letters draft in the Friday "run notes" after verified Schoology posting; enter nothing until I approve
+Preserve trigger boundaries: the Schoology Chrome run starts after the Loop 2 cloud run (6:30 a.m.) has marked its batches Ready, about 8:30 a.m., when I start it, on
+school days with no Go tap, run for now by UD Chrome in my UD Chrome profile
+on my work computer, signed in to Red Clay Schoology. Mon/Wed lesson notes start on their own with no
+attendance step; those notes require no per-note approval. Friday grade letters draft
+automatically after verified Schoology posting; enter nothing until I approve
 the drafts. The two morning Revision Paper
 jobs have separate sources and share one serialized packet rebuild; the
-scan growth check follows them. Mon/Wed notes and the Friday letter run after 2:15 p.m. I start every run myself. The
+scan growth check follows them. Mon/Wed notes and the Friday letter run around 2:15 p.m. I start all three runs myself. The
 Lesson Host feedback window is 2:15–2:59; do not invent a polling interval.
 The off API writers/tests are not the current live route. Do not activate
 them as part of this prompt.
@@ -99,11 +98,11 @@ second. The job steps stay in GitHub, not in the wake-up. Do not put
 student records, credentials or private bindings in this repository. Use the
 existing approved private binding and handoff records.
 
-Mon/Wed lesson notes run when I send "run notes", with no attendance step; those notes need
-no per-note approval. Friday grade letters draft in the Friday "run notes" after verified
+Mon/Wed lesson notes start on their own with no attendance step; those notes need
+no per-note approval. Friday grade letters draft automatically after verified
 Schoology posting; enter nothing until I approve the drafts.
-Nothing in Loop 2 starts on its own. I start the Loop 2 cloud run by hand each school morning; after it has marked its batches Ready I send "run loop2", and the Loop 2 helper drives my
-connected Chrome, signed in to Red Clay Schoology, for the Schoology Chrome run, with no Go tap. After 2:15 p.m. on Mon, Wed and Fri I send "run notes". Agenda edits stay on request. Preserve
+The Schoology Chrome run starts after the Loop 2 cloud run (6:30 a.m.) has marked its batches Ready, about 8:30 a.m., when I start it, on school days with no Go tap, for
+now by UD Chrome in my UD Chrome profile on my work computer, signed in to Red Clay Schoology. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
 rather than inventing a polling frequency. Follow the exclusive-writer rule
 in schedule/executors/README.md for the browser run and the shared packet

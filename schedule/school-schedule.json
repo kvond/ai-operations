@@ -29,7 +29,7 @@
     "activates_jobs": false,
     "installs_timers": false,
     "eligible_executor": "Any AI with usage available and the required approved access, following the linked skill. The map names no specific AI for any job, only AI; UD Chrome is one of the AIs that can run jobs (Katherine, 2026-12-05). A provider name is not the durable job owner; a fresh approval is not needed for already assigned work.",
-    "handoff": "Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The Loop 2 cloud run (started by hand each morning) does the work and marks batches Ready; the Schoology run after it (about 8:30 a.m.) is UD Chrome, signed in to Red Clay Schoology and Drive (Katherine, 2026-12-10); both paper lanes share one serialized packet rebuild inside the cloud run.",
+    "handoff": "Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The Loop 2 cloud run (6:30 a.m.) does the work and marks batches Ready; the Schoology run after it (about 8:30 a.m.) is UD Chrome, signed in to Red Clay Schoology and Drive (Katherine, 2026-12-10); both paper lanes share one serialized packet rebuild inside the cloud run.",
     "claim": "Use the existing approved private handoff/run record, not a new public tracker. Record job_id, occurrence_id, executor, claim/start time, source cutoff and state. Only one active executor per job/source lane; only one browser writer and one shared packet builder.",
     "school_days": "Weekdays are candidates only. Verify Building Calendar closures, holidays, actual class meeting and section Agenda. No calendar evidence means needs_school_calendar_check, never verified school day.",
     "evidence": "A saved prompt, merged code, due candidate or passing test is not a run, posting, sent note, printed packet or live deployment. Verify actual private completion/readback.",
@@ -117,9 +117,9 @@
     "run_order": {
       "loop": 2,
       "worker": "UD Chrome",
-      "source": "UD Chrome runs one browser job at a time. Proposed 2026-12-09 and approved with the batch; the feedback run and scan growth check added 2026-12-09 from Katherine's Loop 2 design. Moved to the morning on 2026-12-09 (Katherine, 2026-12-09: \"1 split\": students often finish work late at night or over the weekend, so feedback should be ready the next morning), with family notes kept after school because they describe that day's class. On 2026-12-10 the work moved to one cloud run and UD Chrome kept the Schoology step (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). On the evening of 2026-12-10 nothing in Loop 2 starts on its own: Katherine starts the cloud run by hand and the Chrome runs from her main chat (Katherine, 2026-12-10: \"id rather manually rin them the ask you\"; then \"Approve\" to no 6:30 a.m. run).",
-      "rule": "The Loop 2 cloud run (routine loop 2 grading, Opus), which Katherine starts by hand each school morning, goes first and does intake, both Revision Paper jobs and the scan growth check, marking batches Ready last. UD Chrome then runs its chain below: the Schoology run when she sends \"run loop2\" in her main chat after the cloud run has finished, and the notes when she sends \"run notes\" after 2:15 p.m. Nothing in Loop 2 starts on its own. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
-      "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, as soon as Katherine starts it in the morning, so batches are Ready before the Schoology run. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:15 p.m. notes run.",
+      "source": "UD Chrome runs one browser job at a time. Proposed 2026-12-09 and approved with the batch; the feedback run and scan growth check added 2026-12-09 from Katherine's Loop 2 design. Moved to the morning on 2026-12-09 (Katherine, 2026-12-09: \"1 split\": students often finish work late at night or over the weekend, so feedback should be ready the next morning), with family notes kept after school because they describe that day's class. On 2026-12-10 the work moved to one cloud run and UD Chrome kept the Schoology step (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
+      "rule": "The Loop 2 cloud run (routine loop 2 grading, weekdays 6:30 a.m., Opus) goes first and does intake, both Revision Paper jobs and the scan growth check, marking batches Ready last. UD Chrome then runs its chain below. The chain starts at the first job's clock time. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
+      "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, from 6:30 a.m., so batches are Ready before school. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:15 p.m. notes run.",
       "order": [
         "schoology_chrome_run",
         "biology_lesson_notes",
@@ -127,15 +127,15 @@
       ],
       "shortcuts": [
         {
-          "name": "loop2-daily",
+          "name": "loop2 closure",
           "time": "08:30",
-          "repeat": "started by Katherine",
-          "model": "Sonnet, medium effort",
+          "repeat": "typed by Katherine",
+          "model": "her main chat's model",
           "steps": [
             "schoology_chrome_run"
           ],
-          "note": "The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; score turn-ins with no Drive copy. No papers, no growth. Its prompt is shorter from 2026-12-10; its trigger box stays gray until Katherine says she has replaced it in her UD Chrome. Since 2026-12-10 (evening) the usual start is \"run loop2\" in her main chat: the Loop 2 helper drives her connected Chrome and attaches the import CSV by file upload. This side-panel shortcut is the fallback; the side panel cannot attach the file, so a side-panel run leaves the batch Ready for the next helper run.",
-          "starts": "Fallback: Katherine starts it (Run now) after the cloud run's rows are finished; usual start: \"run loop2\" in her main chat"
+          "note": "The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; score turn-ins with no Drive copy. No papers, no growth. Not a saved shortcut: Katherine types \"loop2 closure\" in her main chat with Chrome open (\"run loop2\" means the same), and the main chat drives her UD Chrome (Katherine, 2026-12-10: \"change it to loop2 closure\"). Its trigger box stays gray until Katherine says it is her daily step.",
+          "starts": "After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat"
         },
         {
           "name": "loop2-notes",
@@ -146,15 +146,15 @@
             "biology_lesson_notes",
             "friday_grade_letter"
           ],
-          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Since 2026-12-10 she starts it by sending \"run notes\" in her main chat after 2:15 p.m. on Monday, Wednesday or Friday, and the Loop 2 helper runs it in her connected Chrome; it never starts on its own. The \"loop2 notes\" Scheduled task stays off, because a cloud routine cannot reach Chrome (test, 2026-12-10). This shortcut is the fallback. It was first planned daily at 2:15 p.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). The extension has no school-days option, so on a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says she has set it.",
-          "starts": "Fallback: by hand, after 2:15 PM; usual start: \"run notes\" in her main chat"
+          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Scheduled daily at 2:15 p.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). The extension has no school-days option, so on a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says she has set it.",
+          "starts": "Daily, 2:15 PM, once she sets it in her UD Chrome"
         }
       ],
-      "shortcut_rule": "Since 2026-12-10 (night) nothing in Loop 2 starts on its own (Katherine, 2026-12-10: \"id rather manually rin them the ask you\", then \"Approve\" to no 6:30 a.m. run). Each school morning Katherine starts the cloud run, her Scheduled task \"loop 2 grading\", by hand; it has no time set. When its Runs rows are finished she sends \"run loop2\" in her Claude Duet main chat: the main chat starts the Loop 2 helper, which drives her connected Chrome (her UD Chrome on the work computer or her home Mac's Chrome) for the Schoology run and attaches the import CSV by file upload. After 2:15 p.m. on Monday, Wednesday or Friday she sends \"run notes\" for the notes. Notes never start on their own. The Scheduled tasks \"loop 2 feedback\" and \"loop2 notes\" stay off: a cloud routine cannot reach Chrome (test, 2026-12-10). Each Chrome run also has a saved side-panel shortcut below, the fallback; she runs each one by hand, and the side panel cannot attach the import file. Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (2026-12-10); if a Red Clay page refuses or warns about the sign-in, the run stops at that step and brings her one decision. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts and Scheduled tasks up; a job run never edits them.",
+      "shortcut_rule": "Each run works in her UD Chrome on her work computer (or her home Mac). loop2 closure is typed by Katherine in her main chat, which drives that Chrome; loop2-notes is a saved Claude in Chrome shortcut. Unchecked: whether her extension can schedule a shortcut; on 2026-12-10 she found no clock icon, so a shortcut runs when she starts it. loop2 closure runs after the cloud run's rows are finished (about 8:30 a.m.); loop2-notes daily at 2:15 p.m. once she can schedule it. The old loop2-feedback shortcut is retired: its work is the cloud run. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them.",
       "cloud_run": {
         "routine": "loop 2 grading",
-        "time": "by hand",
-        "days": "school days, when Katherine starts it",
+        "time": "06:30",
+        "days": "weekdays, school or not",
         "model": "Opus",
         "steps": [
           "intake_sweep",
@@ -162,7 +162,7 @@
           "revision_papers_slides",
           "scan_growth_check"
         ],
-        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine starts it by hand each school morning; its 6:30 a.m. time comes off (Katherine, 2026-12-10: \"Approve\"), and she changes the routine herself on the Scheduled page."
+        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt. It runs on weekdays with no school too, so turn-ins from the night before are scored and staged; on those days it skips only what needs a class that day (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\")."
       }
     }
   },
@@ -257,7 +257,7 @@
       },
       "eastern_cadence": "Nightly, 11:00 p.m. Eastern; Saturdays add the weekly review; the 1st of each month adds the skill prune",
       "dependencies": [
-        "Runs after the day's Loop 2 runs (the morning cloud run, UD Chrome's Schoology run and the 2:15 p.m. notes run) and before the 4:27 a.m. Morning School Brief, which reads its LAST NIGHT row. Do not treat a missing receipt as proof of failed teaching work.",
+        "Runs after the day's Loop 2 runs (the 6:30 a.m. cloud run, UD Chrome's Schoology run and the 2:15 p.m. notes run) and before the 4:27 a.m. Morning School Brief, which reads its LAST NIGHT row. Do not treat a missing receipt as proof of failed teaching work.",
         "One run, led by the Project Manager skill, replaces four routines: the nightly Loop 2 check, the 11 PM project manager run-through, the Saturday review and the monthly skill prune (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\")."
       ],
       "skill_urls": [
@@ -422,12 +422,12 @@
           4,
           5
         ],
-        "time": "07:30",
-        "school_day_required": true,
+        "time": "06:30",
+        "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Katherine, by hand: her Scheduled task `loop 2 grading` (the Loop 2 cloud run on her UD Claude account, Opus), each school morning, with no time set (usually about 7:30 a.m.); the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, first in the Loop 2 cloud run (routine loop 2 grading, Opus), which Katherine starts by hand in the morning; it reads back to the last verified cutoff, so work turned in late at night or over the weekend is in",
+      "eastern_cadence": "Weekdays, school or not, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Opus); it reads back to the last verified cutoff, so work turned in late at night, over the weekend or on a day with no school is in",
       "dependencies": [
         "The writer is the Loop 2 cloud run (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). It does not open Schoology; Schoology-only turn-ins are found and scored by UD Chrome in the Schoology run.",
         "Read the last verified cutoff and Submission audit rows, including rows UD Chrome logged as Schoology only.",
@@ -463,11 +463,12 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "The writer is the Loop 2 cloud run (routine loop 2 grading, started by hand, Opus; Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing. Writes another run already made today with no Runs claim are not an active owner: check each against its source, keep what is verified, add no duplicate row or batch, and carry on as the writer. Read every source the job lists (School Drive FILES and the Schoology Google Drive Assignments folders, files changed since the cutoff; SCANS; the CSV Upload sheet; Biology answers; Submission audit rows UD Chrome logged) and name any you could not read. A copy saved within seconds of being created is untouched, not a turn-in. Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not open Schoology and do not import. Turn-ins with no Drive copy are scored by UD Chrome in the Schoology run."
+        "The writer is the Loop 2 cloud run (routine loop 2 grading, 6:30 a.m., Opus; Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing. Writes another run already made today with no Runs claim are not an active owner: check each against its source, keep what is verified, add no duplicate row or batch, and carry on as the writer. Read every source the job lists (School Drive FILES and the Schoology Google Drive Assignments folders, files changed since the cutoff; SCANS; the CSV Upload sheet; Biology answers; Submission audit rows UD Chrome logged) and name any you could not read. A copy saved within seconds of being created is untouched, not a turn-in. Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not open Schoology and do not import. Turn-ins with no Drive copy are scored by UD Chrome in the Schoology run."
       ],
       "catch_up": "Resume from the last verified cutoff; later on-demand intake may recover unread work. Never assert no new work for unchecked sources.",
       "idempotency": "Match exact section/student/assignment/source version; one current staged batch; reconcile uncertain writes before retrying.",
@@ -508,9 +509,9 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "notes_on_own",
-        "started_by": "Katherine's \"run notes\" in her Claude Duet main chat after 2:15 p.m. on Monday, Wednesday or Friday (the Loop 2 helper drives her connected Chrome); fallback: shortcut loop2-notes in the side panel; the run checks the day itself"
+        "started_by": "Scheduled shortcut loop2-notes, 2:15 p.m. daily; the run checks the day itself"
       },
-      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes), because the note is about that day's class; no per-note approval and no attendance step",
+      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class; no per-note approval and no attendance step",
       "dependencies": [
         "Verify Biology met from the section Agenda. No attendance step: do not ask Katherine who was absent (Katherine, 2026-12-08: \"then no attendance step is needed\").",
         "Browser work needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
@@ -710,12 +711,12 @@
           4,
           5
         ],
-        "time": "07:30",
-        "school_day_required": true,
+        "time": "06:30",
+        "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Katherine, by hand: her Scheduled task `loop 2 grading` (the Loop 2 cloud run on her UD Claude account, Opus), each school morning, with no time set (usually about 7:30 a.m.); the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, started by hand in the morning), so papers are ready to print in the morning; separate job, shared packet",
+      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
       "dependencies": [
         "The Loop 2 cloud run writes the papers, the packet and the Printables links (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
         "Verify source work, identity and approved private student folders/FILES print location.",
@@ -765,6 +766,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
@@ -821,12 +823,12 @@
           4,
           5
         ],
-        "time": "07:30",
-        "school_day_required": true,
+        "time": "06:30",
+        "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Katherine, by hand: her Scheduled task `loop 2 grading` (the Loop 2 cloud run on her UD Claude account, Opus), each school morning, with no time set (usually about 7:30 a.m.); the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, started by hand in the morning), so papers are ready to print in the morning; separate job, shared packet",
+      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
       "dependencies": [
         "The Loop 2 cloud run writes the papers, the packet and the Printables links (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
         "Verify source work, identity and approved private student folders/FILES print location.",
@@ -867,13 +869,14 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "The writer is the Loop 2 cloud run (routine loop 2 grading, Opus), in its order after intake (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing; papers or a packet another run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
         "Read Forensics and A&P Notes turn-ins, plus pre-Cycle-09 Biology deck turn-ins. Reuse each verified existing paper; write missing eligible papers on the current approved route. The cloud run writes each paper as a Google Doc in the student's Red Clay folder with the Red Clay Drive connector and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
-        "Follow the feedback run in student-feedback (2026-12-09; it now runs in the Loop 2 cloud run, which Katherine starts by hand each school morning) (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The Sonnet runs judge no growth.",
+        "Follow the feedback run in student-feedback (2026-12-09; it now runs at 8:30 a.m., 2026-12-09: \"1 split\") (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The Sonnet runs judge no growth.",
         "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
@@ -921,12 +924,12 @@
           4,
           5
         ],
-        "time": "07:30",
-        "school_day_required": true,
+        "time": "06:30",
+        "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Katherine, by hand: her Scheduled task `loop 2 grading` (the Loop 2 cloud run on her UD Claude account, Opus), each school morning, with no time set (usually about 7:30 a.m.); the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, started by hand in the morning), right after the two Revision Paper jobs",
+      "eastern_cadence": "Weekdays, school or not, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs",
       "dependencies": [
         "The Loop 2 cloud run does it, on Opus (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The Schoology import of its score is UD Chrome's Schoology run.",
         "Katherine's design, 2026-12-09: \"If I scan a bunch of student papers - those scans need to be evaluated for growth then stored in individual student folders and the final step - revision completions get graded. Papers on growth and writing get turned in for extra credit - th elast step still at schoology\". The Sonnet runs judge no growth (\"Sonnet is the model for this trigger and it shouldn't be judging here\").",
@@ -970,6 +973,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
@@ -1020,15 +1024,14 @@
         "time": "08:30",
         "school_day_required": true,
         "action": "chrome_run",
-        "started_by": "Katherine's \"run loop2\" in her Claude Duet main chat, after the cloud run's Runs rows are finished: the Loop 2 helper drives her connected Chrome and attaches the import CSV by file upload; fallback: shortcut loop2-daily in the side panel, which cannot attach the file"
+        "started_by": "Katherine types \"loop2 closure\" in her main chat (\"run loop2\" means the same) after the cloud run's Runs rows are finished; the main chat drives her UD Chrome. No clock (December 10 decision); she may start it any time after that"
       },
-      "eastern_cadence": "School days, after the Loop 2 cloud run has marked its batches Ready, when Katherine sends \"run loop2\" in her main chat; one short Chrome run, no Go tap",
+      "eastern_cadence": "School days, after the Loop 2 cloud run has marked its batches Ready, about 8:30 a.m.; one short UD Chrome run, no Go tap",
       "dependencies": [
         "UD Chrome, signed in to Red Clay Schoology, is the one Schoology writer (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"); no Go tap (Katherine, 2026-12-05).",
         "Import only verified Ready CSVs; no batch does not cancel the zeros, due-date and Schoology-only turn-in checks.",
         "Copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; read Notifications and score on screen only turn-ins with no Drive copy (an uploaded file, for example); mark which Drive copies Schoology shows as turned in.",
-        "If a current writer is already working, resume that run; no second browser worker.",
-        "Fridays, after the due dates, the roster check (schoology-interface §6 step 6): compare the Schoology and Infinite Campus rosters with the Grading Checklist course tabs and the CSV Upload, add new students, flag any who left, remove no one (Katherine, 2026-12-10)."
+        "If a current writer is already working, resume that run; no second browser worker."
       ],
       "skill_urls": [
         {
@@ -1047,12 +1050,11 @@
       ],
       "completion_evidence": [
         "Each saved score reopened/read back; turned-in rows recorded; due dates reopened; Posted log, Ready batch statuses, Last run date and Posted tab reconciled.",
-        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution.",
-        "On Fridays, the roster counts (sections checked, students added, held for an ID, flagged as left, rosters that disagreed, whether Infinite Campus was read) in the Runs row, with no student names."
+        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
         "state": "trigger_not_set",
-        "detail": "Its shortcut loop2-daily gets a shorter prompt on 2026-12-10 (schedule/executors/school-claude.md); Katherine has not yet replaced it in her UD Chrome. No run of the short version has been read back yet.",
+        "detail": "Started by typing \"loop2 closure\" (or \"run loop2\") in her main chat; no saved shortcut. On 2026-12-10 the main chat ran it as \"run loop2\" and two imports were read back (Posted log). Not yet a daily habit, so the box stays gray.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -1061,7 +1063,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "After the Loop 2 cloud run's Runs rows are finished, Katherine sends \"run loop2\" and the Loop 2 helper runs it in her connected Chrome; no Go tap is needed. Follow the skill order: import the cloud run's Ready batches and read back; read Schoology Notifications into Submission audit, marking which Drive copies Schoology shows as turned in; score on screen only turn-ins with no Drive copy and import them in the same run, with readback; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
+        "After the Loop 2 cloud run's Runs rows are finished (about 8:30 a.m.), UD Chrome runs it; no Go tap is needed. Follow the skill order: import the cloud run's Ready batches and read back; read Schoology Notifications into Submission audit, marking which Drive copies Schoology shows as turned in; score on screen only turn-ins with no Drive copy and import them in the same run, with readback; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
       ],
       "catch_up": "If the morning run time passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before it scores or enters zeros.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",
@@ -1176,9 +1178,9 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "draft_for_approval",
-        "started_by": "Katherine's \"run notes\" in her Claude Duet main chat after 2:15 p.m. on Monday, Wednesday or Friday (the Loop 2 helper drives her connected Chrome); fallback: shortcut loop2-notes in the side panel; the run checks the day itself"
+        "started_by": "Scheduled shortcut loop2-notes, 2:15 p.m. daily; the run checks the day itself"
       },
-      "eastern_cadence": "Friday, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes); drafts once the morning grade posting is verified and stops at drafts for Katherine",
+      "eastern_cadence": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes); drafts once the morning grade posting is verified and stops at drafts for Katherine",
       "dependencies": [
         "Actual letter needs current verified Schoology grades and required import readback; otherwise hold affected letters and name the pending import.",
         "Starts on its own with no reply from Katherine. No attendance is needed, even if Biology met.",
