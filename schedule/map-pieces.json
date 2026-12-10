@@ -126,7 +126,7 @@
           "id": "revbio",
           "title": "Biology Lesson Host: follow-ups on the site, papers at cycle end",
           "job_id": "revision_papers_biology",
-          "summary": "At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet; its score goes in the cycle's existing _S assignment; the returned scans go through the scan growth check.",
+          "summary": "At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet, scored as extra credit; the same run stages each student's typed revisions for the cycle, all questions, as one completion score in the cycle's existing _S assignment; the returned scans go through the scan growth check.",
           "your_part": [
             "Print and hand out the end-of-cycle papers in the packet."
           ]
@@ -144,7 +144,7 @@
           "id": "scangrowth",
           "title": "Scan growth check: returned papers",
           "job_id": "scan_growth_check",
-          "summary": "Last in the morning feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column, then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
+          "summary": "Last in the morning feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
           "your_part": [
             "Scan returned papers into SCANS."
           ]
@@ -153,13 +153,13 @@
           "id": "lhfb",
           "title": "Lesson Host feedback · Cycle 09",
           "job_id": "lesson_host_dismissal_feedback",
-          "summary": "The existing Red Clay Apps Script posts fixed follow-ups and inline revision boxes for Cycle 09 during the 2:15–2:59 PM school-day window. It is not an AI clock job and does not generate Revision Papers. The proposed personalized follow-up timer is off and must not be treated as deployed."
+          "summary": "The existing Red Clay Lesson Host timer posts Cycle 09 follow-ups and inline revision boxes during the 2:15–2:59 PM school-day window. Since December 9 it posts the notes School Claude writes in the morning feedback run (School Claude mode), and its fixed line only when that mode is off. It is not an AI clock job and writes no Revision Papers."
         },
         {
           "id": "lhgrades",
           "title": "Lesson Host grades into Schoology",
           "state": "Outcome unverified",
-          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 7:30 AM; import in the same morning Chrome run.",
+          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 7:30 AM; import in the same morning Chrome run. Typed revisions are not day scores: since December 10 they score once per cycle in its _S assignment, staged by the morning feedback run at the cycle's end.",
           "links": [
             [
               "Lesson Host grading route",
@@ -462,7 +462,7 @@
     ]
   ],
   "changes": [
-    "December 10: Biology revision questions move onto the Lesson Host site (Katherine: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"). In the 8:30 feedback run School Claude writes the follow-up for each waiting Biology answer, and the only Biology paper is one growth-and-writing paper per student at the end of each cycle. Slides courses keep their per-lesson paper until a comment route on the turned-in copy is checked.",
+    "December 10: Biology revision questions move onto the Lesson Host site (Katherine: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"). In the 8:30 feedback run School Claude writes the follow-up for each waiting Biology answer, and the only Biology paper is one growth-and-writing paper per student at the end of each cycle. Revisions students make on the site, for all questions, score once per cycle in its _S assignment (Katherine: \"whatever revisions they do for all wuestions are a completion score for _S\"), and the end-of-cycle growth paper stays extra credit. Slides courses keep their per-lesson paper until a comment route on the turned-in copy is checked.",
     "December 9, late night: Loop 2 moves to the morning (Katherine, December 9: \"1 split\"): students often finish work late at night or over the weekend. Three scheduled School Claude shortcuts in her Red Clay Chrome: 7:30 AM intake and Schoology import on Sonnet (loop2-daily), 8:30 AM Revision Papers and the scan growth check on Opus (loop2-feedback), and 2:15 PM Mon/Wed Biology notes and the Friday letter on Sonnet (loop2-notes), which checks the day itself (Katherine: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may press Run now earlier; a second run the same day writes \"nothing new since <cutoff>\" instead of redoing work. Every run reads back to the last verified cutoff. The 7:30 and 8:30 triggers are on; the 2:15 one stays gray until she says she has set it.",
     "December 9, night: all of Loop 2 is School Claude's (Katherine: \"all of loop 2 is on school claide\"). No Loop 2 job has a cloud routine on the map any more, Revision Papers are made at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; switching them off is her choice.",
     "December 9, night: Katherine dropped the 2:20 after-school brief (\"can we drop the 2:20 after school brief?\"). Its routine is off and the job is marked off; no AI runs it.",
