@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "original_artifact": "https://claude.ai/artifact/Nop4sPaa641N53KidExAfE#g-sc",
   "phone_artifact": "https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17",
   "groups": [
@@ -120,13 +120,13 @@
           "id": "intake",
           "title": "Intake run",
           "job_id": "intake_sweep",
-          "summary": "Intake at 7:30 AM, first in UD Chrome's scheduled morning run (loop2-daily), or earlier when Katherine presses Run now (December 9: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"); it reads back to the last verified cutoff, so work students turn in late at night or over the weekend is read before school (Katherine, December 9: \"1 split\"). For her 24-hour Loop 2 test UD Chrome runs it on her work computer (Katherine, December 10: \"I can access the ud claude and browser from my work computer\"). It reads Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and authorized Lesson Host answers. Stage verified scores in CSV Upload and Ready batches, update Sweep receipts and Last run date, and name any unread source. Write no Revision Papers. Lesson Host intake launches at Cycle 09 only; later scope follows the current skill, never all live cycles by assumption."
+          "summary": "Intake at 6:30 AM, first in the Loop 2 cloud run (routine loop 2 grading, Opus; Katherine, December 10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). It reads back to the last verified cutoff, so work students turn in late at night or over the weekend is read before school (Katherine, December 9: \"1 split\"). It reads School Drive FILES and the Schoology Google Drive Assignments folders, SCANS, the CSV Upload and Biology answers with the connectors, stages scores and marks batches Ready. It never opens Schoology; turn-ins with no Drive copy are scored by UD Chrome in the Schoology run, which UD Chrome starts after the cloud run, about 8:30 AM."
         },
         {
           "id": "revbio",
           "title": "Biology Lesson Host: follow-ups on the site, papers at cycle end",
           "job_id": "revision_papers_biology",
-          "summary": "At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run, UD Chrome writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet, scored as extra credit; the same run stages each student's typed revisions for the cycle, all questions, as one completion score in the cycle's existing _S assignment; the returned scans go through the scan growth check.",
+          "summary": "In the Loop 2 cloud run on Opus, after intake, the cloud writes the follow-up for each Biology answer waiting on it and stages it for UD Chrome to copy into the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet, scored as extra credit; the same run stages each student's typed revisions for the cycle, all questions, as one completion score in the cycle's existing _S assignment; the returned scans go through the scan growth check.",
           "your_part": [
             "Print and hand out the end-of-cycle papers in the packet."
           ]
@@ -135,7 +135,7 @@
           "id": "revslides",
           "title": "Revision Papers: Google Slides",
           "job_id": "revision_papers_slides",
-          "summary": "At 8:30 AM, in the feedback run on Opus, after the grade run, write papers from verified Notes turn-ins in Forensics and A&P, plus pre-Cycle-09 Biology when in scope. Add Copy Reports when required by the skill. Use the same all-class packet and serialize packet rebuilding; do not create duplicate papers. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
+          "summary": "In the Loop 2 cloud run on Opus, after intake, write papers as Google Docs from verified Notes turn-ins in Forensics and A&P, plus pre-Cycle-09 Biology when in scope. Add Copy Reports when required by the skill. Use the same all-class packet and serialize packet rebuilding; do not create duplicate papers. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
           "your_part": [
             "Print and hand out the verified packet."
           ]
@@ -144,7 +144,7 @@
           "id": "scangrowth",
           "title": "Scan growth check: returned papers",
           "job_id": "scan_growth_check",
-          "summary": "Last in the morning feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
+          "summary": "Last in the Loop 2 cloud run on Opus (6:30 a.m.): each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
           "your_part": [
             "Scan returned papers into SCANS."
           ]
@@ -153,13 +153,13 @@
           "id": "lhfb",
           "title": "Lesson Host feedback · Cycle 09",
           "job_id": "lesson_host_dismissal_feedback",
-          "summary": "The existing Red Clay Lesson Host timer posts Cycle 09 follow-ups and inline revision boxes during the 2:15–2:59 PM school-day window. Since December 9 it posts the notes UD Chrome writes in the morning feedback run (School Claude mode), and its fixed line only when that mode is off. It is not an AI clock job and writes no Revision Papers."
+          "summary": "The existing Red Clay Lesson Host timer posts Cycle 09 follow-ups and inline revision boxes during the 2:15–2:59 PM school-day window. Since December 9 it posts the notes the cloud run writes and UD Chrome copies into the follow-ups sheet (School Claude mode), and its fixed line only when that mode is off. It is not an AI clock job and writes no Revision Papers."
         },
         {
           "id": "lhgrades",
           "title": "Lesson Host grades into Schoology",
           "state": "Outcome unverified",
-          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 7:30 AM; import in the same morning Chrome run. Typed revisions are not day scores: since December 10 they score once per cycle in its _S assignment, staged by the morning feedback run at the cycle's end.",
+          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Staged by the 6:30 AM cloud run; imported in UD Chrome's Schoology run. Typed revisions are not day scores: since December 10 they score once per cycle in its _S assignment, staged by the cloud run at the cycle's end.",
           "links": [
             [
               "Lesson Host grading route",
@@ -462,6 +462,7 @@
     ]
   ],
   "changes": [
+    "December 10, evening: Loop 2's work moves to the cloud and UD Chrome keeps the Schoology step (Katherine: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). One cloud routine, loop 2 grading, weekdays 6:30 AM on Opus: intake, both Revision Paper jobs, the scan growth check, staging and Ready. Then the short UD Chrome run (loop2-daily, about 8:30 AM, started by Katherine): import, readback, Posted, zeros, due dates, copying Biology follow-ups, and turn-ins with no Drive copy. The 2:15 PM notes run is unchanged. loop2-feedback and the loop 2 feedback routine are retired.",
     "December 10: Loop 2 moves from School Claude in her Red Clay Chrome to UD Chrome, the Claude in Chrome extension in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive (Katherine: \"I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open\"). Her district-managed Red Clay Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks. The three shortcuts keep their times and models and stay gray until she says each one is set in UD Chrome. Unchecked: whether the district allows Red Clay sign-ins in a personal Chrome profile.",
     "December 10: Biology revision questions move onto the Lesson Host site (Katherine: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"). In the 8:30 feedback run School Claude writes the follow-up for each waiting Biology answer, and the only Biology paper is one growth-and-writing paper per student at the end of each cycle. Revisions students make on the site, for all questions, score once per cycle in its _S assignment (Katherine: \"whatever revisions they do for all wuestions are a completion score for _S\"), and the end-of-cycle growth paper stays extra credit. Slides courses keep their per-lesson paper until a comment route on the turned-in copy is checked.",
     "December 9, late night: Loop 2 moves to the morning (Katherine, December 9: \"1 split\"): students often finish work late at night or over the weekend. Three scheduled School Claude shortcuts in her Red Clay Chrome: 7:30 AM intake and Schoology import on Sonnet (loop2-daily), 8:30 AM Revision Papers and the scan growth check on Opus (loop2-feedback), and 2:15 PM Mon/Wed Biology notes and the Friday letter on Sonnet (loop2-notes), which checks the day itself (Katherine: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may press Run now earlier; a second run the same day writes \"nothing new since <cutoff>\" instead of redoing work. Every run reads back to the last verified cutoff. The 7:30 and 8:30 triggers are on; the 2:15 one stays gray until she says she has set it.",

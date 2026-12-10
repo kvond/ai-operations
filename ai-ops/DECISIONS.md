@@ -4,6 +4,20 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: Loop 2 work moves to the cloud; UD Chrome does the Schoology step
+
+Katherine, December 10, 2026, in this session: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step", with the split she proposed: a cloud routine on Opus reads new turn-ins, scans and Lesson Host answers from the school Drive and the Grading Checklist, writes feedback and Revision Papers, judges growth on returned scans, stages scores in the Schoology CSV Upload and marks each batch Ready; UD Chrome, in one short run, imports Ready batches into Schoology, reads the gradebook back and marks them Posted, with an extension step to list turn-ins only if some exist only in Schoology and not in Drive. After the access check, she connected the Google Drive connector, which opened her Red Clay account, then said "run tests now" (all three passed), then: "the district allows Red Clay student data in my UD Claude account", and "approve".
+
+What it means:
+
+1. **Red Clay student data may be handled in her UD Claude account**, through the cloud and the extension. This answers the question left open in the December 10 entry "Loop 2 moves to UD Chrome on her work computer", item 5, as far as the UD Claude account goes.
+2. **One cloud routine does the Loop 2 work.** `loop 2 grading`, weekdays 6:30 AM ET, on Opus: `intake_sweep`, `revision_papers_biology`, `revision_papers_slides`, `scan_growth_check`, staging, then Ready. It reads School Drive FILES and the `Schoology Google Drive Assignments` folders (where Schoology saves each student's copy, owned by her), SCANS and Biology answers with the connectors. It never opens Schoology or I-Tracker. This replaces "a cloud routine only reads" for these four jobs (December 9 project brief).
+3. **UD Chrome does the Schoology step**, in `loop2-daily` on Sonnet after the cloud run (about 8:30 AM; she starts it, since her extension shows no clock): import, readback, Posted, zeros, due dates; copying the staged Biology follow-ups into the private Lesson Host follow-ups sheet, which the cloud cannot write; and reading Notifications to score on screen any turn-in with no Drive copy. The December 9 rule that every run reads Notifications now applies to this run. If five school days in a row find no turn-in without a Drive copy, the overnight review proposes removing that scoring part.
+4. **Unchanged:** the 2:15 PM `loop2-notes` run (I-Tracker needs her Chrome), the Lesson Host timer, and all scoring rules.
+5. **Retired:** the `loop2-feedback` shortcut and the `loop 2 feedback` routine. Saved shortcuts and routines change only when Katherine switches them.
+
+Where it lives: [duet.md, Loop 2: cloud run](../schedule/executors/duet.md#loop-2-cloud-run) and [What a cloud routine reaches](../schedule/executors/duet.md#what-a-cloud-routine-reaches-checked-2026-12-10), [school-claude.md](../schedule/executors/school-claude.md), `runtime_policy.run_order` and the four jobs in [school-schedule.json](../schedule/school-schedule.json), the [operating map](../OPERATING_MAP.md#loop-2-take-in-work-give-feedback-revise-grade), and in kvond/school-skills: scheduled-school-work, schoology-interface §6, student-feedback and grading-manager.
+
 ## December 10, 2026: Loop 2 uses browser Claude, not the desktop app
 
 Katherine, December 10, 2026, in her chat: "and its better to use browser claude then desktop app claude to have access on both computers". She said it after a test showed the cloud routine `loop 2 grading` had no Claude in Chrome tools and could not reach her Chrome, after she said "there is no desktop app on my work computer", and after she found no clock icon in her extension for scheduling shortcuts ("there is no clock icon on ext").
