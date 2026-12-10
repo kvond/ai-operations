@@ -30,12 +30,12 @@ You work through connectors and repo access, not a browser of your own. Use a Dr
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
 - **Natural fit, if A3 to A6 pass:** `morning_brief`, `two_week_prep`, `nightly_maintenance`, `weekly_review`, `agenda_notes`.
-- **Loop 2 is not yours:** every Loop 2 job is School Claude's, in her school Chrome (Katherine, December 9, 2026: "all of loop 2 is on school claide"). That covers the 2:15 sweep, the Schoology run, the Mon/Wed and Friday notes, the 3:15 Revision Papers and the scan growth check. If a saved routine still wakes you for one of them, write one Runs row saying "not run: Loop 2 is School Claude's" and stop; write no score, note, paper, packet or Printables link.
+- **Loop 2 is not yours:** every Loop 2 job is School Claude's, in her school Chrome (Katherine, December 9, 2026: "all of loop 2 is on school claide"). That covers the 7:30 a.m. sweep and Schoology run, the 8:30 a.m. Revision Papers and scan growth check, and the 2:15 p.m. Mon/Wed and Friday notes. If a saved routine still wakes you for one of them, write one Runs row saying "not run: Loop 2 is School Claude's" and stop; write no score, note, paper, packet or Printables link.
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has the signed-in Red Clay Chrome, by Katherine's message.
 
 ## Loop 3: nightly Loop 2 check
 
-Katherine, December 9, 2026: "I like your plan." While Loop 2 stabilizes, Loop 3 is one read-only check a night. It is the job [`nightly_maintenance`](../jobs/nightly_maintenance.md), 10:53 PM Eastern every day, run by the cloud routine "School: nightly maintenance". That time is after School Claude's Loop 2 chain (2:15 PM onward) and well before the 4:27 AM Morning School Brief, which also reads the Posted log, so the two never run together.
+Katherine, December 9, 2026: "I like your plan." While Loop 2 stabilizes, Loop 3 is one read-only check a night. It is the job [`nightly_maintenance`](../jobs/nightly_maintenance.md), 10:53 PM Eastern every day, run by the cloud routine "School: nightly maintenance". That time is after School Claude's Loop 2 chain (7:30 AM to the 2:15 PM notes run) and well before the 4:27 AM Morning School Brief, which also reads the Posted log, so the two never run together.
 
 **It changes nothing**, with one exception (step 6). No score, Schoology, Drive file, sheet cell (other than this check's own Runs row), saved routine or pull request. A cloud AI cannot open Schoology, so it compares the records School Claude writes after each Schoology read-back.
 
@@ -67,7 +67,7 @@ As lead, split work into lanes only when it helps. Give each lane its output, so
 
 Katherine's Claude Duet routines only point to GitHub (Katherine, 2026-12-07: "b"; see the [decision](../../ai-ops/DECISIONS.md#december-7-2026-each-claude-duet-routine-only-points-to-github)). Each routine's prompt is one of the two wake-ups below. The rules live on the job page and its skills, never in the prompt. A routine keeps its own time and on/off. The after-school brief routine is off; Katherine dropped it on December 9, 2026.
 
-The table lists the routines that still do a job on the map. Five more are still saved from before Loop 2 moved to School Claude, and are no longer on the map (Katherine, December 9, 2026: "all of loop 2 is on school claide"): School: weekday sweep (2:15 PM), School: daily Biology parent notes, the two Revision Papers routines (their titles still say 2:30 PM; papers are now made at 3:15 by School Claude), and School: Friday parent notes. Whether to switch them off is Katherine's choice. Until then, a run of one of them stops as **Loop 2 is not yours** says above.
+The table lists the routines that still do a job on the map. Five more are still saved from before Loop 2 moved to School Claude, and are no longer on the map (Katherine, December 9, 2026: "all of loop 2 is on school claide"): School: weekday sweep (2:15 PM), School: daily Biology parent notes, the two Revision Papers routines (their titles still say 2:30 PM; School Claude now makes papers at 8:30 AM), and School: Friday parent notes. Whether to switch them off is Katherine's choice. Until then, a run of one of them stops as **Loop 2 is not yours** says above.
 
 | Routine | Points to |
 |---|---|

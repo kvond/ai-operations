@@ -17,7 +17,7 @@ flowchart TB
   print["Print, hand back and collect"]
   scans["Upload returned work to school Drive SCANS"]
   home["Home laptop: Dot marks the batch Ready and opens School Claude"]
-  school["School Claude imports Ready batches at the 2:30 Chrome run"]
+  school["School Claude imports Ready batches at the morning Chrome run"]
   school_alt["School computer: Katherine can open School Claude there (retired Import CSV prompt not used)"]
   schoology["Schoology: grades, assignments and due dates"]
   ic_sync["Infinite Campus: filled by the Schoology sync"]
@@ -74,21 +74,21 @@ Route ID: `school_claude_handoff` · Runtime: **unverified**
 
 | Boundary | Contract |
 | --- | --- |
-| Trigger | Retired\. The Schoology: Import CSV routine was retired on December 3, 2026 and is off\. The upload is now the 2:30 schoology\_chrome\_run in the School System Map: School Claude in the signed\-in Red Clay Chrome posts Ready batches and reads them back\. No AI opens School Claude for this prompt, and no run edits or reconciles the old routine\. |
-| Source | The Ready row in the Grading Checklist and the matching tab of the canonical Schoology CSV Upload, read by the 2:30 schoology\_chrome\_run\. |
+| Trigger | Retired\. The Schoology: Import CSV routine was retired on December 3, 2026 and is off\. The upload is now the morning schoology\_chrome\_run in the School System Map: School Claude in the signed\-in Red Clay Chrome posts Ready batches and reads them back\. No AI opens School Claude for this prompt, and no run edits or reconciles the old routine\. |
+| Source | The Ready row in the Grading Checklist and the matching tab of the canonical Schoology CSV Upload, read by the morning schoology\_chrome\_run\. |
 | Sender | None\. This route is kept as history only\. |
-| Receiver | School Claude in the signed\-in Red Clay Chrome, through the 2:30 schoology\_chrome\_run, is the only Schoology writer\. |
-| Pickup | One route: the 2:30 schoology\_chrome\_run claims the occurrence in the Runs tab, imports only fills and increases, and marks the batch Posted or leaves it Ready with the reason\. No Desktop Commander pickup and no second queue\. |
+| Receiver | School Claude in the signed\-in Red Clay Chrome, through the morning schoology\_chrome\_run, is the only Schoology writer\. |
+| Pickup | One route: the morning schoology\_chrome\_run claims the occurrence in the Runs tab, imports only fills and increases, and marks the batch Posted or leaves it Ready with the reason\. No Desktop Commander pickup and no second queue\. |
 | Receipt | School Claude writes the result in the same Checklist row: section, assignment, batch version, posting time \(Eastern\), rows posted and held, and each hold reason\. Posted only after reopening the gradebook and reading back every change\. A Ready batch, a pasted prompt or an open tab is not a posting\. |
-| Hold / recovery | A failed check or an uncertain save leaves the batch Ready with the reason; the next 2:30 run reads the gradebook before any retry\. If that run cannot finish, its Runs row and report say what it did and what is left\. |
+| Hold / recovery | A failed check or an uncertain save leaves the batch Ready with the reason; the next morning run reads the gradebook before any retry\. If that run cannot finish, its Runs row and report say what it did and what is left\. |
 | Teacher action | None\. Katherine reviews posted grades in Schoology afterward\. |
-| Verified working when | A 2:30 schoology\_chrome\_run has posted a Ready batch, read it back and marked it Posted\. Nothing is accepted on this retired route\. |
+| Verified working when | A morning schoology\_chrome\_run has posted a Ready batch, read it back and marked it Posted\. Nothing is accepted on this retired route\. |
 
 Steps:
 
 1. Dot’s intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows\.
 2. The batch is marked Ready in the Grading Checklist with one section, one existing assignment, the batch version or cutoff and the CSV link\.
-3. Retired step: Dot no longer opens School Claude with the Schoology: Import CSV prompt\. The 2:30 schoology\_chrome\_run picks up Ready batches instead\.
+3. Retired step: Dot no longer opens School Claude with the Schoology: Import CSV prompt\. The morning schoology\_chrome\_run picks up Ready batches instead\.
 4. School Claude compares each score with the saved grade, imports only fills and increases, checks the preview, confirms a routine batch that passes every check, and reopens the gradebook\.
 5. School Claude marks the batch Posted with time and counts, or leaves it Ready with the exact hold reason\. Infinite Campus fills from the Schoology sync\.
 
@@ -134,7 +134,7 @@ Everything above is documented procedure. A route counts as working automation o
 
 | Route | Working automation verified? | Verified working when |
 | --- | --- | --- |
-| `school_claude_handoff` | No: runtime unverified | A 2:30 schoology\_chrome\_run has posted a Ready batch, read it back and marked it Posted\. Nothing is accepted on this retired route\. |
+| `school_claude_handoff` | No: runtime unverified | A morning schoology\_chrome\_run has posted a Ready batch, read it back and marked it Posted\. Nothing is accepted on this retired route\. |
 | `returned_scan_intake` | No: runtime unverified | One real uploaded scan has been registered by the next sweep, filed and read back, and any score change has posted through school\_claude\_handoff\. |
 
 Actual work, readiness and results stay in the private Grading Checklist.

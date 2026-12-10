@@ -32,7 +32,7 @@ The same ask, split into the eight parts this document answers:
 | --- | --- |
 | Part | One piece of the system with one purpose, one owner role, named inputs, named outputs and a receipt. Every scheduled job is a part. So are the record, the check, the troubleshooter, the change process and the scans. |
 | Job | A part that runs at a set time or on a request. The thirteen school jobs are listed in [`schedule/school-schedule.json`](../schedule/school-schedule.json) and shown in the [System Map](../SYSTEM_MAP.md). |
-| Occurrence | One run of a job that was due at one time, for example the intake sweep due Monday, December 7 at 2:15 p.m. |
+| Occurrence | One run of a job that was due at one time, for example the intake sweep due Monday, December 7 at 2:15 p.m. (7:30 a.m. since December 9) |
 | Claim | A row an AI writes in the record before it starts an occurrence, so that no second AI runs the same occurrence. This is the "Each AI checks" rule in [PR 33](https://github.com/kvond/ai-operations/pull/33). |
 | Receipt | A row an AI writes in the record after an occurrence: what it did, what failed, what waits, and a link to the evidence. The required fields are already set in [`ai-ops/runtime/run_receipts.py`](../ai-ops/runtime/run_receipts.py): job, work bucket, attempt, status, start time, evidence link, result and next action. A receipt never holds student data; the code refuses one that does. This draft adds two optional fields, the route the run took and its estimated cost (Section 8). |
 | Read back | Opening the thing that was just saved and checking that it says what was meant. A save that was not read back is called uncertain. |
@@ -101,7 +101,7 @@ What already exists, and what this draft adds:
 
 ### How intake runs each school day
 
-1. **2:15 p.m. intake sweep (AI).** For her 24-hour Loop 2 test, School Claude runs it in her school Chrome (Katherine, December 8: "School Claude does it"); a cloud 2:15 sweep only reads. It reads Schoology Notifications, School Drive FILES, Lesson Host answers, SCANS, the CSV Upload sheet and the Submission audit rows. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
+1. **Morning intake sweep (AI), 7:30 a.m., or earlier when Katherine presses Run now.** School Claude runs it in her school Chrome (Katherine, December 8: "School Claude does it"), in the morning so work students finish late at night or over the weekend is in (Katherine, December 9: "1 split"; it was 2:15 p.m.). Cloud routines only read. It reads Schoology Notifications, School Drive FILES, Lesson Host answers, SCANS, the CSV Upload sheet and the Submission audit rows. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
 2. **The 2:20 p.m. after school brief is off** (Katherine dropped it December 9, 2026). It turned the record into one short list in three groups:
    - **Taken off your plate:** what an AI did or will do today, each item linked to its receipt.
    - **Yours to do:** what only she may do, each with where and by when.
@@ -127,7 +127,7 @@ This table is built only from her existing rules. It adds no new rule.
 | Agenda changes | AI, on her request | `agenda_notes` in the schedule |
 | Signing, attesting, sign ins, payments, sending outside her rules | Katherine | The safety rules every AI follows |
 
-[Challenge: intake depends on her Chrome. The Notifications page is inside Schoology, Schoology gives her no API, so only an AI driving her signed in Chrome can read it. If that computer is asleep or signed out, or its AI is out of usage at 2:15 and 2:30, the sweep marks Schoology "partial" and the brief cannot truthfully say what came in. This is the one point where a single failure stops the whole intake. The design does not remove it; it makes it visible. When Schoology was not read, the brief's first line says so, and the troubleshooter's first check is that Chrome. A second route exists only if she wants one: Decision 6.]
+[Challenge: intake depends on her Chrome. The Notifications page is inside Schoology, Schoology gives her no API, so only an AI driving her signed in Chrome can read it. If that computer is asleep or signed out, or its AI is out of usage at the morning run, the sweep marks Schoology "partial" and the brief cannot truthfully say what came in. This is the one point where a single failure stops the whole intake. The design does not remove it; it makes it visible. When Schoology was not read, the brief's first line says so, and the troubleshooter's first check is that Chrome. A second route exists only if she wants one: Decision 6.]
 
 ## 4. Escalation: what comes back to her
 
@@ -190,12 +190,12 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | --- | --- | --- | --- | --- | --- |
 | Nightly maintenance, 10:53 p.m. | Compare expected and observed runs; repair | AI | Runs tab, GitHub | Report, repair PRs | Maintenance row; each repair verified on its next real run |
 | Morning brief, 4:27 a.m. school days | Tell her the day | AI | Agenda, calendar, mail, Checklist counts | One brief | Brief read back in its destination |
-| Intake sweep, 2:15 p.m. | Find new work, stage grades | AI | Drive, answers, scans, Submission audit | CSV, Ready batches | Sweep receipts row and Last run date row read back |
+| Intake sweep, 7:30 a.m. (Run now for earlier) | Find new work, stage grades | AI | Drive, answers, scans, Submission audit | CSV, Ready batches | Sweep receipts row and Last run date row read back |
 | Biology lesson notes, Mon and Wed | Tell families what was and wasn't done, with her make-up line | AI, on its own | Lesson site export, I-Tracker | Saved notes | Each note reopened; entered and held counts |
 | Lesson Host dismissal feedback, 2:15 to 2:59 p.m. | Post fixed feedback | Script (existing timer) | Production answers | Feedback rows | Feedback matched and read back |
 | After school brief (off since December 9, 2026) | Tell her what came in | AI | Checklist, chats | One brief | Brief read back |
-| Revision Papers, two lanes, 3:15 p.m. (then the scan growth check) | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
-| Schoology Chrome run, 2:30 p.m. | Import Ready CSVs, due dates, read Notifications | AI driving her Chrome | Ready batches, CSV | Saved scores, Posted log | Each saved score reopened; Posted log reconciled |
+| Revision Papers, two lanes, 8:30 a.m., after the morning grade run (then the scan growth check) | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
+| Schoology Chrome run, 7:30 a.m., right after intake | Import Ready CSVs, due dates, read Notifications | AI driving her Chrome | Ready batches, CSV | Saved scores, Posted log | Each saved score reopened; Posted log reconciled |
 | Two week prep, Thursday 3 p.m. | Prepare the next two lessons | AI | Agenda, calendar, sources | Draft decks and guides, prep handoff | Readiness handoff verified |
 | Friday grade letter | Weekly grade letters | AI drafts; Katherine approves | Schoology grades, I-Tracker | Draft letters, then entered letters after her approval | Drafts read back; each entered letter reopened |
 | Weekly review, Saturday 8 a.m. | Expected against observed, for the week | AI | Runs tab, GitHub | One review with owners | Review row |

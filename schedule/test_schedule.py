@@ -51,11 +51,12 @@ class ScheduleTiming(unittest.TestCase):
         ids = {i["id"] for i in self.items("2026-12-04T00:00:00-05:00", "2026-12-11T23:59:00-05:00")}
         self.assertNotIn("agenda_notes", ids)
 
-    def test_schoology_run_starts_at_2_30_with_no_go_tap(self):
-        friday = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
+    def test_schoology_run_starts_at_7_30_with_no_go_tap(self):
+        # Katherine, 2026-12-09 ("1 split"; "I set them for 7:30 and 7:45 am"): the morning run imports after intake.
+        friday = self.items("2026-12-04T07:00:00-05:00", "2026-12-04T08:00:00-05:00")
         run = [i for i in friday if i["id"] == "schoology_chrome_run"]
         self.assertEqual(len(run), 1)
-        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T14:30:00-05:00")
+        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T07:30:00-05:00")
         self.assertEqual(run[0]["trigger_action"], "chrome_run")
         saturday = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
         self.assertNotIn("schoology_chrome_run", {i["id"] for i in saturday})
@@ -93,10 +94,11 @@ class ScheduleTiming(unittest.TestCase):
         self.assertIn("1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI", ledger["url"])
 
     def test_two_paper_lanes_at_same_time_and_single_feedback_window(self):
-        items = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:30:00-05:00")
-        papers = [i for i in items if i["id"].startswith("revision_papers_")]
+        morning = self.items("2026-12-04T08:00:00-05:00", "2026-12-04T09:00:00-05:00")
+        papers = [i for i in morning if i["id"].startswith("revision_papers_")]
         self.assertEqual(len(papers), 2)
-        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T15:15:00-05:00" for i in papers))
+        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T08:30:00-05:00" for i in papers))
+        items = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:30:00-05:00")
         window = [i for i in items if i["id"] == "lesson_host_dismissal_feedback"]
         self.assertEqual(len(window), 1)
         self.assertEqual(window[0]["window_ends"], "2026-12-04T14:59:00-05:00")
@@ -253,18 +255,38 @@ class Tracks(unittest.TestCase):
     def test_revision_papers_are_school_claudes_with_no_cloud_role(self):
         for job_id in ("revision_papers_biology", "revision_papers_slides"):
             self.assertEqual(self.jobs[job_id]["tracks"], {"school_claude": "writes", "cloud": "none"})
-            self.assertEqual(self.jobs[job_id]["trigger"]["time"], "15:15")
+            self.assertEqual(self.jobs[job_id]["trigger"]["time"], "08:30")
             self.assertEqual(self.tracks.outcome(self.jobs[job_id], False, True)[0], "waits")
             self.assertIn(job_id, self.tracks.executor_bullet("school-claude.md", "Natural fit"))
 
-    def test_loop2_run_order_is_one_chain_from_2_15(self):
+    def test_loop2_run_order_is_one_chain_from_7_30(self):
+        # Katherine, 2026-12-09 ("1 split"): intake and import at 7:30, papers and scans at 8:30, notes at 2:15.
         ro = self.data["runtime_policy"]["run_order"]
-        self.assertEqual(ro["order"], ["intake_sweep", "schoology_chrome_run", "biology_lesson_notes",
-                                       "friday_grade_letter", "revision_papers_biology", "revision_papers_slides",
-                                       "scan_growth_check"])
-        self.assertEqual([(x["name"], x["time"]) for x in ro["shortcuts"]], [("loop2-daily", "14:15"), ("loop2-feedback", "15:15")])
+        self.assertEqual(ro["order"], ["intake_sweep", "schoology_chrome_run", "revision_papers_biology",
+                                       "revision_papers_slides", "scan_growth_check", "biology_lesson_notes",
+                                       "friday_grade_letter"])
+        # Katherine, 2026-12-09: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can
+        # choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?".
+        self.assertEqual([(x["name"], x["time"], x["repeat"]) for x in ro["shortcuts"]],
+                         [("loop2-daily", "07:30", "daily"), ("loop2-feedback", "08:30", "daily"),
+                          ("loop2-notes", "14:15", "daily")])
+        self.assertIn("Run now", ro["shortcuts"][0]["starts"])
+        self.assertIn("Run now", ro["shortcuts"][1]["starts"])
         self.assertIn("Opus", ro["shortcuts"][1]["model"])
+        self.assertNotIn("Opus", ro["shortcuts"][2]["model"])
+        self.assertEqual(ro["shortcuts"][0]["steps"], ["intake_sweep", "schoology_chrome_run"])
         self.assertEqual(ro["shortcuts"][1]["steps"], ["revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
+        self.assertEqual(ro["shortcuts"][2]["steps"], ["biology_lesson_notes", "friday_grade_letter"])
+        # She set the 7:30 and 8:30 triggers; the 2:15 one stays gray until she says it is on.
+        self.assertIn("trigger is on", ro["shortcuts"][0]["note"])
+        self.assertIn("trigger is on", ro["shortcuts"][1]["note"])
+        self.assertIn("stays gray", ro["shortcuts"][2]["note"])
+        self.assertIn("last verified cutoff", ro["shortcut_rule"])
+        # A second run the same day (Run now, then the scheduled one) redoes nothing.
+        self.assertIn("nothing new since", ro["shortcut_rule"])
+        prompts = (HERE / "executors" / "school-claude.md").read_text().split("## Scheduled shortcuts", 1)[1].split("```text")[1:]
+        self.assertEqual(len(prompts), 3)
+        self.assertTrue(all("nothing new since <cutoff>" in prompt for prompt in prompts))
         steps = {r["id"]: r["step"] for r in self.tracks.plan(self.data)}
         self.assertEqual(steps["intake_sweep"], 1)
         self.assertEqual(steps["morning_brief"], 0)
@@ -276,15 +298,15 @@ class Tracks(unittest.TestCase):
         bad["runtime_policy"]["run_order"]["order"].remove("revision_papers_slides")
         self.assertTrue(any("revision_papers_slides" in p for p in self.tracks.check_run_order(bad)))
 
-    def test_scan_growth_check_is_last_in_the_3_15_feedback_run(self):
-        # Katherine, 2026-12-09: scans are judged for growth, filed, graded, then imported; not in the 2:15 Sonnet run.
+    def test_scan_growth_check_is_last_in_the_feedback_run(self):
+        # Katherine, 2026-12-09: scans are judged for growth, filed, graded, then imported; not in a Sonnet run.
         job = self.jobs["scan_growth_check"]
-        self.assertEqual(job["trigger"]["time"], "15:15")
+        self.assertEqual(job["trigger"]["time"], "08:30")
         self.assertEqual(job["tracks"], {"school_claude": "writes", "cloud": "none"})
         self.assertFalse(job["status"]["runtime_verified"])
         ro = self.data["runtime_policy"]["run_order"]
-        self.assertEqual(ro["order"][-1], "scan_growth_check")
-        self.assertNotIn("scan_growth_check", ro["shortcuts"][0]["steps"])
+        self.assertEqual(ro["shortcuts"][1]["steps"][-1], "scan_growth_check")
+        self.assertNotIn("scan_growth_check", ro["shortcuts"][0]["steps"] + ro["shortcuts"][2]["steps"])
         self.assertIn("scan_growth_check", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
 
     def test_every_loop_has_a_worker_slot(self):

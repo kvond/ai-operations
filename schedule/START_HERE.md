@@ -47,14 +47,14 @@ continue from its last verified stage. Otherwise prepare the exact startup
 handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
-Preserve trigger boundaries: the afternoon Chrome run starts at 2:30 on
+Preserve trigger boundaries: the morning Chrome run starts right after intake, which runs at 7:30 a.m. or when I press Run now, on
 school days with no Go tap, run for now by School Claude in my school (Red Clay)
 Chrome on my Mac or Windows computer, signed in to Schoology. Mon/Wed lesson notes start on their own with no
 attendance step; those notes require no per-note approval. Friday grade letters draft
 automatically after verified Schoology posting; enter nothing until I approve
-the drafts. The two 3:15 Revision Paper
-jobs have separate sources and share one serialized packet rebuild; the 3:15
-scan growth check follows them. The
+the drafts. The two morning Revision Paper
+jobs have separate sources and share one serialized packet rebuild; the
+scan growth check follows them. Mon/Wed notes and the Friday letter run around 2:15 p.m. I start all three runs myself. The
 Lesson Host feedback window is 2:15–2:59; do not invent a polling interval.
 The off API writers/tests are not the current live route. Do not activate
 them as part of this prompt.
@@ -101,7 +101,7 @@ existing approved private binding and handoff records.
 Mon/Wed lesson notes start on their own with no attendance step; those notes need
 no per-note approval. Friday grade letters draft automatically after verified
 Schoology posting; enter nothing until I approve the drafts.
-The Schoology Chrome run starts at 2:30 on school days with no Go tap, for
+The Schoology Chrome run starts right after intake, which runs at 7:30 a.m. or when I press Run now, on school days with no Go tap, for
 now by School Claude in my school (Red Clay) Chrome on my Mac or Windows computer, signed in to Schoology. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
 rather than inventing a polling frequency. Follow the exclusive-writer rule

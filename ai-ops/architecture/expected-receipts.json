@@ -68,7 +68,7 @@
         "thu",
         "fri"
       ],
-      "time": "14:15",
+      "time": "07:30",
       "receipt_due_minutes": 60,
       "work_bucket": "intake_sweep",
       "skill": "schedule/README.md",
@@ -80,7 +80,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. on 2026-12-09; no run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "biology_lesson_notes",
@@ -100,7 +100,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. School Claude's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "lesson_host_dismissal_feedback",
@@ -136,7 +136,7 @@
         "thu",
         "fri"
       ],
-      "time": "15:15",
+      "time": "08:30",
       "receipt_due_minutes": 60,
       "work_bucket": "revision_papers_biology",
       "skill": "schedule/README.md",
@@ -150,7 +150,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports these runs broken. Procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the feedback shortcut on 2026-12-09 (moving it to 8:30 a.m.). The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_slides",
@@ -163,7 +163,7 @@
         "thu",
         "fri"
       ],
-      "time": "15:15",
+      "time": "08:30",
       "receipt_due_minutes": 60,
       "work_bucket": "revision_papers_slides",
       "skill": "schedule/README.md",
@@ -176,7 +176,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports these runs broken. Procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the feedback shortcut on 2026-12-09 (moving it to 8:30 a.m.). The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "scan_growth_check",
@@ -189,7 +189,7 @@
         "thu",
         "fri"
       ],
-      "time": "15:15",
+      "time": "08:30",
       "receipt_due_minutes": 60,
       "work_bucket": "scan_growth_check",
       "skill": "schedule/README.md",
@@ -202,11 +202,11 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. New on 2026-12-09 from Katherine's Loop 2 design. Its 3:15 trigger is off until she says it is on; no real run yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. New on 2026-12-09 from Katherine's Loop 2 design. Katherine set the feedback shortcut on 2026-12-09 (moving it to 8:30 a.m.); no real run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",
-      "name": "Schoology afternoon Chrome run",
+      "name": "Schoology morning Chrome run",
       "owner": "Assigned authorized AI",
       "days": [
         "mon",
@@ -215,7 +215,7 @@
         "thu",
         "fri"
       ],
-      "time": "14:30",
+      "time": "07:30",
       "receipt_due_minutes": 60,
       "work_bucket": "schoology_chrome_run",
       "skill": "schedule/README.md",
@@ -226,7 +226,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. on 2026-12-09; no run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "two_week_prep",
@@ -256,7 +256,7 @@
       "days": [
         "fri"
       ],
-      "time": "14:30",
+      "time": "14:15",
       "receipt_due_minutes": 60,
       "work_bucket": "friday_grade_letter",
       "skill": "schedule/README.md",
@@ -266,7 +266,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. School Claude's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "weekly_review",
@@ -322,7 +322,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Event receipt by opaque Ready-batch ID inside the 2:30 Chrome run; one import per batch, never a second upload."
+      "note": "Event receipt by opaque Ready-batch ID inside the morning Chrome run; one import per batch, never a second upload."
     }
   ],
   "historical_jobs": [

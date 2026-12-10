@@ -302,7 +302,7 @@ class ArchitectureMapTests(unittest.TestCase):
         self.assertNotIn('SageModeler', document)
         self.assertIn('Cycle 08', module.render_observations(self.data))
         route = module.lookup_handoff(self.data, 'school_claude_handoff')
-        # The Import CSV pickup was retired on December 3, 2026; the 2:30
+        # The Import CSV pickup was retired on December 3, 2026; the morning
         # schoology_chrome_run in the signed-in Red Clay Chrome replaced it.
         self.assertIn('Retired', route['title'])
         self.assertIn('schoology_chrome_run', route['trigger'])
