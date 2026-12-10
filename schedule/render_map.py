@@ -20,6 +20,7 @@ EMOJI = {1: '🟩', 2: '🟦', 3: '🟪'}
 DAY_NAMES = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 STATES = {
     'trigger_reported_unverified': 'Trigger reported; not verified',
+    'trigger_verified_output_unverified': 'Trigger verified; output not verified',
     'reported_broken_unverified_repair': 'Reported broken; repair unverified',
     'on_demand_runtime_unverified': 'When asked; outcome unverified',
     'not_started': 'New; not run yet',

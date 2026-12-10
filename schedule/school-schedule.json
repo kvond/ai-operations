@@ -489,11 +489,11 @@
         "end": "14:59",
         "school_day_required": true,
         "action": "existing_timer_only",
-        "polling_interval": null
+        "polling_interval": "every 5 minutes, all day (seen in Apps Script Executions, December 9, 2026)"
       },
-      "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified",
+      "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern feedback window; the existing timer fires every 5 minutes all day (seen December 9, 2026)",
       "dependencies": [
-        "Verify the existing timer and exact authorized production answers/feedback binding.",
+        "The existing timer is verified (December 9, 2026); still verify the authorized production answers/feedback binding and that feedback rows are posted.",
         "Current route is fixed Cycle 09 feedback; personalized API follow-ups remain a separate off/draft proposal."
       ],
       "skill_urls": [
@@ -510,9 +510,9 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_reported_unverified",
-        "detail": "The map reports a saved trigger; latest execution and enabled state have not been independently read back.",
-        "last_known_executor": "Existing Lesson Host feedback timer (map report; saved runtime unverified)",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night.",
+        "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
         "runtime_verified": false
       },
       "startup_instructions": [
