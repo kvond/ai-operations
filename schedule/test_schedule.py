@@ -25,7 +25,7 @@ class ScheduleTiming(unittest.TestCase):
                                            sched.parse_instant(end, TZ), calendar or {})
 
     def test_job_count_manual_off_and_folded(self):
-        self.assertEqual(len(self.data["jobs"]), 17)
+        self.assertEqual(len(self.data["jobs"]), 16)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES | {"off"}}
         self.assertEqual(manual, {"agenda_notes"})
         off = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] == "off"}
@@ -284,22 +284,19 @@ class Tracks(unittest.TestCase):
         # Katherine, 2026-12-09 ("1 split"): intake and import at 7:30, papers and scans at 8:30, notes at 2:15.
         ro = self.data["runtime_policy"]["run_order"]
         self.assertEqual(ro["order"], ["intake_sweep", "schoology_chrome_run", "revision_papers_biology",
-                                       "revision_papers_slides", "scan_growth_check", "lesson_host_feedback",
-                                       "biology_lesson_notes",
+                                       "revision_papers_slides", "scan_growth_check", "biology_lesson_notes",
                                        "friday_grade_letter"])
         # Katherine, 2026-12-09: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can
         # choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?".
-        # 2026-12-09: "I can only set 1 weekday or all the weekdays on the notes trigger".
         self.assertEqual([(x["name"], x["time"], x["repeat"]) for x in ro["shortcuts"]],
                          [("loop2-daily", "07:30", "daily"), ("loop2-feedback", "08:30", "daily"),
-                          ("loop2-notes", "14:15", "weekdays")])
+                          ("loop2-notes", "14:15", "daily")])
         self.assertIn("Run now", ro["shortcuts"][0]["starts"])
         self.assertIn("Run now", ro["shortcuts"][1]["starts"])
         self.assertIn("Opus", ro["shortcuts"][1]["model"])
         self.assertNotIn("Opus", ro["shortcuts"][2]["model"])
         self.assertEqual(ro["shortcuts"][0]["steps"], ["intake_sweep", "schoology_chrome_run"])
-        self.assertEqual(ro["shortcuts"][1]["steps"], ["revision_papers_biology", "revision_papers_slides", "scan_growth_check",
-                                                  "lesson_host_feedback"])
+        self.assertEqual(ro["shortcuts"][1]["steps"], ["revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
         self.assertEqual(ro["shortcuts"][2]["steps"], ["biology_lesson_notes", "friday_grade_letter"])
         # She set the 7:30 and 8:30 triggers; the 2:15 one stays gray until she says it is on.
         self.assertIn("trigger is on", ro["shortcuts"][0]["note"])
@@ -329,7 +326,7 @@ class Tracks(unittest.TestCase):
         self.assertEqual(job["tracks"], {"school_claude": "writes", "cloud": "none"})
         self.assertFalse(job["status"]["runtime_verified"])
         ro = self.data["runtime_policy"]["run_order"]
-        self.assertEqual(ro["shortcuts"][1]["steps"][-2:], ["scan_growth_check", "lesson_host_feedback"])
+        self.assertEqual(ro["shortcuts"][1]["steps"][-1], "scan_growth_check")
         self.assertNotIn("scan_growth_check", ro["shortcuts"][0]["steps"] + ro["shortcuts"][2]["steps"])
         self.assertIn("scan_growth_check", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
 
@@ -345,7 +342,7 @@ class Tracks(unittest.TestCase):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertNotIn("<", blob)
-        self.assertEqual(len(json.loads(blob)["rows"]), 17)
+        self.assertEqual(len(json.loads(blob)["rows"]), 16)
         self.assertIn("Runs!A1:W'", page)
         self.assertNotIn("A2 ", blob)
 

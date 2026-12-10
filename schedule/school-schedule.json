@@ -126,7 +126,6 @@
         "revision_papers_biology",
         "revision_papers_slides",
         "scan_growth_check",
-        "lesson_host_feedback",
         "biology_lesson_notes",
         "friday_grade_letter"
       ],
@@ -151,26 +150,25 @@
           "steps": [
             "revision_papers_biology",
             "revision_papers_slides",
-            "scan_growth_check",
-            "lesson_host_feedback"
+            "scan_growth_check"
           ],
-          "note": "The feedback run on Opus: the two Revision Paper jobs, then the scan growth check on returned papers, so papers are ready to print in the morning, then Lesson Host feedback on first answers (Katherine, 2026-12-09: \"yes it should be school claude\"), written in the Lesson Host follow-ups sheet once School Claude mode is installed (Lesson Host pull request 12). Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"). Katherine scheduled it, now for 8:30 a.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"), and may press Run now earlier, after loop2-daily has finished (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). It starts work only when today's loop2-daily rows are finished in the Runs tab; if one is missing or still open it waits, rechecking every 5 minutes for up to 45 minutes, then writes a HANDOFF saying it waited on that step, and stops. Moved from 3:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). Its trigger is on (Katherine set it).",
+          "note": "The feedback run on Opus: the two Revision Paper jobs, then the scan growth check on returned papers, so papers are ready to print in the morning. Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"). Katherine scheduled it, now for 8:30 a.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"), and may press Run now earlier, after loop2-daily has finished (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). It starts work only when today's loop2-daily rows are finished in the Runs tab; if one is missing or still open it waits, rechecking every 5 minutes for up to 45 minutes, then writes a HANDOFF saying it waited on that step, and stops. Moved from 3:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). Its trigger is on (Katherine set it).",
           "starts": "Daily, 8:30 AM; Run now for earlier, after loop2-daily"
         },
         {
           "name": "loop2-notes",
           "time": "14:15",
-          "repeat": "weekdays",
+          "repeat": "daily",
           "model": "Sonnet, medium effort",
           "steps": [
             "biology_lesson_notes",
             "friday_grade_letter"
           ],
-          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Scheduled at 2:15 p.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\") on every weekday, because the scheduler offers one weekday or all weekdays (Katherine, 2026-12-09: \"I can only set 1 weekday or all the weekdays on the notes trigger\"). On a Tuesday or Thursday, or a weekday that is not a school day, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says she has set it.",
-          "starts": "Weekdays, 2:15 PM (stops itself Tue/Thu)"
+          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Scheduled daily at 2:15 p.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). The extension has no school-days option, so on a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says she has set it.",
+          "starts": "Daily, 2:15 PM"
         }
       ],
-      "shortcut_rule": "Each run is a saved Claude in Chrome shortcut in her Red Clay Chrome. loop2-daily is scheduled daily at 7:30 a.m., loop2-feedback daily at 8:30 a.m. and loop2-notes every weekday at 2:15 p.m. (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may press Run now on any of them for an earlier start. The extension has no school-days option, so each run checks the school day itself and stops if it is not one. For loop2-notes it offers one weekday or all weekdays (Katherine, 2026-12-09: \"I can only set 1 weekday or all the weekdays on the notes trigger\"), so loop2-notes runs every weekday and stops itself on Tuesdays and Thursdays. A scheduled run starts only if the computer with her Red Clay Chrome is awake, with Chrome open, at its time. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Every run reads back to the last verified cutoff. A second run on the same morning (Run now, then the scheduled one) redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them."
+      "shortcut_rule": "Each run is a saved Claude in Chrome shortcut in her Red Clay Chrome. loop2-daily is scheduled daily at 7:30 a.m., loop2-feedback daily at 8:30 a.m. and loop2-notes daily at 2:15 p.m. (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may press Run now on any of them for an earlier start. The extension repeats daily, weekly, monthly or yearly, with no school-days option, so each run checks the school day itself and stops if it is not one. A scheduled run starts only if the computer with her Red Clay Chrome is awake, with Chrome open, at its time. A chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time. Every run reads back to the last verified cutoff. A second run on the same morning (Run now, then the scheduled one) redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them."
     }
   },
   "jobs": [
@@ -360,7 +358,7 @@
       "dependencies": [
         "Verify the school calendar before preparing a school-day brief.",
         "Read Posted log and Ready batches; distinguish verified posting from waiting batches.",
-        "After the Claude account that runs Claude Duet closes, this brief posts to the Hub (Katherine, 2026-12-05, \"6 hub\")."
+        "The brief writes nothing to the Teaching Hub (Katherine, 2026-12-09: \"no hub row needed in morning brief\"). Where it posts after the Claude account that runs Claude Duet closes is not decided."
       ],
       "skill_urls": [
         {
@@ -371,11 +369,10 @@
       "capabilities": [
         "Agenda/calendar/UDEL mail read",
         "Grading Checklist count-only records read",
-        "Authorized brief channel and existing Hub morning brief sheet write",
-        "After the Claude Duet account closes: the Hub morning brief sheet the Hub already reads"
+        "Authorized brief channel post"
       ],
       "completion_evidence": [
-        "One brief read back in its authorized destination; today's existing Hub morning brief row updated/read back.",
+        "One brief read back in its authorized destination.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -389,11 +386,11 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Prepare Schedule, Email, To do, Last night, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief and the same dated Hub row; report unknown sources plainly.",
+        "Prepare Schedule, Email, To do, Last night, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief; report unknown sources plainly.",
         "Last night (Katherine, 2026-12-10: \"so something I would check whenbi first get to school innthe morning? where would I find this?\"; \"Yes, build it\"): read every overnight_review Runs row since the previous school-day brief (Monday covers the weekend and Saturday's weekly line). Right after To do, add a short Last night part: the LAST NIGHT lines, what is stuck, and each batch pull request waiting for her merge, which also becomes a To do tick box. If nothing needs her, one line says so. If no row is found, say \"Last night: no overnight review row found.\" No student names."
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
-      "idempotency": "One row per Eastern date; update today's row and reconcile an uncertain post before retrying.",
+      "idempotency": "One brief per Eastern date; reconcile an uncertain post before retrying.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
@@ -517,7 +514,7 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "notes_on_own",
-        "started_by": "Scheduled shortcut loop2-notes, weekdays 2:15 p.m.; it stops itself Tue/Thu and on days that are not school days"
+        "started_by": "Scheduled shortcut loop2-notes, 2:15 p.m. daily; the run checks the day itself"
       },
       "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in School Claude's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class; no per-note approval and no attendance step",
       "dependencies": [
@@ -576,7 +573,7 @@
     },
     {
       "id": "lesson_host_dismissal_feedback",
-      "title": "Biology Lesson Host follow-ups (timer posts)",
+      "title": "Biology Lesson Host inline feedback",
       "loop": 2,
       "trigger": {
         "type": "window",
@@ -595,8 +592,8 @@
       },
       "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern feedback window; the existing timer fires every 5 minutes all day (seen December 9, 2026)",
       "dependencies": [
-        "The existing timer is verified (December 9, 2026); still verify that follow-ups are posted to students.",
-        "School Claude writes the Cycle 09 follow-ups in the 8:30 a.m. feedback run (lesson_host_feedback), in Your edit of the private sheet \"Lesson Host follow-ups (private)\". The script posts each note on its next follow-ups run (each minute on school days, 7 a.m. to 9 p.m., every 5 minutes after 4 p.m.); this 2:15 to 2:59 p.m. run posts any still waiting, once that lesson day has been taught. While an answer waits for School Claude, no fixed line posts for it. Running disableAiFollowups brings back the fixed lines (kvond/lesson-host release/ai-followups, live in the Red Clay project since December 9, 2026, deployed as version 12)."
+        "The existing timer is verified (December 9, 2026); still verify the authorized production answers/feedback binding and that feedback rows are posted.",
+        "Current route: School Claude mode (lesson-host PR 12, 2026-12-09): School Claude writes each Cycle 09 note in the private Lesson Host follow-ups sheet in the morning feedback run (revision_papers_biology), and the timer posts it; the fixed Cycle 09 line posts only when that mode is off. The API follow-ups remain an off candidate."
       ],
       "skill_urls": [
         {
@@ -608,13 +605,13 @@
         "Existing approved Lesson Host runtime and private answers/feedback sheets"
       ],
       "completion_evidence": [
-        "A posted follow-up read back on the right student's answer, in Lesson Host Teacher View or the student page; the follow-ups sheet row reads posted. The private receipt keeps feedback apart from grading and import.",
+        "Actual newly posted fixed feedback matched and read back against the correct student/answer; private receipt distinguishes feedback from grading/import.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "Since the night of December 9, 2026 (Katherine, 2026-12-09: \"Approve\", fixing this row so it says School Claude writes the follow-ups in the 8:30 run), School Claude writes the Cycle 09 follow-ups in the 8:30 a.m. feedback run (lesson_host_feedback), and the Red Clay Lesson Host script posts them: on its next follow-ups run, or in this 2:15 to 2:59 p.m. run, once that lesson day has been taught. While an answer waits for School Claude, this run posts no fixed line for it. School Claude mode was installed and the web app deployed as version 12 that night; the live Cycle 09 file matches kvond/lesson-host main. Trigger verified December 9, 2026: one time-based trigger on postC09ConceptFeedbackAtDismissal_ fires every 5 minutes all day and acts only between 2:15 and 2:59 p.m.; it completed without errors that night. Posting to students is not verified yet: the first School Claude follow-ups are due in the December 10 feedback run.",
-        "last_known_executor": "Lesson Host timer (Apps Script, Red Clay account), posting what School Claude wrote",
+        "detail": "Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night.",
+        "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
         "runtime_verified": false
       },
       "startup_instructions": [
@@ -622,7 +619,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Inspect the already-authorized existing timer only. The window does not specify a polling frequency and is not permission to create another timer. No AI writes follow-ups in this job: School Claude writes them in lesson_host_feedback at 8:30 a.m., and the timer posts them. Never open, edit, run or switch off anything in the Lesson Host Apps Script project."
+        "Inspect or continue the already-authorized existing timer. The window does not specify a polling frequency and is not permission to create another timer. The timer posts the notes School Claude writes, and the fixed line only when School Claude mode is off; do not install, enable or change any follow-up mode, and do not use the off API candidate."
       ],
       "catch_up": "Within the verified existing runtime, resume unprocessed answer versions once. Outside the window, inspect and hand off; do not invent missed ticks or launch a catch-up timer.",
       "idempotency": "Deduplicate by the existing student/answer/version keys; verify posted feedback before retrying.",
@@ -632,11 +629,10 @@
         "cloud": "none"
       },
       "inputs": [
-        "Production answers",
-        "School Claude's notes in Lesson Host follow-ups (private)"
+        "Production answers"
       ],
       "outputs": [
-        "Follow-ups posted to student pages"
+        "Feedback rows"
       ],
       "receipt_location": "The existing Lesson Host timer's own receipt; feedback rows matched and read back",
       "cost_route": {
@@ -709,7 +705,7 @@
     },
     {
       "id": "revision_papers_biology",
-      "title": "Biology Lesson Host Revision Papers",
+      "title": "Biology Lesson Host follow-ups and end-of-cycle papers",
       "loop": 2,
       "trigger": {
         "type": "clock",
@@ -737,6 +733,10 @@
           "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
         },
         {
+          "title": "Biology on the site (student-feedback, 2026-12-10)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#biology-on-site-2026-12-10"
+        },
+        {
           "title": "The feedback run (student-feedback, 2026-12-09)",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09"
         },
@@ -755,12 +755,13 @@
       ],
       "capabilities": [
         "Approved source work read",
+        "Lesson Host follow-ups (private) sheet: write the Your edit cell of rows waiting for School Claude, nothing else",
         "Private student folders and existing FILES print location write",
         "Paper writing and readback: a Google Doc per paper and for the packet in School Claude's Chrome, or a PDF render where an AI has a shell and a verified Red Clay Drive route",
         "Private Grading Checklist class-tab links and Printables write"
       ],
       "completion_evidence": [
-        "New-only papers reopened, individual copies linked under class/lesson/student, one all-class packet verified, and Printables hyperlink/counts read back.",
+        "Every follow-up row waiting for School Claude has a note in Your edit, read back. On a cycle's end, new-only growth-and-writing papers reopened, the cycle's _S revision batch staged and read back (or held with its reason), individual copies linked under class/cycle/student, one all-class packet verified, and Printables hyperlink/counts read back.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -775,13 +776,13 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "The writer is School Claude in her school Chrome, in its Loop 2 run order (runtime_policy.run_order), in the feedback run on Opus, at 8:30 a.m., after the morning grade run's jobs have finished. Any other AI, including a saved cloud routine, only reads and writes nothing; papers or a packet a cloud run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
-        "Read Biology Lesson Host first-answer rows for taught lesson days: the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs), tab `answers`, rows where Version is \"first answer\", in Red Clay Drive. Read only; never edit it. Its rules are in scheduled-school-work and vt-lesson-site. Reuse each verified existing paper; write missing eligible papers on the current approved route. School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
-        "Follow the feedback run in student-feedback (2026-12-09; it now runs at 8:30 a.m., 2026-12-09: \"1 split\") (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The Sonnet runs judge no growth.",
-        "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
+        "Biology revision questions live on the Lesson Host site (Katherine, 2026-12-10: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"; she approved the plan that evening). First write the follow-up for every row with Status \"for School Claude\" in the Red Clay sheet \"Lesson Host follow-ups (private)\", tab Follow-ups: the note goes in \"Your edit\", starting with {first_name}, in the voice student-feedback (2026-12-10) gives; change no other column; the Lesson Host posts it on its next run under its own Cycle 09 rules. A taught lesson day gets no per-lesson Revision Paper. Then, only in the first feedback run after a cycle's last taught day on the verified Agenda, write one growth-and-writing paper per student with an answer in that cycle, from that student's first answers in the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs, tab `answers`; read only, never edit it) and their revisions on the site. Reuse each verified existing paper. School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Follow the feedback run in student-feedback (2026-12-09, it runs at 8:30 a.m.) as the 2026-12-10 update changes it for Biology: the follow-ups on the site are the revision questions, and the one growth-and-writing paper comes only at the end of each cycle, taking one of that cycle's follow-ups further (one the student revised, or else one not yet answered); judge growth from the first answers and revisions on the site, hold any comparison you are unsure of; the returned paper scores as extra credit by completion in the cycle's own Revision Paper column, never in _S (Katherine approved, 2026-12-10). In that same end-of-cycle run, stage each student's typed-revision completion score for the cycle, for all questions, in the cycle's existing _S revision assignment, in its own batch (Katherine, 2026-12-10: \"but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones\"; \"I already tag these with _S\"), as grading-manager lh_revision.staged says; hold a cycle whose revisions are inline until they can be read. The Sonnet runs judge no growth.",
+        "First count the follow-ups waiting for School Claude and, on a cycle's end, the papers owed. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
       "catch_up": "Resume owed papers from the last verified packet and private source versions; reuse already written papers and rebuild the same day's packet once. Do not silently count old papers as newly written.",
-      "idempotency": "One Revision Paper per student/lesson or taught lesson day as the skill specifies, plus at most one growth-and-writing paper per student and lesson once the second answer is in; reconcile files before recreating.",
+      "idempotency": "One note per follow-up row waiting for School Claude, written once in Your edit; one growth-and-writing paper per student and cycle, at the cycle's end; reconcile files before recreating.",
       "shared_packet_policy": {
         "scope": "Both Revision Paper jobs share one dated all-class packet; individual copies remain in approved private student folders.",
         "claim": "Confirm one exclusive builder for the shared packet under schedule/executors/README.md before rebuilding.",
@@ -799,7 +800,9 @@
         "Student folders"
       ],
       "outputs": [
-        "Papers",
+        "Follow-up notes on the site",
+        "End-of-cycle papers",
+        "Cycle _S revision batch",
         "Packet",
         "Printables link"
       ],
@@ -929,7 +932,7 @@
         "action": "authorized_work",
         "started_by": "Scheduled shortcut loop2-feedback, 8:30 a.m.; Katherine may press Run now earlier, after loop2-daily"
       },
-      "eastern_cadence": "School days, 8:30 a.m. Eastern, third job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the two Revision Paper jobs, before Lesson Host feedback",
+      "eastern_cadence": "School days, 8:30 a.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the two Revision Paper jobs",
       "dependencies": [
         "School Claude in Katherine's school (Red Clay) Chrome does it (Katherine's Loop 2 project brief, 2026-12-09: School Claude is the only Loop 2 worker, and cloud routines only read and report). No cloud routine runs this job.",
         "Katherine's design, 2026-12-09: \"If I scan a bunch of student papers - those scans need to be evaluated for growth then stored in individual student folders and the final step - revision completions get graded. Papers on growth and writing get turned in for extra credit - th elast step still at schoology\". The Sonnet runs judge no growth (\"Sonnet is the model for this trigger and it shouldn't be judging here\").",
@@ -977,7 +980,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed filing, scores or imports. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "The writer is School Claude in her school Chrome, the third job of the 8:30 a.m. feedback run on Opus, after both Revision Paper jobs. Any other AI only reads and writes nothing.",
+        "The writer is School Claude in her school Chrome, the last job of the 8:30 a.m. feedback run on Opus, after both Revision Paper jobs. Any other AI only reads and writes nothing.",
         "Do the scan growth check in student-feedback (2026-12-09), in order: match each new Revision Paper scan in SCANS once; evaluate growth against the answer the paper was written from and add a Growth record row, holding any comparison you are unsure of; store the scan once in the student's own folder and add its Submission audit row; grade the revision completion in the lesson's `<lesson> · Revision Paper` extra credit column (completion, not correctness; growth never changes a score); last, check the batch, mark it Ready and import it into Schoology with readback. Scans of other completion work stay with the 2:15 sweep.",
         "First count the new Revision Paper scans. If none, record 0 in the Runs row and report it.",
         "If the import can't run, leave the batch Ready for the next morning Chrome run and say so. Your executor file says how you reach SCANS, Drive, Sheets and Schoology."
@@ -1003,96 +1006,6 @@
       "cost_route": {
         "now": "chat_plan",
         "cheapest_that_fits": "Opus in her Claude in Chrome plan for the growth judgment; scripts only for matching file names, after one verified real run",
-        "fallback": "AI for all of it"
-      },
-      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-09)"
-    },
-    {
-      "id": "lesson_host_feedback",
-      "title": "Lesson Host feedback: first answers",
-      "loop": 2,
-      "trigger": {
-        "type": "clock",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "time": "08:30",
-        "school_day_required": true,
-        "action": "authorized_work",
-        "started_by": "Scheduled shortcut loop2-feedback, 8:30 a.m.; Katherine may press Run now earlier, after loop2-daily"
-      },
-      "eastern_cadence": "School days, 8:30 a.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the scan growth check",
-      "dependencies": [
-        "School Claude writes Lesson Host feedback, in the 8:30 a.m. feedback run on Opus (Katherine, 2026-12-09: \"yes it should be school claude\", answering whether School Claude should write it because the Red Clay Lesson Host script has no AI key).",
-        "Where students see feedback (kvond/lesson-host, read 2026-12-09): the follow-up box beside each saved Cycle 09 answer. It is filled only from the owner-private sheet \"Cycle 09 feedback and revisions (private)\", tab C09 Feedback, which the 2:15 to 2:59 p.m. Apps Script run writes with checked keys. A row written by hand fails those checks, so School Claude must never write that sheet.",
-        "The place School Claude writes (kvond/lesson-host pull request 12, Katherine, 2026-12-09: \"this is a yes AND after the fix give 09 a feedback run\"): the owner-private sheet \"Lesson Host follow-ups (private)\", tab Follow-ups. Once School Claude mode is installed in the Red Clay Lesson Host project (setupAiFollowups, then enableSchoolClaudeFollowups), each new Cycle 09 answer is listed there each minute with Status \"for School Claude\" and its lesson words in Why. A note written in Your edit posts to the student page on the next one-minute run, through the Cycle 09 rules. School Claude mode was installed on the night of December 9, 2026.",
-        "The answers sheet column \"Feedback shown after this version\" is not where students see feedback; it stayed empty while feedback was expected, so it is not proof either way.",
-        "Runs after the scan growth check, so the feedback run's Revision Paper work comes first."
-      ],
-      "skill_urls": [
-        {
-          "title": "Student feedback",
-          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md"
-        },
-        {
-          "title": "Lesson Host follow-ups, School Claude mode (private repo)",
-          "url": "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md#school-claude-mode-2026-12-09-live-no-key"
-        },
-        {
-          "title": "Follow-up voice (private repo)",
-          "url": "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/voice.md"
-        },
-        {
-          "title": "Cycle 09 follow-up ledger (private repo)",
-          "url": "https://github.com/kvond/lesson-host/blob/main/release/c09-conceptual-feedback/REHEARSAL.md"
-        }
-      ],
-      "capabilities": [
-        "Lesson Host follow-ups (private) sheet, Your edit column only, in her school Chrome",
-        "Lesson Host Teacher View read in her school Chrome"
-      ],
-      "completion_evidence": [
-        "Each row with Status \"for School Claude\" gets one note in Your edit, and a few minutes later its Status reads posted; at least one note read back in Lesson Host Teacher View as posted to that student.",
-        "If the follow-ups sheet is not there (School Claude mode not installed): one Runs row, \"held: Lesson Host follow-ups sheet not installed\", and nothing written.",
-        "Read back the Runs row with actual start/finish, rows read, notes written, notes posted and any left waiting. A configured trigger or passing test is not proof of execution."
-      ],
-      "status": {
-        "state": "not_started",
-        "detail": "New on 2026-12-09 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). Lesson Host pull request 12 is merged, School Claude mode was installed in the Red Clay Lesson Host project that night, and the web app was deployed as version 12, so a note in Your edit shows on the student page. First run due in the December 10 feedback run. No run yet.",
-        "last_known_executor": "none yet",
-        "runtime_verified": false
-      },
-      "startup_instructions": [
-        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
-        "The writer is School Claude in her school Chrome, the last job of the 8:30 a.m. feedback run on Opus, after the scan growth check. Any other AI only reads and writes nothing.",
-        "Open the private sheet \"Lesson Host follow-ups (private)\", tab Follow-ups, in Drive in this Chrome. If it is not there, write one Runs row, \"held: Lesson Host follow-ups sheet not installed\", and go on. Never write the private sheet \"Cycle 09 feedback and revisions (private)\", never open, edit, run or switch off anything in the Lesson Host Apps Script project, and never type feedback into the answers sheet.",
-        "For each row whose Status is \"for School Claude\", oldest first: read Question, Student answer and Why (the lesson words), and write one note in Your edit, in her voice (voice.md and student-feedback): start with {first_name} exactly; quote a few of the student's own words exactly, in double quotes; then one ask, \"Can you say the same thing using [one lesson word from Why]?\", picking the word that points at what the answer is missing; 2 or 3 short sentences, under 45 words, 7th grade level; no mark, no AI hunch, no dash, no praise that could fit any answer, and never give the answer away. A blank or off-topic answer gets one easy way in and no quote. Write only in Your edit, and never change a row already posted unless Katherine asks.",
-        "Wait two minutes, then reread the tab: each row you wrote should read posted. A row still \"for School Claude\" after five minutes on a school day between 7 a.m. and 9 p.m. is reported, not rewritten. Open Lesson Host Teacher View for Cycle 09 and read back at least one note as posted to that student. First count the rows waiting; if none, record 0 in the Runs row and report it."
-      ],
-      "catch_up": "Start from the last verified answer cutoff; an answer that already has a follow-up is never given a second one.",
-      "idempotency": "One follow-up per saved answer version; never overwrite a follow-up already posted.",
-      "owner_role": "AI driving her Chrome",
-      "tracks": {
-        "school_claude": "writes",
-        "cloud": "none"
-      },
-      "inputs": [
-        "Lesson Host follow-ups (private) sheet",
-        "Lesson Host Teacher View"
-      ],
-      "outputs": [
-        "Lesson Host follow-ups students see"
-      ],
-      "receipt_location": "Runs tab row; each follow-up read back in Lesson Host Teacher View",
-      "cost_route": {
-        "now": "chat_plan",
-        "cheapest_that_fits": "Opus in her Claude in Chrome plan for the feedback judgment",
         "fallback": "AI for all of it"
       },
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-09)"
@@ -1266,7 +1179,7 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "draft_for_approval",
-        "started_by": "Scheduled shortcut loop2-notes, weekdays 2:15 p.m.; it stops itself Tue/Thu and on days that are not school days"
+        "started_by": "Scheduled shortcut loop2-notes, 2:15 p.m. daily; the run checks the day itself"
       },
       "eastern_cadence": "Friday, 2:15 p.m. Eastern, in School Claude's short notes run (scheduled shortcut loop2-notes); drafts once the morning grade posting is verified and stops at drafts for Katherine",
       "dependencies": [

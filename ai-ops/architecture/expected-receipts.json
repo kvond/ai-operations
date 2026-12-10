@@ -105,7 +105,7 @@
     },
     {
       "id": "lesson_host_dismissal_feedback",
-      "name": "Biology Lesson Host follow-ups (timer posts)",
+      "name": "Biology Lesson Host inline feedback",
       "owner": "Existing Red Clay Apps Script",
       "days": [
         "mon",
@@ -124,11 +124,11 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Since the night of December 9, 2026 (Katherine, 2026-12-09: \"Approve\", fixing this row so it says School Claude writes the follow-ups in the 8:30 run), School Claude writes the Cycle 09 follow-ups in the 8:30 a.m. feedback run (lesson_host_feedback), and the Red Clay Lesson Host script posts them: on its next follow-ups run, or in this 2:15 to 2:59 p.m. run, once that lesson day has been taught. While an answer waits for School Claude, this run posts no fixed line for it. School Claude mode was installed and the web app deployed as version 12 that night; the live Cycle 09 file matches kvond/lesson-host main. Trigger verified December 9, 2026: one time-based trigger on postC09ConceptFeedbackAtDismissal_ fires every 5 minutes all day and acts only between 2:15 and 2:59 p.m.; it completed without errors that night. Posting to students is not verified yet: the first School Claude follow-ups are due in the December 10 feedback run. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_biology",
-      "name": "Biology Lesson Host Revision Papers",
+      "name": "Biology Lesson Host follow-ups and end-of-cycle papers",
       "owner": "Assigned authorized AI",
       "days": [
         "mon",
@@ -143,6 +143,7 @@
       "skill": "schedule/README.md",
       "procedure_urls": [
         "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+        "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#biology-on-site-2026-12-10",
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09",
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
         "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md",
@@ -204,32 +205,6 @@
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
       "note": "Generated intent only. New on 2026-12-09 from Katherine's Loop 2 design. Katherine set the feedback shortcut on 2026-12-09 (moving it to 8:30 a.m.); no real run yet. Verify the saved trigger and receipt path before enabling expectations."
-    },
-    {
-      "id": "lesson_host_feedback",
-      "name": "Lesson Host feedback: first answers",
-      "owner": "Assigned authorized AI",
-      "days": [
-        "mon",
-        "tue",
-        "wed",
-        "thu",
-        "fri"
-      ],
-      "time": "08:30",
-      "receipt_due_minutes": 60,
-      "work_bucket": "lesson_host_feedback",
-      "skill": "schedule/README.md",
-      "procedure_urls": [
-        "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
-        "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md#school-claude-mode-2026-12-09-live-no-key",
-        "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/voice.md",
-        "https://github.com/kvond/lesson-host/blob/main/release/c09-conceptual-feedback/REHEARSAL.md"
-      ],
-      "runtime": "runtime_unverified",
-      "receipt_channel_verified": false,
-      "skip_non_school_days": true,
-      "note": "Generated intent only. New on 2026-12-09 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). Lesson Host pull request 12 is merged, School Claude mode was installed in the Red Clay Lesson Host project that night, and the web app was deployed as version 12, so a note in Your edit shows on the student page. First run due in the December 10 feedback run. No run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",

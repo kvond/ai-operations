@@ -124,11 +124,11 @@
         },
         {
           "id": "revbio",
-          "title": "Revision Papers: Biology Lesson Host",
+          "title": "Biology Lesson Host: follow-ups on the site, papers at cycle end",
           "job_id": "revision_papers_biology",
-          "summary": "At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run has finished, so papers are ready to print in the morning, use the student-feedback skill to write each eligible student's Revision Paper from taught Lesson Host day answers. Reuse an existing matching paper, save and reopen individual private copies, then add them to the day's one all-class packet. Inline Lesson Host feedback remains separate. Once a student's revised answer is in, growth is judged and one growth-and-writing paper takes one revision question further, for extra credit.",
+          "summary": "At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet, scored as extra credit; the same run stages each student's typed revisions for the cycle, all questions, as one completion score in the cycle's existing _S assignment; the returned scans go through the scan growth check.",
           "your_part": [
-            "Print and hand out the verified packet."
+            "Print and hand out the end-of-cycle papers in the packet."
           ]
         },
         {
@@ -144,31 +144,22 @@
           "id": "scangrowth",
           "title": "Scan growth check: returned papers",
           "job_id": "scan_growth_check",
-          "summary": "Third in the morning feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column, then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
+          "summary": "Last in the morning feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
           "your_part": [
             "Scan returned papers into SCANS."
           ]
         },
         {
-          "id": "lhschoolclaude",
-          "title": "Lesson Host feedback: School Claude",
-          "job_id": "lesson_host_feedback",
-          "summary": "Last in the morning feedback run on Opus: School Claude writes feedback on students' first Lesson Host answers (Katherine, December 9: \"yes it should be school claude\"). Once School Claude mode is installed (Lesson Host pull request 12), each new Cycle 09 answer is listed in the private follow-ups sheet, School Claude writes the note in Your edit, and the script posts it to the student page within a minute or two. Until it is installed, the run writes one Runs row.",
-          "your_part": [
-            "Merge Lesson Host pull request 12 and allow the Google permission prompt when it is installed."
-          ]
-        },
-        {
           "id": "lhfb",
-          "title": "Lesson Host follow-ups · Cycle 09",
+          "title": "Lesson Host feedback · Cycle 09",
           "job_id": "lesson_host_dismissal_feedback",
-          "summary": "School Claude writes the Cycle 09 follow-ups in the 8:30 AM feedback run; the existing Red Clay Apps Script posts them to the student page, on its next one-minute follow-ups run or in the 2:15–2:59 PM school-day run, once the lesson day is taught. While an answer waits for School Claude, no fixed line posts. It does not generate Revision Papers."
+          "summary": "The existing Red Clay Lesson Host timer posts Cycle 09 follow-ups and inline revision boxes during the 2:15–2:59 PM school-day window. Since December 9 it posts the notes School Claude writes in the morning feedback run (School Claude mode), and its fixed line only when that mode is off. It is not an AI clock job and writes no Revision Papers."
         },
         {
           "id": "lhgrades",
           "title": "Lesson Host grades into Schoology",
           "state": "Outcome unverified",
-          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 7:30 AM; import in the same morning Chrome run.",
+          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 7:30 AM; import in the same morning Chrome run. Typed revisions are not day scores: since December 10 they score once per cycle in its _S assignment, staged by the morning feedback run at the cycle's end.",
           "links": [
             [
               "Lesson Host grading route",
@@ -334,7 +325,7 @@
           "id": "hub",
           "title": "Teaching Hub (display only) and Lesson Host",
           "state": "Hub is not part of any loop",
-          "summary": "The Teaching Hub's job is to display Katherine's agenda (Katherine, December 9, 2026: \"Its real job is to just make the agenda attractive for me to display\"; \"I think you should take the hub out of it\"). No loop step reads from, writes to or depends on it; its Grading view only displays the Grading Checklist. Workers write to the Grading Checklist, its Runs tab and the CSV Upload sheet. Two Hub ties wait on her answers: the student standing rules file still lives in the Hub repository, and the morning brief still writes its Hub morning brief row. Lesson Host is the Red Clay Apps Script web app; a staged or merged rebuild is not automatically live.",
+          "summary": "The Teaching Hub's job is to display Katherine's agenda (Katherine, December 9, 2026: \"Its real job is to just make the agenda attractive for me to display\"; \"I think you should take the hub out of it\"). No loop step reads from, writes to or depends on it; its Grading view only displays the Grading Checklist. Workers write to the Grading Checklist, its Runs tab and the CSV Upload sheet. The morning brief writes no Hub row (Katherine, December 9, 2026: \"no hub row needed in morning brief\"). The student standing rules are now the Student standing rules tab of the Grading Checklist (December 9). Lesson Host is the Red Clay Apps Script web app; a staged or merged rebuild is not automatically live.",
           "links": [
             [
               "Hub repository",
@@ -471,15 +462,13 @@
     ]
   ],
   "changes": [
-    "December 9: Lesson Host feedback is School Claude's job, last in the 8:30 AM feedback run on Opus (Katherine: \"yes it should be school claude\", then \"this is a yes AND after the fix give 09 a feedback run\"). Lesson Host pull request 12 adds School Claude mode with no API key: answers are listed in the private follow-ups sheet and School Claude's notes post from its Your edit column. The Apps Script timer stays as it is, listed as a script whose purpose is unconfirmed.",
-    "December 9: the Lesson Host feedback timer stays at trigger verified, output not verified. Katherine found no evidence of feedback, and students' earlier answers no longer show in Lesson Host (\"all the students former answers are now lost\").",
-    "December 9: loop2-notes runs every weekday at 2:15 PM and stops itself on Tuesdays and Thursdays, because the scheduler offers one weekday or all weekdays (Katherine: \"I can only set 1 weekday or all the weekdays on the notes trigger\"). Its trigger box stays gray until she says she has set it.",
+    "December 10: Biology revision questions move onto the Lesson Host site (Katherine: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"). In the 8:30 feedback run School Claude writes the follow-up for each waiting Biology answer, and the only Biology paper is one growth-and-writing paper per student at the end of each cycle. Revisions students make on the site, for all questions, score once per cycle in its _S assignment (Katherine: \"whatever revisions they do for all wuestions are a completion score for _S\"), and the end-of-cycle growth paper stays extra credit. Slides courses keep their per-lesson paper until a comment route on the turned-in copy is checked.",
     "December 9, late night: Loop 2 moves to the morning (Katherine, December 9: \"1 split\"): students often finish work late at night or over the weekend. Three scheduled School Claude shortcuts in her Red Clay Chrome: 7:30 AM intake and Schoology import on Sonnet (loop2-daily), 8:30 AM Revision Papers and the scan growth check on Opus (loop2-feedback), and 2:15 PM Mon/Wed Biology notes and the Friday letter on Sonnet (loop2-notes), which checks the day itself (Katherine: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may press Run now earlier; a second run the same day writes \"nothing new since <cutoff>\" instead of redoing work. Every run reads back to the last verified cutoff. The 7:30 and 8:30 triggers are on; the 2:15 one stays gray until she says she has set it.",
     "December 9, night: all of Loop 2 is School Claude's (Katherine: \"all of loop 2 is on school claide\"). No Loop 2 job has a cloud routine on the map any more, Revision Papers are made at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; switching them off is her choice.",
     "December 9, night: Katherine dropped the 2:20 after-school brief (\"can we drop the 2:20 after school brief?\"). Its routine is off and the job is marked off; no AI runs it.",
     "December 9: Loop 2 runs on two triggers. loop2-daily at 2:15 on Sonnet ends at the Schoology import and judges no growth; loop2-feedback at 3:15 on Opus (renamed from loop2-papers) writes the Revision Papers, then runs the new scan growth check: returned paper scans are judged for growth, filed in student folders, graded for revision completion as extra credit, and imported into Schoology (Katherine: \"those scans need to be evaluated for growth then stored in individual student folders\"). The 3:15 trigger stays off until she says it is on.",
     "December 9: School Claude owns both Revision Paper jobs; a cloud routine for them only reads (Katherine's Loop 2 project brief: School Claude is the only Loop 2 worker, cloud routines only read and report). School Claude runs Loop 2 as one chain, one job at a time: intake, the Schoology run, Mon/Wed notes, the Friday letter, then the two Revision Paper jobs, started by two daily Claude in Chrome shortcuts: loop2-daily at 2:15 on Sonnet medium for steps 1 to 4, and loop2-papers (now loop2-feedback) at 3:15 on Opus for the Revision Papers (Katherine: \"shift to opus at the revisions step\"). Each loop has a worker slot and how-to file: Loop 1 school ChatGPT and Loop 3 UD Claude cloud routines are slots for later.",
-    "December 9: the Teaching Hub is not part of any loop; its job is to display Katherine's agenda (\"I think you should take the hub out of it\"). Loop steps no longer read, write or check it. Waiting on her: a new private home for the student standing rules file, and whether the morning brief keeps its Hub row.",
+    "December 9: the Teaching Hub is not part of any loop; its job is to display Katherine's agenda (\"I think you should take the hub out of it\"). Loop steps no longer read, write or check it. The morning brief writes no Hub row (\"no hub row needed in morning brief\"). The student standing rules moved to a Grading Checklist tab.",
     "December 8: the map shows tracks, which AI does each job (School Claude in her school Chrome, a cloud routine, or the Lesson Host timer) and what runs or waits when one is out. A phone map shows each job's last run from the Runs tab and each routine's live state (Katherine asked for tracks by which AI is available, and: \"I need to know how it is actually acting\").",
     "December 8: Mon/Wed Biology lesson notes no longer ask Katherine about attendance. Each note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Her words: \"then no attendance step is needed\".",
     "December 8: each job has one start prompt that says what to do, for any AI. How each AI reaches its tools is in its own executor file: School Claude works only through the signed-in Red Clay Chrome (Drive, Sheets, Schoology, I-Tracker, the Biology answers sheet), never a connector; a cloud AI uses connectors on the school account and hands browser steps on. A run never edits saved routines; the old Schoology: Import CSV routine is retired (Katherine: \"if school claude is doing it it needs different directions than this claude\"; \"Fix the files\").",
