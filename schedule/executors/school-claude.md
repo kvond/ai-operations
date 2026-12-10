@@ -54,7 +54,7 @@ You run one job at a time, in this order, as one chain across the day ([Loop 2 r
 
 1. `intake_sweep`, from 7:30 AM, or earlier when Katherine presses Run now
 2. `schoology_chrome_run`, right after step 1
-3. `revision_papers_biology`, from 8:30 AM, or earlier when Katherine presses Run now, and only after step 2 has finished
+3. `revision_papers_biology`, from 8:30 AM, or earlier when Katherine presses Run now, and only after step 2 has finished: Biology follow-ups in the Lesson Host follow-ups sheet, and papers only at the end of each cycle
 4. `revision_papers_slides`, right after step 3; the two share one packet
 5. `scan_growth_check`, right after step 4: returned Revision Paper scans, growth, filing, extra credit score, Schoology
 6. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM

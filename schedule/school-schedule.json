@@ -706,7 +706,7 @@
     },
     {
       "id": "revision_papers_biology",
-      "title": "Biology Lesson Host Revision Papers",
+      "title": "Biology Lesson Host follow-ups and end-of-cycle papers",
       "loop": 2,
       "trigger": {
         "type": "clock",
@@ -734,6 +734,10 @@
           "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
         },
         {
+          "title": "Biology on the site (student-feedback, 2026-12-10)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#biology-on-site-2026-12-10"
+        },
+        {
           "title": "The feedback run (student-feedback, 2026-12-09)",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09"
         },
@@ -752,12 +756,13 @@
       ],
       "capabilities": [
         "Approved source work read",
+        "Lesson Host follow-ups (private) sheet: write the Your edit cell of rows waiting for School Claude, nothing else",
         "Private student folders and existing FILES print location write",
         "Paper writing and readback: a Google Doc per paper and for the packet in School Claude's Chrome, or a PDF render where an AI has a shell and a verified Red Clay Drive route",
         "Private Grading Checklist class-tab links and Printables write"
       ],
       "completion_evidence": [
-        "New-only papers reopened, individual copies linked under class/lesson/student, one all-class packet verified, and Printables hyperlink/counts read back.",
+        "Every follow-up row waiting for School Claude has a note in Your edit, read back. On a cycle's end, new-only growth-and-writing papers reopened, individual copies linked under class/cycle/student, one all-class packet verified, and Printables hyperlink/counts read back.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -772,13 +777,13 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "The writer is School Claude in her school Chrome, in its Loop 2 run order (runtime_policy.run_order), in the feedback run on Opus, at 8:30 a.m., after the morning grade run's jobs have finished. Any other AI, including a saved cloud routine, only reads and writes nothing; papers or a packet a cloud run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
-        "Read Biology Lesson Host first-answer rows for taught lesson days: the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs), tab `answers`, rows where Version is \"first answer\", in Red Clay Drive. Read only; never edit it. Its rules are in scheduled-school-work and vt-lesson-site. Reuse each verified existing paper; write missing eligible papers on the current approved route. School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
-        "Follow the feedback run in student-feedback (2026-12-09; it now runs at 8:30 a.m., 2026-12-09: \"1 split\") (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The Sonnet runs judge no growth.",
-        "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
+        "Biology revision questions live on the Lesson Host site (Katherine, 2026-12-10: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"; she approved the plan that evening). First write the follow-up for every row with Status \"for School Claude\" in the Red Clay sheet \"Lesson Host follow-ups (private)\", tab Follow-ups: the note goes in \"Your edit\", starting with {first_name}, in the voice student-feedback (2026-12-10) gives; change no other column; the Lesson Host posts it on its next run under its own Cycle 09 rules. A taught lesson day gets no per-lesson Revision Paper. Then, only in the first feedback run after a cycle's last taught day on the verified Agenda, write one growth-and-writing paper per student with an answer in that cycle, from that student's first answers in the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs, tab `answers`; read only, never edit it) and their revisions on the site. Reuse each verified existing paper. School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Follow the feedback run in student-feedback (2026-12-09, it runs at 8:30 a.m.) as the 2026-12-10 update changes it for Biology: the follow-ups on the site are the revision questions, and the one growth-and-writing paper comes only at the end of each cycle, taking one of that cycle's follow-ups further (one the student revised, or else one not yet answered); judge growth from the first answers and revisions on the site, hold any comparison you are unsure of, and keep it extra credit. The Sonnet runs judge no growth.",
+        "First count the follow-ups waiting for School Claude and, on a cycle's end, the papers owed. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
       "catch_up": "Resume owed papers from the last verified packet and private source versions; reuse already written papers and rebuild the same day's packet once. Do not silently count old papers as newly written.",
-      "idempotency": "One Revision Paper per student/lesson or taught lesson day as the skill specifies, plus at most one growth-and-writing paper per student and lesson once the second answer is in; reconcile files before recreating.",
+      "idempotency": "One note per follow-up row waiting for School Claude, written once in Your edit; one growth-and-writing paper per student and cycle, at the cycle's end; reconcile files before recreating.",
       "shared_packet_policy": {
         "scope": "Both Revision Paper jobs share one dated all-class packet; individual copies remain in approved private student folders.",
         "claim": "Confirm one exclusive builder for the shared packet under schedule/executors/README.md before rebuilding.",
@@ -796,7 +801,8 @@
         "Student folders"
       ],
       "outputs": [
-        "Papers",
+        "Follow-up notes on the site",
+        "End-of-cycle papers",
         "Packet",
         "Printables link"
       ],

@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026 (night): Biology revision questions live on the Lesson Host site; papers only at the end of each cycle
+
+Katherine, December 10, 2026, in her main chat: "what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle. I also think it would be assume to treat the slides turned in in a similar fashion - is it possible?" She approved the plan ("Approve"). It replaces the open question about printing every slide's revision question.
+
+What it means:
+
+1. **Biology revision questions are the follow-ups on the site.** In the 8:30 a.m. feedback run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet (School Claude mode, lesson-host PR 12). The site posts it, and students revise in the box under it.
+2. **No per-lesson Biology paper.** The only Biology paper is one growth-and-writing paper per student at the end of each cycle. It takes one of that cycle's follow-ups further, for extra credit, and its returned scan goes through the scan growth check.
+3. **Slides courses are not changed yet.** Her ask for Forensics and A&P is a comment with the revision question on each answered slide of the turned-in copy. Whether her school account can comment there, and whether the student can still open that copy, is unchecked. Until it is, Slides keep the per-lesson Revision Paper.
+
+Where it lives: [student-feedback, Biology on the site (2026-12-10)](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#biology-on-site-2026-12-10), scheduled-school-work step 3, and `revision_papers_biology` in [`schedule/school-schedule.json`](../schedule/school-schedule.json).
+
 ## December 10, 2026 (evening): Loop 3 is one overnight review, led by the project manager
 
 Katherine, December 10, 2026, in her main chat: "I want loop 3 to run on ud claude so in the cloud. dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?", then "so something I would check whenbi first get to school innthe morning? where would I find this?", then "Yes, build it".
