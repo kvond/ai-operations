@@ -1,6 +1,6 @@
 # AI operations
 
-Private. How Katherine's AI workers are organized: who does what, the workflow contracts, the runtime that checks them, the Slack gateway, decisions, runbooks and run reports.
+Public (checked 2026-12-10). How Katherine's AI workers are organized: who does what, the workflow contracts, the runtime that checks them, the Slack gateway, decisions, runbooks and run reports.
 
 Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) on 2026-12-02, without that repository's history. Keep this repository private.
 
