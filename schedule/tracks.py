@@ -28,7 +28,7 @@ CLOUD_TEXT = {
 # Scenarios she can be in, by which AI is available.
 SCENARIOS = [
     ('both', 'Both on', True, True),
-    ('cloud', 'School Claude off', False, True),
+    ('cloud', 'UD Chrome off', False, True),
     ('school', 'Cloud routines off', True, False),
     ('none', 'Neither', False, False),
 ]
@@ -36,7 +36,7 @@ YOUR_PART = {
     'draft_for_approval': 'You approve the drafts.',
     'direct_request': 'You ask for it.',
     'notes_on_own': 'You check the notes afterward.',
-    'chrome_run': 'Keep the school Chrome open and signed in.',
+    'chrome_run': 'Keep her UD Chrome open on her work computer, signed in to Red Clay.',
 }
 NEXT_AI = 'AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab.'
 
@@ -73,7 +73,7 @@ def outcome(job, school_on, cloud_on):
             return 'unset', f"Folded into `{job['trigger']['folded_into']}`; it runs as part of that job, not on its own."
         return 'unset', 'Off. Katherine turned it off; no AI runs it.'
     if k == 'timer':
-        return 'runs', 'Runs on its own (the Lesson Host timer); it posts the notes School Claude writes.'
+        return 'runs', 'Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes.'
     tr = job['tracks']
     sc, cl = tr['school_claude'], tr['cloud']
     if k == 'ask':
@@ -83,24 +83,24 @@ def outcome(job, school_on, cloud_on):
     if sc == 'writes':
         if school_on:
             if cl == 'prepares' and cloud_on:
-                return 'runs', 'School Claude does it, or enters what the cloud routine got ready.'
-            return 'runs', 'School Claude does it.' + (' The cloud sweep only reads.' if cl == 'reads_only' and cloud_on else '')
+                return 'runs', 'UD Chrome does it, or enters what the cloud routine got ready.'
+            return 'runs', 'UD Chrome does it.' + (' The cloud sweep only reads.' if cl == 'reads_only' and cloud_on else '')
         if cl == 'prepares' and cloud_on:
-            return 'part', 'Gets ready; entering it waits for School Claude.'
-        return 'waits', 'Waits for School Claude. Nothing is entered; the morning brief lists it.'
+            return 'part', 'Gets ready; entering it waits for UD Chrome.'
+        return 'waits', 'Waits for UD Chrome. Nothing is entered; the morning brief lists it.'
     if sc == 'browser_step':
         if school_on and cloud_on:
-            return 'runs', 'The cloud routine gets it ready; School Claude enters it.'
+            return 'runs', 'The cloud routine gets it ready; UD Chrome enters it.'
         if cloud_on:
-            return 'part', 'Gets ready; entering it waits for School Claude.'
+            return 'part', 'Gets ready; entering it waits for UD Chrome.'
         if school_on:
-            return 'part', 'School Claude can enter it, but getting it ready waits. ' + NEXT_AI
+            return 'part', 'UD Chrome can enter it, but getting it ready waits. ' + NEXT_AI
         return 'waits', 'Waits. ' + NEXT_AI
     if cl in ('runs', 'prepares'):
         if cloud_on:
             return 'runs', 'The cloud routine does it.'
         if sc == 'if_access' and school_on:
-            return 'runs', 'School Claude can do it if its checks pass.'
+            return 'runs', 'UD Chrome can do it if its checks pass.'
         return 'waits', 'Waits. ' + NEXT_AI
     return 'unset', 'No AI is set up for it yet.'
 
@@ -202,7 +202,7 @@ def check(data, routines=None):
             problems.append(f'school-claude.md names {job_id} as a natural fit, but its track does not')
     for job_id, tr in by_id.items():
         if tr.get('school_claude') in ('writes', 'browser_step') and job_id not in executor_bullet('school-claude.md', 'Natural fit'):
-            problems.append(f'{job_id}: School Claude writes it, but school-claude.md does not list it as a natural fit')
+            problems.append(f'{job_id}: UD Chrome writes it, but school-claude.md does not list it as a natural fit')
     problems += check_run_order(data)
     problems += check_loop_workers(data)
     for job_id in executor_bullet('duet.md', 'Natural fit'):
@@ -227,12 +227,12 @@ def check(data, routines=None):
 
 
 def run_order(data):
-    """School Claude's Loop 2 chain: job ids in the order it runs them."""
+    """UD Chrome's Loop 2 chain: job ids in the order it runs them."""
     return list(data['runtime_policy'].get('run_order', {}).get('order', []))
 
 
 def check_run_order(data):
-    """The chain holds every clock Loop 2 job School Claude writes, once; it starts at the first job's time."""
+    """The chain holds every clock Loop 2 job UD Chrome writes, once; it starts at the first job's time."""
     problems = []
     ro = data['runtime_policy'].get('run_order')
     if not ro:
@@ -247,11 +247,11 @@ def check_run_order(data):
             problems.append(f'run_order names unknown job {job_id}')
             continue
         if j['loop'] != ro['loop'] or j['tracks']['school_claude'] not in ('writes', 'browser_step'):
-            problems.append(f'run_order names {job_id}, but School Claude does not write it in Loop {ro["loop"]}')
+            problems.append(f'run_order names {job_id}, but UD Chrome does not write it in Loop {ro["loop"]}')
     for j in data['jobs']:
         if j['loop'] == ro['loop'] and j['trigger']['type'] == 'clock' \
                 and j['tracks']['school_claude'] in ('writes', 'browser_step') and j['id'] not in order:
-            problems.append(f'{j["id"]}: School Claude writes it at a clock time, but it is not in run_order')
+            problems.append(f'{j["id"]}: UD Chrome writes it at a clock time, but it is not in run_order')
     shortcuts = ro.get('shortcuts', [])
     if [x for sc in shortcuts for x in sc['steps']] != order:
         problems.append('run_order shortcuts do not cover the order exactly once, in order')

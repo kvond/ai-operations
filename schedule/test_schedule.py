@@ -298,10 +298,11 @@ class Tracks(unittest.TestCase):
         self.assertEqual(ro["shortcuts"][0]["steps"], ["intake_sweep", "schoology_chrome_run"])
         self.assertEqual(ro["shortcuts"][1]["steps"], ["revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
         self.assertEqual(ro["shortcuts"][2]["steps"], ["biology_lesson_notes", "friday_grade_letter"])
-        # She set the 7:30 and 8:30 triggers; the 2:15 one stays gray until she says it is on.
-        self.assertIn("trigger is on", ro["shortcuts"][0]["note"])
-        self.assertIn("trigger is on", ro["shortcuts"][1]["note"])
-        self.assertIn("stays gray", ro["shortcuts"][2]["note"])
+        # Loop 2 moved to her UD Chrome on 2026-12-10: every shortcut stays gray until she says it is set there.
+        for s in ro["shortcuts"]:
+            self.assertIn("stays gray", s["note"])
+        self.assertIn("UD Chrome on her work computer", ro["shortcut_rule"])
+        self.assertIn("Unchecked", ro["shortcut_rule"])
         self.assertIn("last verified cutoff", ro["shortcut_rule"])
         # A second run the same day (Run now, then the scheduled one) redoes nothing.
         self.assertIn("nothing new since", ro["shortcut_rule"])

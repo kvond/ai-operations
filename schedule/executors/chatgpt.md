@@ -26,7 +26,7 @@ A free account may have no connectors, no browser and no scheduled tasks. The se
 | A2 Private record | Whatever the existing private record needs | If it cannot be reached, you cannot claim anything |
 | A3 / A4 Drive and Sheets | Any connected Google access | Probably not available on a free plan |
 | A5 / A6 Mail, calendar, channel | Any connected access | Probably not available |
-| A7 / A8 Schoology, I-Tracker | A signed-in browser, if one exists | Probably not available; hand these to School Claude |
+| A7 / A8 Schoology, I-Tracker | A signed-in browser, if one exists | Probably not available; hand these to UD Chrome |
 | A9 Lesson Host | Read only | |
 
 ## Jobs

@@ -12,7 +12,7 @@
 /* VOICE calm and practical, for a busy teacher between classes.
    IDEA a school bell schedule with two lanes, like a timetable.
    PICTURE the schedule itself: big hanging times, a lane chip per AI, one plain sentence per job.
-   COLOUR and TYPE white or deep slate; brick red for School Claude, sky blue for cloud, amber for waits; Atkinson Hyperlegible.
+   COLOUR and TYPE white or deep slate; brick red for UD Chrome, sky blue for cloud, amber for waits; Atkinson Hyperlegible.
    LAYOUT one column, switch at the top, groups by day, live run line under each job. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#11161d);--ink:light-dark(#1b2129,#e8edf3);--soft:light-dark(#5b6573,#9aa6b4);
@@ -83,7 +83,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 <div id="routMsg" class="note"></div>
 
 <footer>
-<p><b>School Claude</b> is Claude in Chrome in your Red Clay school Chrome, on your Mac or Windows computer. It is the only AI that can open Schoology, I-Tracker and your school Drive.</p>
+<p><b>UD Chrome</b> is Claude in Chrome in your UD Chrome profile on your work computer, signed in to Red Clay Schoology and Drive. It is the only AI that can open Schoology, I-Tracker and your school Drive.</p>
 <p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets).</p>
 <p>Rules live on GitHub: <a href="https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md">full system map</a> · <a href="https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit">Runs tab</a></p>
 </footer>
@@ -98,7 +98,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
   ],
   [
    "cloud",
-   "School Claude off"
+   "UD Chrome off"
   ],
   [
    "school",
@@ -149,7 +149,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "School intake and CSV staging",
    "loop": 2,
    "time": "7:30 AM",
-   "when": "School days, 7:30 a.m. Eastern, first in School Claude's morning grade run (scheduled shortcut loop2-daily",
+   "when": "School days, 7:30 a.m. Eastern, first in UD Chrome's morning grade run (scheduled shortcut loop2-daily",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -161,19 +161,19 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "cloud": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/intake_sweep.md"
@@ -191,23 +191,23 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 2,
-   "your_part": "Keep the school Chrome open and signed in.",
+   "your_part": "Keep her UD Chrome open on her work computer, signed in to Red Clay.",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "cloud": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/schoology_chrome_run.md"
@@ -217,7 +217,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology Lesson Host follow-ups and end-of-cycle papers",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback",
+   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -229,19 +229,19 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "cloud": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_biology.md"
@@ -251,7 +251,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Google Slides Revision Papers",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback",
+   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -263,19 +263,19 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "cloud": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_slides.md"
@@ -285,7 +285,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Scan growth check: returned Revision Papers",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the two Revision Paper jobs",
+   "when": "School days, 8:30 a.m. Eastern, last job in UD Chrome's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the two Revision Paper jobs",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -297,19 +297,19 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "cloud": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/scan_growth_check.md"
@@ -331,19 +331,19 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "Runs on its own (the Lesson Host timer); it posts the notes School Claude writes."
+     "text": "Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes."
     },
     "cloud": {
      "state": "runs",
-     "text": "Runs on its own (the Lesson Host timer); it posts the notes School Claude writes."
+     "text": "Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes."
     },
     "school": {
      "state": "runs",
-     "text": "Runs on its own (the Lesson Host timer); it posts the notes School Claude writes."
+     "text": "Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes."
     },
     "none": {
      "state": "runs",
-     "text": "Runs on its own (the Lesson Host timer); it posts the notes School Claude writes."
+     "text": "Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/lesson_host_dismissal_feedback.md"
@@ -353,7 +353,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology lesson notes",
    "loop": 2,
    "time": "2:15 PM",
-   "when": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in School Claude's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class",
+   "when": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class",
    "days": "Monday and Wednesday after Biology",
    "group": "Some days of the week",
    "kind": "clock",
@@ -365,19 +365,19 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "cloud": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/biology_lesson_notes.md"
@@ -421,7 +421,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Friday Biology grades-letter prompt",
    "loop": 2,
    "time": "2:15 PM",
-   "when": "Friday, 2:15 p.m. Eastern, in School Claude's short notes run (scheduled shortcut loop2-notes)",
+   "when": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes)",
    "days": "Friday",
    "group": "Some days of the week",
    "kind": "clock",
@@ -433,19 +433,19 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "cloud": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
-     "text": "School Claude does it."
+     "text": "UD Chrome does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/friday_grade_letter.md"
@@ -667,7 +667,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
   {
    "loop": 2,
    "title": "Take in work, feedback, revise, grade",
-   "worker": "School Claude",
+   "worker": "UD Chrome",
    "state": "now",
    "note": "The only Loop 2 writer. Runs its jobs one at a time in the run order below. Cloud routines only read and report.",
    "how_to": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md"
@@ -772,7 +772,7 @@ function render() {
     const lanes = [];
     if (row.kind === 'timer') lanes.push('<span class="chip tm">Lesson Host timer</span>');
     lanes.push(`<span class="chip lp">Loop ${esc(row.loop)}${row.step ? ' · step ' + esc(row.step) : ''}</span>`);
-    if (row.school_claude) lanes.push(`<span class="chip sc">School Claude ${esc(row.school_claude)}</span>`);
+    if (row.school_claude) lanes.push(`<span class="chip sc">UD Chrome ${esc(row.school_claude)}</span>`);
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
     html += `<article class="job">
       <div class="t">${esc(row.time)}<small>${esc(row.days)}</small></div>

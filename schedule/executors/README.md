@@ -4,7 +4,7 @@ Under Each AI checks (Katherine, 2026-12-04, 8:49 p.m.), every AI that may run s
 
 | Executor | Entry file | Status |
 |---|---|---|
-| School Claude | [school-claude.md](school-claude.md) | Access unverified until its self-check is recorded |
+| UD Chrome (was School Claude until 2026-12-10) | [school-claude.md](school-claude.md) | Access unverified until its self-check is recorded |
 | Claude Duet (Executive) | [duet.md](duet.md) | Access unverified until its self-check is recorded |
 | Dot | [dot.md](dot.md) | Active again once its self-check is recorded (Katherine, 2026-12-04); the SYSTEM_MAP "retired" line changes only after that |
 | ChatGPT, two free accounts | [chatgpt.md](chatgpt.md) | Full executors by Katherine's 2026-12-04 decision, confirmed in her own message on 2026-12-05 ("for now"); may take student-record jobs; access and any start route unverified |
@@ -17,12 +17,12 @@ Each loop has one main worker and one how-to file (Katherine, December 8, 2026: 
 | Loop | Main worker | How-to file | State |
 |---|---|---|---|
 | 1 · Plan and teach | School ChatGPT (AIHS ChatGPT or personal school ChatGPT) | [chatgpt.md](chatgpt.md) | Later: slot only |
-| 2 · Turn-ins and grades | School Claude, one job at a time in its [run order](school-claude.md#run-order), started by three scheduled [shortcuts](school-claude.md#scheduled-shortcuts): intake and import on Sonnet at 7:30 AM, papers and scans on Opus at 8:30 AM, family notes on Sonnet at 2:15 PM; Katherine may press Run now earlier | [school-claude.md](school-claude.md) | Now |
+| 2 · Turn-ins and grades | UD Chrome (Claude in Chrome in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive), one job at a time in its [run order](school-claude.md#run-order), started by three scheduled [shortcuts](school-claude.md#scheduled-shortcuts): intake and import on Sonnet at 7:30 AM, papers and scans on Opus at 8:30 AM, family notes on Sonnet at 2:15 PM; Katherine may press Run now earlier | [school-claude.md](school-claude.md) | Now |
 | 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](duet.md) | Now for one job: `overnight_review`, the 11 PM run led by the Project Manager skill. It checks Loop 2 every night, runs the project manager run-through, adds the weekly review on Saturdays and the skill prune on the 1st, and leaves a LAST NIGHT row for the morning brief (Katherine, 2026-12-10: "Yes, build it") |
 
-A slot marked later changes no job's tracks and assigns nothing. To turn a loop on: give its how-to file a Run order and a start prompt like School Claude's, move that loop's jobs' `tracks` to the worker, add `run_order` for it, and open the PR. Until then cloud routines only read and report on Loop 2 work.
+A slot marked later changes no job's tracks and assigns nothing. To turn a loop on: give its how-to file a Run order and a start prompt like UD Chrome's, move that loop's jobs' `tracks` to the worker, add `run_order` for it, and open the PR. Until then cloud routines only read and report on Loop 2 work.
 
-Each job's start prompt in [schedule/jobs/](../jobs/) says what to do, the same for every AI. Each entry file says how that AI reaches each tool: School Claude only through the signed-in Red Clay Chrome, never a connector; a cloud AI through connectors it has confirmed open the Red Clay account, handing browser and Red Clay Drive steps to School Claude. Any AI resumes from the HANDOFF in the Runs tab (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+Each job's start prompt in [schedule/jobs/](../jobs/) says what to do, the same for every AI. Each entry file says how that AI reaches each tool: UD Chrome only through her UD Chrome, in tabs signed in to Red Clay, never a connector; a cloud AI through connectors it has confirmed open the Red Clay account, handing browser and Red Clay Drive steps to UD Chrome. Any AI resumes from the HANDOFF in the Runs tab (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
 
 If no file names you, use [other-ai.md](other-ai.md). Other AIs (Gemini, Copilot) can be added the same way, one file each. A new file is added by pull request and stays unverified until that AI records its own self-check.
 
@@ -55,7 +55,7 @@ An entry file names the route it expects for each check. A check passes only whe
 | A4 Checklist and CSV write | Write to the existing cell or tab the job owns, and read it back | intake, papers, agenda |
 | A5 School mail and calendar read | Read the Building Calendar and school mail (the school account, not a personal one) | morning brief, school-day check |
 | A6 Brief channel write | Post to the authorized brief destination | briefs |
-| A7 Schoology in signed-in Red Clay Chrome | Open the gradebook in the signed-in teacher view and read one page | Schoology run, note and letter jobs |
+| A7 Schoology signed in to Red Clay in the worker's Chrome | Open the gradebook in the signed-in teacher view and read one page | Schoology run, note and letter jobs |
 | A8 I-Tracker in the same Chrome | Open I-Tracker and read one student record header | note and letter jobs |
 | A9 Lesson Host runtime | Read the existing timer and the production answers sheet, without changing either | Lesson Host feedback |
 
@@ -80,7 +80,7 @@ Every executor can run out of usage partway through a job. Do not stop silently 
    do not redo: sent notes, imported batches, existing papers, released lessons
    ```
 4. **Start the next eligible AI in order.** Try one available approved start route for that candidate. Continue to the next candidate only when there is no route, the start definitively failed, or the candidate explicitly released without writing. Record the reason for each skip. A delivered message is not acceptance; confirm the next worker's claim in the existing private record. If it is uncertain whether a route started a worker, hold that occurrence, keep the record intact and do not try another route or start another worker for it.
-5. **The next AI runs its self-check, reads the handoff and saved state, and resumes** from the last verified stage. If it fails a needed check (for example no signed-in Red Clay Chrome for a Schoology stage), it writes that into the record, releases the job and does not retry.
+5. **The next AI runs its self-check, reads the handoff and saved state, and resumes** from the last verified stage. If it fails a needed check (for example no Chrome signed in to Red Clay Schoology for a Schoology stage), it writes that into the record, releases the job and does not retry.
 6. **If no eligible candidate accepts, or a start is uncertain, stop the relay for that occurrence.** Record the failed or uncertain step and its next owner. The morning brief reports it under In progress. Do not retry an uncertain start or clear an uncertain claim. A scheduler or time passing never claims a job.
 7. **Tell Katherine** in your report that the job was paused, at which stage, who was started and whether they accepted.
 
@@ -88,8 +88,8 @@ Starting the next AI is not permission to skip the rules above. One executor per
 
 ### Overnight limits
 
-- A Schoology or I-Tracker stage can only be finished by an AI with the signed-in Red Clay Chrome (checks A7 and A8) on a computer that is awake. Katherine keeps the home laptop awake. The school computer sleeps.
-- A Drive-only stage needs Red Clay Drive: School Claude reaches it in its Chrome; another AI only through a connector it has confirmed opens the Red Clay account.
+- A Schoology or I-Tracker stage can only be finished by an AI with a Chrome signed in to Red Clay Schoology (checks A7 and A8) on a computer that is awake. Since December 10, 2026 that is UD Chrome on her work computer, which she keeps open during the school day (Katherine, 2026-12-10: "so it can automatically start from that computer which I will have open"). Unchecked: nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile.
+- A Drive-only stage needs Red Clay Drive: UD Chrome reaches it in its Chrome; another AI only through a connector it has confirmed opens the Red Clay account.
 - A file in this repository never wakes an AI. Only a route that reaches the next AI does, and each route is unverified until it has worked once and been read back.
 
 ## Run ledger
@@ -153,8 +153,8 @@ Writing a handoff row does not wake anyone. Each hop needs a route that can reac
 | Hop | Route to try | Verified |
 |---|---|---|
 | Claude to Claude Duet | A message to Duet's session, or a saved scheduled task on Duet's account that reads the ledger for handed-off rows | No |
-| School Claude to a ChatGPT account | School Claude opens that account's chat in the signed-in browser and pastes the job's prompt from `schedule/jobs/<job_id>.md`. The chat works while the tab stays open | No |
-| A ChatGPT account to the next AI | It cannot start anything. It writes its handoff in the ledger if it can, or says so in the chat. The next AI is started by School Claude or by a dispatcher | No |
+| UD Chrome to a ChatGPT account | UD Chrome opens that account's chat in the signed-in browser and pastes the job's prompt from `schedule/jobs/<job_id>.md`. The chat works while the tab stays open | No |
+| A ChatGPT account to the next AI | It cannot start anything. It writes its handoff in the ledger if it can, or says so in the chat. The next AI is started by UD Chrome or by a dispatcher | No |
 | Any AI to Katherine | The morning brief lists what is left | n/a |
 
 **Dispatcher.** Katherine chose an API-driven dispatcher on 2026-12-04, using School Claude's reported $20/month credits. Design only, off, not funded or verified: see [dispatcher.md](dispatcher.md). Credits pay for model calls; they cannot drive Chrome or wake a free ChatGPT chat.
@@ -178,12 +178,12 @@ Katherine's ask (2026-12-04) is one start that picks up AIs in turn until the da
 
 ### Default order (Katherine, 2026-12-04; kept 2026-12-05)
 
-1. School Claude
+1. UD Chrome
 2. AIHS ChatGPT
 3. personal school ChatGPT
 4. Claude Duet (UD Claude)
 
-These are her labels for the accounts. Account identifiers stay in the private record. Dot is not a step. On the home laptop it opens School Claude, and it joins the order only if she adds it. UD Claude is Claude Duet (Katherine, 2026-12-04) and uses `duet.md`.
+Until Katherine paused it on 2026-12-10, the first step was School Claude, the same extension in her Red Clay Chrome. These are her labels for the accounts. Account identifiers stay in the private record. Dot is not a step. On the home laptop it opens School Claude, and it joins the order only if she adds it. UD Claude is Claude Duet (Katherine, 2026-12-04) and uses `duet.md`.
 
 After step 4 the chain ends. Jobs still open wait in the morning brief. The next day starts again at step 1.
 

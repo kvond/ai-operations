@@ -4,6 +4,20 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: Loop 2 moves to UD Chrome on her work computer
+
+Katherine, December 10, 2026, in her main chat, after School Claude in her district-managed Red Clay Chrome made her press Allow about 100 times in 20 minutes: "I paised all tasks on school claude" and "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open". She approved updating the directions ("Approve").
+
+What it means:
+
+1. **The Loop 2 worker is UD Chrome.** It is the Claude in Chrome extension in her UD Chrome profile on her work computer, signed in there to her Red Clay Schoology and Drive. Its shortcut prompts call it UD Claude. It replaces School Claude everywhere Loop 2 is written, including her December 8 rule "any ai loop 2 will be school claude".
+2. **Same jobs, times and models.** The three shortcuts keep their names: `loop2-daily` at 7:30 a.m. on Sonnet, `loop2-feedback` at 8:30 a.m. on Opus, `loop2-notes` at 2:15 p.m. on Sonnet. Only the first line of each prompt changes. All three stay gray on the map until she says each one is set in UD Chrome.
+3. **Same entry file.** `schedule/executors/school-claude.md` keeps its name, so the saved shortcuts that point to it still find it. Its setup steps and prompts now name UD Chrome.
+4. **The School Claude tasks stay paused**, so only one Chrome runs Loop 2.
+5. **Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses or warns, the run stops that step and offers one decision: recommended, she asks the district; the next option, she runs that step by hand in her Red Clay Chrome.
+
+Where it lives: [school-claude.md](../schedule/executors/school-claude.md), [NAMES.md](NAMES.md), the [operating map](../OPERATING_MAP.md#loop-2-take-in-work-give-feedback-revise-grade), `schedule/school-schedule.json` and the generated map.
+
 ## December 10, 2026 (night): Biology revision questions live on the Lesson Host site; papers only at the end of each cycle
 
 Katherine, December 10, 2026, in her main chat: "what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle. I also think it would be assume to treat the slides turned in in a similar fashion - is it possible?" She approved the plan ("Approve"). It replaces the open question about printing every slide's revision question. Later that night she added: "but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones", and approved that the end-of-cycle growth papers score as extra credit, the way growth papers score now.

@@ -81,7 +81,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. on 2026-12-09; no run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. in her Red Clay Chrome on 2026-12-09 and paused all School Claude tasks on 2026-12-10; the shortcut moves to her UD Chrome on her work computer, and is not confirmed set there yet. No run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "biology_lesson_notes",
@@ -101,7 +101,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. School Claude's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. UD Chrome's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "lesson_host_dismissal_feedback",
@@ -124,7 +124,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Trigger verified December 9, 2026: School Claude (then the Loop 2 Chrome worker) read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_biology",
@@ -152,7 +152,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the feedback shortcut on 2026-12-09 (moving it to 8:30 a.m.). The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the feedback shortcut in her Red Clay Chrome on 2026-12-09 (moving it to 8:30 a.m.) and paused it on 2026-12-10; it moves to her UD Chrome, not confirmed set there yet. The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_slides",
@@ -178,7 +178,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the feedback shortcut on 2026-12-09 (moving it to 8:30 a.m.). The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the feedback shortcut in her Red Clay Chrome on 2026-12-09 (moving it to 8:30 a.m.) and paused it on 2026-12-10; it moves to her UD Chrome, not confirmed set there yet. The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "scan_growth_check",
@@ -204,7 +204,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. New on 2026-12-09 from Katherine's Loop 2 design. Katherine set the feedback shortcut on 2026-12-09 (moving it to 8:30 a.m.); no real run yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. New on 2026-12-09 from Katherine's Loop 2 design. Katherine set the feedback shortcut in her Red Clay Chrome on 2026-12-09 (moving it to 8:30 a.m.) and paused it on 2026-12-10; it moves to her UD Chrome, not confirmed set there yet; no real run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",
@@ -228,7 +228,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. on 2026-12-09; no run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. in her Red Clay Chrome on 2026-12-09 and paused all School Claude tasks on 2026-12-10; the shortcut moves to her UD Chrome on her work computer, and is not confirmed set there yet. No run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "two_week_prep",
@@ -268,7 +268,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. School Claude's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. UD Chrome's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "savings_scan",
@@ -294,7 +294,7 @@
     {
       "id": "schoology_ready_batch_import",
       "name": "Schoology import of a Ready batch",
-      "owner": "For now School Claude in the school (Red Clay) Chrome, Mac or Windows",
+      "owner": "For now UD Chrome on her work computer",
       "trigger": "ready_batch",
       "days": [],
       "time": null,
