@@ -11,8 +11,9 @@ Katherine, December 10, 2026, in her main chat: "what I want is for biology kids
 What it means:
 
 1. **Biology revision questions are the follow-ups on the site.** In the 8:30 a.m. feedback run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet (School Claude mode, lesson-host PR 12). The site posts it, and students revise in the box under it.
-2. **No per-lesson Biology paper.** The only Biology paper is one growth-and-writing paper per student at the end of each cycle. It takes one of that cycle's follow-ups further, for extra credit, and its returned scan goes through the scan growth check.
-3. **Slides courses are not changed yet.** Her ask for Forensics and A&P is a comment with the revision question on each answered slide of the turned-in copy. Whether her school account can comment there, and whether the student can still open that copy, is unchecked. Until it is, Slides keep the per-lesson Revision Paper.
+2. **No per-lesson Biology paper.** The only Biology paper is one growth-and-writing paper per student at the end of each cycle. It takes one of that cycle's follow-ups further, and its returned scan goes through the scan growth check. Its completion score goes in that cycle's existing `_S` revision assignment, not a new column (Katherine: "I already tag these with _S").
+3. **Her defaults (approved, December 10).** The paper comes in the first feedback run after the cycle's last taught day on the Agenda; every student with at least one answer in the cycle gets one; it takes further a follow-up the student revised, or else one of their other follow-ups.
+4. **Slides courses are not changed yet.** Her ask for Forensics and A&P is a comment with the revision question on each answered slide of the turned-in copy. Whether her school account can comment there, and whether the student can still open that copy, is unchecked. Until it is, Slides keep the per-lesson Revision Paper.
 
 Where it lives: [student-feedback, Biology on the site (2026-12-10)](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#biology-on-site-2026-12-10), scheduled-school-work step 3, and `revision_papers_biology` in [`schedule/school-schedule.json`](../schedule/school-schedule.json).
 

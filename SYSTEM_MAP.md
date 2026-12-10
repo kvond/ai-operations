@@ -227,7 +227,7 @@ Intake at 7:30 AM, first in School Claude's scheduled morning run (loop2-daily),
 
 ### Biology Lesson Host: follow-ups on the site, papers at cycle end
 
-At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, for extra credit, into the day's all-class packet; the returned scans go through the scan growth check.
+At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet; its score goes in the cycle's existing _S assignment; the returned scans go through the scan growth check.
 
 **Your part:** Print and hand out the end-of-cycle papers in the packet.
 
