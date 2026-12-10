@@ -10,15 +10,14 @@ Katherine, December 10, 2026, in this session's chat: "If I run out of usuage on
 
 What it means:
 
-1. Every working session (repo work, fixes, reviews) opens one System Hub issue for its work when it starts, or updates the one she names. Before this, an issue was opened only when an item outlasted a run.
+1. Every working session opens or updates one System Hub issue for its work when it starts. One issue is one item, so a session's subagents write in its issue. Before this, an issue was opened only when an item outlasted a run.
 2. Every ledger line names the open branches and pull requests and ends with "Next:" and the next step.
-3. Each step is pushed, so nothing is lost when an account runs out of usage.
-4. A Claude on another account, such as kvond12 Claude, or any other AI, takes over from the newest ledger line of the issue she names, after checking the branches and pull requests on GitHub.
-5. Scheduled school runs are unchanged: they keep the usage-limit handoff in the Runs tab.
+3. A Claude on another account, such as kvond12 Claude, or any other AI, takes over from the newest ledger line of the issue she names.
+4. Scheduled school runs are unchanged: they keep the usage-limit handoff in the Runs tab.
 
 The December 4 entry below removed a second Claude account from merge review and the system. This entry names kvond12 Claude only as the account Katherine may switch to when this one runs out of usage.
 
-Where it lives: [AGENTS.md, Keep a handoff](../AGENTS.md#keep-a-handoff-so-any-account-can-take-over), [Project Manager skill](../skills/project-manager/SKILL.md#her-issues-live-in-the-system-hub) and [docs/system-hub.md, Writing the ledger](../docs/system-hub.md#writing-the-ledger). First issue kept this way: [#100](https://github.com/kvond/ai-operations/issues/100).
+Where it lives: [docs/system-hub.md, Keep a handoff](../docs/system-hub.md#keep-a-handoff-so-any-account-can-take-over), with pointers in [AGENTS.md](../AGENTS.md#keep-a-handoff-so-any-account-can-take-over) and the [Project Manager skill](../skills/project-manager/SKILL.md#her-issues-live-in-the-system-hub). First issue kept this way: [#100](https://github.com/kvond/ai-operations/issues/100).
 
 ## December 10, 2026: Loop 2 moves to UD Chrome on her work computer
 

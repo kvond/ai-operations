@@ -40,12 +40,7 @@ If you cannot open GitHub, read the files through a helper session that has GitH
 
 ## Keep a handoff, so any account can take over
 
-Katherine, 2026-12-10: "If I run out of usuage on this account I'm going to switch to kvond12 Claude so keep working from a ledger or hand off ... This seems like a fundamental thing to do as part of operating procedures", then "approve the handoff rule". This is for working sessions (repo work, fixes, reviews). A scheduled school run keeps its [usage-limit handoff](schedule/executors/README.md#usage-limit-handoff) in the Runs tab.
-
-1. **Open or update one issue when you start.** Every working session opens one [System Hub issue](docs/system-hub.md#writing-an-issue) for its work when it starts, or updates the one Katherine names. Issues are public: no student names or student data ([what does not go here](docs/system-hub.md#what-does-not-go-here)).
-2. **Write a ledger line after every step**, as [Writing the ledger](docs/system-hub.md#writing-the-ledger) says. The line names the open branches and pull requests and ends with "Next:" and the next step.
-3. **Push each step.** Work that is not pushed is lost when an account runs out of usage.
-4. **Taking over.** A Claude on another account (kvond12 Claude, for example) or any other AI starts from the newest ledger line of the issue Katherine names. Check the branches and pull requests it names on GitHub before you redo anything: a ledger line is a note, not proof. Katherine pastes: "Read github.com/kvond/ai-operations AGENTS.md and follow it. Then open <issue link>, read the newest ledger line, and continue the work it names."
+Every working session keeps one System Hub issue as its handoff, and a Claude on another account (kvond12 Claude, for example) takes over from its newest ledger line: [Keep a handoff](docs/system-hub.md#keep-a-handoff-so-any-account-can-take-over) (Katherine, 2026-12-10).
 
 ## Where rules live
 

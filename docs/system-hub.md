@@ -70,7 +70,16 @@ Every change gets one comment, and the comment is one line:
 - Change the status label first, then write the ledger line. The ledger line is what rebuilds the page.
 - Write what you saw, not what you expect. A merge is not proof that something runs (working agreement 16).
 - Do not edit or delete earlier ledger lines. A correction is a new line.
-- In a working session's issue, the line also names the open branches and pull requests and ends with "Next:" and the next step, so another account can take over ([Keep a handoff](../AGENTS.md#keep-a-handoff-so-any-account-can-take-over), Katherine, 2026-12-10).
+
+## Keep a handoff, so any account can take over
+
+Katherine, 2026-12-10: "If I run out of usuage on this account I'm going to switch to kvond12 Claude so keep working from a ledger or hand off or update of this mornings work so I can put that iin new claude when the switch is needed. This seems like a fundamental thing to do as part of operating procedures - what do you suggest?", then "approve the handoff rule".
+
+1. **Open or update one issue when you start.** Every working session opens or updates one issue for its work when it starts, in the format above. One issue is one item: if the work already has an issue, update it, and a session's subagents write in its issue rather than opening their own.
+2. **Every ledger line hands off.** Besides what changed and where it stands, the line names the open branches and pull requests and ends with "Next:" and the next step. Write lines when [Writing the ledger](#writing-the-ledger) says to.
+3. **Taking over.** A Claude on another account (kvond12 Claude, for example) or any other AI starts from the newest ledger line of the issue Katherine names. Check the branches and pull requests it names on GitHub before redoing anything: write what you saw, not what you expect. Katherine pastes: "Read github.com/kvond/ai-operations AGENTS.md and follow it. Then open <issue link>, read the newest ledger line, and continue the work it names."
+
+A scheduled school run keeps its [usage-limit handoff](../schedule/executors/README.md#usage-limit-handoff) in the Runs tab instead.
 
 ## Closing an issue
 
