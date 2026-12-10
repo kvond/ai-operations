@@ -234,7 +234,7 @@ In the Loop 2 cloud run on Opus, after intake, write papers as Google Docs from 
 
 ### Scan growth check: returned papers
 
-Last in the morning feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.
+Last in the Loop 2 cloud run on Opus (6:30 a.m.): each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.
 
 **Your part:** Scan returned papers into SCANS.
 

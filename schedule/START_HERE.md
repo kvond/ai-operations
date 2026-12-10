@@ -47,7 +47,7 @@ continue from its last verified stage. Otherwise prepare the exact startup
 handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
-Preserve trigger boundaries: the morning Chrome run starts right after intake, which runs at 7:30 a.m. or when I press Run now, on
+Preserve trigger boundaries: the Schoology Chrome run starts after the Loop 2 cloud run (6:30 a.m.) has marked its batches Ready, about 8:30 a.m., when I start it, on
 school days with no Go tap, run for now by UD Chrome in my UD Chrome profile
 on my work computer, signed in to Red Clay Schoology. Mon/Wed lesson notes start on their own with no
 attendance step; those notes require no per-note approval. Friday grade letters draft
@@ -101,7 +101,7 @@ existing approved private binding and handoff records.
 Mon/Wed lesson notes start on their own with no attendance step; those notes need
 no per-note approval. Friday grade letters draft automatically after verified
 Schoology posting; enter nothing until I approve the drafts.
-The Schoology Chrome run starts right after intake, which runs at 7:30 a.m. or when I press Run now, on school days with no Go tap, for
+The Schoology Chrome run starts after the Loop 2 cloud run (6:30 a.m.) has marked its batches Ready, about 8:30 a.m., when I start it, on school days with no Go tap, for
 now by UD Chrome in my UD Chrome profile on my work computer, signed in to Red Clay Schoology. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
 rather than inventing a polling frequency. Follow the exclusive-writer rule
