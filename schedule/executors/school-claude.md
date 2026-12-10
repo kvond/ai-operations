@@ -45,7 +45,7 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 7:30 AM (yours for her 24-hour Loop 2 test, Katherine, December 8, 2026: "School Claude does it"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves; Katherine, December 9, 2026: "all of loop 2 is on school claide"), `revision_papers_biology` and `revision_papers_slides` (yours, with A3, A4 and A9 also passing; Katherine's Loop 2 project brief, December 9, 2026: School Claude is the only Loop 2 worker and cloud routines only read; both stay reported broken until a real run is read back), `scan_growth_check` (yours, last in the 8:30 AM feedback run on Opus: growth on returned paper scans, filing, the extra credit score and its Schoology import; Katherine, December 9, 2026), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 7:30 AM (yours for her 24-hour Loop 2 test, Katherine, December 8, 2026: "School Claude does it"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves; Katherine, December 9, 2026: "all of loop 2 is on school claide"), `revision_papers_biology` and `revision_papers_slides` (yours, with A3, A4 and A9 also passing; Katherine's Loop 2 project brief, December 9, 2026: School Claude is the only Loop 2 worker and cloud routines only read; both stay reported broken until a real run is read back), `scan_growth_check` (yours, third in the 8:30 AM feedback run on Opus: growth on returned paper scans, filing, the extra credit score and its Schoology import; Katherine, December 9, 2026), `lesson_host_feedback` (yours, last in the 8:30 AM feedback run on Opus, held until Lesson Host has a place you can write feedback that students see; Katherine, December 9, 2026: "yes it should be school claude"), and `agenda_notes` (when she asks).
 - **Hand off the rest** unless the self-check shows the access.
 
 ## Run order
@@ -57,10 +57,11 @@ You run one job at a time, in this order, as one chain across the day ([Loop 2 r
 3. `revision_papers_biology`, from 8:30 AM, or earlier when Katherine presses Run now, and only after step 2 has finished
 4. `revision_papers_slides`, right after step 3; the two share one packet
 5. `scan_growth_check`, right after step 4: returned Revision Paper scans, growth, filing, extra credit score, Schoology
-6. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
-7. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
+6. `lesson_host_feedback`, right after step 5: feedback on students' first answers in Lesson Host. **Held for now**: one Runs row, nothing written ([its page](../jobs/lesson_host_feedback.md))
+7. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
+8. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
 
-Each job starts when the one before it has finished (done, held, or not due today). A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer is a script, not one of your steps. Steps 1 and 2 run in the 7:30 AM `loop2-daily` shortcut on Sonnet; steps 3 to 5 in the 8:30 AM `loop2-feedback` shortcut on Opus; steps 6 and 7 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). The Sonnet runs judge no growth (Katherine, December 9, 2026: "Sonnet is the model for this trigger and it shouldn't be judging here").
+Each job starts when the one before it has finished (done, held, or not due today). A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer is a script, not one of your steps. Steps 1 and 2 run in the 7:30 AM `loop2-daily` shortcut on Sonnet; steps 3 to 6 in the 8:30 AM `loop2-feedback` shortcut on Opus; steps 7 and 8 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). The Sonnet runs judge no growth (Katherine, December 9, 2026: "Sonnet is the model for this trigger and it shouldn't be judging here").
 
 **A second run the same day redoes nothing.** Katherine may press Run now before a scheduled time, so a shortcut can run twice in one day. Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
 
@@ -71,8 +72,8 @@ Katherine starts the chain with three saved Claude in Chrome shortcuts, schedule
 | Shortcut | Starts | Model | Steps |
 |---|---|---|---|
 | `loop2-daily` | Daily, 7:30 AM; Run now for earlier | Sonnet, medium effort | 1 and 2: intake, Schoology import and readback |
-| `loop2-feedback` | Daily, 8:30 AM; Run now for earlier, once `loop2-daily` has finished | Opus | 3 to 5: Biology and Slides Revision Papers, then the scan growth check |
-| `loop2-notes` | Weekdays, 2:15 PM (stops itself Tue/Thu) | Sonnet, medium effort | 6 and 7: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
+| `loop2-feedback` | Daily, 8:30 AM; Run now for earlier, once `loop2-daily` has finished | Opus | 3 to 6: Biology and Slides Revision Papers, the scan growth check, then Lesson Host feedback (held for now) |
+| `loop2-notes` | Weekdays, 2:15 PM (stops itself Tue/Thu) | Sonnet, medium effort | 7 and 8: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
 Every run reads back to the last verified cutoff (the Runs tab and Schoology Notifications), so it catches work turned in overnight or over the weekend whenever it starts. The intake and feedback runs are in the morning because students often finish work late at night or over the weekend (Katherine, December 9, 2026: "1 split"). Until December 9, 2026 the runs were at 2:15 and 3:15 PM.
 
@@ -98,7 +99,7 @@ You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
-3. Run steps 1 and 2 under "Run order" in that file, one at a time: open schedule/jobs/intake_sweep.md, then schedule/jobs/schoology_chrome_run.md, on main, and do each start prompt with the skills it links in kvond/school-skills on main. Read Schoology Notifications back to the last verified cutoff, so work turned in last night or over the weekend is included. Do not run steps 3 to 7, and judge no growth.
+3. Run steps 1 and 2 under "Run order" in that file, one at a time: open schedule/jobs/intake_sweep.md, then schedule/jobs/schoology_chrome_run.md, on main, and do each start prompt with the skills it links in kvond/school-skills on main. Read Schoology Notifications back to the last verified cutoff, so work turned in last night or over the weekend is included. Do not run any later job, and judge no growth.
 4. Before each job, read today's Runs rows. If the job already has a finished row today, do only work that arrived after its cutoff; if nothing has, write one Runs row "nothing new since <cutoff>" and go on. If its row today is still open, write one Runs row saying another run is working, and stop. Otherwise claim the job in the Runs tab of the Grading Checklist before you write anything, and finish its row with what you did and what is left.
 5. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF in the Runs tab, and say what is done and what is left.
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
@@ -107,12 +108,12 @@ You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2
 `loop2-feedback` (Opus, daily 8:30 AM):
 
 ```text
-You are School Claude, in Katherine's Red Clay school Chrome, on Opus. This is the Loop 2 feedback run, steps 3 to 5.
+You are School Claude, in Katherine's Red Clay school Chrome, on Opus. This is the Loop 2 feedback run.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
 3. Open the Runs tab of the Grading Checklist. Start only when today's rows for steps 1 and 2 are finished (done, held or handed off). If one is missing or still open, wait and check again every 5 minutes, for up to 45 minutes; then write a HANDOFF saying the feedback run waited on that step, and stop.
-4. Run steps 3 to 5 under "Run order" in that file, in order: open schedule/jobs/revision_papers_biology.md, then schedule/jobs/revision_papers_slides.md, then schedule/jobs/scan_growth_check.md, on main, and do each start prompt with the skills it links in kvond/school-skills on main. Hold any growth comparison you are unsure of, as student-feedback says.
+4. Run the jobs that "Scheduled shortcuts" in that file lists for loop2-feedback, in its "Run order": open each job's page in schedule/jobs/ on main, and do each start prompt with the skills it links in kvond/school-skills on main. Hold any growth comparison you are unsure of, as student-feedback says.
 5. Before each job, read today's Runs rows. If the job already has a finished row today, do only work that arrived after its cutoff, and never rewrite a paper or packet already made; if nothing has, write one Runs row "nothing new since <cutoff>" and go on. If its row today is still open, write one Runs row saying another run is working, and stop. Otherwise claim the job in the Runs tab before you write anything, and finish its row with what you did and what is left. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF, and say what is done and what is left.
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```
@@ -120,12 +121,12 @@ You are School Claude, in Katherine's Red Clay school Chrome, on Opus. This is t
 `loop2-notes` (Sonnet, weekdays 2:15 PM, stops itself Tue/Thu):
 
 ```text
-You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 notes run, steps 6 and 7: the Biology parent notes and letters.
+You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 notes run: the Biology parent notes and letters.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
 3. If today is not Monday, Wednesday or Friday, write one Runs row saying "not run: no notes due today", and stop.
-4. Run steps 6 and 7 under "Run order" in that file: on Monday and Wednesday open schedule/jobs/biology_lesson_notes.md, on Friday open schedule/jobs/friday_grade_letter.md, on main, and do its start prompt with the skills it links in kvond/school-skills on main. Use only grades this morning's run posted and read back. Do not run steps 1 to 5, and judge no growth.
+4. Run the notes jobs under "Run order" in that file: on Monday and Wednesday open schedule/jobs/biology_lesson_notes.md, on Friday open schedule/jobs/friday_grade_letter.md, on main, and do its start prompt with the skills it links in kvond/school-skills on main. Use only grades this morning's run posted and read back. Do not run any other job, and judge no growth.
 5. Before the job, read today's Runs rows. If it already has a finished row today, write one Runs row "nothing new since <cutoff>" unless new work arrived, and never enter a note twice. If its row today is still open, write one Runs row saying another run is working, and stop. Otherwise claim the job in the Runs tab before you write anything, and finish its row with what you did and what is left. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF, and say what is done and what is left.
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```

@@ -18,6 +18,13 @@ What it means:
 
 Where it lives: `overnight_review` in [`schedule/school-schedule.json`](../schedule/school-schedule.json), [duet.md, Loop 3: overnight review](../schedule/executors/duet.md#loop-3-overnight-review), the Project Manager skill's Run-through, and [improve-system, Monthly skill prune](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md#8-monthly-skill-prune).
 
+## December 10, 2026: Lesson Host feedback is School Claude's job
+
+- **Decision** (Katherine, December 9: "yes it should be school claude"): School Claude writes Lesson Host feedback on students' first answers, last in the 8:30 a.m. feedback run on Opus, because the Red Clay Lesson Host script has no AI key.
+- **Held for now:** students see a follow-up beside each saved Cycle 09 answer, filled only by the 2:15 Apps Script run from an owner-private sheet whose rows are key-checked, so School Claude can't write there. The only teacher-editable route in kvond/lesson-host is the Your edit column of the candidate follow-ups sheet, which needs a Lesson Host release and her yes. Until a place is verified, the job writes one Runs row.
+- **The Apps Script timer** stays as it is, listed as a script whose purpose is unconfirmed until the Lesson Host channel reports.
+- **Where it lives:** [lesson_host_feedback](../schedule/jobs/lesson_host_feedback.md), [school-claude.md, Run order](../schedule/executors/school-claude.md#run-order), [operating map 2.5a](../OPERATING_MAP.md#loop-2-take-in-work-give-feedback-revise-grade).
+
 ## December 10, 2026: Loop 2 runs in the morning, on three scheduled shortcuts
 
 - **Loop 2 moves to the morning** (Katherine, December 9: "one issue - students often finish work over the weekend - late Sunday night or do homework late at night I wonder if these should really run at 6:15 and 7:15 in the morning then I could have feedback ready for them", then "1 split"). Intake and the Schoology import run first in the morning on Sonnet (`loop2-daily`), the two Revision Paper jobs and the scan growth check run after it on Opus (`loop2-feedback`), and the Mon/Wed notes and the Friday letter run after school on Sonnet (`loop2-notes`), because they describe that day's class.

@@ -285,7 +285,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Scan growth check: returned Revision Papers",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the two Revision Paper jobs",
+   "when": "School days, 8:30 a.m. Eastern, third job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the two Revision Paper jobs, before Lesson Host feedback",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -313,6 +313,40 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/scan_growth_check.md"
+  },
+  {
+   "id": "lesson_host_feedback",
+   "title": "Lesson Host feedback: first answers",
+   "loop": 2,
+   "time": "8:30 AM",
+   "when": "School days, 8:30 a.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the scan growth check",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "does it",
+   "cloud": "",
+   "routine": "",
+   "step": 6,
+   "your_part": "",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "School Claude does it."
+    },
+    "cloud": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    },
+    "school": {
+     "state": "runs",
+     "text": "School Claude does it."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/lesson_host_feedback.md"
   },
   {
    "id": "lesson_host_dismissal_feedback",
@@ -360,7 +394,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "",
    "routine": "",
-   "step": 6,
+   "step": 7,
    "your_part": "You check the notes afterward.",
    "outcomes": {
     "both": {
@@ -428,7 +462,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "",
    "routine": "",
-   "step": 7,
+   "step": 8,
    "your_part": "You approve the drafts.",
    "outcomes": {
     "both": {
