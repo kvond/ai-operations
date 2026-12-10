@@ -41,7 +41,13 @@ class ScheduleTiming(unittest.TestCase):
 
     def test_verified_closure_suppresses_school_jobs_only(self):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})
-        self.assertEqual([i["id"] for i in items], ["overnight_review"])
+        # Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run":
+        # the Loop 2 cloud run's four jobs run on a weekday with no school; the Chrome steps do not.
+        self.assertEqual([i["id"] for i in items],
+                         ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check", "overnight_review"])
+        for i in items[:4]:
+            self.assertEqual(i["calendar_status"], "not_required")
+            self.assertIn("Weekdays with no school still run", {j["id"]: j for j in self.data["jobs"]}[i["id"]]["startup_instructions"][0])
 
     def test_unknown_school_calendar_is_not_verified(self):
         unknown = self.items("2026-12-04T04:00:00-05:00", "2026-12-04T05:00:00-05:00")
