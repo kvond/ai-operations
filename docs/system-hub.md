@@ -4,11 +4,11 @@ Katherine, December 5, 2026: "provide outcomes all related info and ledger under
 
 ## Where it lives
 
-- **The issues** are the issues of this private repository, `kvond/ai-operations`. One issue is one item with an outcome to reach: a project, a fix, a setup step, a question she has to settle.
+- **The issues** are the issues of this public repository (checked 2026-12-10), `kvond/ai-operations`. One issue is one item with an outcome to reach: a project, a fix, a setup step, a question she has to settle.
 - **The page** is the open issue labelled `system hub page`. Its body is rebuilt from the issues by `tools/system-hub/render.py`. It is read only: anything typed into it is replaced at the next rebuild.
 - **Pull requests** stay pull requests. An issue links to the PRs that move it; a PR is not an issue.
 
-The page costs nothing to host. It is private because the repository is private, and Katherine opens it in GitHub on her phone or computer. The Teaching Hub does not read GitHub, so the System Hub is not built into it, and the School Hub stays as it is.
+The page costs nothing to host. It is public because the repository is public (checked 2026-12-10), and Katherine opens it in GitHub on her phone or computer. The Teaching Hub does not read GitHub, so the System Hub is not built into it, and the School Hub stays as it is.
 
 ## What does not go here
 
@@ -70,6 +70,16 @@ Every change gets one comment, and the comment is one line:
 - Change the status label first, then write the ledger line. The ledger line is what rebuilds the page.
 - Write what you saw, not what you expect. A merge is not proof that something runs (working agreement 16).
 - Do not edit or delete earlier ledger lines. A correction is a new line.
+
+## Keep a handoff, so any account can take over
+
+Katherine, 2026-12-10: "If I run out of usuage on this account I'm going to switch to kvond12 Claude so keep working from a ledger or hand off or update of this mornings work so I can put that iin new claude when the switch is needed. This seems like a fundamental thing to do as part of operating procedures - what do you suggest?", then "approve the handoff rule".
+
+1. **Open or update one issue when you start.** Every working session opens or updates one issue for its work when it starts, in the format above. One issue is one item: if the work already has an issue, update it, and a session's subagents write in its issue rather than opening their own.
+2. **Every ledger line hands off.** Besides what changed and where it stands, the line names the open branches and pull requests and ends with "Next:" and the next step. Write lines when [Writing the ledger](#writing-the-ledger) says to.
+3. **Taking over.** A Claude on another account (kvond12 Claude, for example) or any other AI starts from the newest ledger line of the issue Katherine names. Check the branches and pull requests it names on GitHub before redoing anything: write what you saw, not what you expect. Katherine pastes: "Read github.com/kvond/ai-operations AGENTS.md and follow it. Then open <issue link>, read the newest ledger line, and continue the work it names."
+
+A scheduled school run keeps its [usage-limit handoff](../schedule/executors/README.md#usage-limit-handoff) in the Runs tab instead.
 
 ## Closing an issue
 

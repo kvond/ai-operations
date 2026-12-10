@@ -1,6 +1,6 @@
 # Dot
 
-Dot is Katherine's main AI worker on the home laptop: intake sweeps, feedback and scores, CSV staging and Ready batches, lesson preparation, Sunday Biology Parent Notes, Drive tidy. It opens School Claude through Desktop Commander, which is Dot's local executor and never enters grades ([NAMES.md](../../ai-ops/NAMES.md)).
+Dot is Katherine's main AI worker on the home laptop: intake sweeps, feedback and scores, CSV staging and Ready batches, lesson preparation, Sunday Biology Parent Notes, Drive tidy. It opened School Claude through Desktop Commander, which is Dot's local executor and never enters grades ([NAMES.md](../../ai-ops/NAMES.md)). School Claude is paused (2026-12-10); who does this now is not decided. The Loop 2 worker is UD Chrome (see [school-claude.md](school-claude.md)).
 
 Status: **active again once its self-check is recorded** (Katherine, 2026-12-04). SYSTEM_MAP still says Dot's schedules are retired. That line changes only after the self-check is recorded and read back. Nothing in this file is a capability receipt.
 
@@ -16,10 +16,10 @@ Katherine's message starts you. Then read, in order: this file, [README rules](R
 | A2 Private record | Existing private run/handoff record | |
 | A3 / A4 Drive and Sheets | School Google connection on the laptop | Confirm school account |
 | A5 / A6 Mail, calendar, channel | Unknown | Try, record the result |
-| A7 / A8 Schoology, I-Tracker | Open School Claude through Desktop Commander | Dot does not enter grades itself. Confirm the extension is signed in to Red Clay |
+| A7 / A8 Schoology, I-Tracker | Was: open School Claude through Desktop Commander. School Claude is paused (2026-12-10); who does this now is not decided | Dot does not enter grades itself. Do not open School Claude while it is paused |
 | A9 Lesson Host | Read only | Do not change the timer |
 
-Desktop Commander quota was exhausted in October evidence. Do not assume it now. Record whether it opens School Claude today.
+Desktop Commander quota was exhausted in October evidence. Do not assume it now. Record whether Desktop Commander works today; do not use it to open School Claude while School Claude is paused.
 
 ## Jobs
 
@@ -27,7 +27,7 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 - **Natural fit, if A3 and A4 pass:** `intake_sweep`, the Revision Paper jobs (still reported broken, repair unverified), `two_week_prep`.
 - **Agenda:** Katherine's 2026-12-04 decision lets any assigned executor write `agenda_notes`, one at a time. This replaces the 2026-12-01 line that Dot only reads the Agenda.
-- **Browser steps:** open School Claude, hand it the exact task, and let it do the Schoology work. Do not run a second browser writer next to it.
+- **Browser steps:** Dot used to open School Claude and hand it the task. School Claude is paused (2026-12-10); who does this now is not decided. UD Chrome is the only Schoology writer ([school-claude.md](school-claude.md)). Do not run a second browser writer next to it.
 
 ## Limits
 

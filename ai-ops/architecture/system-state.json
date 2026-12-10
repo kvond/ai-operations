@@ -401,7 +401,7 @@
   },
   "my_actions": {
     "summary": "Print, hand back, collect and upload scans; review posted grades",
-    "detail": "None newly required for routine work. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder. Tell School Claude your Agenda changes. Review posted grades in Schoology when you choose. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision."
+    "detail": "None newly required for routine work. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder. Tell the Agenda writer your Agenda changes (School Claude is paused, 2026-12-10; see the Operating map, step 1.13). Review posted grades in Schoology when you choose. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision."
   },
   "policy_notes": [
     {
@@ -431,6 +431,10 @@
     {
       "decided_on": "2026-12-01",
       "text": "School Claude is the only AI that writes the Agenda. The weekday 2:15 p.m. School Claude task is not a grade pickup."
+    },
+    {
+      "decided_on": "2026-12-10",
+      "text": "School Claude is paused (2026-12-10); the Loop 2 worker, and the only Schoology writer, is UD Chrome: Claude in Chrome in her UD Chrome profile, signed in to Red Clay Schoology and Drive (see schedule/executors/school-claude.md). Where this map names School Claude as the doer of Loop 2 work, read UD Chrome. Since 2026-12-04 any assigned executor writes the Agenda, one at a time. Who now does Dot's Desktop Commander step and the lesson-site go-live is not decided."
     }
   ],
   "handoffs": [
@@ -441,7 +445,7 @@
       "trigger": "Retired. The Schoology: Import CSV routine was retired on December 3, 2026 and is off. The upload is now the morning schoology_chrome_run in the School System Map: School Claude in the signed-in Red Clay Chrome posts Ready batches and reads them back. No AI opens School Claude for this prompt, and no run edits or reconciles the old routine.",
       "source": "The Ready row in the Grading Checklist and the matching tab of the canonical Schoology CSV Upload, read by the morning schoology_chrome_run.",
       "sender": "None. This route is kept as history only.",
-      "receiver": "School Claude in the signed-in Red Clay Chrome, through the morning schoology_chrome_run, is the only Schoology writer.",
+      "receiver": "School Claude in the signed-in Red Clay Chrome, through the morning schoology_chrome_run, is the only Schoology writer. School Claude is paused (2026-12-10); the Loop 2 worker is UD Chrome (see schedule/executors/school-claude.md).",
       "pickup": "One route: the morning schoology_chrome_run claims the occurrence in the Runs tab, imports only fills and increases, and marks the batch Posted or leaves it Ready with the reason. No Desktop Commander pickup and no second queue.",
       "steps": [
         "Dot’s intake sweep stages verified scores in Schoology CSV Upload, generates the section CSV and checks it against the verified rows.",

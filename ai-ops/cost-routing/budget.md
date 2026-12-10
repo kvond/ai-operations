@@ -9,3 +9,5 @@ Estimate rationale: deterministic collection first; 2–5 small changed-input su
 OpenAI organization/project spend controls are separate from approved usage limits; configure a hard cap where supported, with local ledger as primary workflow gate. Official current sources read October 11: https://developers.openai.com/api/docs/guides/spend-limits and https://developers.openai.com/api/docs/pricing. Anthropic budget/funding remains unverified; no recommendation depends on an assumed subscription/API balance.
 
 2026-12-04: Katherine said School Claude has $20/month in API credits. Stated, not receipted; unclear whether it is a Console API balance. Matches the proposed ceiling above. Nothing activated. See [dispatcher design](../../schedule/executors/dispatcher.md).
+
+2026-12-10: Katherine: "also school claude idn't have an api but ud claude does". The API access is UD Claude's, not School Claude's. The $20 above is now unconfirmed for which account. She gave no amount or budget for UD Claude's API. Nothing activated.

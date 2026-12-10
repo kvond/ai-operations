@@ -54,11 +54,11 @@ flowchart TB
   class school_alt school_device;
 ```
 
-Blue: the home laptop, where Dot works and opens School Claude through Desktop Commander. Green: the school computer, the alternative.
+Blue: the home laptop, where Dot works and opened School Claude through Desktop Commander; School Claude is paused (2026-12-10), and who does this now is not decided. Green: the school computer, the alternative.
 
 ## My actions
 
-None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Tell School Claude your Agenda changes\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
+None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Tell the Agenda writer your Agenda changes \(School Claude is paused, 2026\-12\-10; see the Operating map, step 1\.13\)\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
 
 ## Who does each step
 
@@ -77,7 +77,7 @@ Route ID: `school_claude_handoff` · Runtime: **unverified**
 | Trigger | Retired\. The Schoology: Import CSV routine was retired on December 3, 2026 and is off\. The upload is now the morning schoology\_chrome\_run in the School System Map: School Claude in the signed\-in Red Clay Chrome posts Ready batches and reads them back\. No AI opens School Claude for this prompt, and no run edits or reconciles the old routine\. |
 | Source | The Ready row in the Grading Checklist and the matching tab of the canonical Schoology CSV Upload, read by the morning schoology\_chrome\_run\. |
 | Sender | None\. This route is kept as history only\. |
-| Receiver | School Claude in the signed\-in Red Clay Chrome, through the morning schoology\_chrome\_run, is the only Schoology writer\. |
+| Receiver | School Claude in the signed\-in Red Clay Chrome, through the morning schoology\_chrome\_run, is the only Schoology writer\. School Claude is paused \(2026\-12\-10\); the Loop 2 worker is UD Chrome \(see schedule/executors/school\-claude\.md\)\. |
 | Pickup | One route: the morning schoology\_chrome\_run claims the occurrence in the Runs tab, imports only fills and increases, and marks the batch Posted or leaves it Ready with the reason\. No Desktop Commander pickup and no second queue\. |
 | Receipt | School Claude writes the result in the same Checklist row: section, assignment, batch version, posting time \(Eastern\), rows posted and held, and each hold reason\. Posted only after reopening the gradebook and reading back every change\. A Ready batch, a pasted prompt or an open tab is not a posting\. |
 | Hold / recovery | A failed check or an uncertain save leaves the batch Ready with the reason; the next morning run reads the gradebook before any retry\. If that run cannot finish, its Runs row and report say what it did and what is left\. |

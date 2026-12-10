@@ -53,12 +53,12 @@ class ScheduleTiming(unittest.TestCase):
         ids = {i["id"] for i in self.items("2026-12-04T00:00:00-05:00", "2026-12-11T23:59:00-05:00")}
         self.assertNotIn("agenda_notes", ids)
 
-    def test_schoology_run_starts_at_7_30_with_no_go_tap(self):
-        # Katherine, 2026-12-09 ("1 split"; "I set them for 7:30 and 7:45 am"): the morning run imports after intake.
-        friday = self.items("2026-12-04T07:00:00-05:00", "2026-12-04T08:00:00-05:00")
+    def test_schoology_run_follows_the_cloud_run_with_no_go_tap(self):
+        # Katherine, 2026-12-10: the cloud does the work, UD Chrome only the Schoology step, after the cloud run.
+        friday = self.items("2026-12-04T08:00:00-05:00", "2026-12-04T09:00:00-05:00")
         run = [i for i in friday if i["id"] == "schoology_chrome_run"]
         self.assertEqual(len(run), 1)
-        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T07:30:00-05:00")
+        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T08:30:00-05:00")
         self.assertEqual(run[0]["trigger_action"], "chrome_run")
         saturday = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
         self.assertNotIn("schoology_chrome_run", {i["id"] for i in saturday})
@@ -96,10 +96,10 @@ class ScheduleTiming(unittest.TestCase):
         self.assertIn("1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI", ledger["url"])
 
     def test_two_paper_lanes_at_same_time_and_single_feedback_window(self):
-        morning = self.items("2026-12-04T08:00:00-05:00", "2026-12-04T09:00:00-05:00")
+        morning = self.items("2026-12-04T07:00:00-05:00", "2026-12-04T08:00:00-05:00")
         papers = [i for i in morning if i["id"].startswith("revision_papers_")]
         self.assertEqual(len(papers), 2)
-        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T08:30:00-05:00" for i in papers))
+        self.assertTrue(all(i["scheduled_for"] == "2026-12-04T07:30:00-05:00" for i in papers))
         items = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:30:00-05:00")
         window = [i for i in items if i["id"] == "lesson_host_dismissal_feedback"]
         self.assertEqual(len(window), 1)
@@ -204,7 +204,8 @@ class ScheduleTiming(unittest.TestCase):
         text = (HERE / "START_HERE.md").read_text()
         self.assertEqual(text.count("Friday grade letters draft"), 2)
         self.assertEqual(text.count("enter nothing until I approve"), 2)
-        self.assertEqual(text.count("Mon/Wed lesson notes start on their own with no"), 2)
+        self.assertEqual(text.count("Mon/Wed lesson notes run when I send \"run notes\""), 2)
+        self.assertEqual(text.count("Nothing in Loop 2 starts on its own") + text.count("nothing in Loop 2 starts on its own"), 2)
         scheduler_prompt = text.split("## Reconcile an actual scheduler", 1)[1]
         self.assertIn("Preserve paused jobs", scheduler_prompt)
         self.assertIn("authorization to resume that job", scheduler_prompt)
@@ -241,11 +242,14 @@ class Tracks(unittest.TestCase):
         routines = self.tracks.saved_routines()
         self.assertEqual(routines["overnight_review"], "Overnight review (11 PM)")
         self.assertNotIn("nightly_maintenance", routines)  # folded into overnight_review, 2026-12-10
-        # Loop 2 is School Claude's (Katherine, 2026-12-09): no Loop 2 job keeps a routine on the map.
-        self.assertEqual(len(routines), 3)
+        # Katherine, 2026-12-10: the Loop 2 work is one cloud routine, loop 2 grading; UD Chrome keeps the Schoology step.
+        cloud = ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"]
+        self.assertEqual(len(routines), 7)
+        self.assertEqual({routines[j] for j in cloud}, {"loop 2 grading"})
         loop2 = {j["id"] for j in self.data["jobs"] if j["loop"] == 2}
-        self.assertFalse(loop2 & set(routines))
-        self.assertIn("intake_sweep", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+        self.assertEqual(loop2 & set(routines), set(cloud))
+        self.assertNotIn("intake_sweep", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+        self.assertIn("intake_sweep", self.tracks.executor_bullet("duet.md", "Natural fit"))
 
     def test_drift_is_caught(self):
         data = self.copy.deepcopy(self.data)
@@ -257,9 +261,11 @@ class Tracks(unittest.TestCase):
 
     def test_chrome_jobs_wait_without_school_claude(self):
         o = self.tracks.outcome
-        for job_id in ("intake_sweep", "schoology_chrome_run"):
-            self.assertEqual(o(self.jobs[job_id], False, True)[0], "waits")
-            self.assertEqual(o(self.jobs[job_id], True, False)[0], "runs")
+        self.assertEqual(o(self.jobs["schoology_chrome_run"], False, True)[0], "waits")
+        self.assertEqual(o(self.jobs["schoology_chrome_run"], True, False)[0], "runs")
+        # The intake is the cloud run's since 2026-12-10.
+        self.assertEqual(o(self.jobs["intake_sweep"], False, True)[0], "runs")
+        self.assertEqual(o(self.jobs["intake_sweep"], True, False)[0], "waits")
         self.assertEqual(o(self.jobs["friday_grade_letter"], False, True)[0], "waits")
         self.assertEqual(o(self.jobs["lesson_host_dismissal_feedback"], False, False)[0], "runs")
         self.assertEqual(o(self.jobs["morning_brief"], True, False)[0], "waits")
@@ -273,78 +279,55 @@ class Tracks(unittest.TestCase):
         self.assertEqual({k for k, v in states.items() if v in ("waits", "part")}, set())
         self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan", "after_school_brief", "nightly_maintenance", "weekly_review"})
 
-    def test_revision_papers_are_school_claudes_with_no_cloud_role(self):
-        for job_id in ("revision_papers_biology", "revision_papers_slides"):
-            self.assertEqual(self.jobs[job_id]["tracks"], {"school_claude": "writes", "cloud": "none"})
-            self.assertEqual(self.jobs[job_id]["trigger"]["time"], "08:30")
-            self.assertEqual(self.tracks.outcome(self.jobs[job_id], False, True)[0], "waits")
-            self.assertIn(job_id, self.tracks.executor_bullet("school-claude.md", "Natural fit"))
-
-    def test_loop2_run_order_is_one_chain_from_7_30(self):
-        # Katherine, 2026-12-09 ("1 split"): intake and import at 7:30, papers and scans at 8:30, notes at 2:15.
+    def test_loop2_work_is_the_cloud_run(self):
+        # Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome)
+        # does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve".
         ro = self.data["runtime_policy"]["run_order"]
-        self.assertEqual(ro["order"], ["intake_sweep", "schoology_chrome_run", "revision_papers_biology",
-                                       "revision_papers_slides", "scan_growth_check", "biology_lesson_notes",
-                                       "friday_grade_letter"])
-        # Katherine, 2026-12-09: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can
-        # choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?".
-        self.assertEqual([(x["name"], x["time"], x["repeat"]) for x in ro["shortcuts"]],
-                         [("loop2-daily", "07:30", "daily"), ("loop2-feedback", "08:30", "daily"),
-                          ("loop2-notes", "14:15", "daily")])
-        # 2026-12-10: her UD Chrome shows no clock icon, so Katherine runs all three by hand at their times.
-        # Later 2026-12-10: "run loop2" and "run notes" in her main chat start a helper; the shortcuts are the fallback.
-        for s in ro["shortcuts"]:
-            self.assertTrue(s["starts"].startswith("Fallback: by hand"), s["name"])
-        self.assertIn("runs each one by hand", ro["shortcut_rule"])
-        self.assertIn('"run loop2"', ro["shortcut_rule"])
-        self.assertIn('"run notes"', ro["shortcut_rule"])
-        self.assertIn("cannot attach the import file", ro["shortcut_rule"])
-        # Evening 2026-12-10: "id rather manually rin them the  ask you": her paused Scheduled tasks, run by hand, come first.
-        for task in ('"loop 2 grading"', '"loop 2 feedback"', '"loop2 notes"'):
-            self.assertIn(task, ro["shortcut_rule"])
-        self.assertIn("stay paused with no times", ro["shortcut_rule"])
-        self.assertIn("Fallback:", ro["shortcut_rule"])
-        claude_md = (HERE / "executors" / "school-claude.md").read_text()
-        self.assertIn("## How Loop 2 starts", claude_md)
-        self.assertIn("Notes never start on their own", claude_md)
-        self.assertIn("no clock icon", (HERE / "executors" / "school-claude.md").read_text())
-        self.assertIn("Opus", ro["shortcuts"][1]["model"])
-        self.assertNotIn("Opus", ro["shortcuts"][2]["model"])
-        self.assertEqual(ro["shortcuts"][0]["steps"], ["intake_sweep", "schoology_chrome_run"])
-        self.assertEqual(ro["shortcuts"][1]["steps"], ["revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
-        self.assertEqual(ro["shortcuts"][2]["steps"], ["biology_lesson_notes", "friday_grade_letter"])
-        # Loop 2 moved to her UD Chrome on 2026-12-10: every shortcut stays gray until she says it is set there.
+        cloud = ro["cloud_run"]
+        self.assertEqual((cloud["routine"], cloud["time"], cloud["model"]), ("loop 2 grading", "by hand", "Opus"))
+        # Katherine, 2026-12-10 (night): "Approve" to no 6:30 a.m. run; she starts it by hand.
+        self.assertEqual(cloud["steps"], ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
+        self.assertEqual(cloud["steps"][-1], "scan_growth_check")
+        for job_id in cloud["steps"]:
+            job = self.jobs[job_id]
+            self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "runs"})
+            self.assertEqual(job["trigger"]["time"], "07:30")
+            self.assertEqual(self.tracks.outcome(job, True, False)[0], "waits")
+            self.assertIn(job_id, self.tracks.executor_bullet("duet.md", "Natural fit"))
+        self.assertFalse(self.jobs["scan_growth_check"]["status"]["runtime_verified"])
+        duet = (HERE / "executors" / "duet.md").read_text()
+        self.assertIn("## Loop 2: cloud run", duet)
+        self.assertIn("Never open Schoology or I-Tracker", duet)
+
+    def test_loop2_chrome_chain_is_the_schoology_run_then_notes(self):
+        ro = self.data["runtime_policy"]["run_order"]
+        self.assertEqual(ro["order"], ["schoology_chrome_run", "biology_lesson_notes", "friday_grade_letter"])
+        self.assertEqual([(x["name"], x["time"]) for x in ro["shortcuts"]],
+                         [("loop2-daily", "08:30"), ("loop2-notes", "14:15")])
+        self.assertIn("Run now", ro["shortcuts"][0]["starts"])
+        self.assertNotIn("Opus", ro["shortcuts"][0]["model"] + ro["shortcuts"][1]["model"])
+        self.assertEqual(ro["shortcuts"][0]["steps"], ["schoology_chrome_run"])
+        self.assertEqual(ro["shortcuts"][1]["steps"], ["biology_lesson_notes", "friday_grade_letter"])
         for s in ro["shortcuts"]:
             self.assertIn("stays gray", s["note"])
-        self.assertIn("UD Chrome on her work computer", ro["shortcut_rule"])
+        for phrase in ("run loop2", "run notes", "Notes never start on their own", "\"loop 2 grading\"", "cannot attach the import file", "cannot reach Chrome"):
+            self.assertIn(phrase, ro["shortcut_rule"])
         self.assertIn("chose not to ask the district", ro["shortcut_rule"])
         self.assertIn("last verified cutoff", ro["shortcut_rule"])
-        # A second run the same day (Run now, then the scheduled one) redoes nothing.
         self.assertIn("nothing new since", ro["shortcut_rule"])
         prompts = (HERE / "executors" / "school-claude.md").read_text().split("## Loop 2 shortcuts", 1)[1].split("```text")[1:]
-        self.assertEqual(len(prompts), 3)
+        self.assertEqual(len(prompts), 2)
         self.assertTrue(all("nothing new since <cutoff>" in prompt for prompt in prompts))
         steps = {r["id"]: r["step"] for r in self.tracks.plan(self.data)}
-        self.assertEqual(steps["intake_sweep"], 1)
-        self.assertEqual(steps["morning_brief"], 0)
+        self.assertEqual(steps["schoology_chrome_run"], 1)
+        self.assertEqual(steps["intake_sweep"], 0)
         text = (HERE / "executors" / "school-claude.md").read_text()
         listed = [line.split("`")[1] for line in text.split("## Run order", 1)[1].split("\n## ", 1)[0].splitlines()
                   if line[:1].isdigit()]
         self.assertEqual(listed, ro["order"])
         bad = self.copy.deepcopy(self.data)
-        bad["runtime_policy"]["run_order"]["order"].remove("revision_papers_slides")
-        self.assertTrue(any("revision_papers_slides" in p for p in self.tracks.check_run_order(bad)))
-
-    def test_scan_growth_check_is_last_in_the_feedback_run(self):
-        # Katherine, 2026-12-09: scans are judged for growth, filed, graded, then imported; not in a Sonnet run.
-        job = self.jobs["scan_growth_check"]
-        self.assertEqual(job["trigger"]["time"], "08:30")
-        self.assertEqual(job["tracks"], {"school_claude": "writes", "cloud": "none"})
-        self.assertFalse(job["status"]["runtime_verified"])
-        ro = self.data["runtime_policy"]["run_order"]
-        self.assertEqual(ro["shortcuts"][1]["steps"][-1], "scan_growth_check")
-        self.assertNotIn("scan_growth_check", ro["shortcuts"][0]["steps"] + ro["shortcuts"][2]["steps"])
-        self.assertIn("scan_growth_check", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+        bad["runtime_policy"]["run_order"]["order"].remove("biology_lesson_notes")
+        self.assertTrue(any("biology_lesson_notes" in p for p in self.tracks.check_run_order(bad)))
 
     def test_every_loop_has_a_worker_slot(self):
         loops = self.data["runtime_policy"]["loop_workers"]["loops"]

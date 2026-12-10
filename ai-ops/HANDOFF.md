@@ -87,7 +87,7 @@ Record changed, tested and live-verified separately in existing run records or F
 
 ## Homes
 - Decisions: [`ai-ops/DECISIONS.md`](DECISIONS.md) is the one decisions record (Katherine, 2026-12-01). Slack is not a decisions record. No student names, grades, or feedback text in Slack.
-- School skills and School Claude prompts: `kvond/school-skills`. Book skills: `kvond/personal-skills`. AI operations records, runtime and the GitHub maintenance job: `kvond/ai-operations` (private). The Hub: `kvond/school-workflow-hub`. Moved from `kvond/optimized-system` on 2026-12-02. Canonical names: `ai-ops/NAMES.md`. Agent rules: `AGENTS.md` and `CLAUDE.md`.
+- School skills and School Claude prompts: `kvond/school-skills`. Book skills: `kvond/personal-skills`. AI operations records, runtime and the GitHub maintenance job: `kvond/ai-operations` (public, checked 2026-12-10). The Hub: `kvond/school-workflow-hub`. Moved from `kvond/optimized-system` on 2026-12-02. Canonical names: `ai-ops/NAMES.md`. Agent rules: `AGENTS.md` and `CLAUDE.md`.
 - Historical (2026-12-07): full classroom standards were in the Claude Doc `Classroom System Standards — Slides, Grades, Rosters`. GitHub is now the only maintained copy of Katherine's rules ([AGENTS.md](../AGENTS.md#where-rules-live)); the Doc is not a rule source.
 - `ai-ops/decision-log/` is history only.
 

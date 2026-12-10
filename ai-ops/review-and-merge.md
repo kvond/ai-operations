@@ -40,7 +40,7 @@ changes `.github/`, or puts student data in a public repo.
   branch exists yet and you cannot create one, open your PR to `main` titled
   `Batch YYYY-MM-DD: <repo>`: it is the day's batch PR, and later fixes that
   day use your branch as their base.
-- **Urgent fix.** A fix that a run needs on `main` right away (School Claude
+- **Urgent fix.** A fix that a run needs on `main` right away (UD Chrome
   reads `main`) may go as its own PR to `main`. Flag it as urgent in the
   report, with the link and why it can't wait for the evening batch.
 - **Report** "Added to today's batch: <link>" instead of a merge.
@@ -78,8 +78,7 @@ changes `.github/`, or puts student data in a public repo.
    Do not add to a batch a change that deletes files, changes `.github/`,
    `CODEOWNERS`, the Slack app manifest, the retention policy or who has
    access, or that could put student data in a public repository
-   (`ai-operations` and `school-skills` are private since 2026-12-04; check
-   that a repository is still private before merging student data into it).
+   (`ai-operations` and `school-skills` were checked private on 2026-12-04 and are public again, checked 2026-12-10. Check that a repository is private before merging student data into it.)
    Open that one as its own PR, label it `needs-katherine`
    and send it to Executive's decision queue; it is merged by hand after her
    yes. The old `reviewed` label is retired and the `merge-on-reviewed`

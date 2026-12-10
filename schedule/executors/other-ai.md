@@ -8,7 +8,7 @@ Status: **other AI, access unverified.** Nothing in this file is a capability re
 
 Katherine's message starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. Do not work from older copies.
 
-A job's page in [schedule/jobs/](../jobs/) has one start prompt for any AI. It says what to do; this file says how you do it. Read this file as the entry file in its step 1, and for its usage-limit step follow [Limits](#limits) below, because you are not in the relay order. Use a Drive, Sheets or mail connector only after confirming it opens Katherine's Red Clay school account; otherwise hand that step to School Claude in the HANDOFF ([school-claude.md](school-claude.md#how-you-reach-each-tool)). Never edit or reconcile a saved routine or trigger as part of a job.
+A job's page in [schedule/jobs/](../jobs/) has one start prompt for any AI. It says what to do; this file says how you do it. Read this file as the entry file in its step 1, and for its usage-limit step follow [Limits](#limits) below, because you are not in the relay order. Use a Drive, Sheets or mail connector only after confirming it opens Katherine's Red Clay school account; otherwise hand that step to UD Chrome in the HANDOFF ([school-claude.md](school-claude.md#how-you-reach-each-tool)). Never edit or reconcile a saved routine or trigger as part of a job.
 
 ## Your role
 
@@ -25,7 +25,7 @@ Run the [access checks](README.md#access-checks) A1 to A9, but try only the ones
 | A2 Private record | The Runs tab of the Grading Checklist ([run ledger](README.md#run-ledger)) | If you cannot write there, you cannot claim anything |
 | A3 / A4 Drive and Sheets | Any connected school Google access | Confirm the school account, not a personal one |
 | A5 / A6 Mail, calendar, channel | Any connected access | Confirm the account and the authorized brief destination |
-| A7 / A8 Schoology, I-Tracker | A Chrome signed in to Red Clay Schoology, if you have one | Otherwise hand browser steps to an AI that has it. A cloud run cannot open Schoology; during her 24-hour Loop 2 test the 7:30 a.m. `intake_sweep` is UD Chrome’s (Katherine, 2026-12-10: "I can access the ud claude and browser from my work computer"), so a cloud sweep only reads |
+| A7 / A8 Schoology, I-Tracker | A Chrome signed in to Red Clay Schoology, if you have one | Otherwise hand browser steps to an AI that has it. A cloud run cannot open Schoology; since December 10, 2026 the Loop 2 work belongs to the Loop 2 cloud run ([duet.md](duet.md#loop-2-cloud-run)) and the Schoology step to UD Chrome, so any other AI only reads Loop 2 sources |
 | A9 Lesson Host | Read only | Do not change the timer |
 
 **Where the result goes.** Write it in the Runs tab if you can write there. If you cannot, give it in your report to Katherine, in [her order](../../skills/project-manager/SKILL.md#report-back-in-her-order). That is the fallback the ChatGPT accounts already use for a handoff: "in the ledger if it can, or says so in the chat" ([How the next AI is started](README.md#how-the-next-ai-is-started)). Never record results in this repository.

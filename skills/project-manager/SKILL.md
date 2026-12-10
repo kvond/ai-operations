@@ -9,7 +9,7 @@ One lead owns the outcome and speaks to Katherine in the conversation she starte
 
 ## Her issues live in the System Hub
 
-Since 2026-12-05 her issues are GitHub Issues in `kvond/ai-operations`, shown on the read-only System Hub page, not Claude Duet's Tasks list. When work changes one of them, write its one-line ledger comment, set its status label and rebuild the page, as [docs/system-hub.md](../../docs/system-hub.md) says. An item that outlasts a run and has no issue gets one in that format.
+Since 2026-12-05 her issues are GitHub Issues in `kvond/ai-operations`, shown on the read-only System Hub page, not Claude Duet's Tasks list. When work changes one of them, write its one-line ledger comment, set its status label and rebuild the page, as [docs/system-hub.md](../../docs/system-hub.md) says. An item that outlasts a run and has no issue gets one in that format. A working session opens or updates its issue when it starts, not only when work outlasts a run, and each ledger line names its open branches and pull requests and ends with "Next:", so a Claude on another account can take over ([Keep a handoff](../../docs/system-hub.md#keep-a-handoff-so-any-account-can-take-over); Katherine, 2026-12-10).
 
 ## Report back in her order
 

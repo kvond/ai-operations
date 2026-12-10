@@ -93,7 +93,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 <div id="routMsg" class="note"></div>
 
 <footer>
-<p><b>UD Chrome</b> is your Chrome, signed in to Red Clay Schoology and Drive: your UD Chrome on your work computer or your Mac's Chrome, whichever is awake. It is the only AI that can open Schoology, I-Tracker and your school Drive. To start Loop 2, open Chrome and run your paused Scheduled tasks by hand: <b>loop 2 grading</b>, then <b>loop 2 feedback</b>, and after 2:15 on Mon, Wed and Fri, <b>loop2 notes</b>. Then ask your main chat to check. If a run can't attach the import file, send <b>run loop2</b> (or <b>run notes</b>) and a helper drives your Chrome instead.</p>
+<p><b>UD Chrome</b> is your Chrome, signed in to Red Clay Schoology and Drive: your UD Chrome on your work computer or your Mac's Chrome, whichever is awake. It is the only AI that can open Schoology, I-Tracker and your school Drive. Nothing in Loop 2 starts on its own. Each school morning, run your Scheduled task <b>loop 2 grading</b> by hand (the cloud does the reading, papers and staging). When it has finished, open Chrome and send <b>run loop2</b> in your main chat: a helper drives your Chrome for the Schoology import, file upload included. After 2:15 on Mon, Wed and Fri, send <b>run notes</b>.</p>
 <p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets).</p>
 <p>Rules live on GitHub: <a href="https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md">full system map</a> · <a href="https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit">Runs tab</a></p>
 </footer>

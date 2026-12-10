@@ -260,7 +260,7 @@ def render(data):
         members = [n['id'] for n in topology['nodes'] if n['runs_on'] == device]
         if members:
             lines.append(f"  class {','.join(members)} {css};")
-    lines += ['```', '', 'Blue: the home laptop, where Dot works and opens School Claude through Desktop Commander. Green: the school computer, the alternative.', '',
+    lines += ['```', '', 'Blue: the home laptop, where Dot works and opened School Claude through Desktop Commander; School Claude is paused (2026-12-10), and who does this now is not decided. Green: the school computer, the alternative.', '',
               '## My actions', '', md(data['my_actions']['detail']), '',
               '## Who does each step', '',
               'Each step\u2019s writer, timing, access, governing skill and completion check is in the [Operating map](https://github.com/kvond/ai-operations/blob/main/OPERATING_MAP.md), the one step list. This page draws how the work moves and defines the two handoffs below.', '']

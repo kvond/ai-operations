@@ -1,48 +1,51 @@
 # Loop 2 Chrome worker (the Loop 2 helper, in her connected Chrome)
 
-UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile on her work computer, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its shortcut prompts call it UD Claude. The work computer is open during the school day, so Loop 2's scheduled shortcuts start there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
+UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its shortcut prompts call it UD Claude. It may run on either computer: her work Windows computer or her home Mac (Katherine, December 10, 2026: "it could and should be either computer", as recorded in the "loop 2 grading" routine prompt; [decision](../../ai-ops/DECISIONS.md#december-10-2026-loop-2-may-run-in-ud-chrome-on-either-computer-the-api-is-ud-claudes)). The work computer is open during the school day, so Loop 2 usually runs there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
 
-Since December 10, 2026 (afternoon) Katherine starts each Loop 2 run by hand from her paused Scheduled tasks, which use Claude in Chrome on either computer, then asks her main chat to check. The fallbacks are the **Loop 2 helper**, which her main chat starts when she sends `run loop2` or `run notes`, and the side-panel shortcuts. Everything in this file applies to every route the same way; "this Chrome" means the Chrome the run works in.
+Since December 10, 2026 (night), nothing in Loop 2 starts on its own. Each school morning Katherine starts the Loop 2 cloud run by hand (her Scheduled task `loop 2 grading`, which does the reading, papers and staging in the cloud and cannot reach Chrome), then sends `run loop2` in her main chat; her main chat starts the **Loop 2 helper**, which drives her connected Chrome for the Schoology step. After 2:15 PM on Monday, Wednesday or Friday she sends `run notes` for the notes. The side-panel shortcuts are the fallback. Everything in this file applies to every route the same way; "this Chrome" means the Chrome the run works in.
 
 Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
 
-**District sign-ins:** Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (December 10, 2026). If a Red Clay page refuses the sign-in or warns about it, stop at that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, she runs that step by hand in her Red Clay Chrome ([rule 9](README.md#rules-for-every-executor)).
+**Browser Claude, not the desktop app.** Loop 2 runs in the Claude in Chrome extension in her Chrome, on either computer, never through the Claude desktop app (Katherine, December 10, 2026: "and its better to use browser claude then desktop app claude to have access on both computers"; her work computer has no desktop app). A Scheduled task is a cloud routine and cannot reach Chrome (a December 10 test of `loop 2 grading` showed no Claude in Chrome tools), so every Chrome step starts when Katherine sends `run loop2` or `run notes`, or uses a side-panel shortcut.
+
+**District question settled:** Katherine chose not to ask the district (December 10, 2026); the district allows Red Clay student data in her UD Claude account. If a page refuses the Red Clay sign-in or warns about it, stop that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, run that step by hand in her Red Clay Chrome; the next option is to try again from the other computer ([rule 9](README.md#rules-for-every-executor)).
+
+**Since December 10, 2026 you do only the Schoology step of Loop 2** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). The Loop 2 cloud run ([duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run)) reads turn-ins, writes Revision Papers, judges growth, stages scores and marks batches Ready before you start. You import, read back, mark Posted, enter zeros, reconcile due dates, copy the staged Biology follow-ups into the private Lesson Host sheet, handle turn-ins with no Drive copy, and run the 2:15 PM notes.
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 
 ## How Loop 2 starts (Katherine, December 10, 2026)
 
-Katherine starts each run herself, then asks her main chat to check it (Katherine, December 10, 2026: "id rather manually rin them the ask you").
+Katherine starts each step herself, then asks her main chat to check it (Katherine, December 10, 2026: "id rather manually rin them the ask you"; her "Approve" to no 6:30 a.m. run, the same night). Nothing in Loop 2 starts on its own.
 
-1. **Her three Scheduled tasks**, on her Scheduled page: "loop 2 grading" (steps 1 and 2: intake, then the Schoology Chrome run with the import), "loop 2 feedback" (steps 3 to 5: Revision Papers, then the scan growth check) and "loop2 notes" (steps 6 and 7, after 2:15 PM on Monday, Wednesday or Friday). Each uses Claude in Chrome and can pick either computer. They stay paused, with no times: she runs each one by hand from the Scheduled page, with Chrome open and awake on her work computer or her Mac, signed in to Red Clay Schoology and Drive. Notes never start on their own.
-2. **Then she asks her main chat to check.** The main chat reads today's Runs rows and tells her what was done and what is left.
-3. **Fallback: `run loop2` or `run notes` in her main chat.** The main chat starts a helper, the **Loop 2 helper**, that drives her connected Chrome through Claude in Chrome (her UD Chrome on the work computer or her home Mac's Chrome, whichever is connected and signed in to Red Clay) and runs the same steps: `run loop2` steps 1 to 5, `run notes` steps 6 and 7. Use it especially when a run stops before the import because it cannot attach the CSV file in Schoology's Import wizard: the helper attaches it by file upload.
-4. **Last fallback: the side panel.** The [Loop 2 shortcuts](#loop-2-shortcuts) below still work in the Claude extension's side panel. The side panel cannot attach a file in the Import wizard (Runs tab, December 10, 2026), so a side-panel run stages its batch `Ready` and stops before the import.
-5. **Same rules for every route:** claim each job in the Runs tab before writing, one Chrome writer at a time (if another run holds a job, stop and say so), read back to the last verified cutoff, and end with what was done and what is left.
-6. **If no Chrome is reachable,** or it is not signed in to Red Clay, the run writes nothing, records "not run: no Chrome signed in to Red Clay" in the Runs tab if it can, and says the one step: open Chrome on the work computer or the Mac, signed in to Red Clay, and start the run again.
+1. **The cloud run, by hand:** each school morning she runs her Scheduled task `loop 2 grading` from her Scheduled page. It has no time set. It reads turn-ins, writes Revision Papers, runs the scan growth check, stages scores and marks batches Ready ([duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run)). It cannot reach Chrome.
+2. **The Schoology step: `run loop2` in her main chat**, after the cloud run's Runs rows are finished. The main chat starts the **Loop 2 helper**, which drives her connected Chrome through Claude in Chrome (her UD Chrome on the work computer or her home Mac's Chrome, whichever is connected and signed in to Red Clay) and does the Schoology Chrome run, including the import: it attaches the CSV in Schoology's Import wizard by file upload.
+3. **The notes: `run notes` in her main chat**, after 2:15 PM on Monday, Wednesday or Friday. The same helper does the notes run. Notes never start on their own.
+4. **The Scheduled tasks `loop 2 feedback` and `loop2 notes` stay off.** Their work is the cloud run and `run notes`; a cloud routine cannot reach Chrome.
+5. **Fallback: the side panel.** The [Loop 2 shortcuts](#loop-2-shortcuts) below still work in the Claude extension's side panel. The side panel cannot attach a file in the Import wizard (Runs tab, December 10, 2026), so a side-panel run stages its batch `Ready` and stops before the import.
+6. **Same rules for every route:** claim each job in the Runs tab before writing, one Chrome writer at a time (if another run holds a job, stop and say so), read back to the last verified cutoff, and end with what was done and what is left.
+7. **If no Chrome is reachable,** or it is not signed in to Red Clay, the run writes nothing, records "not run: no Chrome signed in to Red Clay" in the Runs tab if it can, and says the one step: open Chrome on the work computer or the Mac, signed in to Red Clay, and send `run loop2` again.
 
 ## Start
 
-Katherine starts you: one of her Scheduled tasks run by hand ("loop 2 grading", "loop 2 feedback", "loop2 notes"), or, as fallbacks, `run loop2` or `run notes` in her main chat, which starts a helper, or a shortcut in the side panel. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both").
+Katherine starts you: `run loop2` or `run notes` in her main chat, which starts the Loop 2 helper, or, as the fallback, a shortcut in the side panel. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both").
 
 A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file says how you do it.
 
 ## How you reach each tool
 
-Everything goes through this Chrome, in the tabs signed in to Katherine's Red Clay account. Never use a connector for school files, even one that is offered: a Google connector here opens another account (her UD account), not Red Clay, so it cannot see her school Drive (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+Everything goes through this Chrome, in the tabs signed in to Katherine's Red Clay account. Never use a connector for school files, even one that is offered: the connectors are not this Chrome's Red Clay tabs, and the rule stands whichever account a connector opens ([checked 2026-12-10](duet.md#what-a-cloud-routine-reaches-checked-2026-12-10)) (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
 
 | What | How |
 |---|---|
 | GitHub | Open `github.com/kvond/ai-operations` and `github.com/kvond/school-skills` in a tab, `main` branch |
 | Runs tab and Grading Checklist | Open the [Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit) in a tab. Other sheets: open the link the job's skill gives |
-| Drive: student folders, FILES, packets | Open Drive in a tab. Make, upload, copy and move files with Drive's own menus, then reopen each one to read it back |
-| Revision Papers, Copy Reports and the print packet | Google Docs, made in this Chrome: each paper inside the student's Red Clay folder, the day's all-class packet as one Doc in School Drive FILES with each paper on a new page. Reopen each to read it back, then link it on the Grading Checklist (Submission audit, class tab, Printables). No `render.py` and no PDF here (Katherine, 2026-12-09, choosing "Google Docs": "1 easy") |
-| SCANS (returned paper scans) | The [SCANS folder](https://drive.google.com/drive/folders/1Nt3pXVXWKHb0PSzcjX7pD5gbpAVA3kn0) in her Red Clay Drive |
-| School Drive FILES | Open the FILES folder in her Red Clay My Drive from this link: https://drive.google.com/drive/u/0/folders/1l-L12GODM-g_YMyz6ZRN87gk5CUTL8Hh (it is named FILES, not "Schoology files"; Katherine, 2026-12-10: "same link I gave you last time") |
+| Drive: Schoology turn-in copies | Open Drive in a tab only to check whether a turn-in has a Drive copy (the `Schoology Google Drive Assignments` folders) and to reopen what you read back. Papers, filing and scans are the Loop 2 cloud run's since December 10, 2026 |
 | Master Agenda (which days were taught) | The [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit) |
 | CSV Upload (staged scores) | The [Schoology CSV Upload sheet](https://docs.google.com/spreadsheets/d/1Vi-WHFI6pOWZQPg9ZfBiZQAUm4PwJpn5R4htgoAhOfs/edit) |
 | Biology Lesson Host first answers | The [`Biology answers` sheet](https://docs.google.com/spreadsheets/d/1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs/edit), tab `answers`, rows where Version is "first answer". Read only; never edit it. Rules: [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md) and [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) |
 | Schoology and I-Tracker | The signed-in teacher view in this profile |
+| Lesson Host follow-ups (private) | Open the Red Clay sheet "Lesson Host follow-ups (private)", tab Follow-ups, only to copy each staged `Biology follow-up` row from Submission audit into "Your edit" of the matching row; change no other column, then set the Submission audit row's Status to `Copied` |
 
 If a page shows a different account, or asks you to sign in, stop that step and say so. Do not switch accounts.
 
@@ -62,90 +65,83 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 7:30 AM (yours for her 24-hour Loop 2 test, Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (no Go tap; for now it is yours, in her UD Chrome on her work computer (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves; Katherine, December 9, 2026: "all of loop 2 is on school claide"; it moved with Loop 2 to UD Chrome on December 10), `revision_papers_biology` and `revision_papers_slides` (yours, with A3, A4 and A9 also passing; Katherine's Loop 2 project brief, December 9, 2026: the Chrome worker is the only Loop 2 worker and cloud routines only read; both stay reported broken until a real run is read back), `scan_growth_check` (yours, last in the 8:30 AM feedback run on Opus: growth on returned paper scans, filing, the extra credit score and its Schoology import; Katherine, December 9, 2026), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (the short Schoology run after the cloud run, no Go tap; Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves), and `agenda_notes` (when she asks).
+- **Not yours since December 10, 2026:** `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` are the Loop 2 cloud run's. Do not score Drive turn-ins, write papers or judge growth. The one scoring you do is a turn-in that has no Drive copy (an uploaded file, for example), in `schoology_chrome_run`.
 - **Hand off the rest** unless the self-check shows the access.
 
 ## Run order
 
-You run one job at a time, in this order, as one chain across the day ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The intake and the feedback runs are in the morning, because students often finish work late at night or over the weekend, and feedback should be ready the next morning. The family notes stay after school, because they describe that day's class (Katherine, December 9, 2026: "1 split"):
+You run one job at a time, in this order ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The Loop 2 cloud run goes first, when Katherine starts it in the morning, and marks its batches Ready; you start after its Runs rows are finished (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"):
 
-1. `intake_sweep`, from 7:30 AM, when Katherine starts `loop2-daily`, or earlier
-2. `schoology_chrome_run`, right after step 1; on Fridays it ends with the roster check (schoology-interface §6 step 6)
-3. `revision_papers_biology`, from 8:30 AM, when Katherine starts `loop2-feedback`, or earlier, and only after step 2 has finished: Biology follow-ups in the Lesson Host follow-ups sheet, and papers only at the end of each cycle
-4. `revision_papers_slides`, right after step 3; the two share one packet
-5. `scan_growth_check`, right after step 4: returned Revision Paper scans, growth, filing, extra credit score, Schoology
-6. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
-7. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
+1. `schoology_chrome_run`, after the cloud run's rows are finished, when Katherine sends `run loop2`: import Ready batches, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
+2. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
+3. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
 
-Each job starts when the one before it has finished (done, held, or not due today). A job that is not due today (another weekday, or the class did not meet) gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on; a later job that needs the stopped job's output holds that part and does the rest. The Lesson Host feedback timer is a script, not one of your steps. Her Scheduled task "loop 2 grading" runs steps 1 and 2, "loop 2 feedback" steps 3 to 5 and "loop2 notes" steps 6 and 7, each started by her by hand; the fallback `run loop2` runs steps 1 to 5 in one helper and `run notes` steps 6 and 7 ([How Loop 2 starts](#how-loop-2-starts-katherine-december-10-2026)). In the side-panel fallback, steps 1 and 2 run in the `loop2-daily` shortcut on Sonnet; steps 3 to 5 in the `loop2-feedback` shortcut on Opus; steps 6 and 7 in the `loop2-notes` shortcut on Sonnet ([Loop 2 shortcuts](#loop-2-shortcuts)). The Sonnet runs judge no growth (Katherine, December 9, 2026: "Sonnet is the model for this trigger and it shouldn't be judging here").
+Each job starts when the one before it has finished (done, held, or not due today). If the cloud run's rows are not finished, wait and check every 5 minutes for up to 45 minutes, then import whatever is Ready and write in your Runs row what was not. A job that is not due today gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on. The Lesson Host feedback timer is a script, not one of your steps. Step 1 runs in the `loop2-daily` shortcut on Sonnet; steps 2 and 3 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). You judge no growth.
 
-**A second run the same day redoes nothing.** Katherine may start a shortcut more than once in a day. Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
+**A second run the same day redoes nothing.** Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
+
+**Name the computer.** In each Runs row, write in Executor which computer the run used: work Windows or home Mac (from the "loop 2 grading" routine prompt, 2026-12-10).
 
 ## Loop 2 shortcuts
 
-**These are the last fallback** since December 10, 2026; the usual start is her Scheduled tasks, run by hand, then `run loop2` and `run notes` in her main chat ([How Loop 2 starts](#how-loop-2-starts-katherine-december-10-2026)). The side panel cannot attach the import file. Katherine can start the chain with three saved Claude in Chrome shortcuts in her UD Chrome on her work computer, and for now she runs each one by hand at its time: `loop2-daily` at 7:30 AM, `loop2-feedback` at 8:30 AM and `loop2-notes` at 2:15 PM. The Claude in Chrome extension in her UD Chrome profile shows no scheduling (no clock icon) on either of her accounts (2026-12-10), so nothing starts on its own. She first scheduled them in her Red Clay Chrome (Katherine, December 9, 2026: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). That clock icon is missing in her UD Chrome. Each prompt checks the school day itself, so a run started on a day off stops after one short Runs row.
+The fallback when `run loop2` or `run notes` cannot run: two saved Claude in Chrome shortcuts in her UD Chrome. The extension saves a prompt as a shortcut (a `/` command) and can schedule it from a clock icon ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome), checked December 9, 2026), but on December 10 her extension showed no clock icon, so a run starts when Katherine starts it. The old `loop2-feedback` shortcut is retired: its work is the Loop 2 cloud run.
 
 | Shortcut | Starts | Model | Steps |
 |---|---|---|---|
-| `loop2-daily` | By hand, 7:30 AM, or earlier | Sonnet, medium effort | 1 and 2: intake, Schoology import and readback |
-| `loop2-feedback` | By hand, 8:30 AM, or earlier once `loop2-daily` has finished | Opus | 3 to 5: Biology and Slides Revision Papers, then the scan growth check |
-| `loop2-notes` | By hand, 2:15 PM | Sonnet, medium effort | 6 and 7: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
+| `loop2-daily` | Fallback for `run loop2`: after the cloud run's rows are finished; Katherine starts it | Sonnet, medium effort | 1: the short Schoology run |
+| `loop2-notes` | Fallback for `run notes`: after 2:15 PM; Katherine starts it | Sonnet, medium effort | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
-Every run reads back to the last verified cutoff (the Runs tab and Schoology Notifications), so it catches work turned in overnight or over the weekend whenever it starts. The intake and feedback runs are in the morning because students often finish work late at night or over the weekend (Katherine, December 9, 2026: "1 split"). Until December 9, 2026 the runs were at 2:15 and 3:15 PM.
+**The computer must be awake**, with Chrome open in her UD profile, on either computer (work Windows or home Mac). If both are connected, use the work Windows one.
 
-**A run starts only when she starts it.** Katherine opens each shortcut in her UD Chrome on her work computer and runs it at its time (7:30 AM, 8:30 AM and 2:15 PM). A run she skips or starts late is not lost: the next run reads back from the last verified cutoff in the Runs tab and picks it up.
-
-Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them; fixes to the directions are built with Fable ([rule 4](README.md#rules-for-every-executor); Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). The feedback run is on Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: "shift to opus at the revisions step. why wait for the system to hang?"). One chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time, so there is one browser writer. **All three stay gray on the map until Katherine says each one is set in her UD Chrome.** `loop2-daily` and `loop2-feedback` were on in her Red Clay Chrome from December 9 until she paused them on December 10.
+Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them (Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). **Both stay gray on the map until Katherine says each one is set in her UD Chrome.**
 
 Setup, done once by Katherine (a job run never edits them):
 
-1. On her work computer, in her UD Chrome profile, check that Red Clay Schoology and Red Clay Drive are signed in, then open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2-daily` prompt below into a new chat and save it as a shortcut named `loop2-daily`. If an older `loop2-daily` exists, replace its prompt with this one.
-2. Open a new chat, choose **Opus**, paste the `loop2-feedback` prompt and save it as `loop2-feedback`, replacing the older one.
-3. Open a new chat, choose **Sonnet**, paste the `loop2-notes` prompt and save it as `loop2-notes`.
-4. Set no schedule: her UD Chrome shows no clock icon (2026-12-10). Leave the old shortcuts in her Red Clay Chrome paused, so only one Chrome runs Loop 2. If a clock icon appears later, the shortcuts can be scheduled at the same times once she says so.
-5. Check that each shortcut runs on the model it was saved with; the first watched run confirms it.
-6. Each school day, run `loop2-daily` at 7:30 AM or earlier, `loop2-feedback` at 8:30 AM and only after `loop2-daily` has finished, and `loop2-notes` at 2:15 PM. A second start of the same shortcut that day finds its work done and writes one short row.
+1. In her UD Chrome profile, check that Red Clay Schoology and Red Clay Drive are signed in, then open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2-daily` prompt below into a new chat and save it as a shortcut named `loop2-daily`, replacing the older prompt.
+2. Open a new chat, choose **Sonnet**, paste the `loop2-notes` prompt and save it as `loop2-notes` (unchanged from before).
+3. Delete or stop the `loop2-feedback` shortcut.
+4. Only when `run loop2` cannot run: once the cloud run's rows are finished, run `loop2-daily`. It stops before the import, because the side panel cannot attach a file.
 
-The prompts hold no rules of their own. Everything they do comes from GitHub `main`, so a merged change reaches the next run without editing a shortcut.
+The prompts hold no rules of their own. Everything they do comes from GitHub `main`.
 
-`loop2-daily` (Sonnet, daily 7:30 AM):
+`loop2-daily` (Sonnet, after the cloud run):
 
 ```text
-You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology and Drive. This is the Loop 2 morning grade run, steps 1 and 2.
+You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and Drive. This is the Loop 2 Schoology run, step 1. The Loop 2 cloud run has already read turn-ins, written papers and staged scores.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
-3. Run steps 1 and 2 under "Run order" in that file, one at a time: open schedule/jobs/intake_sweep.md, then schedule/jobs/schoology_chrome_run.md, on main, and do each start prompt with the skills it links in kvond/school-skills on main. Read Schoology Notifications back to the last verified cutoff, so work turned in last night or over the weekend is included. Do not run steps 3 to 7, and judge no growth.
-4. Before each job, read today's Runs rows. If the job already has a finished row today, do only work that arrived after its cutoff; if nothing has, write one Runs row "nothing new since <cutoff>" and go on. If its row today is still open, write one Runs row saying another run is working, and stop. Otherwise claim the job in the Runs tab of the Grading Checklist before you write anything, and finish its row with what you did and what is left.
+3. Run step 1 under "Run order" in that file: open schedule/jobs/schoology_chrome_run.md on main and do its start prompt with the skills it links in kvond/school-skills on main. Do not score Drive turn-ins, write papers or judge growth.
+4. Before the job, read today's Runs rows. If the cloud run's rows are not finished, wait as "Run order" says. If the job already has a finished row today, do only work that arrived after its cutoff; if nothing has, write one Runs row "nothing new since <cutoff>". If its row today is still open, write one Runs row saying another run is working, and stop. Otherwise claim the job in the Runs tab of the Grading Checklist before you write anything, and finish its row with what you did and what is left.
 5. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF in the Runs tab, and say what is done and what is left.
-6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
-```
-
-`loop2-feedback` (Opus, daily 8:30 AM):
-
-```text
-You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology and Drive, on Opus. This is the Loop 2 feedback run, steps 3 to 5.
-
-1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
-2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
-3. Open the Runs tab of the Grading Checklist. Start only when today's rows for steps 1 and 2 are finished (done, held or handed off). If one is missing or still open, wait and check again every 5 minutes, for up to 45 minutes; then write a HANDOFF saying the feedback run waited on that step, and stop.
-4. Run steps 3 to 5 under "Run order" in that file, in order: open schedule/jobs/revision_papers_biology.md, then schedule/jobs/revision_papers_slides.md, then schedule/jobs/scan_growth_check.md, on main, and do each start prompt with the skills it links in kvond/school-skills on main. Hold any growth comparison you are unsure of, as student-feedback says.
-5. Before each job, read today's Runs rows. If the job already has a finished row today, do only work that arrived after its cutoff, and never rewrite a paper or packet already made; if nothing has, write one Runs row "nothing new since <cutoff>" and go on. If its row today is still open, write one Runs row saying another run is working, and stop. Otherwise claim the job in the Runs tab before you write anything, and finish its row with what you did and what is left. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF, and say what is done and what is left.
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```
 
 `loop2-notes` (Sonnet, daily 2:15 PM):
 
 ```text
-You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology and Drive. This is the Loop 2 notes run, steps 6 and 7: the Biology parent notes and letters.
+You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and Drive. This is the Loop 2 notes run, steps 2 and 3: the Biology parent notes and letters.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
 3. If today is not Monday, Wednesday or Friday, write one Runs row saying "not run: no notes due today", and stop.
-4. Run steps 6 and 7 under "Run order" in that file: on Monday and Wednesday open schedule/jobs/biology_lesson_notes.md, on Friday open schedule/jobs/friday_grade_letter.md, on main, and do its start prompt with the skills it links in kvond/school-skills on main. Use only grades this morning's run posted and read back. Do not run steps 1 to 5, and judge no growth.
+4. Run steps 2 and 3 under "Run order" in that file: on Monday and Wednesday open schedule/jobs/biology_lesson_notes.md, on Friday open schedule/jobs/friday_grade_letter.md, on main, and do its start prompt with the skills it links in kvond/school-skills on main. Use only grades this morning's run posted and read back. Judge no growth.
 5. Before the job, read today's Runs rows. If it already has a finished row today, write one Runs row "nothing new since <cutoff>" unless new work arrived, and never enter a note twice. If its row today is still open, write one Runs row saying another run is working, and stop. Otherwise claim the job in the Runs tab before you write anything, and finish its row with what you did and what is left. If you run low on usage or cannot go on, stop at a stage boundary, write the HANDOFF, and say what is done and what is left.
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```
+
+## Saved routines (December 10, 2026)
+
+Three Claude routines were saved on her UD Claude account on December 10, 2026. Since the split the same day (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"):
+
+| Routine | Now |
+|---|---|
+| `loop 2 grading` | The Loop 2 cloud run, with the wake-up in [duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run). Katherine runs it by hand each school morning; its 6:30 AM time comes off (Katherine turns it off on her Scheduled page). It does not look for a Chrome |
+| `loop 2 feedback` | Retired: its work is the cloud run. It stays off |
+| `loop2 notes` | Stays off: a December 10 test of `loop 2 grading` showed a cloud routine has no Claude in Chrome tools, so it cannot reach her Chrome. Notes start when she sends `run notes` |
+
+A routine's prompt can be changed only from the channel it posts into ([duet.md](duet.md#saved-routines)). **Only one starter per step:** `run notes` or the `loop2-notes` shortcut, not both; the Runs-tab claim keeps one writer if both run.
 
 ## Before you ask
 
@@ -162,4 +158,5 @@ Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit hand
 - Write to Infinite Campus, ever.
 - Start a second browser writer, or a second run while one is active.
 - Import a batch the preview does not match exactly.
+- Download a file to her computer (for example a CSV export). Read sheets on screen or in an HTML view (from the "loop 2 grading" routine prompt, 2026-12-10). The Schoology import attaches a CSV file ([scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), intake step 6). Whether that file may be saved to her computer is not decided. If the import cannot go on without it, hold the import, write it in the Runs row and follow it with one decision for Katherine ([rule 9](README.md#rules-for-every-executor)).
 - Treat a configured trigger, a time, or a passing test as a completed run.
