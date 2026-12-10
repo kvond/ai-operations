@@ -358,7 +358,7 @@
       "dependencies": [
         "Verify the school calendar before preparing a school-day brief.",
         "Read Posted log and Ready batches; distinguish verified posting from waiting batches.",
-        "After the Claude account that runs Claude Duet closes, this brief posts to the Hub (Katherine, 2026-12-05, \"6 hub\")."
+        "The brief writes nothing to the Teaching Hub (Katherine, 2026-12-09: \"no hub row needed in morning brief\"). Where it posts after the Claude account that runs Claude Duet closes is not decided."
       ],
       "skill_urls": [
         {
@@ -369,11 +369,10 @@
       "capabilities": [
         "Agenda/calendar/UDEL mail read",
         "Grading Checklist count-only records read",
-        "Authorized brief channel and existing Hub morning brief sheet write",
-        "After the Claude Duet account closes: the Hub morning brief sheet the Hub already reads"
+        "Authorized brief channel post"
       ],
       "completion_evidence": [
-        "One brief read back in its authorized destination; today's existing Hub morning brief row updated/read back.",
+        "One brief read back in its authorized destination.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -387,11 +386,11 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Prepare Schedule, Email, To do, Last night, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief and the same dated Hub row; report unknown sources plainly.",
+        "Prepare Schedule, Email, To do, Last night, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief; report unknown sources plainly.",
         "Last night (Katherine, 2026-12-10: \"so something I would check whenbi first get to school innthe morning? where would I find this?\"; \"Yes, build it\"): read every overnight_review Runs row since the previous school-day brief (Monday covers the weekend and Saturday's weekly line). Right after To do, add a short Last night part: the LAST NIGHT lines, what is stuck, and each batch pull request waiting for her merge, which also becomes a To do tick box. If nothing needs her, one line says so. If no row is found, say \"Last night: no overnight review row found.\" No student names."
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
-      "idempotency": "One row per Eastern date; update today's row and reconcile an uncertain post before retrying.",
+      "idempotency": "One brief per Eastern date; reconcile an uncertain post before retrying.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
