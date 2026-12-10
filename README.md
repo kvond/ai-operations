@@ -19,7 +19,7 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 
 ## Where other things live
 
-- School skills and School Claude prompts: `kvond/school-skills`, the only place they are edited.
+- School skills and Loop 2 Chrome worker prompts: `kvond/school-skills`, the only place they are edited.
 - Lesson Host backups and the weekly fake-student test: `kvond/lesson-host`.
 - Book skills: `kvond/personal-skills`.
 - Photo album skill: `kvond/photo-album-skills`.
