@@ -66,13 +66,13 @@ Each job starts when the one before it has finished (done, held, or not due toda
 
 ## Scheduled shortcuts
 
-Katherine starts the chain with three saved Claude in Chrome shortcuts, each scheduled daily in her Red Clay Chrome (Katherine, December 9, 2026: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). There is no school-days option, so each shortcut runs daily and its prompt checks the school day itself. She can press **Run now** on a scheduled task to start it earlier.
+Katherine starts the chain with three saved Claude in Chrome shortcuts, scheduled in her Red Clay Chrome (Katherine, December 9, 2026: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). There is no school-days option, so each prompt checks the school day itself. The first two run daily; `loop2-notes` runs every weekday, because the scheduler offers one weekday or all weekdays (Katherine, December 10, 2026: "I can only set 1 weekday or all the weekdays on the notes trigger"), and it stops itself on Tuesdays and Thursdays. She can press **Run now** on a scheduled task to start it earlier.
 
 | Shortcut | Starts | Model | Steps |
 |---|---|---|---|
 | `loop2-daily` | Daily, 7:30 AM; Run now for earlier | Sonnet, medium effort | 1 and 2: intake, Schoology import and readback |
 | `loop2-feedback` | Daily, 8:30 AM; Run now for earlier, once `loop2-daily` has finished | Opus | 3 to 5: Biology and Slides Revision Papers, then the scan growth check |
-| `loop2-notes` | Daily, 2:15 PM | Sonnet, medium effort | 6 and 7: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
+| `loop2-notes` | Weekdays, 2:15 PM (stops itself Tue/Thu) | Sonnet, medium effort | 6 and 7: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
 Every run reads back to the last verified cutoff (the Runs tab and Schoology Notifications), so it catches work turned in overnight or over the weekend whenever it starts. The intake and feedback runs are in the morning because students often finish work late at night or over the weekend (Katherine, December 9, 2026: "1 split"). Until December 9, 2026 the runs were at 2:15 and 3:15 PM.
 
@@ -85,7 +85,7 @@ Setup, done once by Katherine (a job run never edits them):
 1. On the computer with her Red Clay Chrome, open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2-daily` prompt below into a new chat and save it as a shortcut named `loop2-daily`. If an older `loop2-daily` exists, replace its prompt with this one.
 2. Open a new chat, choose **Opus**, paste the `loop2-feedback` prompt and save it as `loop2-feedback`, replacing the older one.
 3. Open a new chat, choose **Sonnet**, paste the `loop2-notes` prompt and save it as `loop2-notes`.
-4. Schedule each with the clock icon: `loop2-daily` **Daily 7:30 AM**, `loop2-feedback` **Daily 8:30 AM** (moved from 7:45), `loop2-notes` **Daily 2:15 PM**. Remove any old 2:15 or 3:15 PM schedule on the first two.
+4. Schedule each with the clock icon: `loop2-daily` **Daily 7:30 AM**, `loop2-feedback` **Daily 8:30 AM** (moved from 7:45), `loop2-notes` **Weekdays 2:15 PM** (all weekdays; it stops itself on Tuesdays and Thursdays). Remove any old 2:15 or 3:15 PM schedule on the first two.
 5. If the schedule screen shows a model, check each shortcut keeps its own. Whether a scheduled shortcut keeps the model it was saved with is not stated in the help pages; the first watched run confirms it.
 6. To start earlier, press **Run now** on `loop2-daily`, and on `loop2-feedback` only after `loop2-daily` has finished. The scheduled run later that day then finds its work done and writes one short row.
 
@@ -117,7 +117,7 @@ You are School Claude, in Katherine's Red Clay school Chrome, on Opus. This is t
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```
 
-`loop2-notes` (Sonnet, daily 2:15 PM):
+`loop2-notes` (Sonnet, weekdays 2:15 PM, stops itself Tue/Thu):
 
 ```text
 You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 notes run, steps 6 and 7: the Biology parent notes and letters.

@@ -33,7 +33,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. New on 2026-12-10. No routine is saved for it until the coordinator creates one after this merge. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. The coordinator created the routine \"Overnight review (11 PM)\" on the night of 2026-12-09; it runs daily at 11:07 p.m. Eastern and posts in my-efficiency. No run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "morning_brief",
