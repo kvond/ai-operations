@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: Loop 2 may run in UD Chrome on either computer; the API is UD Claude's
+
+Katherine, December 10, 2026, as recorded in the "loop 2 grading" routine prompt: "it could and should be either computer". The same day, in her main chat: "also school claude idn't have an api but ud claude does".
+
+What it means:
+
+1. **Either computer.** UD Chrome may run Loop 2 on her work Windows computer or on her home Mac. Either one is fine. This widens "on her work computer" in the December 10 entry "Loop 2 moves to UD Chrome on her work computer"; that entry is not edited.
+2. **How the 7:30 routine picks a computer.** The "loop 2 grading" routine checks which browsers are connected to Claude in Chrome. If none is, it stops and notifies her. If two are, it uses the work Windows one. It writes in each Runs row's Executor which computer it ran on.
+3. **Only one routine says this so far.** The rule is only in the "loop 2 grading" routine prompt. The 8:30 "loop 2 feedback" and 2:15 "loop2 notes" routine prompts still say "work computer". A routine's prompt can be changed only from the channel it posts into. The operating map and the System Map also still say "work computer".
+4. **The API is UD Claude's, not School Claude's.** From her December 4 message, the dispatcher notes said School Claude has "$20 a month" in API credits. School Claude has no API. The $20 figure stays as history, now unconfirmed for which account. She gave no amount or budget for UD Claude's API. The dispatcher stays design only, off, not funded or verified.
+
+Where it lives: [school-claude.md](../schedule/executors/school-claude.md) (the opening, "The computer must be awake", "Name the computer" and "Saved routines (December 10, 2026)"), the UD Chrome row in [NAMES.md](NAMES.md), [dispatcher.md](../schedule/executors/dispatcher.md), the Dispatcher line in the [executors README](../schedule/executors/README.md#how-the-next-ai-is-started) and [budget.md](cost-routing/budget.md).
+
 ## December 10, 2026: every working session keeps a handoff issue
 
 Katherine, December 10, 2026, in this session's chat: "If I run out of usuage on this account I'm going to switch to kvond12 Claude so keep working from a ledger or hand off or update of this mornings work so I can put that iin new claude when the switch is needed. This seems like a fundamental thing to do as part of operating procedures - what do you suggest?" Offered one rule, she answered: "approve the handoff rule".

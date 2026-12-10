@@ -8,7 +8,7 @@ Status: **other AI, access unverified.** Nothing in this file is a capability re
 
 Katherine's message starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. Do not work from older copies.
 
-A job's page in [schedule/jobs/](../jobs/) has one start prompt for any AI. It says what to do; this file says how you do it. Read this file as the entry file in its step 1, and for its usage-limit step follow [Limits](#limits) below, because you are not in the relay order. Use a Drive, Sheets or mail connector only after confirming it opens Katherine's Red Clay school account; otherwise hand that step to School Claude in the HANDOFF ([school-claude.md](school-claude.md#how-you-reach-each-tool)). Never edit or reconcile a saved routine or trigger as part of a job.
+A job's page in [schedule/jobs/](../jobs/) has one start prompt for any AI. It says what to do; this file says how you do it. Read this file as the entry file in its step 1, and for its usage-limit step follow [Limits](#limits) below, because you are not in the relay order. Use a Drive, Sheets or mail connector only after confirming it opens Katherine's Red Clay school account; otherwise hand that step to UD Chrome in the HANDOFF ([school-claude.md](school-claude.md#how-you-reach-each-tool)). Never edit or reconcile a saved routine or trigger as part of a job.
 
 ## Your role
 
