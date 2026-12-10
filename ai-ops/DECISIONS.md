@@ -6,7 +6,7 @@ Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/
 
 ## December 10, 2026: Loop 2 uses browser Claude, not the desktop app
 
-Katherine, December 10, 2026, in her chat: "and its better to use browser claude then desktop app claude to have access on both computers". Earlier the same day she said "there is no desktop app on my work computer", after a test showed the cloud routine `loop 2 grading` had no Claude in Chrome tools and could not reach her Chrome, and after she found no clock icon in her Claude extension for scheduling shortcuts.
+Katherine, December 10, 2026, in her chat: "and its better to use browser claude then desktop app claude to have access on both computers". She said it after a test showed the cloud routine `loop 2 grading` had no Claude in Chrome tools and could not reach her Chrome, after she said "there is no desktop app on my work computer", and after she found no clock icon in her extension for scheduling shortcuts ("there is no clock icon on ext").
 
 What it means:
 
