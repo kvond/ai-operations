@@ -23,12 +23,12 @@ Checked from a UD Claude cloud session with the same connectors her three Loop 2
 | Google account behind the connectors | Her UD account (the Gmail connector's sent mail is from it), except the Google Drive connector, which is her Red Clay account |
 | Grading Checklist, Schoology CSV Upload, Agenda 26-27 CLEAN, `Biology answers` | Opened by ID through the Sheets connector (sheet titles read) |
 | A Biology source deck | Opened by ID through the Slides connector |
-| Writes to the Grading Checklist | Earlier cloud routines wrote Runs rows (Executor "Claude Duet (scheduled routine)"); writes to the CSV Upload were not tested |
-| SCANS, FILES and student folders | At first not possible: the Google Drive connector's sign-in was unfinished. Katherine finished it on December 10 and it opened her **Red Clay** account: it listed the SCANS folder and read the Checklist's version history. Reading a scan, creating a Doc and writing in a student folder were not tried. The Docs connector can only read or edit an existing Doc |
+| Writes to the Grading Checklist | Earlier cloud routines wrote Runs rows (Executor "Claude Duet (scheduled routine)"); a write to the CSV Upload passed on December 10 (a temporary test tab, written, read back and deleted; no staged rows touched) |
+| SCANS, FILES and student folders | At first not possible: the Google Drive connector's sign-in was unfinished. Katherine finished it on December 10 and it opened her **Red Clay** account: it listed the SCANS folder and read the Checklist's version history. At Katherine's "run tests now" (December 10), it read one returned scan in SCANS, handwriting included, and created one Google Doc in the QA ONLY folder. Writing in a student folder was not tried. The Docs connector can only read or edit an existing Doc |
 | Student turn-in copies | Not tested |
 | Schoology, I-Tracker | No route: no Claude in Chrome tools in a cloud routine |
 
-Earlier cloud routines wrote Runs rows. Staging scores in the CSV Upload is untested, and a cloud run still only reads ([intake_sweep](../jobs/intake_sweep.md) step 9). Without the Red Clay Drive connector it cannot find or read new turn-ins or scans, or make Revision Papers; with it, a cloud run would be handling Red Clay student files in her UD Claude account. Whether Red Clay student data may be handled in her UD Claude account at all is Katherine's open decision; nothing here assumes it.
+Earlier cloud routines wrote Runs rows. A write to the CSV Upload works, but a cloud run still only reads ([intake_sweep](../jobs/intake_sweep.md) step 9). Without the Red Clay Drive connector it cannot find or read new turn-ins or scans, or make Revision Papers; with it, a cloud run would be handling Red Clay student files in her UD Claude account. Whether Red Clay student data may be handled in her UD Claude account at all is Katherine's open decision; nothing here assumes it.
 
 ## Expected route
 
