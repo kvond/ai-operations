@@ -299,6 +299,11 @@ class Tracks(unittest.TestCase):
         self.assertIn('"run loop2"', ro["shortcut_rule"])
         self.assertIn('"run notes"', ro["shortcut_rule"])
         self.assertIn("cannot attach the import file", ro["shortcut_rule"])
+        # Evening 2026-12-10: "id rather manually rin them the  ask you": her paused Scheduled tasks, run by hand, come first.
+        for task in ('"loop 2 grading"', '"loop 2 feedback"', '"loop2 notes"'):
+            self.assertIn(task, ro["shortcut_rule"])
+        self.assertIn("stay paused with no times", ro["shortcut_rule"])
+        self.assertIn("Fallback:", ro["shortcut_rule"])
         claude_md = (HERE / "executors" / "school-claude.md").read_text()
         self.assertIn("## How Loop 2 starts", claude_md)
         self.assertIn("Notes never start on their own", claude_md)

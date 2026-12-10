@@ -462,6 +462,7 @@
     ]
   ],
   "changes": [
+    "December 10, evening: You start each Loop 2 run yourself. With Chrome open on your work computer or Mac, run your paused Scheduled tasks by hand: \"loop 2 grading\", then \"loop 2 feedback\", and after 2:15 on Mon, Wed and Fri, \"loop2 notes\". Then ask your main chat to check (Katherine: \"id rather manually rin them the ask you\"). The tasks stay paused with no times. If a run can't attach the import file, send \"run loop2\" (or \"run notes\") and a helper drives your Chrome instead.",
     "December 10, 2 PM: Loop 2 now starts from your main chat. Send \"run loop2\" on a school day, and a helper drives your Chrome (work computer or Mac, whichever is awake and signed in to Red Clay) through intake, import, papers and scans. After 2:15 on Mon, Wed and Fri, send \"run notes\". The side-panel shortcuts stay as a fallback; they cannot attach the import file.",
     "December 10, afternoon: On Fridays the 7:30 run ends with a roster check: Schoology and Infinite Campus against the Grading Checklist and CSV Upload, new students added, any who left flagged, no one removed. Katherine chose not to ask the district about Red Clay sign-ins in her UD Chrome; a refused or warned sign-in stops that step and brings her one decision.",
     "December 10, later: The three Loop 2 shortcuts run by hand for now, at 7:30 AM, 8:30 AM and 2:15 PM. The Claude in Chrome extension in her UD Chrome profile shows no scheduling (no clock icon) on either of her accounts. They stay gray until she says each one is saved in UD Chrome.",

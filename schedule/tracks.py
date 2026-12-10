@@ -33,10 +33,10 @@ SCENARIOS = [
     ('none', 'Neither', False, False),
 ]
 YOUR_PART = {
-    'draft_for_approval': 'Send "run notes" in your main chat after 2:15 on Friday, then approve the drafts.',
+    'draft_for_approval': 'After 2:15 on Friday, run your Scheduled task "loop2 notes" (or send "run notes"), then approve the drafts.',
     'direct_request': 'You ask for it.',
-    'notes_on_own': 'Send "run notes" in your main chat after 2:15 on Mon and Wed; check the notes afterward.',
-    'chrome_run': 'Keep Chrome open and awake on your work computer or Mac, signed in to Red Clay, and send "run loop2" in your main chat.',
+    'notes_on_own': 'After 2:15 on Mon and Wed, run your Scheduled task "loop2 notes" (or send "run notes"); check the notes afterward.',
+    'chrome_run': 'With Chrome open and signed in to Red Clay, run your Scheduled task "loop 2 grading", then ask your main chat to check.',
 }
 NEXT_AI = 'AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab.'
 

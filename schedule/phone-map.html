@@ -83,7 +83,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 <div id="routMsg" class="note"></div>
 
 <footer>
-<p><b>UD Chrome</b> is your Chrome, signed in to Red Clay Schoology and Drive: your UD Chrome on your work computer or your Mac's Chrome, whichever is awake. It is the only AI that can open Schoology, I-Tracker and your school Drive. To start Loop 2, send <b>run loop2</b> in your main chat; after 2:15 on Mon, Wed and Fri, send <b>run notes</b>. A helper drives your Chrome and reports back there.</p>
+<p><b>UD Chrome</b> is your Chrome, signed in to Red Clay Schoology and Drive: your UD Chrome on your work computer or your Mac's Chrome, whichever is awake. It is the only AI that can open Schoology, I-Tracker and your school Drive. To start Loop 2, open Chrome and run your paused Scheduled tasks by hand: <b>loop 2 grading</b>, then <b>loop 2 feedback</b>, and after 2:15 on Mon, Wed and Fri, <b>loop2 notes</b>. Then ask your main chat to check. If a run can't attach the import file, send <b>run loop2</b> (or <b>run notes</b>) and a helper drives your Chrome instead.</p>
 <p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets).</p>
 <p>Rules live on GitHub: <a href="https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md">full system map</a> · <a href="https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit">Runs tab</a></p>
 </footer>
@@ -149,7 +149,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "School intake and CSV staging",
    "loop": 2,
    "time": "7:30 AM",
-   "when": "School days, 7:30 a.m. Eastern, first in UD Chrome's morning grade run (started by her \"run loop2\" in her main chat",
+   "when": "School days, 7:30 a.m. Eastern, first in UD Chrome's morning grade run (started by her, by hand, from her Scheduled task \"loop 2 grading\"",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -183,7 +183,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Schoology morning Chrome run",
    "loop": 2,
    "time": "7:30 AM",
-   "when": "School days, right after intake in the same 7:30 a.m. grade run (started by her \"run loop2\" in her main chat, or by hand as the fallback)",
+   "when": "School days, right after intake in the same 7:30 a.m. grade run (started by her, by hand, from her Scheduled task \"loop 2 grading\", or \"run loop2\" in her main chat as the fallback)",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -191,7 +191,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 2,
-   "your_part": "Keep Chrome open and awake on your work computer or Mac, signed in to Red Clay, and send \"run loop2\" in your main chat.",
+   "your_part": "With Chrome open and signed in to Red Clay, run your Scheduled task \"loop 2 grading\", then ask your main chat to check.",
    "outcomes": {
     "both": {
      "state": "runs",
@@ -217,7 +217,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology Lesson Host follow-ups and end-of-cycle papers",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (shortcut loop2-feedback, which Katherine runs by hand, or earlier after the grade run), so papers are ready to print in the morning",
+   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (started by Katherine, by hand, from her paused Scheduled task \"loop 2 feedback\" after the grade run",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -251,7 +251,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Google Slides Revision Papers",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (shortcut loop2-feedback, which Katherine runs by hand, or earlier after the grade run), so papers are ready to print in the morning",
+   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (started by Katherine, by hand, from her paused Scheduled task \"loop 2 feedback\" after the grade run",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -285,7 +285,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Scan growth check: returned Revision Papers",
    "loop": 2,
    "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, last job in UD Chrome's Loop 2 feedback run on Opus (shortcut loop2-feedback, run by hand), right after the two Revision Paper jobs",
+   "when": "School days, 8:30 a.m. Eastern, last job in UD Chrome's Loop 2 feedback run on Opus (her Scheduled task \"loop 2 feedback\", run by hand",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -353,7 +353,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology lesson notes",
    "loop": 2,
    "time": "2:15 PM",
-   "when": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes by hand), because the note is about that day's class",
+   "when": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in the notes run that Katherine starts by hand from her Scheduled task \"loop2 notes\" after 2:15 p.m. (fallback: \"run notes\" in her main chat), because the note is about that day's class",
    "days": "Monday and Wednesday after Biology",
    "group": "Some days of the week",
    "kind": "clock",
@@ -361,7 +361,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 6,
-   "your_part": "Send \"run notes\" in your main chat after 2:15 on Mon and Wed; check the notes afterward.",
+   "your_part": "After 2:15 on Mon and Wed, run your Scheduled task \"loop2 notes\" (or send \"run notes\"); check the notes afterward.",
    "outcomes": {
     "both": {
      "state": "runs",
@@ -421,7 +421,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Friday Biology grades-letter prompt",
    "loop": 2,
    "time": "2:15 PM",
-   "when": "Friday, 2:15 p.m. Eastern, in the notes run that Katherine starts by sending \"run notes\" in her main chat after 2:15 p.m. (fallback: shortcut loop2-notes by hand)",
+   "when": "Friday, 2:15 p.m. Eastern, in the notes run that Katherine starts by hand from her Scheduled task \"loop2 notes\" after 2:15 p.m. (fallback: \"run notes\" in her main chat)",
    "days": "Friday",
    "group": "Some days of the week",
    "kind": "clock",
@@ -429,7 +429,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 7,
-   "your_part": "Send \"run notes\" in your main chat after 2:15 on Friday, then approve the drafts.",
+   "your_part": "After 2:15 on Friday, run your Scheduled task \"loop2 notes\" (or send \"run notes\"), then approve the drafts.",
    "outcomes": {
     "both": {
      "state": "runs",
