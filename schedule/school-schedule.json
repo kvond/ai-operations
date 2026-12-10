@@ -576,7 +576,7 @@
     },
     {
       "id": "lesson_host_dismissal_feedback",
-      "title": "Biology Lesson Host inline feedback",
+      "title": "Biology Lesson Host follow-ups (timer posts)",
       "loop": 2,
       "trigger": {
         "type": "window",
@@ -595,8 +595,8 @@
       },
       "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern feedback window; the existing timer fires every 5 minutes all day (seen December 9, 2026)",
       "dependencies": [
-        "The existing timer is verified (December 9, 2026); still verify the authorized production answers/feedback binding and that feedback rows are posted.",
-        "Current route is fixed Cycle 09 feedback; personalized API follow-ups remain a separate off/draft proposal."
+        "The existing timer is verified (December 9, 2026); still verify that follow-ups are posted to students.",
+        "School Claude writes the Cycle 09 follow-ups in the 8:30 a.m. feedback run (lesson_host_feedback), in Your edit of the private sheet \"Lesson Host follow-ups (private)\". The script posts each note on its next follow-ups run (each minute on school days, 7 a.m. to 9 p.m., every 5 minutes after 4 p.m.); this 2:15 to 2:59 p.m. run posts any still waiting, once that lesson day has been taught. While an answer waits for School Claude, no fixed line posts for it. Running disableAiFollowups brings back the fixed lines (kvond/lesson-host release/ai-followups, live in the Red Clay project since December 9, 2026, deployed as version 12)."
       ],
       "skill_urls": [
         {
@@ -608,13 +608,13 @@
         "Existing approved Lesson Host runtime and private answers/feedback sheets"
       ],
       "completion_evidence": [
-        "Actual newly posted fixed feedback matched and read back against the correct student/answer; private receipt distinguishes feedback from grading/import.",
+        "A posted follow-up read back on the right student's answer, in Lesson Host Teacher View or the student page; the follow-ups sheet row reads posted. The private receipt keeps feedback apart from grading and import.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "Script, purpose unconfirmed until the Lesson Host channel reports what the live script does. In the repo source (kvond/lesson-host, Cycle 09 conceptual feedback) this timer posts fixed, authored Cycle 09 follow-up lines, not AI feedback, between 2:15 and 2:59 p.m. on taught days, into an owner-private sheet; the live script has no AI key. Lesson Host feedback written for students is now School Claude's job, lesson_host_feedback, in the follow-ups sheet once School Claude mode is installed. Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. On the night of December 9, 2026, Katherine found no evidence of feedback, and students' earlier answers no longer show in Lesson Host (Katherine: \"not only can't I find any evidence for feedback - all the students former answers are now lost\").",
-        "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
+        "detail": "Since the night of December 9, 2026 (Katherine, 2026-12-09: \"Approve\", fixing this row so it says School Claude writes the follow-ups in the 8:30 run), School Claude writes the Cycle 09 follow-ups in the 8:30 a.m. feedback run (lesson_host_feedback), and the Red Clay Lesson Host script posts them: on its next follow-ups run, or in this 2:15 to 2:59 p.m. run, once that lesson day has been taught. While an answer waits for School Claude, this run posts no fixed line for it. School Claude mode was installed and the web app deployed as version 12 that night; the live Cycle 09 file matches kvond/lesson-host main. Trigger verified December 9, 2026: one time-based trigger on postC09ConceptFeedbackAtDismissal_ fires every 5 minutes all day and acts only between 2:15 and 2:59 p.m.; it completed without errors that night. Posting to students is not verified yet: the first School Claude follow-ups are due in the December 10 feedback run.",
+        "last_known_executor": "Lesson Host timer (Apps Script, Red Clay account), posting what School Claude wrote",
         "runtime_verified": false
       },
       "startup_instructions": [
@@ -622,7 +622,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Inspect or continue the already-authorized existing timer. The window does not specify a polling frequency and is not permission to create another timer. Follow the current fixed-feedback procedure; do not install or enable draft personalized AI follow-ups."
+        "Inspect the already-authorized existing timer only. The window does not specify a polling frequency and is not permission to create another timer. No AI writes follow-ups in this job: School Claude writes them in lesson_host_feedback at 8:30 a.m., and the timer posts them. Never open, edit, run or switch off anything in the Lesson Host Apps Script project."
       ],
       "catch_up": "Within the verified existing runtime, resume unprocessed answer versions once. Outside the window, inspect and hand off; do not invent missed ticks or launch a catch-up timer.",
       "idempotency": "Deduplicate by the existing student/answer/version keys; verify posted feedback before retrying.",
@@ -632,10 +632,11 @@
         "cloud": "none"
       },
       "inputs": [
-        "Production answers"
+        "Production answers",
+        "School Claude's notes in Lesson Host follow-ups (private)"
       ],
       "outputs": [
-        "Feedback rows"
+        "Follow-ups posted to student pages"
       ],
       "receipt_location": "The existing Lesson Host timer's own receipt; feedback rows matched and read back",
       "cost_route": {
@@ -1028,7 +1029,7 @@
       "dependencies": [
         "School Claude writes Lesson Host feedback, in the 8:30 a.m. feedback run on Opus (Katherine, 2026-12-09: \"yes it should be school claude\", answering whether School Claude should write it because the Red Clay Lesson Host script has no AI key).",
         "Where students see feedback (kvond/lesson-host, read 2026-12-09): the follow-up box beside each saved Cycle 09 answer. It is filled only from the owner-private sheet \"Cycle 09 feedback and revisions (private)\", tab C09 Feedback, which the 2:15 to 2:59 p.m. Apps Script run writes with checked keys. A row written by hand fails those checks, so School Claude must never write that sheet.",
-        "The place School Claude writes (kvond/lesson-host pull request 12, Katherine, 2026-12-09: \"this is a yes AND after the fix give 09 a feedback run\"): the owner-private sheet \"Lesson Host follow-ups (private)\", tab Follow-ups. Once School Claude mode is installed in the Red Clay Lesson Host project (setupAiFollowups, then enableSchoolClaudeFollowups), each new Cycle 09 answer is listed there each minute with Status \"for School Claude\" and its lesson words in Why. A note written in Your edit posts to the student page on the next one-minute run, through the Cycle 09 rules. Until that is installed, this job holds.",
+        "The place School Claude writes (kvond/lesson-host pull request 12, Katherine, 2026-12-09: \"this is a yes AND after the fix give 09 a feedback run\"): the owner-private sheet \"Lesson Host follow-ups (private)\", tab Follow-ups. Once School Claude mode is installed in the Red Clay Lesson Host project (setupAiFollowups, then enableSchoolClaudeFollowups), each new Cycle 09 answer is listed there each minute with Status \"for School Claude\" and its lesson words in Why. A note written in Your edit posts to the student page on the next one-minute run, through the Cycle 09 rules. School Claude mode was installed on the night of December 9, 2026.",
         "The answers sheet column \"Feedback shown after this version\" is not where students see feedback; it stayed empty while feedback was expected, so it is not proof either way.",
         "Runs after the scan growth check, so the feedback run's Revision Paper work comes first."
       ],
@@ -1061,7 +1062,7 @@
       ],
       "status": {
         "state": "not_started",
-        "detail": "New on 2026-12-09 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). It runs once Lesson Host pull request 12 is merged and School Claude mode is installed in the Red Clay Lesson Host project; until then it holds. No run yet.",
+        "detail": "New on 2026-12-09 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). Lesson Host pull request 12 is merged, School Claude mode was installed in the Red Clay Lesson Host project that night, and the web app was deployed as version 12, so a note in Your edit shows on the student page. First run due in the December 10 feedback run. No run yet.",
         "last_known_executor": "none yet",
         "runtime_verified": false
       },

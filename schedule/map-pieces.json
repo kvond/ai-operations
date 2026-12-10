@@ -160,9 +160,9 @@
         },
         {
           "id": "lhfb",
-          "title": "Lesson Host feedback · Cycle 09",
+          "title": "Lesson Host follow-ups · Cycle 09",
           "job_id": "lesson_host_dismissal_feedback",
-          "summary": "The existing Red Clay Apps Script posts fixed follow-ups and inline revision boxes for Cycle 09 during the 2:15–2:59 PM school-day window. It is not an AI clock job and does not generate Revision Papers. The proposed personalized follow-up timer is off and must not be treated as deployed."
+          "summary": "School Claude writes the Cycle 09 follow-ups in the 8:30 AM feedback run; the existing Red Clay Apps Script posts them to the student page, on its next one-minute follow-ups run or in the 2:15–2:59 PM school-day run, once the lesson day is taught. While an answer waits for School Claude, no fixed line posts. It does not generate Revision Papers."
         },
         {
           "id": "lhgrades",
