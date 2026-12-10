@@ -29,7 +29,7 @@ flowchart LR
 | 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | School days, 2:15 p.m. Eastern; for her 24-hour Loop 2 test School Claude runs it in her school (Red Clay) Chrome | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger reported; not verified |
 | 🟦 2 | [Biology lesson notes](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, 2:15 p.m. Eastern; starts on its own, with no attendance step | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger reported; not verified |
 | 🟦 2 | [Biology Lesson Host inline feedback](schedule/README.md) (`lesson_host_dismissal_feedback`) | School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified | Existing timer; AI inspects only · [prompts](schedule/jobs/lesson_host_dismissal_feedback.md) | Trigger reported; not verified |
-| 🟩 1 | [After-school brief](schedule/README.md) (`after_school_brief`) | School days, 2:20 p.m. Eastern | Relay order · [prompts](schedule/jobs/after_school_brief.md) | Trigger reported; not verified |
+| 🟩 1 | [After-school brief](schedule/README.md) (`after_school_brief`) | Off since December 9, 2026 (was school days, 2:20 p.m.) | Relay order · [prompts](schedule/jobs/after_school_brief.md) | Off; Katherine turned it off |
 | 🟦 2 | [Biology Lesson Host Revision Papers](schedule/README.md) (`revision_papers_biology`) | School days, 3:15 p.m. Eastern, in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback); separate job, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_biology.md) | Reported broken; repair unverified |
 | 🟦 2 | [Google Slides Revision Papers](schedule/README.md) (`revision_papers_slides`) | School days, 3:15 p.m. Eastern, in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback); separate job, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_slides.md) | Reported broken; repair unverified |
 | 🟦 2 | [Scan growth check: returned Revision Papers](schedule/README.md) (`scan_growth_check`) | School days, 3:15 p.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (shortcut loop2-feedback), right after the two Revision Paper jobs | Relay order · [prompts](schedule/jobs/scan_growth_check.md) | New; not run yet |
@@ -49,7 +49,6 @@ Each job by the AI that does it, and what happens when one is out. **School Clau
 | 4:27 AM · School days | [Morning School Brief](schedule/jobs/morning_brief.md) | — | Does it (Morning school brief) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 2:15 PM · School days | [School intake and CSV staging](schedule/jobs/intake_sweep.md) | Does it | Only reads; writes nothing (School: weekday sweep (2:15 PM)) | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
 | 2:15 PM · School days | [Biology Lesson Host inline feedback](schedule/jobs/lesson_host_dismissal_feedback.md) | — | — | Runs on its own (the Lesson Host timer). No AI needed. | Runs on its own (the Lesson Host timer). No AI needed. |
-| 2:20 PM · School days | [After-school brief](schedule/jobs/after_school_brief.md) | — | Does it (After-school brief) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 2:30 PM · School days | [Schoology afternoon Chrome run](schedule/jobs/schoology_chrome_run.md) | Does it | — | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
 | 3:15 PM · School days | [Biology Lesson Host Revision Papers](schedule/jobs/revision_papers_biology.md) | Does it | Only reads; writes nothing (School: Biology Lesson Host Revision Papers (2:30 PM)) | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
 | 3:15 PM · School days | [Google Slides Revision Papers](schedule/jobs/revision_papers_slides.md) | Does it | Only reads; writes nothing (School: Google Slides Revision Papers, Forensics and A&P (2:30 PM)) | Waits for School Claude. Nothing is entered; the morning brief lists it. | School Claude does it. |
@@ -61,6 +60,7 @@ Each job by the AI that does it, and what happens when one is out. **School Clau
 | 8:00 AM · First Saturday of each month | [Savings and deals scan](schedule/jobs/savings_scan.md) | — | — | No AI is set up for it yet. | No AI is set up for it yet. |
 | 10:53 PM · Daily | [Nightly Loop 2 check](schedule/jobs/nightly_maintenance.md) | — | Does it (School: nightly maintenance) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | When asked · On Katherine's request | [Agenda changes on request](schedule/jobs/agenda_notes.md) | Does it | Does it | When you ask, whichever AI you are talking to does it. | When you ask, whichever AI you are talking to does it. |
+| Off · Off since December 9 | [After-school brief](schedule/jobs/after_school_brief.md) | — | — | Off. Katherine turned it off; no AI runs it. | Off. Katherine turned it off; no AI runs it. |
 
 With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.
 
@@ -195,7 +195,7 @@ School-day schedule, mail needing you, tasks, Loop actions and the A&P lesson/de
 
 ### After-school brief
 
-At 2:20 PM, five minutes after intake, report what to finish before leaving, what to take home, what is next and any applicable at-home action. If the sweep has not finished, say so. One post, no school-day texts.
+Off. Katherine dropped it on December 9, 2026 ("can we drop the 2:20 after school brief? ive added too many parts to the map wothout ensuring they are working"), and its routine is switched off. No AI runs it or posts an after-school brief.
 
 ### Agenda and Schoology updates
 
@@ -344,9 +344,9 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 | 5:45 AM CSV import prep | 2:15 intake; import in the 2:30 Chrome run. |
 | 4 AM, noon, 2 PM, 8 PM FILES sweeps | Retired; one 2:15 intake, including SCANS. |
 | 8 PM sweep heads-up | 2:15 intake alert. |
-| 2 PM after-school brief | 2:20 after-school brief. |
-| 2:15 wrap / take home / next | 2:20 after-school brief. |
-| 2:30 at-home brief | 2:20 after-school brief. |
+| 2 PM after-school brief | Off; the after-school brief was dropped December 9, 2026. |
+| 2:15 wrap / take home / next | Off; the after-school brief was dropped December 9, 2026. |
+| 2:30 at-home brief | Off; the after-school brief was dropped December 9, 2026. |
 | Thu 3 PM two-week prep | Thursday 3 PM lesson prep. |
 | 3 PM Agenda and Schoology due dates | Agenda on request; due dates at the end of the 2:30 Chrome run. |
 | Mon/Wed/Thu 11 PM maintenance | Daily 10:53 PM maintenance, with Saturday 8 AM review. |
@@ -360,6 +360,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 9, night: Katherine dropped the 2:20 after-school brief ("can we drop the 2:20 after school brief?"). Its routine is off and the job is marked off; no AI runs it.
 - December 9: Loop 2 runs on two triggers. loop2-daily at 2:15 on Sonnet ends at the Schoology import and judges no growth; loop2-feedback at 3:15 on Opus (renamed from loop2-papers) writes the Revision Papers, then runs the new scan growth check: returned paper scans are judged for growth, filed in student folders, graded for revision completion as extra credit, and imported into Schoology (Katherine: "those scans need to be evaluated for growth then stored in individual student folders"). The 3:15 trigger stays off until she says it is on.
 - December 9: School Claude owns both Revision Paper jobs; a cloud routine for them only reads (Katherine's Loop 2 project brief: School Claude is the only Loop 2 worker, cloud routines only read and report). School Claude runs Loop 2 as one chain, one job at a time: intake, the Schoology run, Mon/Wed notes, the Friday letter, then the two Revision Paper jobs, started by two daily Claude in Chrome shortcuts: loop2-daily at 2:15 on Sonnet medium for steps 1 to 4, and loop2-papers (now loop2-feedback) at 3:15 on Opus for the Revision Papers (Katherine: "shift to opus at the revisions step"). Each loop has a worker slot and how-to file: Loop 1 school ChatGPT and Loop 3 UD Claude cloud routines are slots for later.
 - December 9: the Teaching Hub is not part of any loop; its job is to display Katherine's agenda ("I think you should take the hub out of it"). Loop steps no longer read, write or check it. Waiting on her: a new private home for the student standing rules file, and whether the morning brief keeps its Hub row.

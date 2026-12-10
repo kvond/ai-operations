@@ -26,8 +26,10 @@ class ScheduleTiming(unittest.TestCase):
 
     def test_fifteen_jobs_and_one_manual_job(self):
         self.assertEqual(len(self.data["jobs"]), 15)
-        manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES}
+        manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES | {"off"}}
         self.assertEqual(manual, {"agenda_notes"})
+        off = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] == "off"}
+        self.assertEqual(off, {"after_school_brief"})  # Katherine dropped it, 2026-12-09
 
     def test_eastern_dst_uses_local_wall_clock(self):
         winter = self.items("2026-12-04T00:00:00-05:00", "2026-12-04T23:59:00-05:00")
@@ -193,6 +195,8 @@ class ScheduleTiming(unittest.TestCase):
         manifest = self.data["runtime_policy"]["handoff"]
         self.assertIn("does not establish exclusive ownership", manifest)
         for job in self.data["jobs"]:
+            if job["trigger"]["type"] == "off":
+                continue  # an off job runs nothing, so it makes no live write
             startup = " ".join(job["startup_instructions"])
             with self.subTest(job=job["id"]):
                 self.assertIn("hold any live write whose exclusive ownership cannot be verified", startup)
@@ -214,7 +218,7 @@ class Tracks(unittest.TestCase):
         self.assertEqual(self.tracks.check(self.data), [])
         routines = self.tracks.saved_routines()
         self.assertEqual(routines["intake_sweep"], "School: weekday sweep (2:15 PM)")
-        self.assertEqual(len(routines), 10)
+        self.assertEqual(len(routines), 9)  # after-school brief routine off, 2026-12-09
         self.assertIn("intake_sweep", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
 
     def test_drift_is_caught(self):
@@ -241,7 +245,7 @@ class Tracks(unittest.TestCase):
     def test_with_both_on_only_unset_jobs_fail_to_run(self):
         states = {r["id"]: r["outcomes"]["both"]["state"] for r in self.tracks.plan(self.data)}
         self.assertEqual({k for k, v in states.items() if v in ("waits", "part")}, set())
-        self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan"})
+        self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan", "after_school_brief"})
 
     def test_revision_papers_are_school_claudes_and_cloud_only_reads(self):
         for job_id in ("revision_papers_biology", "revision_papers_slides"):

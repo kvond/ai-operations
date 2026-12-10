@@ -23,6 +23,7 @@ STATES = {
     'reported_broken_unverified_repair': 'Reported broken; repair unverified',
     'on_demand_runtime_unverified': 'When asked; outcome unverified',
     'not_started': 'New; not run yet',
+    'off': 'Off; Katherine turned it off',
 }
 ROUTE_NAMES = {'script': 'Script', 'chat_plan': 'Chat plan AI', 'api_model': 'API model'}
 
@@ -55,6 +56,7 @@ TRIGGER_TEXT = {
     'draft_for_approval': 'Starts on its own at the clock time once its inputs are verified, with no reply from Katherine. It stops at drafts: nothing is entered or sent until Katherine approves them.',
     'chrome_run': 'At 2:30 p.m. on school days, School Claude starts the run in Katherine\'s school (Red Clay) Chrome on her Mac or her Windows computer, signed in to Schoology, for now (Katherine, 2026-12-07). No Go tap.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
+    'off': 'Off. Katherine turned this job off and its routine is switched off. Nothing starts it; do not run it.',
     'existing_timer_only': 'Inspect the existing Lesson Host timer window only. Do not poll, replay ticks or request a new timer.',
 }
 

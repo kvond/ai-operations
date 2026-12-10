@@ -29,7 +29,7 @@ You work through connectors and repo access, not a browser of your own. Use a Dr
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A3 to A6 pass:** `morning_brief`, `after_school_brief`, `intake_sweep`, `two_week_prep`, `nightly_maintenance`, `weekly_review`, `agenda_notes`.
+- **Natural fit, if A3 to A6 pass:** `morning_brief`, `intake_sweep`, `two_week_prep`, `nightly_maintenance`, `weekly_review`, `agenda_notes`.
 - **Papers:** `revision_papers_biology` and `revision_papers_slides` are School Claude's (Katherine's Loop 2 project brief, December 9, 2026: cloud routines only read). A cloud run of either only reads and reports; it writes no paper, packet or Printables link. Both stay reported broken until a real run is verified.
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has the signed-in Red Clay Chrome, by Katherine's message.
 
@@ -64,13 +64,12 @@ As lead, split work into lanes only when it helps. Give each lane its output, so
 
 ## Saved routines
 
-Katherine's 11 Claude Duet routines only point to GitHub (Katherine, 2026-12-07: "b"; see the [decision](../../ai-ops/DECISIONS.md#december-7-2026-each-claude-duet-routine-only-points-to-github)). Each routine's prompt is one of the two wake-ups below. The rules live on the job page and its skills, never in the prompt. A routine keeps its own time and on/off.
+Katherine's 10 Claude Duet routines only point to GitHub (Katherine, 2026-12-07: "b"; see the [decision](../../ai-ops/DECISIONS.md#december-7-2026-each-claude-duet-routine-only-points-to-github)). Each routine's prompt is one of the two wake-ups below. The rules live on the job page and its skills, never in the prompt. A routine keeps its own time and on/off. The after-school brief routine is off; Katherine dropped it on December 9, 2026.
 
 | Routine | Points to |
 |---|---|
 | Morning school brief | [`morning_brief`](../jobs/morning_brief.md) |
 | School: weekday sweep (2:15 PM) | [`intake_sweep`](../jobs/intake_sweep.md) |
-| After-school brief | [`after_school_brief`](../jobs/after_school_brief.md) |
 | School: daily Biology parent notes | [`biology_lesson_notes`](../jobs/biology_lesson_notes.md) |
 | School: Google Slides Revision Papers, Forensics and A&P (2:30 PM) | [`revision_papers_slides`](../jobs/revision_papers_slides.md) |
 | School: Biology Lesson Host Revision Papers (2:30 PM) | [`revision_papers_biology`](../jobs/revision_papers_biology.md) |

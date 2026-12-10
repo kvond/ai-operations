@@ -57,6 +57,8 @@ def kind(job):
         return 'timer'
     if t == 'event':
         return 'ask'
+    if t == 'off':
+        return 'off'
     return 'clock'
 
 
@@ -66,6 +68,8 @@ def outcome(job, school_on, cloud_on):
     state is one of: runs, part, waits, ask, unset.
     """
     k = kind(job)
+    if k == 'off':
+        return 'unset', 'Off. Katherine turned it off; no AI runs it.'
     if k == 'timer':
         return 'runs', 'Runs on its own (the Lesson Host timer). No AI needed.'
     tr = job['tracks']
@@ -99,13 +103,15 @@ def outcome(job, school_on, cloud_on):
     return 'unset', 'No AI is set up for it yet.'
 
 
-GROUPS = ['School days', 'Some days of the week', 'Every night', 'When you ask']
+GROUPS = ['School days', 'Some days of the week', 'Every night', 'When you ask', 'Off']
 
 
 def group(job):
     t = job['trigger']
     if kind(job) == 'ask':
         return 'When you ask'
+    if kind(job) == 'off':
+        return 'Off'
     days = sorted(t.get('days', []))
     if days == [1, 2, 3, 4, 5, 6, 7]:
         return 'Every night'
@@ -133,6 +139,8 @@ def time_label(job):
     t = job['trigger']
     if kind(job) == 'ask':
         return 'When asked'
+    if kind(job) == 'off':
+        return 'Off'
     if kind(job) == 'timer':
         return clock(t['start'])
     return clock(t['time'])

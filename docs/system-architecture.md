@@ -102,7 +102,7 @@ What already exists, and what this draft adds:
 ### How intake runs each school day
 
 1. **2:15 p.m. intake sweep (AI).** For her 24-hour Loop 2 test, School Claude runs it in her school Chrome (Katherine, December 8: "School Claude does it"); a cloud 2:15 sweep only reads. It reads Schoology Notifications, School Drive FILES, Lesson Host answers, SCANS, the CSV Upload sheet and the Submission audit rows. Stages the Schoology CSV and Ready batches. Writes its row in Sweep receipts.
-2. **2:20 p.m. after school brief (AI).** Turns the record into one short list in three groups:
+2. **The 2:20 p.m. after school brief is off** (Katherine dropped it December 9, 2026). It turned the record into one short list in three groups:
    - **Taken off your plate:** what an AI did or will do today, each item linked to its receipt.
    - **Yours to do:** what only she may do, each with where and by when.
    - **Waiting on you:** the open decisions from the Waiting on you tab, oldest first.
@@ -161,7 +161,7 @@ Proposed: a **Waiting on you** tab in the Grading Checklist, one row per item.
 
 ### How she sees and answers them
 
-- The morning brief and the after school brief list open rows first.
+- The morning brief lists open rows first.
 - The Hub's Lessons page shows the count of open rows. The Hub only reads the Checklist (its account has Viewer access), so it shows escalations but never holds them.
 - Whichever AI she is talking to reads the tab and asks the oldest open item first, one at a time, with a menu (Decision 3).
 - When she answers, that AI writes her words into the row with the source and date, as Working Agreement 15 requires. A lasting decision also goes into [`ai-ops/DECISIONS.md`](../ai-ops/DECISIONS.md) by PR, as her December 1 rule requires.
@@ -193,7 +193,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Intake sweep, 2:15 p.m. | Find new work, stage grades | AI | Drive, answers, scans, Submission audit | CSV, Ready batches | Sweep receipts row and Last run date row read back |
 | Biology lesson notes, Mon and Wed | Tell families what was and wasn't done, with her make-up line | AI, on its own | Lesson site export, I-Tracker | Saved notes | Each note reopened; entered and held counts |
 | Lesson Host dismissal feedback, 2:15 to 2:59 p.m. | Post fixed feedback | Script (existing timer) | Production answers | Feedback rows | Feedback matched and read back |
-| After school brief, 2:20 p.m. | Tell her what came in | AI | Checklist, chats | One brief | Brief read back |
+| After school brief (off since December 9, 2026) | Tell her what came in | AI | Checklist, chats | One brief | Brief read back |
 | Revision Papers, two lanes, 3:15 p.m. (then the scan growth check) | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
 | Schoology Chrome run, 2:30 p.m. | Import Ready CSVs, due dates, read Notifications | AI driving her Chrome | Ready batches, CSV | Saved scores, Posted log | Each saved score reopened; Posted log reconciled |
 | Two week prep, Thursday 3 p.m. | Prepare the next two lessons | AI | Agenda, calendar, sources | Draft decks and guides, prep handoff | Readiness handoff verified |
@@ -353,7 +353,7 @@ For scale: a morning brief with about 20,000 tokens of input and 1,500 tokens of
 | Intake sweep | Drive and answers; Checklist write; Notifications page through Chrome | AI | Chat plan AI | Haiku batch for scoring short answers, if a plan is out of usage | $0 to a few cents |
 | Biology lesson notes | Her Chrome | AI | Chat plan AI driving her Chrome | Katherine by hand | $0 |
 | Lesson Host dismissal feedback | Existing Lesson Host timer | Script | Same | None | $0 |
-| After school brief | Checklist read; destination still open | AI | Chat plan AI | Haiku API | $0 |
+| After school brief (off) | Checklist read; destination still open | AI | Chat plan AI | Haiku API | $0 |
 | Revision Papers, two lanes | Drive write; PDF render | AI | Script renders papers and the packet; AI only where wording needs judgment | AI for all of it | $0 |
 | Schoology Chrome run | Her signed in UD Chrome on Windows | AI | The only route: an AI driving that Chrome | Katherine by hand | $0 |
 | Two week prep | Strong reasoning; deck building | AI | Chat plan, strongest model | None | $0 |

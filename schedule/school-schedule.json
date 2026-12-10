@@ -546,23 +546,14 @@
       "title": "After-school brief",
       "loop": 1,
       "trigger": {
-        "type": "clock",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "time": "14:20",
-        "school_day_required": true,
-        "action": "authorized_work"
+        "type": "off",
+        "action": "off",
+        "was": "School days, 2:20 p.m. Eastern",
+        "turned_off": "2026-12-09"
       },
-      "eastern_cadence": "School days, 2:20 p.m. Eastern",
+      "eastern_cadence": "Off since December 9, 2026 (was school days, 2:20 p.m.)",
       "dependencies": [
-        "Read current main-chat actions, Checklist outcomes and tomorrow's verified prep.",
-        "Reconcile existing 2:15/2:35 wording or saved triggers to the current 2:20 map before claiming the schedule is aligned.",
-        "After the Claude account that runs Claude Duet closes, this brief posts to the Hub (Katherine, 2026-12-05, \"6 hub\")."
+        "Off. Katherine dropped it on 2026-12-09: \"can we drop the 2:20 after school brief? ive added too many parts to the map wothout ensuring they are working\". Its routine is switched off. No AI runs it; it comes back only if Katherine turns it on again."
       ],
       "skill_urls": [
         {
@@ -577,28 +568,24 @@
         "After the Claude Duet account closes: the Hub, which has no after-school brief place yet"
       ],
       "completion_evidence": [
-        "One current after-school brief read back in main chat; no text messages sent.",
+        "None: the job is off. A run started for it writes one Runs row, \"not run: after-school brief is off\".",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_reported_unverified",
-        "detail": "The map reports a saved trigger; latest execution and enabled state have not been independently read back.",
-        "last_known_executor": "AI (the map names no specific AI; execution unverified)",
+        "state": "off",
+        "detail": "Katherine turned it off on 2026-12-09 and its routine is switched off. No AI runs it.",
+        "last_known_executor": "none",
         "runtime_verified": false
       },
       "startup_instructions": [
-        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
-        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Post the practical actions waiting on Katherine, Ready batches not posted, notes to review and tomorrow's prep/printing. Do not wait for the 2:30 work just to describe what is already known; name pending outcomes."
+        "Off since 2026-12-09 (Katherine dropped it). Do not run it, and do not post an after-school brief. If you were started for it, write one Runs row saying \"not run: after-school brief is off\" and stop."
       ],
-      "catch_up": "Refresh today's useful brief once. Do not send historical after-school briefs.",
+      "catch_up": "None. The job is off.",
       "idempotency": "One brief per Eastern day; reconcile an uncertain post before retrying.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
-        "cloud": "runs"
+        "cloud": "none"
       },
       "inputs": [
         "Checklist",

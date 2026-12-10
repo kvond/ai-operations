@@ -126,29 +126,6 @@
       "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
-      "id": "after_school_brief",
-      "name": "After-school brief",
-      "owner": "Assigned authorized AI",
-      "days": [
-        "mon",
-        "tue",
-        "wed",
-        "thu",
-        "fri"
-      ],
-      "time": "14:20",
-      "receipt_due_minutes": 60,
-      "work_bucket": "after_school_brief",
-      "skill": "schedule/README.md",
-      "procedure_urls": [
-        "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#school-day-text-reminders"
-      ],
-      "runtime": "runtime_unverified",
-      "receipt_channel_verified": false,
-      "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
-    },
-    {
       "id": "revision_papers_biology",
       "name": "Biology Lesson Host Revision Papers",
       "owner": "Assigned authorized AI",
