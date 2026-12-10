@@ -1,6 +1,10 @@
-# School Claude
+# UD Chrome (Loop 2 Chrome worker)
 
-School Claude is the Claude in Chrome extension in Katherine's Red Clay Chrome profile ([NAMES.md](../../ai-ops/NAMES.md)). It is open with Schoology on the home laptop, and on the school computer. Loop 2's scheduled shortcuts run in the Chrome on the computer that is awake at their times. On the home laptop Dot opens it through Desktop Commander. At school Katherine uses it directly.
+UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Delaware) Chrome profile on her work computer, signed in there to her Red Clay Schoology and Drive ([NAMES.md](../../ai-ops/NAMES.md)). Its shortcut prompts call it UD Claude. The work computer is open during the school day, so Loop 2's scheduled shortcuts start there (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open").
+
+Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
+
+**Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses the sign-in or warns about it, stop that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, she asks the district; the next option is to run that step by hand in her Red Clay Chrome ([rule 9](README.md#rules-for-every-executor)).
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 
@@ -12,7 +16,7 @@ A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file sa
 
 ## How you reach each tool
 
-Everything goes through this Chrome, signed in to Katherine's Red Clay account. Never use a connector for school files, even one that is offered: a Google connector here opens another account, not Red Clay, so it cannot see her school Drive (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+Everything goes through this Chrome, in the tabs signed in to Katherine's Red Clay account. Never use a connector for school files, even one that is offered: a Google connector here opens another account (her UD account), not Red Clay, so it cannot see her school Drive (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
 
 | What | How |
 |---|---|
@@ -45,7 +49,7 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 7:30 AM (yours for her 24-hour Loop 2 test, Katherine, December 8, 2026: "School Claude does it"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (no Go tap; for now it is yours, in the school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either machine"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves; Katherine, December 9, 2026: "all of loop 2 is on school claide"), `revision_papers_biology` and `revision_papers_slides` (yours, with A3, A4 and A9 also passing; Katherine's Loop 2 project brief, December 9, 2026: School Claude is the only Loop 2 worker and cloud routines only read; both stay reported broken until a real run is read back), `scan_growth_check` (yours, last in the 8:30 AM feedback run on Opus: growth on returned paper scans, filing, the extra credit score and its Schoology import; Katherine, December 9, 2026), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `intake_sweep` at 7:30 AM (yours for her 24-hour Loop 2 test, Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer"; read Schoology Notifications, SCANS, School Drive FILES and the CSV Upload sheet in this Chrome), `schoology_chrome_run` (no Go tap; for now it is yours, in her UD Chrome on her work computer (Katherine, December 10, 2026: "I can access the ud claude and browser from my work computer"), while she checks whether you can complete one full 24-hour Loop 2 cycle), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves; Katherine, December 9, 2026: "all of loop 2 is on school claide"; it moved with Loop 2 to UD Chrome on December 10), `revision_papers_biology` and `revision_papers_slides` (yours, with A3, A4 and A9 also passing; Katherine's Loop 2 project brief, December 9, 2026: the Chrome worker is the only Loop 2 worker and cloud routines only read; both stay reported broken until a real run is read back), `scan_growth_check` (yours, last in the 8:30 AM feedback run on Opus: growth on returned paper scans, filing, the extra credit score and its Schoology import; Katherine, December 9, 2026), and `agenda_notes` (when she asks).
 - **Hand off the rest** unless the self-check shows the access.
 
 ## Run order
@@ -66,7 +70,7 @@ Each job starts when the one before it has finished (done, held, or not due toda
 
 ## Scheduled shortcuts
 
-Katherine starts the chain with three saved Claude in Chrome shortcuts, each scheduled daily in her Red Clay Chrome (Katherine, December 9, 2026: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). There is no school-days option, so each shortcut runs daily and its prompt checks the school day itself. She can press **Run now** on a scheduled task to start it earlier.
+Katherine starts the chain with three saved Claude in Chrome shortcuts, each scheduled daily in her UD Chrome on her work computer. She first set them in her Red Clay Chrome (Katherine, December 9, 2026: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?"). The extension saves a prompt as a shortcut (a `/` command) and schedules it from the clock icon at the top right of the extension panel, repeating daily, weekly, monthly or yearly; you pick the model for each task ([Claude in Chrome help](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome) and [release notes](https://support.claude.com/en/articles/12306336-claude-in-chrome-release-notes), checked December 9, 2026). There is no school-days option, so each shortcut runs daily and its prompt checks the school day itself. She can press **Run now** on a scheduled task to start it earlier.
 
 | Shortcut | Starts | Model | Steps |
 |---|---|---|---|
@@ -76,16 +80,16 @@ Katherine starts the chain with three saved Claude in Chrome shortcuts, each sch
 
 Every run reads back to the last verified cutoff (the Runs tab and Schoology Notifications), so it catches work turned in overnight or over the weekend whenever it starts. The intake and feedback runs are in the morning because students often finish work late at night or over the weekend (Katherine, December 9, 2026: "1 split"). Until December 9, 2026 the runs were at 2:15 and 3:15 PM.
 
-**The computer must be awake.** A scheduled shortcut runs only if the computer with her Red Clay Chrome is awake, with Chrome open in her Red Clay profile, at its time (7:30 AM, 8:30 AM and 2:15 PM). If it is asleep or closed, the run does not start; the next run's catch-up picks up from the Runs tab.
+**The computer must be awake.** A scheduled shortcut runs only if the computer with her UD Chrome is awake, with Chrome open in her UD profile, at its time (7:30 AM, 8:30 AM and 2:15 PM). If it is asleep or closed, the run does not start; the next run's catch-up picks up from the Runs tab.
 
-Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them; fixes to the directions are built with Fable ([rule 4](README.md#rules-for-every-executor); Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). The feedback run is on Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: "shift to opus at the revisions step. why wait for the system to hang?"). One chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time, so there is one browser writer. **`loop2-daily` and `loop2-feedback` are on (Katherine set them); `loop2-notes` stays gray on the map until she says she has set it.**
+Sonnet medium runs the rule-based steps, so a run shows where the directions break instead of working around them; fixes to the directions are built with Fable ([rule 4](README.md#rules-for-every-executor); Katherine, 2026-12-08: "it should be build in fable trst in sonnet"). The feedback run is on Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: "shift to opus at the revisions step. why wait for the system to hang?"). One chat keeps one model, so the Opus step is its own shortcut. Only one runs at a time, so there is one browser writer. **All three stay gray on the map until Katherine says each one is set in her UD Chrome.** `loop2-daily` and `loop2-feedback` were on in her Red Clay Chrome from December 9 until she paused them on December 10.
 
 Setup, done once by Katherine (a job run never edits them):
 
-1. On the computer with her Red Clay Chrome, open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2-daily` prompt below into a new chat and save it as a shortcut named `loop2-daily`. If an older `loop2-daily` exists, replace its prompt with this one.
+1. On her work computer, in her UD Chrome profile, check that Red Clay Schoology and Red Clay Drive are signed in, then open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2-daily` prompt below into a new chat and save it as a shortcut named `loop2-daily`. If an older `loop2-daily` exists, replace its prompt with this one.
 2. Open a new chat, choose **Opus**, paste the `loop2-feedback` prompt and save it as `loop2-feedback`, replacing the older one.
 3. Open a new chat, choose **Sonnet**, paste the `loop2-notes` prompt and save it as `loop2-notes`.
-4. Schedule each with the clock icon: `loop2-daily` **Daily 7:30 AM**, `loop2-feedback` **Daily 8:30 AM** (moved from 7:45), `loop2-notes` **Daily 2:15 PM**. Remove any old 2:15 or 3:15 PM schedule on the first two.
+4. Schedule each with the clock icon: `loop2-daily` **Daily 7:30 AM**, `loop2-feedback` **Daily 8:30 AM** (moved from 7:45), `loop2-notes` **Daily 2:15 PM**. Remove any old 2:15 or 3:15 PM schedule on the first two. Leave the old shortcuts in her Red Clay Chrome paused, so only one Chrome runs Loop 2.
 5. If the schedule screen shows a model, check each shortcut keeps its own. Whether a scheduled shortcut keeps the model it was saved with is not stated in the help pages; the first watched run confirms it.
 6. To start earlier, press **Run now** on `loop2-daily`, and on `loop2-feedback` only after `loop2-daily` has finished. The scheduled run later that day then finds its work done and writes one short row.
 
@@ -94,7 +98,7 @@ The prompts hold no rules of their own. Everything they do comes from GitHub `ma
 `loop2-daily` (Sonnet, daily 7:30 AM):
 
 ```text
-You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 morning grade run, steps 1 and 2.
+You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology and Drive. This is the Loop 2 morning grade run, steps 1 and 2.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
@@ -107,7 +111,7 @@ You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2
 `loop2-feedback` (Opus, daily 8:30 AM):
 
 ```text
-You are School Claude, in Katherine's Red Clay school Chrome, on Opus. This is the Loop 2 feedback run, steps 3 to 5.
+You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology and Drive, on Opus. This is the Loop 2 feedback run, steps 3 to 5.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
@@ -120,7 +124,7 @@ You are School Claude, in Katherine's Red Clay school Chrome, on Opus. This is t
 `loop2-notes` (Sonnet, daily 2:15 PM):
 
 ```text
-You are School Claude, in Katherine's Red Clay school Chrome. This is the Loop 2 notes run, steps 6 and 7: the Biology parent notes and letters.
+You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology and Drive. This is the Loop 2 notes run, steps 6 and 7: the Biology parent notes and letters.
 
 1. In a tab, open github.com/kvond/ai-operations on main and read schedule/executors/school-claude.md. Follow it exactly: its Start reading list, its self-check, its "How you reach each tool" routes (this Chrome only, never a connector) and its "Do not" list.
 2. Check today is a school day (Building Calendar and the section Agenda). If it is not, or you cannot tell, write one Runs row saying "not run: not a school day" or "not run: school day unknown", and stop.
@@ -136,7 +140,7 @@ Check what is owed first: read the job's sources (Biology answers, the Submissio
 
 ## When you can't finish
 
-Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit handoff](README.md#usage-limit-handoff)), and say what you did and what is left (Katherine, 2026-12-07: "if school prompt can't finish it is should say what it had done and what was left"). Never stop between a Schoology import and the gradebook readback of every changed score.
+Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit handoff](README.md#usage-limit-handoff)), and say what you did and what is left (Katherine, 2026-12-07: "if school prompt can't finish it is should say what it had done and what was left"). Follow each line that says something could not be verified, could not be read or was held with one decision for her: the recommended next step, to approve or dismiss ([rule 9](README.md#rules-for-every-executor)). Never stop between a Schoology import and the gradebook readback of every changed score.
 
 ## Do not
 

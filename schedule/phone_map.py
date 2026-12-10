@@ -22,7 +22,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 /* VOICE calm and practical, for a busy teacher between classes.
    IDEA a school bell schedule with two lanes, like a timetable.
    PICTURE the schedule itself: big hanging times, a lane chip per AI, one plain sentence per job.
-   COLOUR and TYPE white or deep slate; brick red for School Claude, sky blue for cloud, amber for waits; Atkinson Hyperlegible.
+   COLOUR and TYPE white or deep slate; brick red for UD Chrome, sky blue for cloud, amber for waits; Atkinson Hyperlegible.
    LAYOUT one column, switch at the top, groups by day, live run line under each job. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#11161d);--ink:light-dark(#1b2129,#e8edf3);--soft:light-dark(#5b6573,#9aa6b4);
@@ -93,7 +93,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 <div id="routMsg" class="note"></div>
 
 <footer>
-<p><b>School Claude</b> is Claude in Chrome in your Red Clay school Chrome, on your Mac or Windows computer. It is the only AI that can open Schoology, I-Tracker and your school Drive.</p>
+<p><b>UD Chrome</b> is Claude in Chrome in your UD Chrome profile on your work computer, signed in to Red Clay Schoology and Drive. It is the only AI that can open Schoology, I-Tracker and your school Drive.</p>
 <p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets).</p>
 <p>Rules live on GitHub: <a href="https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md">full system map</a> · <a href="https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit">Runs tab</a></p>
 </footer>
@@ -189,7 +189,7 @@ function render() {
     const lanes = [];
     if (row.kind === 'timer') lanes.push('<span class="chip tm">Lesson Host timer</span>');
     lanes.push(`<span class="chip lp">Loop ${esc(row.loop)}${row.step ? ' · step ' + esc(row.step) : ''}</span>`);
-    if (row.school_claude) lanes.push(`<span class="chip sc">School Claude ${esc(row.school_claude)}</span>`);
+    if (row.school_claude) lanes.push(`<span class="chip sc">UD Chrome ${esc(row.school_claude)}</span>`);
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
     html += `<article class="job">
       <div class="t">${esc(row.time)}<small>${esc(row.days)}</small></div>

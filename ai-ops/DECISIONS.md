@@ -4,6 +4,20 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: Loop 2 moves to UD Chrome on her work computer
+
+Katherine, December 10, 2026, in her main chat, after School Claude in her district-managed Red Clay Chrome made her press Allow about 100 times in 20 minutes: "I paised all tasks on school claude" and "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open". She approved updating the directions ("Approve").
+
+What it means:
+
+1. **The Loop 2 worker is UD Chrome.** It is the Claude in Chrome extension in her UD Chrome profile on her work computer, signed in there to her Red Clay Schoology and Drive. Its shortcut prompts call it UD Claude. It replaces School Claude everywhere Loop 2 is written, including her December 8 rule "any ai loop 2 will be school claude".
+2. **Same jobs, times and models.** The three shortcuts keep their names: `loop2-daily` at 7:30 a.m. on Sonnet, `loop2-feedback` at 8:30 a.m. on Opus, `loop2-notes` at 2:15 p.m. on Sonnet. Only the first line of each prompt changes. All three stay gray on the map until she says each one is set in UD Chrome.
+3. **Same entry file.** `schedule/executors/school-claude.md` keeps its name, so the saved shortcuts that point to it still find it. Its setup steps and prompts now name UD Chrome.
+4. **The School Claude tasks stay paused**, so only one Chrome runs Loop 2.
+5. **Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses or warns, the run stops that step and offers one decision: recommended, she asks the district; the next option, she runs that step by hand in her Red Clay Chrome.
+
+Where it lives: [school-claude.md](../schedule/executors/school-claude.md), [NAMES.md](NAMES.md), the [operating map](../OPERATING_MAP.md#loop-2-take-in-work-give-feedback-revise-grade), `schedule/school-schedule.json` and the generated map.
+
 ## December 10, 2026 (night): Biology revision questions live on the Lesson Host site; papers only at the end of each cycle
 
 Katherine, December 10, 2026, in her main chat: "what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle. I also think it would be assume to treat the slides turned in in a similar fashion - is it possible?" She approved the plan ("Approve"). It replaces the open question about printing every slide's revision question. Later that night she added: "but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones", and approved that the end-of-cycle growth papers score as extra credit, the way growth papers score now.
@@ -17,6 +31,16 @@ What it means:
 5. **Slides courses are not changed yet.** Her ask for Forensics and A&P is a comment with the revision question on each answered slide of the turned-in copy. Whether her school account can comment there, and whether the student can still open that copy, is unchecked. Until it is, Slides keep the per-lesson Revision Paper.
 
 Where it lives: [student-feedback, Biology on the site (2026-12-10)](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#biology-on-site-2026-12-10), [biology revision path, December 10 decision](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/biology-revision-path.md#katherines-decision-december-10-2026), scheduled-school-work step 3, and `revision_papers_biology` in [`schedule/school-schedule.json`](../schedule/school-schedule.json).
+
+## December 9, 2026 (night): one decision at a time, with one recommendation
+
+Katherine, December 9, 2026, in her main chat: "I feel overwhelmed give me one decision at a time with your recommended option which I approve or dismissed. if dismissed offer me another option", then "remember from now on jist offer me one decion at a time with your first recommendation."
+
+What it means: every decision for her, from any channel, comes one per message with a single recommended option, which she approves or dismisses. On Dismiss, the next option comes the same way. No lists of options. This replaces the multiple-choice wording of the December 3 decision queue. The rule lives in [Agreement 11](../skills/project-manager/working-agreements.md) and step 3 of the [Project Manager skill](../skills/project-manager/SKILL.md).
+
+She added, the same night: "also be careful everthing that ends like - could not be verified or some other dead end is followed by decision questions so I dont panic". So no report ends on a dead end: a line that says something could not be verified, could not be read, was held or hit another dead end is followed right away by one such decision with the recommended next step. This covers every report, School Claude's run reports and the morning brief included. It lives in [Agreement 8](../skills/project-manager/working-agreements.md), [Report back in her order](../skills/project-manager/SKILL.md#report-back-in-her-order), [executor rule 9](../schedule/executors/README.md#rules-for-every-executor) and the last two steps of every generated job prompt.
+
+Then: "and also let me know if you then fixed the issue - I guess that would be a pull request". Once the recommended step is taken, the next report says whether it fixed the issue: a pull request waiting for her merge, a change that is live, or what is still left. Same homes.
 
 ## December 10, 2026 (evening): Loop 3 is one overnight review, led by the project manager
 

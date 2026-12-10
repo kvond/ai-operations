@@ -57,7 +57,7 @@ TRIGGER_TEXT = {
     'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
     'notes_on_own': 'Starts on its own at the clock time once Biology met, with no prompt, no reply and no attendance step (Katherine, 2026-12-08). Notes go in without her approval; she checks them afterward.',
     'draft_for_approval': 'Starts on its own at the clock time once its inputs are verified, with no reply from Katherine. It stops at drafts: nothing is entered or sent until Katherine approves them.',
-    'chrome_run': 'On school days, right after intake in the 7:30 a.m. morning run, or earlier when Katherine presses Run now (Katherine, 2026-12-09), School Claude does the run in Katherine\'s school (Red Clay) Chrome on her Mac or her Windows computer, signed in to Schoology, for now (Katherine, 2026-12-07). No Go tap.',
+    'chrome_run': 'On school days, right after intake in the 7:30 a.m. morning run, or earlier when Katherine presses Run now (Katherine, 2026-12-09), UD Chrome does the run on her work computer, signed in to Red Clay Schoology, for now (Katherine, 2026-12-10). No Go tap.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
     'off': 'Off. Katherine turned this job off and its routine is switched off. Nothing starts it; do not run it.',
     'folded': 'Folded into `overnight_review`, the 11 PM overnight review (Katherine, 2026-12-10: "Yes, build it"). Nothing starts it on its own; do not run it. A run started for it writes one Runs row, "not run: folded into overnight_review", and stops.',
@@ -84,15 +84,15 @@ def job_prompt_page(data, job):
     if is_timer(job):
         lines += ['**Who runs it:** no AI. This is the existing Red Clay Apps Script timer. An AI only inspects it.', '']
     else:
-        lines += [f'**Who runs it:** under Each AI checks, one eligible AI following the [exclusive-writer rule](../executors/README.md#rules-for-every-executor). A Runs row does not prove exclusivity. After a verified handoff, the order is: {order_text(data)}. Katherine kept this order on December 5, 2026. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
+        lines += [f'**Who runs it:** under Each AI checks, one eligible AI following the [exclusive-writer rule](../executors/README.md#rules-for-every-executor). A Runs row does not prove exclusivity. After a verified handoff, the order is: {order_text(data)}. Katherine kept this order on December 5, 2026; UD Chrome took School Claude\'s place on December 10. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
     row = next(r for r in tracks.plan(data) if r['id'] == job['id'])
     if row['kind'] == 'clock':
         who = []
         if row['school_claude']:
-            who.append(f'School Claude {row["school_claude"]}.')
+            who.append(f'UD Chrome {row["school_claude"]}.')
         if row['cloud']:
             who.append(f'Cloud routine{" “" + row["routine"] + "”" if row["routine"] else ""} {row["cloud"]}.')
-        who.append(f'If School Claude is off: {row["outcomes"]["cloud"]["text"]} If cloud routines are off: {row["outcomes"]["school"]["text"]}')
+        who.append(f'If UD Chrome is off: {row["outcomes"]["cloud"]["text"]} If cloud routines are off: {row["outcomes"]["school"]["text"]}')
         lines += ['**Tracks** ([which AI does what](../../SYSTEM_MAP.md#tracks-which-ai-does-what)): ' + ' '.join(who), '']
     lw = next((x for x in data['runtime_policy']['loop_workers']['loops'] if x['loop'] == job['loop']), None)
     if lw and not is_timer(job):
@@ -104,7 +104,7 @@ def job_prompt_page(data, job):
               f'**Status:** {state_label(job["status"]["state"])}. {job["status"]["detail"]}', '',
               '## Part card', ''] + [f'- **{k}:** {v}' for k, v in card_fields(job)] + ['',
               '## Start prompt (any AI)', '',
-              'One prompt for every AI. It says what to do. How you reach each tool is in your own executor file in [schedule/executors/](../executors/README.md): School Claude works only through its signed-in Red Clay Chrome; a cloud AI uses connectors and hands browser steps on. Whichever AI picks the job up resumes from the HANDOFF record in the Runs tab.', '',
+              'One prompt for every AI. It says what to do. How you reach each tool is in your own executor file in [schedule/executors/](../executors/README.md): UD Chrome works only through that Chrome, signed in to Red Clay; a cloud AI uses connectors and hands browser steps on. Whichever AI picks the job up resumes from the HANDOFF record in the Runs tab.', '',
               '```text']
     prompt = [
         f'You are the AI that Katherine, a scheduled wake-up or a handoff has brought to the school job `{job["id"]}` ({job["title"]}), {job["eastern_cadence"]}.',
@@ -121,13 +121,13 @@ def job_prompt_page(data, job):
         prompt.append(f'{n}. {step}'); n += 1
     prompt += [
         f'{n}. Check what is owed first: read the job\'s sources (for example the Biology answers sheet or the Submission audit) before you ask about any write path, folder or location. If the sources show nothing owed for a step, record 0 for it in your Runs row and report it; still do the job\'s other steps.',
-        f'{n+1}. If a source cannot be read (for example Schoology Notifications), hold the work that depends on it, never enter a zero for it, and list the hold in your report; do not ask. Otherwise do what the skill says and report it. Ask Katherine only where a rule or the skill requires her answer.',
+        f'{n+1}. If a source cannot be read (for example Schoology Notifications), hold the work that depends on it, never enter a zero for it, and list the hold in your report, followed by one decision with the recommended next step; do not stop the run to ask. Otherwise do what the skill says and report it. Ask Katherine only where a rule or the skill requires her answer.',
     ]
     n += 2
     prompt += [
         f'{n}. Proof of completion: ' + ' '.join(job['completion_evidence']) + f' Receipt: {job["receipt_location"]}; fill Route and Estimated cost when you know them.',
         f'{n+1}. If you near your usage limit or cannot continue, stop at a stage boundary and follow the usage-limit handoff in schedule/executors/README.md: write the HANDOFF in the Runs ledger, so any AI can resume from the last verified stage, and release your claim. The next AI is the one after you in the relay order ({order_text(data)}), or none.',
-        f'{n+2}. End every run, finished or not, with its own Runs row and a report in Katherine\'s order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings. If the run could not finish, the row and the report say what it did and what is left (Katherine, 2026-12-07: "if school prompt can\'t finish it is should say what it had done and what was left").',
+        f'{n+2}. End every run, finished or not, with its own Runs row and a report in Katherine\'s order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings. If the run could not finish, the row and the report say what it did and what is left (Katherine, 2026-12-07: "if school prompt can\'t finish it is should say what it had done and what was left"). Never end on a dead end: every line that says something could not be verified, could not be read, was held or hit another dead end is followed right away by one decision for Katherine, the recommended next step, which she approves or dismisses (Katherine, 2026-12-09: "also be careful everthing that ends like - could not be verified or some other dead end is followed by decision questions so I dont panic"). Once a recommended step is taken, the next report says whether it fixed the issue: a pull request waiting for her merge, a live change, or what is still left (Katherine, 2026-12-09: "and also let me know if you then fixed the issue - I guess that would be a pull request").',
     ]
     lines += prompt + ['```', '']
     lines += ['## Linked skills', ''] + [f'- [{x["title"]}]({x["url"]})' for x in job['skill_urls']] + ['']
@@ -212,8 +212,8 @@ def handoff_markdown(data):
 def tracks_markdown(data, pieces):
     rows = tracks.plan(data)
     text = ['', '## Tracks: which AI does what', '',
-            'Each job by the AI that does it, and what happens when one is out. **School Claude** is Claude in Chrome in her Red Clay school Chrome (Mac or Windows), the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map]('+pieces['phone_artifact']+'), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 11 PM overnight review republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").', '',
-            '| Time | Job | School Claude | Cloud routine | If School Claude is off | If cloud routines are off |', '|---|---|---|---|---|---|']
+            'Each job by the AI that does it, and what happens when one is out. **UD Chrome** is Claude in Chrome in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive, the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map]('+pieces['phone_artifact']+'), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 11 PM overnight review republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").', '',
+            '| Time | Job | UD Chrome | Cloud routine | If UD Chrome is off | If cloud routines are off |', '|---|---|---|---|---|---|']
     for r in rows:
         cap = lambda x: x[:1].upper() + x[1:]
         cloud = cap(r['cloud']) + (f' ({r["routine"]})' if r['routine'] else '')
@@ -244,7 +244,7 @@ def loops_markdown(data):
 
 def markdown(data, pieces):
     text = ['# School systems map', '', '> Maintained schedule and workflow entry point. Updated '+data['updated']+'. Times use America/New_York.', '',
-            'Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; School Claude is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.', '',
+            'Any authorized AI may execute an eligible job after checking its required access and the current owner. The map names no specific AI; UD Chrome is one of the AIs that can run jobs. For live writes, use one verified exclusive writer per occurrence and destination. An uncertain start or owner holds that write; this update does not install or move saved triggers.', '',
             '**Start here:** [Schedule, startup prompt and scheduler setup](schedule/README.md) · [Machine-readable schedule](schedule/school-schedule.json) · [Interactive HTML map](schedule/system-map.html) · [Phone map with last runs](schedule/phone-map.html)', '',
             'The schedule JSON is timing and trigger intent. The linked skills own procedures. Saved scheduler bindings and verified private readbacks establish runtime and outcomes; a GitHub file does neither.', '',
             '```mermaid', 'flowchart LR', '  L1["Loop 1 · Plan and teach"] --> L2["Loop 2 · Turn-ins and grades"]', '  L2 --> L1', '  L1 --> L3["Loop 3 · Maintain and improve"]', '  L2 --> L3', '  L3 --> L1', '  style L1 fill:#509c47,color:#fff', '  style L2 fill:#315bd7,color:#fff', '  style L3 fill:#7650ce,color:#fff', '```', '', '## Schedule', '', '| Loop | Job | Eastern time or trigger | Who runs it and prompt | Runtime evidence |', '|---|---|---|---|---|']
@@ -289,7 +289,7 @@ def receipt_projection(data, old):
             **({'week_of_month':trigger['week_of_month']} if trigger.get('week_of_month') else {}),
             'note':'Generated intent only. '+job['status']['detail']+' Verify the saved trigger and receipt path before enabling expectations.'
         })
-    projected.append({'id':'schoology_ready_batch_import','name':'Schoology import of a Ready batch','owner':'For now School Claude in the school (Red Clay) Chrome, Mac or Windows',
+    projected.append({'id':'schoology_ready_batch_import','name':'Schoology import of a Ready batch','owner':'For now UD Chrome on her work computer',
                       'trigger':'ready_batch','days':[],'time':None,'receipt_due_minutes':60,'work_bucket':'schoology_import','skill':'schedule/README.md',
                       'runtime':'runtime_unverified','receipt_channel_verified':False,'skip_non_school_days':False,
                       'note':'Event receipt by opaque Ready-batch ID inside the morning Chrome run; one import per batch, never a second upload.'})

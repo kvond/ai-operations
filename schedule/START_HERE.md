@@ -9,10 +9,10 @@ main first, then the current linked procedure for the job. The manifest
 supplies Katherine's approved timing; skills supply the detailed procedure.
 The earlier Claude artifact is historical source material.
 
-First read your own entry file in schedule/executors/ (School Claude,
-Claude Duet, Dot or ChatGPT; other-ai.md if no file names you) and run its
+First read your own entry file in schedule/executors/ (UD Chrome in
+school-claude.md, Claude Duet, Dot or ChatGPT; other-ai.md if no file names you) and run its
 access self-check. The job says what to do; your entry file says how you
-reach each tool (School Claude only through its signed-in Red Clay Chrome,
+reach each tool (UD Chrome only through its Chrome tabs signed in to Red Clay,
 never a connector). Use only that route. Then start by stating what
 I asked you to handle. Inspect the schedule with:
   python3 schedule/schedule.py validate
@@ -48,8 +48,8 @@ handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
 Preserve trigger boundaries: the morning Chrome run starts right after intake, which runs at 7:30 a.m. or when I press Run now, on
-school days with no Go tap, run for now by School Claude in my school (Red Clay)
-Chrome on my Mac or Windows computer, signed in to Schoology. Mon/Wed lesson notes start on their own with no
+school days with no Go tap, run for now by UD Chrome in my UD Chrome profile
+on my work computer, signed in to Red Clay Schoology. Mon/Wed lesson notes start on their own with no
 attendance step; those notes require no per-note approval. Friday grade letters draft
 automatically after verified Schoology posting; enter nothing until I approve
 the drafts. The two morning Revision Paper
@@ -102,7 +102,7 @@ Mon/Wed lesson notes start on their own with no attendance step; those notes nee
 no per-note approval. Friday grade letters draft automatically after verified
 Schoology posting; enter nothing until I approve the drafts.
 The Schoology Chrome run starts right after intake, which runs at 7:30 a.m. or when I press Run now, on school days with no Go tap, for
-now by School Claude in my school (Red Clay) Chrome on my Mac or Windows computer, signed in to Schoology. Agenda edits stay on request. Preserve
+now by UD Chrome in my UD Chrome profile on my work computer, signed in to Red Clay Schoology. Agenda edits stay on request. Preserve
 the existing Lesson Host 2:15–2:59 timer window; inspect its real recurrence
 rather than inventing a polling frequency. Follow the exclusive-writer rule
 in schedule/executors/README.md for the browser run and the shared packet
