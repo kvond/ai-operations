@@ -154,7 +154,7 @@
       "cloud_run": {
         "routine": "loop 2 grading",
         "time": "06:30",
-        "days": "weekdays",
+        "days": "weekdays, school or not",
         "model": "Opus",
         "steps": [
           "intake_sweep",
@@ -162,7 +162,7 @@
           "revision_papers_slides",
           "scan_growth_check"
         ],
-        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt."
+        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt. It runs on weekdays with no school too, so turn-ins from the night before are scored and staged; on those days it skips only what needs a class that day (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\")."
       }
     }
   },
@@ -423,11 +423,11 @@
           5
         ],
         "time": "06:30",
-        "school_day_required": true,
+        "school_day_required": false,
         "action": "authorized_work",
         "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Opus); it reads back to the last verified cutoff, so work turned in late at night or over the weekend is in",
+      "eastern_cadence": "Weekdays, school or not, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Opus); it reads back to the last verified cutoff, so work turned in late at night, over the weekend or on a day with no school is in",
       "dependencies": [
         "The writer is the Loop 2 cloud run (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). It does not open Schoology; Schoology-only turn-ins are found and scored by UD Chrome in the Schoology run.",
         "Read the last verified cutoff and Submission audit rows, including rows UD Chrome logged as Schoology only.",
@@ -463,6 +463,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
@@ -711,11 +712,11 @@
           5
         ],
         "time": "06:30",
-        "school_day_required": true,
+        "school_day_required": false,
         "action": "authorized_work",
         "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print in the morning; separate job, shared packet",
+      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
       "dependencies": [
         "The Loop 2 cloud run writes the papers, the packet and the Printables links (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
         "Verify source work, identity and approved private student folders/FILES print location.",
@@ -765,6 +766,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
@@ -822,11 +824,11 @@
           5
         ],
         "time": "06:30",
-        "school_day_required": true,
+        "school_day_required": false,
         "action": "authorized_work",
         "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print in the morning; separate job, shared packet",
+      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
       "dependencies": [
         "The Loop 2 cloud run writes the papers, the packet and the Printables links (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
         "Verify source work, identity and approved private student folders/FILES print location.",
@@ -867,6 +869,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
@@ -922,11 +925,11 @@
           5
         ],
         "time": "06:30",
-        "school_day_required": true,
+        "school_day_required": false,
         "action": "authorized_work",
         "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
       },
-      "eastern_cadence": "School days, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs",
+      "eastern_cadence": "Weekdays, school or not, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs",
       "dependencies": [
         "The Loop 2 cloud run does it, on Opus (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The Schoology import of its score is UD Chrome's Schoology run.",
         "Katherine's design, 2026-12-09: \"If I scan a bunch of student papers - those scans need to be evaluated for growth then stored in individual student folders and the final step - revision completions get graded. Papers on growth and writing get turned in for extra credit - th elast step still at schoology\". The Sonnet runs judge no growth (\"Sonnet is the model for this trigger and it shouldn't be judging here\").",
@@ -970,6 +973,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
