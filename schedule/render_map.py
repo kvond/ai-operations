@@ -84,7 +84,7 @@ def job_prompt_page(data, job):
     if is_timer(job):
         lines += ['**Who runs it:** no AI. This is the existing Red Clay Apps Script timer. An AI only inspects it.', '']
     else:
-        lines += [f'**Who runs it:** under Each AI checks, one eligible AI following the [exclusive-writer rule](../executors/README.md#rules-for-every-executor). A Runs row does not prove exclusivity. After a verified handoff, the order is: {order_text(data)}. Katherine kept this order on December 5, 2026; UD Chrome took School Claude's place on December 10. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
+        lines += [f'**Who runs it:** under Each AI checks, one eligible AI following the [exclusive-writer rule](../executors/README.md#rules-for-every-executor). A Runs row does not prove exclusivity. After a verified handoff, the order is: {order_text(data)}. Katherine kept this order on December 5, 2026; UD Chrome took School Claude\'s place on December 10. See the [relay order](../executors/README.md#nightly-relay-and-the-next-day).', '']
     row = next(r for r in tracks.plan(data) if r['id'] == job['id'])
     if row['kind'] == 'clock':
         who = []
