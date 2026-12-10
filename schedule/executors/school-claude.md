@@ -63,7 +63,7 @@ You run one job at a time, in this order ([Loop 2 run order](../../SYSTEM_MAP.md
 2. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
 3. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
 
-Each job starts when the one before it has finished (done, held, or not due today). If the cloud run's rows are not finished, wait and check every 5 minutes for up to 45 minutes, then import whatever is Ready and write in your Runs row what was not. A job that is not due today gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on. The Lesson Host feedback timer is a script, not one of your steps. Step 1 runs in the `loop2-daily` shortcut on Sonnet; steps 2 and 3 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). You judge no growth.
+Each job starts when the one before it has finished (done, held, or not due today). If the cloud run's rows are not finished, wait and check every 5 minutes for up to 45 minutes, then import whatever is Ready and write in your Runs row what was not. A job that is not due today gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on. The Lesson Host feedback timer is a script, not one of your steps. Step 1 runs in the `loop2 closure` shortcut on Sonnet; steps 2 and 3 in the 2:15 PM `loop2-notes` shortcut on Sonnet ([Scheduled shortcuts](#scheduled-shortcuts)). You judge no growth.
 
 **A second run the same day redoes nothing.** Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
 
@@ -75,7 +75,7 @@ Two saved Claude in Chrome shortcuts in her UD Chrome. The extension saves a pro
 
 | Shortcut | Starts | Model | Steps |
 |---|---|---|---|
-| `loop2-daily` | After the cloud run's rows are finished, about 8:30 AM; Katherine starts it | Sonnet, medium effort | 1: the short Schoology run |
+| `loop2 closure` | After the cloud run's rows are finished, about 8:30 AM; Katherine starts it | Sonnet, medium effort | 1: the short Schoology run |
 | `loop2-notes` | Daily, 2:15 PM, once it can be scheduled | Sonnet, medium effort | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
 **The computer must be awake**, with Chrome open in her UD profile, on either computer (work Windows or home Mac). If both are connected, use the work Windows one.
@@ -84,14 +84,16 @@ Sonnet medium runs the rule-based steps, so a run shows where the directions bre
 
 Setup, done once by Katherine (a job run never edits them):
 
-1. In her UD Chrome profile, check that Red Clay Schoology and Red Clay Drive are signed in, then open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2-daily` prompt below into a new chat and save it as a shortcut named `loop2-daily`, replacing the older prompt.
+1. In her UD Chrome profile, check that Red Clay Schoology and Red Clay Drive are signed in, then open the Claude extension. Choose **Sonnet** (medium effort if offered), paste the `loop2 closure` prompt below into a new chat and save it as a shortcut named `loop2 closure`, replacing the older prompt.
 2. Open a new chat, choose **Sonnet**, paste the `loop2-notes` prompt and save it as `loop2-notes` (unchanged from before).
 3. Delete or stop the `loop2-feedback` shortcut.
-4. Each school morning, once the cloud run's rows are finished (about 8:30 AM), run `loop2-daily`.
+4. Each school morning, once the cloud run's rows are finished (about 8:30 AM), run `loop2 closure`.
+
+**How Katherine starts it:** she types **loop2 closure** in her main chat in the Claude app, with Chrome open and the Claude extension connected ("run loop2" means the same). The main chat drives her Chrome and follows the `loop2 closure` prompt below; saving it as an extension shortcut is optional (Katherine, 2026-12-10: "change it to loop2 closure").
 
 The prompts hold no rules of their own. Everything they do comes from GitHub `main`.
 
-`loop2-daily` (Sonnet, after the cloud run):
+`loop2 closure` (Sonnet, after the cloud run):
 
 ```text
 You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and Drive. This is the Loop 2 Schoology run, step 1. The Loop 2 cloud run has already read turn-ins, written papers and staged scores.

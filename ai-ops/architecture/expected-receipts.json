@@ -228,7 +228,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Its shortcut loop2-daily gets a shorter prompt on 2026-12-10 (schedule/executors/school-claude.md); Katherine has not yet replaced it in her UD Chrome. No run of the short version has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Its shortcut loop2 closure gets a shorter prompt on 2026-12-10 (schedule/executors/school-claude.md); Katherine has not yet replaced it in her UD Chrome. No run of the short version has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "two_week_prep",
