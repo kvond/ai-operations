@@ -50,7 +50,7 @@ def load_schedule(path):
         if job.get("loop") not in (1, 2, 3):
             errors.append(f"{label}: loop must be 1, 2 or 3")
         trigger = job.get("trigger", {})
-        if trigger.get("type") not in CLOCK_TYPES | {"user_action", "event"}:
+        if trigger.get("type") not in CLOCK_TYPES | {"user_action", "event", "off"}:
             errors.append(f"{label}: invalid trigger type")
         if trigger.get("type") in CLOCK_TYPES:
             days = trigger.get("days", [])

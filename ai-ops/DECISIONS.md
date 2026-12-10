@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: all of Loop 2 on School Claude, and the live map kept current
+
+- **Loop 2 shows only School Claude** (Katherine, December 9: "the system map says 2:30 revisionnpapers are made but thats 3:15 now and all of loop 2 is on school claide"). No Loop 2 job has a cloud role or a routine on the map, papers show at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; [duet.md](../schedule/executors/duet.md#saved-routines) lists them and tells a run of one to stop. Switching them off is her choice.
+- **The live map is republished** (Katherine, December 10: "Yes, do both"). After a batch that changes `schedule/` merges, its helper renders and republishes the live School System Map and reads it back. Each night, `nightly_maintenance` compares the live map with `schedule/phone-map.html` on main and republishes from main when they differ; that is the one write the read-only check makes.
+- **Where it lives:** [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md nightly check step 6](../schedule/executors/duet.md#loop-3-nightly-loop-2-check), `nightly_maintenance` in [school-schedule.json](../schedule/school-schedule.json).
+
+## December 9, 2026 (night): Notifications every run, papers as Google Docs, after-school brief off
+
+- **Every run reads Schoology Notifications.** A turn-in from 9 a.m. on December 9 was never graded, because the catch-up run and the 3:15 run that evening did not read Notifications. Any run that does intake or the afternoon Chrome run's work, whether started by Katherine, a rerun, a catch-up or a resumed HANDOFF, reads Notifications back to the last verified cutoff (the Source cutoff of the latest Runs row that finished that read) before it scores or enters zeros. The next run logs and scores the missed turn-in first.
+- **Revision Papers are Google Docs** (Katherine, choosing "Google Docs": "1 easy"). School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist. No `render.py` or PDF step in its Chrome.
+- **The after-school brief is off** (Katherine: "can we drop the 2:20 after school brief? ive added too many parts to the map wothout ensuring they are working"). Its routine is switched off; the job stays on the map marked off, with its page, and no AI runs it.
+- **Where it lives:** [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 2 and its one-time catch-up, [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) Revision Paper sub-steps, [student-feedback](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md), the job entries in `schedule/school-schedule.json` and [school-claude.md](../schedule/executors/school-claude.md).
+
 ## December 9, 2026 (evening): Biology IDs, changed revisions, rounding and approximate scores
 
 Katherine answered four Loop 2 questions from School Claude's first check run, each by picking an option in her Claude Duet main chat.

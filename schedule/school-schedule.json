@@ -195,10 +195,11 @@
       ],
       "capabilities": [
         "GitHub read",
-        "Grading Checklist read: Runs, Ready batches, Posted log, Posted, Sweep receipts, Last run date. No writes except the check's own Runs row"
+        "Grading Checklist read: Runs, Ready batches, Posted log, Posted, Sweep receipts, Last run date. No writes except the check's own Runs row",
+        "Live School System Map on claude.ai: read it, and republish it from schedule/phone-map.html on main when the two differ (Katherine, 2026-12-10: \"Yes, do both\")"
       ],
       "completion_evidence": [
-        "One break list for the day: every expected Loop 2 job checked against its Runs row and, for imports, the Ready batches and Posted log. Nothing changed.",
+        "One break list for the day: every expected Loop 2 job checked against its Runs row and, for imports, the Ready batches and Posted log. Nothing changed, except a republish of the live School System Map when it differed from main.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -212,7 +213,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Read-only check while Loop 2 stabilizes (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)). Follow the Loop 3 nightly check in schedule/executors/duet.md: compare today's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break. Change nothing: no score, Schoology, Drive, sheet cell other than your own Runs row, routine or pull request. Fixes are batched once a week by weekly_review. Nightly fixes start only when Katherine turns them on after a few clean weeks."
+        "Read-only check while Loop 2 stabilizes (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)). Follow the Loop 3 nightly check in schedule/executors/duet.md: compare today's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break. Change nothing: no score, Schoology, Drive, sheet cell other than your own Runs row, routine or pull request. The one exception is the live School System Map: compare it with schedule/phone-map.html on main and, if they differ, republish it from main and say so (Katherine, 2026-12-10: \"Yes, do both\"). Fixes are batched once a week by weekly_review. Nightly fixes start only when Katherine turns them on after a few clean weeks."
       ],
       "catch_up": "Check the latest school day once. Do not replay missed nights or rerun school jobs to manufacture receipts.",
       "idempotency": "One break list per night; a rerun rewrites that night's list instead of adding a second.",
@@ -229,7 +230,8 @@
         "GitHub"
       ],
       "outputs": [
-        "Break list (no changes)"
+        "Break list (no changes)",
+        "Live School System Map matches main"
       ],
       "receipt_location": "Runs tab: one check row whose \"What failed\" holds the break list",
       "cost_route": {
@@ -372,14 +374,14 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "For her 24-hour Loop 2 test the writer is School Claude in her school Chrome (Katherine, 2026-12-08: \"School Claude does it\"); any other AI, including a cloud 2:15 sweep, only reads and writes nothing. Writes a cloud sweep already made today with no Runs claim are not an active owner: check each against its source, keep what is verified, add no duplicate row or batch, and carry on as the writer. Read every source the job lists (Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and Biology answers) and name any you could not read. Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not import grades or write Revision Papers in this run."
+        "For her 24-hour Loop 2 test the writer is School Claude in her school Chrome (Katherine, 2026-12-08: \"School Claude does it\"); any other AI, including a cloud 2:15 sweep, only reads and writes nothing. Writes a cloud sweep already made today with no Runs claim are not an active owner: check each against its source, keep what is verified, add no duplicate row or batch, and carry on as the writer. Read every source the job lists (Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and Biology answers) and name any you could not read. Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not import grades or write Revision Papers in this run. A rerun, catch-up or resumed sweep still reads every listed source, Schoology Notifications included, from the last verified cutoff (the Source cutoff of the latest Runs row that finished reading it)."
       ],
       "catch_up": "Resume from the last verified cutoff; later on-demand intake may recover unread work. Never assert no new work for unchecked sources.",
       "idempotency": "Match exact section/student/assignment/source version; one current staged batch; reconcile uncertain writes before retrying.",
       "owner_role": "AI driving her Chrome",
       "tracks": {
         "school_claude": "writes",
-        "cloud": "reads_only"
+        "cloud": "none"
       },
       "inputs": [
         "Schoology Notifications",
@@ -453,7 +455,7 @@
       "owner_role": "AI",
       "tracks": {
         "school_claude": "writes",
-        "cloud": "prepares"
+        "cloud": "none"
       },
       "inputs": [
         "Lesson site teacher-view export",
@@ -487,11 +489,11 @@
         "end": "14:59",
         "school_day_required": true,
         "action": "existing_timer_only",
-        "polling_interval": null
+        "polling_interval": "every 5 minutes, all day (seen in Apps Script Executions, December 9, 2026)"
       },
-      "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern; existing timer window, interval not specified",
+      "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern feedback window; the existing timer fires every 5 minutes all day (seen December 9, 2026)",
       "dependencies": [
-        "Verify the existing timer and exact authorized production answers/feedback binding.",
+        "The existing timer is verified (December 9, 2026); still verify the authorized production answers/feedback binding and that feedback rows are posted.",
         "Current route is fixed Cycle 09 feedback; personalized API follow-ups remain a separate off/draft proposal."
       ],
       "skill_urls": [
@@ -508,9 +510,9 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_reported_unverified",
-        "detail": "The map reports a saved trigger; latest execution and enabled state have not been independently read back.",
-        "last_known_executor": "Existing Lesson Host feedback timer (map report; saved runtime unverified)",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night.",
+        "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
         "runtime_verified": false
       },
       "startup_instructions": [
@@ -546,23 +548,14 @@
       "title": "After-school brief",
       "loop": 1,
       "trigger": {
-        "type": "clock",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "time": "14:20",
-        "school_day_required": true,
-        "action": "authorized_work"
+        "type": "off",
+        "action": "off",
+        "was": "School days, 2:20 p.m. Eastern",
+        "turned_off": "2026-12-09"
       },
-      "eastern_cadence": "School days, 2:20 p.m. Eastern",
+      "eastern_cadence": "Off since December 9, 2026 (was school days, 2:20 p.m.)",
       "dependencies": [
-        "Read current main-chat actions, Checklist outcomes and tomorrow's verified prep.",
-        "Reconcile existing 2:15/2:35 wording or saved triggers to the current 2:20 map before claiming the schedule is aligned.",
-        "After the Claude account that runs Claude Duet closes, this brief posts to the Hub (Katherine, 2026-12-05, \"6 hub\")."
+        "Off. Katherine dropped it on 2026-12-09: \"can we drop the 2:20 after school brief? ive added too many parts to the map wothout ensuring they are working\". Its routine is switched off. No AI runs it; it comes back only if Katherine turns it on again."
       ],
       "skill_urls": [
         {
@@ -577,28 +570,24 @@
         "After the Claude Duet account closes: the Hub, which has no after-school brief place yet"
       ],
       "completion_evidence": [
-        "One current after-school brief read back in main chat; no text messages sent.",
+        "None: the job is off. A run started for it writes one Runs row, \"not run: after-school brief is off\".",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_reported_unverified",
-        "detail": "The map reports a saved trigger; latest execution and enabled state have not been independently read back.",
-        "last_known_executor": "AI (the map names no specific AI; execution unverified)",
+        "state": "off",
+        "detail": "Katherine turned it off on 2026-12-09 and its routine is switched off. No AI runs it.",
+        "last_known_executor": "none",
         "runtime_verified": false
       },
       "startup_instructions": [
-        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
-        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Post the practical actions waiting on Katherine, Ready batches not posted, notes to review and tomorrow's prep/printing. Do not wait for the 2:30 work just to describe what is already known; name pending outcomes."
+        "Off since 2026-12-09 (Katherine dropped it). Do not run it, and do not post an after-school brief. If you were started for it, write one Runs row saying \"not run: after-school brief is off\" and stop."
       ],
-      "catch_up": "Refresh today's useful brief once. Do not send historical after-school briefs.",
+      "catch_up": "None. The job is off.",
       "idempotency": "One brief per Eastern day; reconcile an uncertain post before retrying.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
-        "cloud": "runs"
+        "cloud": "none"
       },
       "inputs": [
         "Checklist",
@@ -663,7 +652,7 @@
       "capabilities": [
         "Approved source work read",
         "Private student folders and existing FILES print location write",
-        "PDF render/readback",
+        "Paper writing and readback: a Google Doc per paper and for the packet in School Claude's Chrome, or a PDF render where an AI has a shell and a verified Red Clay Drive route",
         "Private Grading Checklist class-tab links and Printables write"
       ],
       "completion_evidence": [
@@ -682,7 +671,7 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "The writer is School Claude in her school Chrome, in its Loop 2 run order (runtime_policy.run_order), in the 3:15 p.m. feedback run on Opus, after the 2:15 run's jobs have finished. Any other AI, including a saved cloud 2:30 routine, only reads and writes nothing; papers or a packet a cloud run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
-        "Read Biology Lesson Host first-answer rows for taught lesson days: the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs), tab `answers`, rows where Version is \"first answer\", in Red Clay Drive. Read only; never edit it. Its rules are in scheduled-school-work and vt-lesson-site. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Read Biology Lesson Host first-answer rows for taught lesson days: the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs), tab `answers`, rows where Version is \"first answer\", in Red Clay Drive. Read only; never edit it. Its rules are in scheduled-school-work and vt-lesson-site. Reuse each verified existing paper; write missing eligible papers on the current approved route. School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
         "Follow the 3:15 feedback run in student-feedback (2026-12-09) (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The 2:15 Sonnet run judges no growth.",
         "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
@@ -699,7 +688,7 @@
       "owner_role": "AI driving her Chrome",
       "tracks": {
         "school_claude": "writes",
-        "cloud": "reads_only"
+        "cloud": "none"
       },
       "inputs": [
         "Source work",
@@ -762,7 +751,7 @@
       "capabilities": [
         "Approved source work read",
         "Private student folders and existing FILES print location write",
-        "PDF render/readback",
+        "Paper writing and readback: a Google Doc per paper and for the packet in School Claude's Chrome, or a PDF render where an AI has a shell and a verified Red Clay Drive route",
         "Private Grading Checklist class-tab links and Printables write"
       ],
       "completion_evidence": [
@@ -781,7 +770,7 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "The writer is School Claude in her school Chrome, in its Loop 2 run order (runtime_policy.run_order), in the 3:15 p.m. feedback run on Opus, after the 2:15 run's jobs have finished. Any other AI, including a saved cloud 2:30 routine, only reads and writes nothing; papers or a packet a cloud run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
-        "Read Forensics and A&P Notes turn-ins, plus pre-Cycle-09 Biology deck turn-ins. Reuse each verified existing paper; write missing eligible papers on the current approved route. Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Read Forensics and A&P Notes turn-ins, plus pre-Cycle-09 Biology deck turn-ins. Reuse each verified existing paper; write missing eligible papers on the current approved route. School Claude writes each paper as a Google Doc in the student's Red Clay folder and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
         "Follow the 3:15 feedback run in student-feedback (2026-12-09) (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The 2:15 Sonnet run judges no growth.",
         "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
@@ -798,7 +787,7 @@
       "owner_role": "AI driving her Chrome",
       "tracks": {
         "school_claude": "writes",
-        "cloud": "reads_only"
+        "cloud": "none"
       },
       "inputs": [
         "Source work",
@@ -965,9 +954,9 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the 2:30 schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At 2:30 the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins into Submission audit; score what it logged and import those scores in the same run, with readback; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch."
+        "At 2:30 the AI with the listed Chrome access starts the run itself; no Go tap is needed. Follow the skill order: import existing Ready batches and read back; read new turn-ins into Submission audit; score what it logged and import those scores in the same run, with readback; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
       ],
-      "catch_up": "If 2:30 passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run.",
+      "catch_up": "If 2:30 passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before it scores or enters zeros.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",
       "owner_role": "AI driving her Chrome",
       "tracks": {
@@ -1119,8 +1108,8 @@
       "idempotency": "One draft and at most one entered letter per student/week; an uncertain save holds that letter rather than resending.",
       "owner_role": "AI drafts; Katherine approves",
       "tracks": {
-        "school_claude": "browser_step",
-        "cloud": "prepares"
+        "school_claude": "writes",
+        "cloud": "none"
       },
       "inputs": [
         "Schoology grades",

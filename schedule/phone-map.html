@@ -154,14 +154,14 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "group": "School days",
    "kind": "clock",
    "school_claude": "does it",
-   "cloud": "only reads; writes nothing",
-   "routine": "School: weekday sweep (2:15 PM)",
+   "cloud": "",
+   "routine": "",
    "step": 1,
    "your_part": "",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it. The cloud sweep only reads."
+     "text": "School Claude does it."
     },
     "cloud": {
      "state": "waits",
@@ -183,7 +183,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology Lesson Host inline feedback",
    "loop": 2,
    "time": "2:15 PM",
-   "when": "School days, 2:15–2:59 p.m. Eastern",
+   "when": "School days, 2:15–2:59 p.m. Eastern feedback window",
    "days": "School days",
    "group": "School days",
    "kind": "timer",
@@ -211,40 +211,6 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/lesson_host_dismissal_feedback.md"
-  },
-  {
-   "id": "after_school_brief",
-   "title": "After-school brief",
-   "loop": 1,
-   "time": "2:20 PM",
-   "when": "School days, 2:20 p.m. Eastern",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "",
-   "cloud": "does it",
-   "routine": "After-school brief",
-   "step": 0,
-   "your_part": "",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "The cloud routine does it."
-    },
-    "cloud": {
-     "state": "runs",
-     "text": "The cloud routine does it."
-    },
-    "school": {
-     "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/after_school_brief.md"
   },
   {
    "id": "schoology_chrome_run",
@@ -290,14 +256,14 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "group": "School days",
    "kind": "clock",
    "school_claude": "does it",
-   "cloud": "only reads; writes nothing",
-   "routine": "School: Biology Lesson Host Revision Papers (2:30 PM)",
+   "cloud": "",
+   "routine": "",
    "step": 5,
    "your_part": "Reported broken; not yet proven fixed.",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it. The cloud sweep only reads."
+     "text": "School Claude does it."
     },
     "cloud": {
      "state": "waits",
@@ -324,14 +290,14 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "group": "School days",
    "kind": "clock",
    "school_claude": "does it",
-   "cloud": "only reads; writes nothing",
-   "routine": "School: Google Slides Revision Papers, Forensics and A&P (2:30 PM)",
+   "cloud": "",
+   "routine": "",
    "step": 6,
    "your_part": "Reported broken; not yet proven fixed.",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it. The cloud sweep only reads."
+     "text": "School Claude does it."
     },
     "cloud": {
      "state": "waits",
@@ -392,18 +358,18 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "group": "Some days of the week",
    "kind": "clock",
    "school_claude": "does it",
-   "cloud": "gets it ready",
-   "routine": "School: daily Biology parent notes",
+   "cloud": "",
+   "routine": "",
    "step": 3,
    "your_part": "You check the notes afterward.",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "School Claude does it, or enters what the cloud routine got ready."
+     "text": "School Claude does it."
     },
     "cloud": {
-     "state": "part",
-     "text": "Gets ready; entering it waits for School Claude."
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
     },
     "school": {
      "state": "runs",
@@ -459,27 +425,27 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "days": "Friday",
    "group": "Some days of the week",
    "kind": "clock",
-   "school_claude": "enters it in Schoology or I-Tracker",
-   "cloud": "gets it ready",
-   "routine": "School: Friday parent notes",
+   "school_claude": "does it",
+   "cloud": "",
+   "routine": "",
    "step": 4,
    "your_part": "You approve the drafts.",
    "outcomes": {
     "both": {
      "state": "runs",
-     "text": "The cloud routine gets it ready; School Claude enters it."
+     "text": "School Claude does it."
     },
     "cloud": {
-     "state": "part",
-     "text": "Gets ready; entering it waits for School Claude."
+     "state": "waits",
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
     },
     "school": {
-     "state": "part",
-     "text": "School Claude can enter it, but getting it ready waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+     "state": "runs",
+     "text": "School Claude does it."
     },
     "none": {
      "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+     "text": "Waits for School Claude. Nothing is entered; the morning brief lists it."
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/friday_grade_letter.md"
@@ -619,6 +585,40 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/agenda_notes.md"
+  },
+  {
+   "id": "after_school_brief",
+   "title": "After-school brief",
+   "loop": 1,
+   "time": "Off",
+   "when": "Off since December 9, 2026 (was school days, 2:20 p.m.)",
+   "days": "Off since December 9",
+   "group": "Off",
+   "kind": "off",
+   "school_claude": "",
+   "cloud": "",
+   "routine": "",
+   "step": 0,
+   "your_part": "",
+   "outcomes": {
+    "both": {
+     "state": "unset",
+     "text": "Off. Katherine turned it off; no AI runs it."
+    },
+    "cloud": {
+     "state": "unset",
+     "text": "Off. Katherine turned it off; no AI runs it."
+    },
+    "school": {
+     "state": "unset",
+     "text": "Off. Katherine turned it off; no AI runs it."
+    },
+    "none": {
+     "state": "unset",
+     "text": "Off. Katherine turned it off; no AI runs it."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/after_school_brief.md"
   }
  ],
  "loops": [

@@ -71,7 +71,7 @@
           "id": "after",
           "title": "After-school brief",
           "job_id": "after_school_brief",
-          "summary": "At 2:20 PM, five minutes after intake, report what to finish before leaving, what to take home, what is next and any applicable at-home action. If the sweep has not finished, say so. One post, no school-day texts."
+          "summary": "Off. Katherine dropped it on December 9, 2026 (\"can we drop the 2:20 after school brief? ive added too many parts to the map wothout ensuring they are working\"), and its routine is switched off. No AI runs it or posts an after-school brief."
         },
         {
           "id": "agenda",
@@ -120,7 +120,7 @@
           "id": "intake",
           "title": "Intake run",
           "job_id": "intake_sweep",
-          "summary": "2:15 PM intake. For her 24-hour Loop 2 test School Claude runs it in her school Chrome (Katherine, December 8: \"School Claude does it\"); any cloud 2:15 sweep only reads and writes nothing. It reads Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and authorized Lesson Host answers. Stage verified scores in CSV Upload and Ready batches, update Sweep receipts and Last run date, and name any unread source. Write no Revision Papers. Lesson Host intake launches at Cycle 09 only; later scope follows the current skill, never all live cycles by assumption."
+          "summary": "2:15 PM intake. For her 24-hour Loop 2 test School Claude runs it in her school Chrome (Katherine, December 8: \"School Claude does it\"; December 9: \"all of loop 2 is on school claide\"). It reads Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and authorized Lesson Host answers. Stage verified scores in CSV Upload and Ready batches, update Sweep receipts and Last run date, and name any unread source. Write no Revision Papers. Lesson Host intake launches at Cycle 09 only; later scope follows the current skill, never all live cycles by assumption."
         },
         {
           "id": "revbio",
@@ -425,15 +425,15 @@
     ],
     [
       "2 PM after-school brief",
-      "2:20 after-school brief."
+      "Off; the after-school brief was dropped December 9, 2026."
     ],
     [
       "2:15 wrap / take home / next",
-      "2:20 after-school brief."
+      "Off; the after-school brief was dropped December 9, 2026."
     ],
     [
       "2:30 at-home brief",
-      "2:20 after-school brief."
+      "Off; the after-school brief was dropped December 9, 2026."
     ],
     [
       "Thu 3 PM two-week prep",
@@ -461,6 +461,8 @@
     ]
   ],
   "changes": [
+    "December 9, night: all of Loop 2 is School Claude's (Katherine: \"all of loop 2 is on school claide\"). No Loop 2 job has a cloud routine on the map any more, Revision Papers are made at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; switching them off is her choice.",
+    "December 9, night: Katherine dropped the 2:20 after-school brief (\"can we drop the 2:20 after school brief?\"). Its routine is off and the job is marked off; no AI runs it.",
     "December 9: Loop 2 runs on two triggers. loop2-daily at 2:15 on Sonnet ends at the Schoology import and judges no growth; loop2-feedback at 3:15 on Opus (renamed from loop2-papers) writes the Revision Papers, then runs the new scan growth check: returned paper scans are judged for growth, filed in student folders, graded for revision completion as extra credit, and imported into Schoology (Katherine: \"those scans need to be evaluated for growth then stored in individual student folders\"). The 3:15 trigger stays off until she says it is on.",
     "December 9: School Claude owns both Revision Paper jobs; a cloud routine for them only reads (Katherine's Loop 2 project brief: School Claude is the only Loop 2 worker, cloud routines only read and report). School Claude runs Loop 2 as one chain, one job at a time: intake, the Schoology run, Mon/Wed notes, the Friday letter, then the two Revision Paper jobs, started by two daily Claude in Chrome shortcuts: loop2-daily at 2:15 on Sonnet medium for steps 1 to 4, and loop2-papers (now loop2-feedback) at 3:15 on Opus for the Revision Papers (Katherine: \"shift to opus at the revisions step\"). Each loop has a worker slot and how-to file: Loop 1 school ChatGPT and Loop 3 UD Claude cloud routines are slots for later.",
     "December 9: the Teaching Hub is not part of any loop; its job is to display Katherine's agenda (\"I think you should take the hub out of it\"). Loop steps no longer read, write or check it. Waiting on her: a new private home for the student standing rules file, and whether the morning brief keeps its Hub row.",

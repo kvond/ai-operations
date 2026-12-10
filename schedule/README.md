@@ -8,7 +8,7 @@ Each AI that may run this schedule has its own entry file in [executors/](execut
 
 ## Times and authority
 
-All times use `America/New_York`, including daylight saving changes. This manifest supplies approved timing; linked skills on GitHub `main` supply procedures. If an older skill or saved task disagrees, record the discrepancy in the report; reconciling the actual saved task is scheduler setup, not job work, and is needed before claiming live alignment. In particular, the current after-school brief is **2:20 p.m.**, while older GitHub wording has said 2:35 or 2:15.
+All times use `America/New_York`, including daylight saving changes. This manifest supplies approved timing; linked skills on GitHub `main` supply procedures. If an older skill or saved task disagrees, record the discrepancy in the report; reconciling the actual saved task is scheduler setup, not job work, and is needed before claiming live alignment. The after-school brief is off (Katherine, December 9, 2026); it was 2:20 p.m.
 
 ISO weekdays are Monday `1` through Sunday `7`. A weekday is only a candidate school day: check the Building Calendar for holidays and closures and the section Agenda for actual class meetings. Thursday prep and Saturday/nightly maintenance have their own cadence; their school-work targets still use the verified teaching calendar. A clock trigger with `week_of_month` runs only in that week of the month: `savings_scan` has `days: [6]` and `week_of_month: 1`, so it runs on the first Saturday.
 
@@ -24,6 +24,15 @@ Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_l
 | `event` / `direct_request` | Make the specific requested Agenda edit; no clock occurrence exists. |
 
 The Friday letter starts on its own at 2:30 p.m. once grade posting is verified, with no reply from Katherine and no attendance, and stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until she approves the drafts ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5, morning answers). Mon/Wed notes start on their own with no attendance step and end with her make-up line (Katherine, December 8, 2026); entered Mon/Wed notes need no per-note approval.
+
+## Keep the live map current
+
+The live [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) on claude.ai is a copy of [phone-map.html](phone-map.html) and does not update by itself (Katherine, 2026-12-10: "Yes, do both"):
+
+1. **After a batch merges.** When a merged batch PR changed anything under `schedule/`, the helper that made it runs `python3 schedule/render_map.py` on main, republishes the live map with the new `phone-map.html` as its whole page (it is shared publicly; keep the title "School System Map"), reads it back, and says so in its report.
+2. **Every night.** The 10:53 p.m. [`nightly_maintenance`](jobs/nightly_maintenance.md) check compares the live map with `phone-map.html` on main and, if they differ, republishes from main and says so in its post ([duet.md, step 6](executors/duet.md#loop-3-nightly-loop-2-check)). That republish is the one write the otherwise read-only check makes.
+
+Never publish the map from an unmerged branch.
 
 ## Loop workers and run order
 
