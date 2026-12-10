@@ -18,7 +18,7 @@ A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file sa
 
 ## How you reach each tool
 
-Everything goes through this Chrome, in the tabs signed in to Katherine's Red Clay account. Never use a connector for school files, even one that is offered: a Google connector here opens another account (her UD account), not Red Clay, so it cannot see her school Drive (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
+Everything goes through this Chrome, in the tabs signed in to Katherine's Red Clay account. Never use a connector for school files, even one that is offered: a Google connector here opens another account (her UD account), not Red Clay, and sees only the school files shared with it ([checked 2026-12-10](duet.md#what-a-cloud-routine-reaches-checked-2026-12-10)) (Katherine, 2026-12-08: "if school claude is doing it it needs different directions than this claude").
 
 | What | How |
 |---|---|
