@@ -38,6 +38,15 @@ Katherine's goal (2026-12-07): "my goal is to send any ai agent to github and ha
 
 If you cannot open GitHub, read the files through a helper session that has GitHub access ([Project Manager skill](skills/project-manager/SKILL.md#school-work-starts-from-the-school-system-map)). A ChatGPT account may have the exact files pasted ([chatgpt.md](schedule/executors/chatgpt.md#start)). Old copies are retired; don't work from them ([where rules live](#where-rules-live)).
 
+## Keep a handoff, so any account can take over
+
+Katherine, 2026-12-10: "If I run out of usuage on this account I'm going to switch to kvond12 Claude so keep working from a ledger or hand off ... This seems like a fundamental thing to do as part of operating procedures", then "approve the handoff rule". This is for working sessions (repo work, fixes, reviews). A scheduled school run keeps its [usage-limit handoff](schedule/executors/README.md#usage-limit-handoff) in the Runs tab.
+
+1. **Open or update one issue when you start.** Every working session opens one [System Hub issue](docs/system-hub.md#writing-an-issue) for its work when it starts, or updates the one Katherine names. Issues are public: no student names or student data ([what does not go here](docs/system-hub.md#what-does-not-go-here)).
+2. **Write a ledger line after every step**, as [Writing the ledger](docs/system-hub.md#writing-the-ledger) says. The line names the open branches and pull requests and ends with "Next:" and the next step.
+3. **Push each step.** Work that is not pushed is lost when an account runs out of usage.
+4. **Taking over.** A Claude on another account (kvond12 Claude, for example) or any other AI starts from the newest ledger line of the issue Katherine names. Check the branches and pull requests it names on GitHub before you redo anything: a ledger line is a note, not proof. Katherine pastes: "Read github.com/kvond/ai-operations AGENTS.md and follow it. Then open <issue link>, read the newest ledger line, and continue the work it names."
+
 ## Where rules live
 
 GitHub is the only maintained copy of Katherine's rules.
