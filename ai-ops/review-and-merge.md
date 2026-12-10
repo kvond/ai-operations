@@ -78,8 +78,7 @@ changes `.github/`, or puts student data in a public repo.
    Do not add to a batch a change that deletes files, changes `.github/`,
    `CODEOWNERS`, the Slack app manifest, the retention policy or who has
    access, or that could put student data in a public repository
-   (`ai-operations` and `school-skills` are public (checked 2026-12-10), not private since 2026-12-04 as earlier stated; check
-   that a repository is still private before merging student data into it).
+   (`ai-operations` and `school-skills` were checked private on 2026-12-04 and are public again, checked 2026-12-10. Check that a repository is private before merging student data into it.)
    Open that one as its own PR, label it `needs-katherine`
    and send it to Executive's decision queue; it is merged by hand after her
    yes. The old `reviewed` label is retired and the `merge-on-reviewed`

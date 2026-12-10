@@ -70,6 +70,7 @@ Every change gets one comment, and the comment is one line:
 - Change the status label first, then write the ledger line. The ledger line is what rebuilds the page.
 - Write what you saw, not what you expect. A merge is not proof that something runs (working agreement 16).
 - Do not edit or delete earlier ledger lines. A correction is a new line.
+- In a working session's issue, the line also names the open branches and pull requests and ends with "Next:" and the next step, so another account can take over ([Keep a handoff](../AGENTS.md#keep-a-handoff-so-any-account-can-take-over), Katherine, 2026-12-10).
 
 ## Closing an issue
 
