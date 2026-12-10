@@ -71,7 +71,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 </div>
 
 <h2>Loops</h2>
-<p class="note">Each loop has one main worker and one how-to file.</p>
+<p class="note">Each loop that is on, with its main worker.</p>
 <ul class="loops" id="loops"></ul>
 
 <div id="plan"></div>
@@ -84,7 +84,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 
 <footer>
 <p><b>School Claude</b> is Claude in Chrome in your Red Clay school Chrome, on your Mac or Windows computer. It is the only AI that can open Schoology, I-Tracker and your school Drive.</p>
-<p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets). It has no browser, so it can't open Schoology or your school Chrome.</p>
+<p><b>A cloud routine</b> is a saved Claude Duet schedule. At its time it wakes Claude in the cloud, which opens the job's file on GitHub and does the job with your connectors (Gmail, Drive, Sheets).</p>
 <p>Rules live on GitHub: <a href="https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md">full system map</a> · <a href="https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit">Runs tab</a></p>
 </footer>
 </div>
@@ -748,7 +748,7 @@ function liveHtml(row) {
       const left = r['Waiting on'] || r['What failed'];
       if (left) parts.push(`<div><span class="k">Left:</span> ${esc(cut(left, 170))}</div>`);
       else if (r['What it did']) parts.push(`<div><span class="k">Did:</span> ${esc(cut(r['What it did'], 170))}</div>`);
-    } else if (row.kind !== 'timer') parts.push('<div><span class="k">Last run</span> none in the Runs tab yet</div>');
+    }
   }
   const t = routineFor(row.routine);
   if (t) {
@@ -765,13 +765,13 @@ function render() {
   const counts = {runs: 0, part: 0, waits: 0};
   let html = '', group = '';
   for (const row of D.rows) {
-    if (row.group !== group) { group = row.group; html += `<h2>${esc(group)}</h2>`; }
     const o = row.outcomes[scen];
     if (o.state in counts) counts[o.state]++;
+    if (row.kind === 'off' || o.state === 'waits' || o.state === 'unset') continue;
+    if (row.group !== group) { group = row.group; html += `<h2>${esc(group)}</h2>`; }
     const lanes = [];
     if (row.kind === 'timer') lanes.push('<span class="chip tm">Lesson Host timer</span>');
-    lanes.push(`<span class="chip lp">Loop ${esc(row.loop)}</span>`);
-    if (row.step) lanes.push(`<span class="chip sc">Loop 2 run order: step ${row.step}</span>`);
+    lanes.push(`<span class="chip lp">Loop ${esc(row.loop)}${row.step ? ' · step ' + esc(row.step) : ''}</span>`);
     if (row.school_claude) lanes.push(`<span class="chip sc">School Claude ${esc(row.school_claude)}</span>`);
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
     html += `<article class="job">
@@ -779,15 +779,15 @@ function render() {
       <div>
         <p class="title">${esc(row.title)}</p>
         <div class="lanes">${lanes.join('')}</div>
-        <p class="out ${o.state}">${esc(o.text)}</p>
+        ${o.state === 'part' ? `<p class="out part">${esc(o.text)}</p>` : ''}
         ${row.your_part ? `<p class="you"><b>Your part:</b> ${esc(row.your_part)}</p>` : ''}
         ${liveHtml(row)}
         <a class="more" href="${esc(row.job_file)}">Job file on GitHub</a>
       </div></article>`;
   }
   $('plan').innerHTML = html;
-  $('loops').innerHTML = (D.loops || []).map(l => `<li><b>Loop ${esc(l.loop)} · ${esc(l.title)}</b> <span class="${l.state === 'now' ? 'st-done' : 'lat'}">${l.state === 'now' ? 'On now' : 'Later'}</span><br>${esc(l.worker)}. ${esc(l.note)} <a href="${esc(l.how_to)}">How-to</a></li>`).join('');
-  $('tally').textContent = `${counts.runs} run · ${counts.part} run in part · ${counts.waits} wait`;
+  $('loops').innerHTML = (D.loops || []).filter(l => l.state === 'now').map(l => `<li><b>Loop ${esc(l.loop)} · ${esc(l.title)}</b> <br>${esc(l.worker)} · <a href="${esc(l.how_to)}">How-to</a></li>`).join('');
+  $('tally').textContent = [counts.runs + ' jobs run', counts.part ? counts.part + ' in part' : ''].filter(Boolean).join(' · ');
   $('seg').innerHTML = D.scenarios.map(s => `<button type="button" data-k="${esc(s[0])}" aria-pressed="${s[0] === scen}">${esc(s[1])}</button>`).join('');
 }
 $('seg').addEventListener('click', e => {
