@@ -610,8 +610,8 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "working_per_katherine",
-        "detail": "Working, per Katherine: students saw Lesson Host feedback on Cycle 09 Day 1 (Katherine, 2026-12-09: \"we had feedback on 09 day 1\"). Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed. The Biology answers sheet's \"Feedback shown after this version\" column was empty on every row that night even though feedback showed, so that column is not proof either way.",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. On the night of December 9, 2026, Katherine found no evidence of feedback, and students' earlier answers no longer show in Lesson Host (Katherine: \"not only can't I find any evidence for feedback - all the students former answers are now lost\").",
         "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
         "runtime_verified": false
       },
