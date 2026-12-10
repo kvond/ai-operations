@@ -124,7 +124,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Script, purpose unconfirmed until the Lesson Host channel reports what the live script does. In the repo source (kvond/lesson-host, Cycle 09 conceptual feedback) this timer posts fixed, authored Cycle 09 follow-up lines, not AI feedback, between 2:15 and 2:59 p.m. on taught days, into an owner-private sheet; the live script has no AI key. Lesson Host feedback written for students is now School Claude's job, lesson_host_feedback, held until there is a place it can write. Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. On the night of December 9, 2026, Katherine found no evidence of feedback, and students' earlier answers no longer show in Lesson Host (Katherine: \"not only can't I find any evidence for feedback - all the students former answers are now lost\"). Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Script, purpose unconfirmed until the Lesson Host channel reports what the live script does. In the repo source (kvond/lesson-host, Cycle 09 conceptual feedback) this timer posts fixed, authored Cycle 09 follow-up lines, not AI feedback, between 2:15 and 2:59 p.m. on taught days, into an owner-private sheet; the live script has no AI key. Lesson Host feedback written for students is now School Claude's job, lesson_host_feedback, in the follow-ups sheet once School Claude mode is installed. Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. On the night of December 9, 2026, Katherine found no evidence of feedback, and students' earlier answers no longer show in Lesson Host (Katherine: \"not only can't I find any evidence for feedback - all the students former answers are now lost\"). Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_biology",
@@ -222,13 +222,14 @@
       "skill": "schedule/README.md",
       "procedure_urls": [
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
-        "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md",
+        "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md#school-claude-mode-2026-12-10-live-no-key",
+        "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/voice.md",
         "https://github.com/kvond/lesson-host/blob/main/release/c09-conceptual-feedback/REHEARSAL.md"
       ],
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. New on 2026-12-10 (Katherine, 2026-12-09: \"yes it should be school claude\"). Held: Lesson Host has no verified place School Claude can write feedback that students see. The only teacher-editable route in the repo is the Your edit column of the candidate follow-ups sheet, which needs a Lesson Host release and Katherine's yes. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. New on 2026-12-10 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). It runs once Lesson Host pull request 12 is merged and School Claude mode is installed in the Red Clay Lesson Host project; until then it holds. No run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",

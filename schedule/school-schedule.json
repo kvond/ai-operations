@@ -154,7 +154,7 @@
             "scan_growth_check",
             "lesson_host_feedback"
           ],
-          "note": "The feedback run on Opus: the two Revision Paper jobs, then the scan growth check on returned papers, so papers are ready to print in the morning, then Lesson Host feedback on first answers (Katherine, 2026-12-09: \"yes it should be school claude\"), held until Lesson Host has a place School Claude can write feedback that students see. Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"). Katherine scheduled it, now for 8:30 a.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"), and may press Run now earlier, after loop2-daily has finished (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). It starts work only when today's loop2-daily rows are finished in the Runs tab; if one is missing or still open it waits, rechecking every 5 minutes for up to 45 minutes, then writes a HANDOFF saying it waited on that step, and stops. Moved from 3:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). Its trigger is on (Katherine set it).",
+          "note": "The feedback run on Opus: the two Revision Paper jobs, then the scan growth check on returned papers, so papers are ready to print in the morning, then Lesson Host feedback on first answers (Katherine, 2026-12-09: \"yes it should be school claude\"), written in the Lesson Host follow-ups sheet once School Claude mode is installed (Lesson Host pull request 12). Opus, because judging growth between a first and a second answer is the judgment step (Katherine, 2026-12-08: \"shift to opus at the revisions step. why wait for the system to hang?\"). Katherine scheduled it, now for 8:30 a.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"), and may press Run now earlier, after loop2-daily has finished (Katherine, 2026-12-09: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"). It starts work only when today's loop2-daily rows are finished in the Runs tab; if one is missing or still open it waits, rechecking every 5 minutes for up to 45 minutes, then writes a HANDOFF saying it waited on that step, and stops. Moved from 3:15 p.m. on 2026-12-09 (Katherine, 2026-12-09: \"1 split\"). Its trigger is on (Katherine set it).",
           "starts": "Daily, 8:30 AM; Run now for earlier, after loop2-daily"
         },
         {
@@ -613,7 +613,7 @@
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "Script, purpose unconfirmed until the Lesson Host channel reports what the live script does. In the repo source (kvond/lesson-host, Cycle 09 conceptual feedback) this timer posts fixed, authored Cycle 09 follow-up lines, not AI feedback, between 2:15 and 2:59 p.m. on taught days, into an owner-private sheet; the live script has no AI key. Lesson Host feedback written for students is now School Claude's job, lesson_host_feedback, held until there is a place it can write. Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. On the night of December 9, 2026, Katherine found no evidence of feedback, and students' earlier answers no longer show in Lesson Host (Katherine: \"not only can't I find any evidence for feedback - all the students former answers are now lost\").",
+        "detail": "Script, purpose unconfirmed until the Lesson Host channel reports what the live script does. In the repo source (kvond/lesson-host, Cycle 09 conceptual feedback) this timer posts fixed, authored Cycle 09 follow-up lines, not AI feedback, between 2:15 and 2:59 p.m. on taught days, into an owner-private sheet; the live script has no AI key. Lesson Host feedback written for students is now School Claude's job, lesson_host_feedback, in the follow-ups sheet once School Claude mode is installed. Trigger verified December 9, 2026: School Claude read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night. On the night of December 9, 2026, Katherine found no evidence of feedback, and students' earlier answers no longer show in Lesson Host (Katherine: \"not only can't I find any evidence for feedback - all the students former answers are now lost\").",
         "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
         "runtime_verified": false
       },
@@ -1024,11 +1024,11 @@
         "action": "authorized_work",
         "started_by": "Scheduled shortcut loop2-feedback, 8:30 a.m.; Katherine may press Run now earlier, after loop2-daily"
       },
-      "eastern_cadence": "School days, 8:30 a.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the scan growth check; held until Lesson Host has a place School Claude can write feedback that students see",
+      "eastern_cadence": "School days, 8:30 a.m. Eastern, last job in School Claude's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the scan growth check",
       "dependencies": [
         "School Claude writes Lesson Host feedback, in the 8:30 a.m. feedback run on Opus (Katherine, 2026-12-09: \"yes it should be school claude\", answering whether School Claude should write it because the Red Clay Lesson Host script has no AI key).",
         "Where students see feedback (kvond/lesson-host, read 2026-12-10): the follow-up box beside each saved Cycle 09 answer. It is filled only from the owner-private sheet \"Cycle 09 feedback and revisions (private)\", tab C09 Feedback, which the 2:15 to 2:59 p.m. Apps Script run writes with checked keys. A row written by hand fails those checks, so School Claude must never write that sheet.",
-        "The one place a teacher's own words replace a follow-up is the Your edit column of the private sheet \"Lesson Host follow-ups (private)\", tab Follow-ups. That sheet exists only once the candidate AiFollowups.gs is installed in the Lesson Host project, which is a Lesson Host release that needs Katherine's yes. Until a place like that exists and is verified, this job holds.",
+        "The place School Claude writes (kvond/lesson-host pull request 12, Katherine, 2026-12-09: \"this is a yes AND after the fix give 09 a feedback run\"): the owner-private sheet \"Lesson Host follow-ups (private)\", tab Follow-ups. Once School Claude mode is installed in the Red Clay Lesson Host project (setupAiFollowups, then enableSchoolClaudeFollowups), each new Cycle 09 answer is listed there each minute with Status \"for School Claude\" and its lesson words in Why. A note written in Your edit posts to the student page on the next one-minute run, through the Cycle 09 rules. Until that is installed, this job holds.",
         "The answers sheet column \"Feedback shown after this version\" is not where students see feedback; it stayed empty while feedback was expected, so it is not proof either way.",
         "Runs after the scan growth check, so the feedback run's Revision Paper work comes first."
       ],
@@ -1038,8 +1038,12 @@
           "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md"
         },
         {
-          "title": "Lesson Host personal follow-ups candidate (private repo)",
-          "url": "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md"
+          "title": "Lesson Host follow-ups, School Claude mode (private repo)",
+          "url": "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md#school-claude-mode-2026-12-10-live-no-key"
+        },
+        {
+          "title": "Follow-up voice (private repo)",
+          "url": "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/voice.md"
         },
         {
           "title": "Cycle 09 follow-up ledger (private repo)",
@@ -1047,17 +1051,17 @@
         }
       ],
       "capabilities": [
-        "Biology answers sheet read",
-        "Lesson Host Teacher View read in her school Chrome",
-        "A Lesson Host place that shows a teacher's follow-up to the student, write (none verified yet)"
+        "Lesson Host follow-ups (private) sheet, Your edit column only, in her school Chrome",
+        "Lesson Host Teacher View read in her school Chrome"
       ],
       "completion_evidence": [
-        "Until a writable place is verified: one Runs row, \"held: no Lesson Host place School Claude can write feedback that students see\", and nothing written anywhere else.",
-        "Once a place is verified: each new first answer gets one follow-up, read back in Lesson Host Teacher View as posted to that student, with the Runs row giving answers read, follow-ups written and held ones. A configured trigger or passing test is not proof of execution."
+        "Each row with Status \"for School Claude\" gets one note in Your edit, and a few minutes later its Status reads posted; at least one note read back in Lesson Host Teacher View as posted to that student.",
+        "If the follow-ups sheet is not there (School Claude mode not installed): one Runs row, \"held: Lesson Host follow-ups sheet not installed\", and nothing written.",
+        "Read back the Runs row with actual start/finish, rows read, notes written, notes posted and any left waiting. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "held_waiting",
-        "detail": "New on 2026-12-10 (Katherine, 2026-12-09: \"yes it should be school claude\"). Held: Lesson Host has no verified place School Claude can write feedback that students see. The only teacher-editable route in the repo is the Your edit column of the candidate follow-ups sheet, which needs a Lesson Host release and Katherine's yes.",
+        "state": "not_started",
+        "detail": "New on 2026-12-10 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). It runs once Lesson Host pull request 12 is merged and School Claude mode is installed in the Red Clay Lesson Host project; until then it holds. No run yet.",
         "last_known_executor": "none yet",
         "runtime_verified": false
       },
@@ -1066,8 +1070,9 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
         "The writer is School Claude in her school Chrome, the last job of the 8:30 a.m. feedback run on Opus, after the scan growth check. Any other AI only reads and writes nothing.",
-        "Held for now. Write one Runs row, \"held: no Lesson Host place School Claude can write feedback that students see\", and go on. Do not write the private sheet \"Cycle 09 feedback and revisions (private)\" (its rows are written only by the Apps Script run and fail its checks if written by hand), do not open, edit, run or switch off anything in the Lesson Host Apps Script project, and do not type feedback into the answers sheet.",
-        "When this job's status on the map is no longer held, follow student-feedback for each new first answer: read the answer and the lesson's critical aspect, write one short follow-up in her warm teacher voice that quotes the student and asks one next move, write it where this page then names, and read it back in Lesson Host Teacher View."
+        "Open the private sheet \"Lesson Host follow-ups (private)\", tab Follow-ups, in Drive in this Chrome. If it is not there, write one Runs row, \"held: Lesson Host follow-ups sheet not installed\", and go on. Never write the private sheet \"Cycle 09 feedback and revisions (private)\", never open, edit, run or switch off anything in the Lesson Host Apps Script project, and never type feedback into the answers sheet.",
+        "For each row whose Status is \"for School Claude\", oldest first: read Question, Student answer and Why (the lesson words), and write one note in Your edit, in her voice (voice.md and student-feedback): start with {first_name} exactly; quote a few of the student's own words exactly, in double quotes; then one ask, \"Can you say the same thing using [one lesson word from Why]?\", picking the word that points at what the answer is missing; 2 or 3 short sentences, under 45 words, 7th grade level; no mark, no AI hunch, no dash, no praise that could fit any answer, and never give the answer away. A blank or off-topic answer gets one easy way in and no quote. Write only in Your edit, and never change a row already posted unless Katherine asks.",
+        "Wait two minutes, then reread the tab: each row you wrote should read posted. A row still \"for School Claude\" after five minutes on a school day between 7 a.m. and 9 p.m. is reported, not rewritten. Open Lesson Host Teacher View for Cycle 09 and read back at least one note as posted to that student. First count the rows waiting; if none, record 0 in the Runs row and report it."
       ],
       "catch_up": "Start from the last verified answer cutoff; an answer that already has a follow-up is never given a second one.",
       "idempotency": "One follow-up per saved answer version; never overwrite a follow-up already posted.",
@@ -1077,11 +1082,11 @@
         "cloud": "none"
       },
       "inputs": [
-        "Biology answers sheet",
+        "Lesson Host follow-ups (private) sheet",
         "Lesson Host Teacher View"
       ],
       "outputs": [
-        "Lesson Host follow-ups students see (once a place is verified)"
+        "Lesson Host follow-ups students see"
       ],
       "receipt_location": "Runs tab row; each follow-up read back in Lesson Host Teacher View",
       "cost_route": {

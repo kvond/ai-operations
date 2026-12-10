@@ -21,7 +21,7 @@ Where it lives: `overnight_review` in [`schedule/school-schedule.json`](../sched
 ## December 10, 2026: Lesson Host feedback is School Claude's job
 
 - **Decision** (Katherine, December 9: "yes it should be school claude"): School Claude writes Lesson Host feedback on students' first answers, last in the 8:30 a.m. feedback run on Opus, because the Red Clay Lesson Host script has no AI key.
-- **Held for now:** students see a follow-up beside each saved Cycle 09 answer, filled only by the 2:15 Apps Script run from an owner-private sheet whose rows are key-checked, so School Claude can't write there. The only teacher-editable route in kvond/lesson-host is the Your edit column of the candidate follow-ups sheet, which needs a Lesson Host release and her yes. Until a place is verified, the job writes one Runs row.
+- **Where it writes** (Katherine, December 9: "this is a yes AND after the fix give 09 a feedback run"): students see a follow-up beside each saved Cycle 09 answer, filled from an owner-private, key-checked sheet that School Claude must never write. Lesson Host pull request 12 adds School Claude mode, with no API key: each new answer is listed in the private follow-ups sheet, School Claude writes the note in Your edit, and the script posts it on its next one-minute run. Until that is installed, the job writes one Runs row.
 - **The Apps Script timer** stays as it is, listed as a script whose purpose is unconfirmed until the Lesson Host channel reports.
 - **Where it lives:** [lesson_host_feedback](../schedule/jobs/lesson_host_feedback.md), [school-claude.md, Run order](../schedule/executors/school-claude.md#run-order), [operating map 2.5a](../OPERATING_MAP.md#loop-2-take-in-work-give-feedback-revise-grade).
 
