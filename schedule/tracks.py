@@ -73,7 +73,7 @@ def outcome(job, school_on, cloud_on):
             return 'unset', f"Folded into `{job['trigger']['folded_into']}`; it runs as part of that job, not on its own."
         return 'unset', 'Off. Katherine turned it off; no AI runs it.'
     if k == 'timer':
-        return 'runs', 'Runs on its own (the Lesson Host timer). No AI needed.'
+        return 'runs', 'Runs on its own (the Lesson Host timer); it posts the notes School Claude writes.'
     tr = job['tracks']
     sc, cl = tr['school_claude'], tr['cloud']
     if k == 'ask':

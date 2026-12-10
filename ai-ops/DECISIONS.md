@@ -4,6 +4,20 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026 (night): Biology revision questions live on the Lesson Host site; papers only at the end of each cycle
+
+Katherine, December 10, 2026, in her main chat: "what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle. I also think it would be assume to treat the slides turned in in a similar fashion - is it possible?" She approved the plan ("Approve"). It replaces the open question about printing every slide's revision question. Later that night she added: "but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones", and approved that the end-of-cycle growth papers score as extra credit, the way growth papers score now.
+
+What it means:
+
+1. **Biology revision questions are the follow-ups on the site.** In the 8:30 a.m. feedback run, School Claude writes the follow-up for each Biology answer waiting on it in the private Lesson Host follow-ups sheet (School Claude mode, lesson-host PR 12). The site posts it, and students revise in the box under it.
+2. **Site revisions score in `_S`.** Every typed revision a student makes on the site, for all questions, counts toward one completion score per student and cycle in that cycle's existing `_S` revision assignment, not a new column (Katherine: "I already tag these with _S"). It is staged in the same end-of-cycle run, in its own batch, and replaces the December 3 per-day typed-revision columns for Biology. Only readable revisions count, so a cycle whose revisions are typed inline under a follow-up (Cycle 09) is held until the Lesson Host saves them as readable rows.
+3. **No per-lesson Biology paper.** The only printed Biology paper is one conceptual growth and writing growth paper per student at the end of each cycle. It takes one of that cycle's follow-ups further, its returned scan goes through the scan growth check, and it scores as extra credit by completion in the cycle's own Revision Paper column, never in `_S`, so a student who skips it loses nothing.
+4. **Her defaults (approved, December 10).** The paper comes in the first feedback run after the cycle's last taught day on the Agenda; every student with at least one answer in the cycle gets one; it takes further a follow-up the student revised, or else one of their other follow-ups.
+5. **Slides courses are not changed yet.** Her ask for Forensics and A&P is a comment with the revision question on each answered slide of the turned-in copy. Whether her school account can comment there, and whether the student can still open that copy, is unchecked. Until it is, Slides keep the per-lesson Revision Paper.
+
+Where it lives: [student-feedback, Biology on the site (2026-12-10)](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#biology-on-site-2026-12-10), [biology revision path, December 10 decision](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/biology-revision-path.md#katherines-decision-december-10-2026), scheduled-school-work step 3, and `revision_papers_biology` in [`schedule/school-schedule.json`](../schedule/school-schedule.json).
+
 ## December 10, 2026 (evening): Loop 3 is one overnight review, led by the project manager
 
 Katherine, December 10, 2026, in her main chat: "I want loop 3 to run on ud claude so in the cloud. dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?", then "so something I would check whenbi first get to school innthe morning? where would I find this?", then "Yes, build it".
@@ -261,6 +275,8 @@ Katherine: "You should keep rules about individual students, because even though
 What it means: a standing rule she gives about one student goes in the one skill that acts on it, with the student's first name, her words and the date. Only in a private repository, and nothing else about the student goes with it. The rule lives in [`ai-ops/privacy-rules/storage.md`](privacy-rules/storage.md); the first rules are in the parent-notes and grading-manager skills in kvond/school-skills.
 
 ## December 3, 2026: typed revisions score per lesson day, a day later; Revision Papers are extra credit
+
+For Biology, the per-day typed-revision columns are replaced by the December 10 (night) entry above: typed revisions now score once per cycle in its `_S` assignment.
 
 Katherine, in Executive, her Claude Duet main chat, answering the typed-revision and Revision Paper questions in three messages:
 
