@@ -4,6 +4,8 @@ UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Del
 
 Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
 
+**Browser Claude, not the desktop app.** Loop 2 runs in the Claude in Chrome extension in her Chrome, on either computer, never through the Claude desktop app (Katherine, December 10, 2026: "and its better to use browser claude then desktop app claude to have access on both computers"; her work computer has no desktop app). How a run starts on a schedule is still open: her extension shows no clock icon (December 10), and the saved cloud routines cannot reach Chrome ([Saved routines](#saved-routines-december-10-2026)). Until a schedule that works is found, a run starts when Katherine starts it in the extension.
+
 **Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses the sign-in or warns about it, stop that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, she asks the district; the next option is to run that step by hand in her Red Clay Chrome ([rule 9](README.md#rules-for-every-executor)).
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
