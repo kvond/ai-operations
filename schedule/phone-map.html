@@ -148,8 +148,144 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "id": "intake_sweep",
    "title": "School intake and CSV staging",
    "loop": 2,
-   "time": "7:30 AM",
-   "when": "School days, 7:30 a.m. Eastern, first in UD Chrome's morning grade run (scheduled shortcut loop2-daily",
+   "time": "6:30 AM",
+   "when": "School days, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Opus)",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "",
+   "cloud": "does it",
+   "routine": "loop 2 grading",
+   "step": 0,
+   "your_part": "",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "cloud": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "school": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/intake_sweep.md"
+  },
+  {
+   "id": "revision_papers_biology",
+   "title": "Biology Lesson Host follow-ups and end-of-cycle papers",
+   "loop": 2,
+   "time": "6:30 AM",
+   "when": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print in the morning",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "",
+   "cloud": "does it",
+   "routine": "loop 2 grading",
+   "step": 0,
+   "your_part": "Reported broken; not yet proven fixed.",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "cloud": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "school": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_biology.md"
+  },
+  {
+   "id": "revision_papers_slides",
+   "title": "Google Slides Revision Papers",
+   "loop": 2,
+   "time": "6:30 AM",
+   "when": "School days, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print in the morning",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "",
+   "cloud": "does it",
+   "routine": "loop 2 grading",
+   "step": 0,
+   "your_part": "Reported broken; not yet proven fixed.",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "cloud": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "school": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_slides.md"
+  },
+  {
+   "id": "scan_growth_check",
+   "title": "Scan growth check: returned Revision Papers",
+   "loop": 2,
+   "time": "6:30 AM",
+   "when": "School days, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "",
+   "cloud": "does it",
+   "routine": "loop 2 grading",
+   "step": 0,
+   "your_part": "",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "cloud": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "school": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/scan_growth_check.md"
+  },
+  {
+   "id": "schoology_chrome_run",
+   "title": "Schoology morning Chrome run",
+   "loop": 2,
+   "time": "8:30 AM",
+   "when": "School days, after the Loop 2 cloud run has marked its batches Ready, about 8:30 a.m.",
    "days": "School days",
    "group": "School days",
    "kind": "clock",
@@ -157,40 +293,6 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "cloud": "",
    "routine": "",
    "step": 1,
-   "your_part": "",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "cloud": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    },
-    "school": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/intake_sweep.md"
-  },
-  {
-   "id": "schoology_chrome_run",
-   "title": "Schoology morning Chrome run",
-   "loop": 2,
-   "time": "7:30 AM",
-   "when": "School days, right after intake in the same 7:30 a.m. grade run (or earlier by Run now)",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "does it",
-   "cloud": "",
-   "routine": "",
-   "step": 2,
    "your_part": "Keep her UD Chrome open on her work computer, signed in to Red Clay.",
    "outcomes": {
     "both": {
@@ -211,108 +313,6 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/schoology_chrome_run.md"
-  },
-  {
-   "id": "revision_papers_biology",
-   "title": "Biology Lesson Host follow-ups and end-of-cycle papers",
-   "loop": 2,
-   "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "does it",
-   "cloud": "",
-   "routine": "",
-   "step": 3,
-   "your_part": "Reported broken; not yet proven fixed.",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "cloud": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    },
-    "school": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_biology.md"
-  },
-  {
-   "id": "revision_papers_slides",
-   "title": "Google Slides Revision Papers",
-   "loop": 2,
-   "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, in UD Chrome's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "does it",
-   "cloud": "",
-   "routine": "",
-   "step": 4,
-   "your_part": "Reported broken; not yet proven fixed.",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "cloud": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    },
-    "school": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/revision_papers_slides.md"
-  },
-  {
-   "id": "scan_growth_check",
-   "title": "Scan growth check: returned Revision Papers",
-   "loop": 2,
-   "time": "8:30 AM",
-   "when": "School days, 8:30 a.m. Eastern, last job in UD Chrome's Loop 2 feedback run on Opus (scheduled shortcut loop2-feedback), right after the two Revision Paper jobs",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "does it",
-   "cloud": "",
-   "routine": "",
-   "step": 5,
-   "your_part": "",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "cloud": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    },
-    "school": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/scan_growth_check.md"
   },
   {
    "id": "lesson_host_dismissal_feedback",
@@ -360,7 +360,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "",
    "routine": "",
-   "step": 6,
+   "step": 2,
    "your_part": "You check the notes afterward.",
    "outcomes": {
     "both": {
@@ -428,7 +428,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "school_claude": "does it",
    "cloud": "",
    "routine": "",
-   "step": 7,
+   "step": 3,
    "your_part": "You approve the drafts.",
    "outcomes": {
     "both": {
@@ -667,9 +667,9 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
   {
    "loop": 2,
    "title": "Take in work, feedback, revise, grade",
-   "worker": "UD Chrome",
+   "worker": "Loop 2 cloud run (UD Claude routine) for the work; UD Chrome for the Schoology step",
    "state": "now",
-   "note": "The only Loop 2 writer. Runs its jobs one at a time in the run order below. Cloud routines only read and report.",
+   "note": "The cloud run (schedule/executors/duet.md, Loop 2: cloud run) reads, scores, writes papers, judges growth and stages; UD Chrome (this how-to file) is the one Schoology writer and runs the notes. Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\".",
    "how_to": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md"
   },
   {

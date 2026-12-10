@@ -69,7 +69,7 @@
         "thu",
         "fri"
       ],
-      "time": "07:30",
+      "time": "06:30",
       "receipt_due_minutes": 60,
       "work_bucket": "intake_sweep",
       "skill": "schedule/README.md",
@@ -81,7 +81,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. in her Red Clay Chrome on 2026-12-09 and paused all School Claude tasks on 2026-12-10; the shortcut moves to her UD Chrome on her work computer, and is not confirmed set there yet. No run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). Katherine has not yet switched the loop 2 grading routine to its new time, model and prompt. No cloud run of it has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "biology_lesson_notes",
@@ -137,7 +137,7 @@
         "thu",
         "fri"
       ],
-      "time": "08:30",
+      "time": "06:30",
       "receipt_due_minutes": 60,
       "work_bucket": "revision_papers_biology",
       "skill": "schedule/README.md",
@@ -152,7 +152,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the feedback shortcut in her Red Clay Chrome on 2026-12-09 (moving it to 8:30 a.m.) and paused it on 2026-12-10; it moves to her UD Chrome, not confirmed set there yet. The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_slides",
@@ -165,7 +165,7 @@
         "thu",
         "fri"
       ],
-      "time": "08:30",
+      "time": "06:30",
       "receipt_due_minutes": 60,
       "work_bucket": "revision_papers_slides",
       "skill": "schedule/README.md",
@@ -178,7 +178,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the feedback shortcut in her Red Clay Chrome on 2026-12-09 (moving it to 8:30 a.m.) and paused it on 2026-12-10; it moves to her UD Chrome, not confirmed set there yet. The map reported these runs broken; procedure changes are merged, but a verified save and successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "scan_growth_check",
@@ -191,7 +191,7 @@
         "thu",
         "fri"
       ],
-      "time": "08:30",
+      "time": "06:30",
       "receipt_due_minutes": 60,
       "work_bucket": "scan_growth_check",
       "skill": "schedule/README.md",
@@ -204,7 +204,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. New on 2026-12-09 from Katherine's Loop 2 design. Katherine set the feedback shortcut in her Red Clay Chrome on 2026-12-09 (moving it to 8:30 a.m.) and paused it on 2026-12-10; it moves to her UD Chrome, not confirmed set there yet; no real run yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). No real run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",
@@ -217,7 +217,7 @@
         "thu",
         "fri"
       ],
-      "time": "07:30",
+      "time": "08:30",
       "receipt_due_minutes": 60,
       "work_bucket": "schoology_chrome_run",
       "skill": "schedule/README.md",
@@ -228,7 +228,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine set the shortcut for 7:30 a.m. in her Red Clay Chrome on 2026-12-09 and paused all School Claude tasks on 2026-12-10; the shortcut moves to her UD Chrome on her work computer, and is not confirmed set there yet. No run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Its shortcut loop2-daily gets a shorter prompt on 2026-12-10 (schedule/executors/school-claude.md); Katherine has not yet replaced it in her UD Chrome. No run of the short version has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "two_week_prep",
