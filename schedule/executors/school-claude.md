@@ -26,14 +26,12 @@ Everything goes through this Chrome, in the tabs signed in to Katherine's Red Cl
 |---|---|
 | GitHub | Open `github.com/kvond/ai-operations` and `github.com/kvond/school-skills` in a tab, `main` branch |
 | Runs tab and Grading Checklist | Open the [Grading Checklist](https://docs.google.com/spreadsheets/d/1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI/edit) in a tab. Other sheets: open the link the job's skill gives |
-| Drive: student folders, FILES, packets | Open Drive in a tab. Make, upload, copy and move files with Drive's own menus, then reopen each one to read it back |
-| Revision Papers, Copy Reports and the print packet | Google Docs, made in this Chrome: each paper inside the student's Red Clay folder, the day's all-class packet as one Doc in School Drive FILES with each paper on a new page. Reopen each to read it back, then link it on the Grading Checklist (Submission audit, class tab, Printables). No `render.py` and no PDF here (Katherine, 2026-12-09, choosing "Google Docs": "1 easy") |
-| SCANS (returned paper scans) | The [SCANS folder](https://drive.google.com/drive/folders/1Nt3pXVXWKHb0PSzcjX7pD5gbpAVA3kn0) in her Red Clay Drive |
-| School Drive FILES | Open the FILES folder in her Red Clay My Drive from this link: https://drive.google.com/drive/u/0/folders/1l-L12GODM-g_YMyz6ZRN87gk5CUTL8Hh (it is named FILES, not "Schoology files"; Katherine, 2026-12-10: "same link I gave you last time") |
+| Drive: Schoology turn-in copies | Open Drive in a tab only to check whether a turn-in has a Drive copy (the `Schoology Google Drive Assignments` folders) and to reopen what you read back. Papers, filing and scans are the Loop 2 cloud run's since December 10, 2026 |
 | Master Agenda (which days were taught) | The [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit) |
 | CSV Upload (staged scores) | The [Schoology CSV Upload sheet](https://docs.google.com/spreadsheets/d/1Vi-WHFI6pOWZQPg9ZfBiZQAUm4PwJpn5R4htgoAhOfs/edit) |
 | Biology Lesson Host first answers | The [`Biology answers` sheet](https://docs.google.com/spreadsheets/d/1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs/edit), tab `answers`, rows where Version is "first answer". Read only; never edit it. Rules: [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md) and [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) |
 | Schoology and I-Tracker | The signed-in teacher view in this profile |
+| Lesson Host follow-ups (private) | Open the Red Clay sheet "Lesson Host follow-ups (private)", tab Follow-ups, only to copy each staged `Biology follow-up` row from Submission audit into "Your edit" of the matching row; change no other column, then set the Submission audit row's Status to `Copied` |
 
 If a page shows a different account, or asks you to sign in, stop that step and say so. Do not switch accounts.
 

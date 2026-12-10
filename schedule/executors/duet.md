@@ -25,7 +25,7 @@ Checked from a UD Claude cloud session with the same connectors her three Loop 2
 | A Biology source deck | Opened by ID through the Slides connector |
 | Writes to the Grading Checklist | Earlier cloud routines wrote Runs rows (Executor "Claude Duet (scheduled routine)"); a write to the CSV Upload passed on December 10 (a temporary test tab, written, read back and deleted; no staged rows touched) |
 | SCANS, FILES and student folders | At first not possible: the Google Drive connector's sign-in was unfinished. Katherine finished it on December 10 and it opened her **Red Clay** account: it listed the SCANS folder and read the Checklist's version history. At Katherine's "run tests now" (December 10), it read one returned scan in SCANS, handwriting included, and created one Google Doc in the QA ONLY folder. Writing in a student folder was not tried. The Docs connector can only read or edit an existing Doc |
-| Student turn-in copies | Not tested |
+| Student turn-in copies | Listed (metadata only) on December 10: Schoology's Google Drive assignments save each student's copy in her Red Clay Drive, owned by her, under `Schoology Google Drive Assignments` (one folder per course, one subfolder per assignment). Reading a copy's content was not tried |
 | Schoology, I-Tracker | No route: no Claude in Chrome tools in a cloud routine |
 
 Earlier cloud routines wrote Runs rows. A write to the CSV Upload works, but the Loop 2 cloud run writes it ([Loop 2: cloud run](#loop-2-cloud-run)); any other cloud run only reads. Katherine decided on December 10, 2026: "the district allows Red Clay student data in my UD Claude account". The Loop 2 cloud run uses these routes ([Loop 2: cloud run](#loop-2-cloud-run)).
@@ -87,7 +87,7 @@ A cloud AI cannot open Schoology, so it compares the records UD Chrome writes af
 
 1. Run the access self-check above. You need GitHub and the Grading Checklist (Sheets connector on the account that opens it). If you cannot read the Checklist, post one line in the routine's channel that says so, and stop.
 2. Find the day to check: the latest weekday with Loop 2 Runs rows. If the Runs tab shows no Loop 2 rows for today, check whether today was a school day (Building Calendar). Not a school day: record "no Loop 2 day" and go on to Part B.
-3. For each job in the Loop 2 run order ([school-schedule.json](../school-schedule.json) `runtime_policy.run_order`) due that day, check its Runs row:
+3. For each Loop 2 job due that day, in the cloud run (`runtime_policy.run_order.cloud_run`) and then UD Chrome's chain (`runtime_policy.run_order.order`) in [school-schedule.json](../school-schedule.json), check its Runs row:
    - the row exists, or the job is recorded as not due;
    - State is finished (done or held), not still claimed or blank;
    - "What it did" and "What failed" / "Waiting on" are filled (the "did / left" rule);
@@ -97,6 +97,7 @@ A cloud AI cannot open Schoology, so it compares the records UD Chrome writes af
    - no batch is still `Ready` after a finished Chrome run without a hold reason;
    - the Posted tab's newest posting date and counts agree with the Posted log;
    - Sweep receipts and Last run date carry today's date if `intake_sweep` ran.
+   - turn-ins with no Drive copy: count the Submission audit rows UD Chrome logged with Source `Schoology only` that day. If five school days in a row have none, list one proposal for Saturday: remove the scoring part of UD Chrome's step for turn-ins with no Drive copy (Katherine, 2026-12-10: "only if some exist only in Schoology and not in Drive").
 5. List every break, one per line: job, what was expected, what the record shows, and who would fix it (UD Chrome for anything that needs Schoology or Chrome; the Saturday batch for a rule or file). Write no student names; use batch IDs and counts.
 6. Check the live School System Map (https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) against GitHub (Katherine, 2026-12-10: "Yes, do both"). Read the live page with the artifact tools and compare it with `schedule/phone-map.html` on main; CI keeps that file equal to a fresh `render_map.py` render. If they differ, republish the live map with main's file as its whole page (it is shared publicly, so state that when you publish, under the title "School System Map"), read it back, and add one line to the break list: "live map was behind main; republished". If you can't read or publish it, add the line "live map not checked" with the reason.
 
