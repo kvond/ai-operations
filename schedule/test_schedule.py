@@ -289,7 +289,7 @@ class Tracks(unittest.TestCase):
                                        "friday_grade_letter"])
         # Katherine, 2026-12-09: "school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can
         # choose run now for earlier", then "I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?".
-        # 2026-12-10: "I can only set 1 weekday or all the weekdays on the notes trigger".
+        # 2026-12-09: "I can only set 1 weekday or all the weekdays on the notes trigger".
         self.assertEqual([(x["name"], x["time"], x["repeat"]) for x in ro["shortcuts"]],
                          [("loop2-daily", "07:30", "daily"), ("loop2-feedback", "08:30", "daily"),
                           ("loop2-notes", "14:15", "weekdays")])

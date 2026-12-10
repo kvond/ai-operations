@@ -222,14 +222,14 @@
       "skill": "schedule/README.md",
       "procedure_urls": [
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
-        "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md#school-claude-mode-2026-12-10-live-no-key",
+        "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/README.md#school-claude-mode-2026-12-09-live-no-key",
         "https://github.com/kvond/lesson-host/blob/main/release/ai-followups/voice.md",
         "https://github.com/kvond/lesson-host/blob/main/release/c09-conceptual-feedback/REHEARSAL.md"
       ],
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. New on 2026-12-10 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). It runs once Lesson Host pull request 12 is merged and School Claude mode is installed in the Red Clay Lesson Host project; until then it holds. No run yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. New on 2026-12-09 (Katherine, 2026-12-09: \"yes it should be school claude\"; \"this is a yes AND after the fix give 09 a feedback run\"). It runs once Lesson Host pull request 12 is merged and School Claude mode is installed in the Red Clay Lesson Host project; until then it holds. No run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",
