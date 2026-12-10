@@ -25,7 +25,7 @@ Run the [access checks](README.md#access-checks) A1 to A9, but try only the ones
 | A2 Private record | The Runs tab of the Grading Checklist ([run ledger](README.md#run-ledger)) | If you cannot write there, you cannot claim anything |
 | A3 / A4 Drive and Sheets | Any connected school Google access | Confirm the school account, not a personal one |
 | A5 / A6 Mail, calendar, channel | Any connected access | Confirm the account and the authorized brief destination |
-| A7 / A8 Schoology, I-Tracker | A signed-in Red Clay Chrome, if you have one | Otherwise hand browser steps to an AI that has it. A cloud run cannot open Schoology; during her 24-hour Loop 2 test the 2:15 `intake_sweep` is School Claude’s (Katherine, 2026-12-08: "School Claude does it"), so a cloud 2:15 sweep only reads |
+| A7 / A8 Schoology, I-Tracker | A signed-in Red Clay Chrome, if you have one | Otherwise hand browser steps to an AI that has it. A cloud run cannot open Schoology; during her 24-hour Loop 2 test the 7:30 a.m. `intake_sweep` is School Claude’s (Katherine, 2026-12-08: "School Claude does it"), so a cloud 2:15 sweep only reads |
 | A9 Lesson Host | Read only | Do not change the timer |
 
 **Where the result goes.** Write it in the Runs tab if you can write there. If you cannot, give it in your report to Katherine, in [her order](../../skills/project-manager/SKILL.md#report-back-in-her-order). That is the fallback the ChatGPT accounts already use for a handoff: "in the ledger if it can, or says so in the chat" ([How the next AI is started](README.md#how-the-next-ai-is-started)). Never record results in this repository.

@@ -77,7 +77,7 @@
           "id": "agenda",
           "title": "Agenda and Schoology updates",
           "job_id": "agenda_notes",
-          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the 2:30 Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.",
+          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the morning Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.",
           "your_part": [
             "Say what moved after class."
           ],
@@ -120,13 +120,13 @@
           "id": "intake",
           "title": "Intake run",
           "job_id": "intake_sweep",
-          "summary": "2:15 PM intake. For her 24-hour Loop 2 test School Claude runs it in her school Chrome (Katherine, December 8: \"School Claude does it\"; December 9: \"all of loop 2 is on school claide\"). It reads Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and authorized Lesson Host answers. Stage verified scores in CSV Upload and Ready batches, update Sweep receipts and Last run date, and name any unread source. Write no Revision Papers. Lesson Host intake launches at Cycle 09 only; later scope follows the current skill, never all live cycles by assumption."
+          "summary": "Intake at 7:30 AM, first in School Claude's scheduled morning run (loop2-daily), or earlier when Katherine presses Run now (December 9: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\"); it reads back to the last verified cutoff, so work students turn in late at night or over the weekend is read before school (Katherine, December 9: \"1 split\"). For her 24-hour Loop 2 test School Claude runs it in her school Chrome (Katherine, December 8: \"School Claude does it\"; December 9: \"all of loop 2 is on school claide\"). It reads Schoology Notifications, SCANS, School Drive FILES, the CSV Upload sheet and authorized Lesson Host answers. Stage verified scores in CSV Upload and Ready batches, update Sweep receipts and Last run date, and name any unread source. Write no Revision Papers. Lesson Host intake launches at Cycle 09 only; later scope follows the current skill, never all live cycles by assumption."
         },
         {
           "id": "revbio",
           "title": "Revision Papers: Biology Lesson Host",
           "job_id": "revision_papers_biology",
-          "summary": "At 3:15 PM, in the feedback run on Opus, use the student-feedback skill to write each eligible student's Revision Paper from taught Lesson Host day answers. Reuse an existing matching paper, save and reopen individual private copies, then add them to the day's one all-class packet. Inline Lesson Host feedback remains separate. Once a student's revised answer is in, growth is judged and one growth-and-writing paper takes one revision question further, for extra credit.",
+          "summary": "At 8:30 AM, in the feedback run on Opus (loop2-feedback), after the morning grade run has finished, so papers are ready to print in the morning, use the student-feedback skill to write each eligible student's Revision Paper from taught Lesson Host day answers. Reuse an existing matching paper, save and reopen individual private copies, then add them to the day's one all-class packet. Inline Lesson Host feedback remains separate. Once a student's revised answer is in, growth is judged and one growth-and-writing paper takes one revision question further, for extra credit.",
           "your_part": [
             "Print and hand out the verified packet."
           ]
@@ -135,7 +135,7 @@
           "id": "revslides",
           "title": "Revision Papers: Google Slides",
           "job_id": "revision_papers_slides",
-          "summary": "At 3:15 PM, in the feedback run on Opus, write papers from verified Notes turn-ins in Forensics and A&P, plus pre-Cycle-09 Biology when in scope. Add Copy Reports when required by the skill. Use the same all-class packet and serialize packet rebuilding; do not create duplicate papers. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
+          "summary": "At 8:30 AM, in the feedback run on Opus, after the grade run, write papers from verified Notes turn-ins in Forensics and A&P, plus pre-Cycle-09 Biology when in scope. Add Copy Reports when required by the skill. Use the same all-class packet and serialize packet rebuilding; do not create duplicate papers. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
           "your_part": [
             "Print and hand out the verified packet."
           ]
@@ -144,7 +144,7 @@
           "id": "scangrowth",
           "title": "Scan growth check: returned papers",
           "job_id": "scan_growth_check",
-          "summary": "At 3:15 PM, last in the feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column, then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
+          "summary": "Last in the morning feedback run on Opus: each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column, then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
           "your_part": [
             "Scan returned papers into SCANS."
           ]
@@ -159,7 +159,7 @@
           "id": "lhgrades",
           "title": "Lesson Host grades into Schoology",
           "state": "Outcome unverified",
-          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 2:15; import in the 2:30 Chrome run.",
+          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Stage at 7:30 AM; import in the same morning Chrome run.",
           "links": [
             [
               "Lesson Host grading route",
@@ -171,7 +171,7 @@
           "id": "import",
           "title": "Schoology run: import, read, zeros, dates",
           "job_id": "schoology_chrome_run",
-          "summary": "At 2:30 PM, for now School Claude, in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
+          "summary": "Right after the morning intake, for now School Claude, in Katherine's signed-in school (Red Clay) Chrome on her Mac or Windows computer, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.",
           "your_part": [
             "Keep the Mac or Windows computer on with the school (Red Clay) Chrome open and Schoology signed in.",
             "Review outcomes afterward."
@@ -181,7 +181,7 @@
           "id": "notes",
           "title": "Parent and student notes",
           "state": "Defined; live trigger unverified",
-          "summary": "Mon/Wed 2:15 PM: Biology lesson notes start on their own, with no attendance step (Katherine, December 8). Fri 2:30 PM: the grade letters draft on their own once the required grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. Every Mon/Wed note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.",
+          "summary": "Mon/Wed at 2:15 PM, in School Claude's short scheduled notes run (loop2-notes), which checks the day itself (they describe that day's class): Biology lesson notes start on their own, with no attendance step (Katherine, December 8). Fri 2:15 PM: the grade letters draft on their own once the morning grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. Every Mon/Wed note ends with her line: If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.",
           "your_part": [
             "Check the saved Mon/Wed notes afterward and delete any wrong note.",
             "Approve or change the Friday letter drafts; nothing is entered until you approve."
@@ -402,11 +402,11 @@
     ],
     [
       "Check feedback on school days",
-      "2:15 intake counts verified evidence."
+      "Morning intake counts verified evidence."
     ],
     [
       "5 AM grades feedback and printing",
-      "Two Revision Paper jobs, now at 3:15 on Opus with the scan growth check; outcome still unverified."
+      "Two Revision Paper jobs, now in the morning feedback run on Opus with the scan growth check; outcome still unverified."
     ],
     [
       "7:10 AM school day and print list",
@@ -414,15 +414,15 @@
     ],
     [
       "5:45 AM CSV import prep",
-      "2:15 intake; import in the 2:30 Chrome run."
+      "Morning intake, then the import in the same morning run."
     ],
     [
       "4 AM, noon, 2 PM, 8 PM FILES sweeps",
-      "Retired; one 2:15 intake, including SCANS."
+      "Retired; one morning intake, including SCANS."
     ],
     [
       "8 PM sweep heads-up",
-      "2:15 intake alert."
+      "Morning intake alert."
     ],
     [
       "2 PM after-school brief",
@@ -442,7 +442,7 @@
     ],
     [
       "3 PM Agenda and Schoology due dates",
-      "Agenda on request; due dates at the end of the 2:30 Chrome run."
+      "Agenda on request; due dates at the end of the morning Chrome run."
     ],
     [
       "Mon/Wed/Thu 11 PM maintenance",
@@ -462,6 +462,7 @@
     ]
   ],
   "changes": [
+    "December 9, late night: Loop 2 moves to the morning (Katherine, December 9: \"1 split\"): students often finish work late at night or over the weekend. Three scheduled School Claude shortcuts in her Red Clay Chrome: 7:30 AM intake and Schoology import on Sonnet (loop2-daily), 8:30 AM Revision Papers and the scan growth check on Opus (loop2-feedback), and 2:15 PM Mon/Wed Biology notes and the Friday letter on Sonnet (loop2-notes), which checks the day itself (Katherine: \"school claude has to run on a schedule so I set them for 7:30 and 7:45 am but I can choose run now for earlier\", then \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). She may press Run now earlier; a second run the same day writes \"nothing new since <cutoff>\" instead of redoing work. Every run reads back to the last verified cutoff. The 7:30 and 8:30 triggers are on; the 2:15 one stays gray until she says she has set it.",
     "December 9, night: all of Loop 2 is School Claude's (Katherine: \"all of loop 2 is on school claide\"). No Loop 2 job has a cloud routine on the map any more, Revision Papers are made at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; switching them off is her choice.",
     "December 9, night: Katherine dropped the 2:20 after-school brief (\"can we drop the 2:20 after school brief?\"). Its routine is off and the job is marked off; no AI runs it.",
     "December 9: Loop 2 runs on two triggers. loop2-daily at 2:15 on Sonnet ends at the Schoology import and judges no growth; loop2-feedback at 3:15 on Opus (renamed from loop2-papers) writes the Revision Papers, then runs the new scan growth check: returned paper scans are judged for growth, filed in student folders, graded for revision completion as extra credit, and imported into Schoology (Katherine: \"those scans need to be evaluated for growth then stored in individual student folders\"). The 3:15 trigger stays off until she says it is on.",
@@ -485,7 +486,7 @@
     "After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.",
     "Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.",
     "Chrome order is import, read turn-ins, score and import what it logged (December 7, 2026), eligible native zeros, then due dates.",
-    "Mon/Wed parent notes start on their own at their scheduled times, with no attendance step; the Friday letter waits for verified import, then drafts on its own for her approval.",
+    "Mon/Wed parent notes go in during the 2:15 PM notes run, with no attendance step; the Friday letter waits for verified import, then drafts on its own for her approval.",
     "Hub's Grading view is display only (its connection is unverified); no loop step depends on it (December 9).",
     "Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.",
     "Cycle 09 intake expansion and missing later-cycle day columns remain constrained by the current skills; open proposals do not change active scope.",
