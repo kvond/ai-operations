@@ -26,6 +26,7 @@ STATES = {
     'not_started': 'New; not run yet',
     'trigger_not_set': 'Shortcut not set yet',
     'off': 'Off; Katherine turned it off',
+    'folded': 'Folded into the overnight review',
 }
 ROUTE_NAMES = {'script': 'Script', 'chat_plan': 'Chat plan AI', 'api_model': 'API model'}
 
@@ -59,6 +60,7 @@ TRIGGER_TEXT = {
     'chrome_run': 'On school days, right after intake in the 7:30 a.m. morning run, or earlier when Katherine presses Run now (Katherine, 2026-12-09), School Claude does the run in Katherine\'s school (Red Clay) Chrome on her Mac or her Windows computer, signed in to Schoology, for now (Katherine, 2026-12-07). No Go tap.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
     'off': 'Off. Katherine turned this job off and its routine is switched off. Nothing starts it; do not run it.',
+    'folded': 'Folded into `overnight_review`, the 11 PM overnight review (Katherine, 2026-12-10: "Yes, build it"). Nothing starts it on its own; do not run it. A run started for it writes one Runs row, "not run: folded into overnight_review", and stops.',
     'existing_timer_only': 'Inspect the existing Lesson Host timer window only. Do not poll, replay ticks or request a new timer.',
 }
 
@@ -210,7 +212,7 @@ def handoff_markdown(data):
 def tracks_markdown(data, pieces):
     rows = tracks.plan(data)
     text = ['', '## Tracks: which AI does what', '',
-            'Each job by the AI that does it, and what happens when one is out. **School Claude** is Claude in Chrome in her Red Clay school Chrome (Mac or Windows), the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map]('+pieces['phone_artifact']+'), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 10:53 PM nightly check republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").', '',
+            'Each job by the AI that does it, and what happens when one is out. **School Claude** is Claude in Chrome in her Red Clay school Chrome (Mac or Windows), the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map]('+pieces['phone_artifact']+'), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 11 PM overnight review republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").', '',
             '| Time | Job | School Claude | Cloud routine | If School Claude is off | If cloud routines are off |', '|---|---|---|---|---|---|']
     for r in rows:
         cap = lambda x: x[:1].upper() + x[1:]

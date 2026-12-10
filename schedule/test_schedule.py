@@ -24,12 +24,14 @@ class ScheduleTiming(unittest.TestCase):
         return sched.scheduled_occurrences(self.data, sched.parse_instant(start, TZ),
                                            sched.parse_instant(end, TZ), calendar or {})
 
-    def test_fifteen_jobs_and_one_manual_job(self):
-        self.assertEqual(len(self.data["jobs"]), 15)
+    def test_job_count_manual_off_and_folded(self):
+        self.assertEqual(len(self.data["jobs"]), 16)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES | {"off"}}
         self.assertEqual(manual, {"agenda_notes"})
         off = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] == "off"}
-        self.assertEqual(off, {"after_school_brief"})  # Katherine dropped it, 2026-12-09
+        self.assertEqual(off, {"after_school_brief", "nightly_maintenance", "weekly_review"})  # dropped 2026-12-09; two folded 2026-12-10
+        folded = {j["id"]: j["trigger"]["folded_into"] for j in self.data["jobs"] if j["trigger"].get("action") == "folded"}
+        self.assertEqual(folded, {"nightly_maintenance": "overnight_review", "weekly_review": "overnight_review"})
 
     def test_eastern_dst_uses_local_wall_clock(self):
         winter = self.items("2026-12-04T00:00:00-05:00", "2026-12-04T23:59:00-05:00")
@@ -39,7 +41,7 @@ class ScheduleTiming(unittest.TestCase):
 
     def test_verified_closure_suppresses_school_jobs_only(self):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})
-        self.assertEqual([i["id"] for i in items], ["nightly_maintenance"])
+        self.assertEqual([i["id"] for i in items], ["overnight_review"])
 
     def test_unknown_school_calendar_is_not_verified(self):
         unknown = self.items("2026-12-04T04:00:00-05:00", "2026-12-04T05:00:00-05:00")
@@ -105,13 +107,31 @@ class ScheduleTiming(unittest.TestCase):
 
     def test_saturday_review_has_no_schoolday_jobs(self):
         items = self.items("2026-12-12T00:00:00-05:00", "2026-12-12T23:59:00-05:00")
-        self.assertEqual([i["id"] for i in items], ["weekly_review", "nightly_maintenance"])
+        self.assertEqual([i["id"] for i in items], ["overnight_review"])
 
     def test_savings_scan_runs_on_the_first_saturday_only(self):
         first = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
-        self.assertEqual([i["id"] for i in first], ["savings_scan", "weekly_review", "nightly_maintenance"])
+        self.assertEqual([i["id"] for i in first], ["savings_scan", "overnight_review"])
         month = self.items("2027-01-01T00:00:00-05:00", "2027-01-31T23:59:00-05:00")
         self.assertEqual([i["scheduled_for"] for i in month if i["id"] == "savings_scan"], ["2027-01-02T08:00:00-05:00"])
+
+    def test_overnight_review_is_the_one_loop3_night_run(self):
+        # Katherine, 2026-12-10: "Yes, build it"
+        job = next(j for j in self.data["jobs"] if j["id"] == "overnight_review")
+        self.assertEqual((job["trigger"]["time"], job["trigger"]["days"]), ("23:00", [1, 2, 3, 4, 5, 6, 7]))
+        self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "runs"})
+        self.assertIn("LAST NIGHT:", " ".join(job["startup_instructions"]))
+        brief = next(j for j in self.data["jobs"] if j["id"] == "morning_brief")
+        self.assertIn("overnight_review Runs row", " ".join(brief["startup_instructions"]))
+
+    def test_folded_job_must_name_a_clock_job(self):
+        import copy, tempfile
+        data = copy.deepcopy(self.data)
+        next(j for j in data["jobs"] if j["id"] == "weekly_review")["trigger"]["folded_into"] = "agenda_notes"
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(data, f)
+        with self.assertRaisesRegex(ValueError, "folded"):
+            sched.load_schedule(f.name)
 
     def test_every_job_has_a_part_card(self):
         for job in self.data["jobs"]:
@@ -219,9 +239,10 @@ class Tracks(unittest.TestCase):
     def test_tracks_match_executor_files_and_routines(self):
         self.assertEqual(self.tracks.check(self.data), [])
         routines = self.tracks.saved_routines()
-        self.assertEqual(routines["nightly_maintenance"], "School: nightly maintenance")
+        self.assertEqual(routines["overnight_review"], "Overnight review (11 PM)")
+        self.assertNotIn("nightly_maintenance", routines)  # folded into overnight_review, 2026-12-10
         # Loop 2 is School Claude's (Katherine, 2026-12-09): no Loop 2 job keeps a routine on the map.
-        self.assertEqual(len(routines), 4)  # plus the 11 PM run-through, which points to a skill
+        self.assertEqual(len(routines), 3)
         loop2 = {j["id"] for j in self.data["jobs"] if j["loop"] == 2}
         self.assertFalse(loop2 & set(routines))
         self.assertIn("intake_sweep", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
@@ -250,7 +271,7 @@ class Tracks(unittest.TestCase):
     def test_with_both_on_only_unset_jobs_fail_to_run(self):
         states = {r["id"]: r["outcomes"]["both"]["state"] for r in self.tracks.plan(self.data)}
         self.assertEqual({k for k, v in states.items() if v in ("waits", "part")}, set())
-        self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan", "after_school_brief"})
+        self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan", "after_school_brief", "nightly_maintenance", "weekly_review"})
 
     def test_revision_papers_are_school_claudes_with_no_cloud_role(self):
         for job_id in ("revision_papers_biology", "revision_papers_slides"):
@@ -321,7 +342,7 @@ class Tracks(unittest.TestCase):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertNotIn("<", blob)
-        self.assertEqual(len(json.loads(blob)["rows"]), 15)
+        self.assertEqual(len(json.loads(blob)["rows"]), 16)
         self.assertIn("Runs!A1:W'", page)
         self.assertNotIn("A2 ", blob)
 

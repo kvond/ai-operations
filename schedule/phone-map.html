@@ -89,7 +89,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 </footer>
 </div>
 <script type="application/json" id="data">{
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "sheet": "1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI",
  "scenarios": [
   [
@@ -451,45 +451,11 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/friday_grade_letter.md"
   },
   {
-   "id": "weekly_review",
-   "title": "School Operations Weekly Review",
-   "loop": 3,
-   "time": "8:00 AM",
-   "when": "Saturday, 8:00 a.m. Eastern",
-   "days": "Saturday",
-   "group": "Some days of the week",
-   "kind": "clock",
-   "school_claude": "",
-   "cloud": "does it",
-   "routine": "School: Saturday review",
-   "step": 0,
-   "your_part": "",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "The cloud routine does it."
-    },
-    "cloud": {
-     "state": "runs",
-     "text": "The cloud routine does it."
-    },
-    "school": {
-     "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/weekly_review.md"
-  },
-  {
    "id": "savings_scan",
    "title": "Savings and deals scan",
    "loop": 3,
    "time": "8:00 AM",
-   "when": "First Saturday of each month, 8:00 a.m. Eastern, with the weekly review",
+   "when": "First Saturday of each month, 8:00 a.m. Eastern",
    "days": "First Saturday of each month",
    "group": "Some days of the week",
    "kind": "clock",
@@ -519,17 +485,17 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/savings_scan.md"
   },
   {
-   "id": "nightly_maintenance",
-   "title": "Nightly Loop 2 check",
+   "id": "overnight_review",
+   "title": "Overnight review",
    "loop": 3,
-   "time": "10:53 PM",
-   "when": "Daily, 10:53 p.m. Eastern",
-   "days": "Daily",
+   "time": "11:00 PM",
+   "when": "Nightly, 11:00 p.m. Eastern",
+   "days": "Nightly",
    "group": "Every night",
    "kind": "clock",
    "school_claude": "",
    "cloud": "does it",
-   "routine": "School: nightly maintenance",
+   "routine": "Overnight review (11 PM)",
    "step": 0,
    "your_part": "",
    "outcomes": {
@@ -550,7 +516,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
      "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
     }
    },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/nightly_maintenance.md"
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/overnight_review.md"
   },
   {
    "id": "agenda_notes",
@@ -587,6 +553,40 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/agenda_notes.md"
   },
   {
+   "id": "nightly_maintenance",
+   "title": "Nightly Loop 2 check",
+   "loop": 3,
+   "time": "Off",
+   "when": "Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was daily, 10:53 p.m. Eastern)",
+   "days": "Folded into overnight_review (11:00 p.m.) on December 10",
+   "group": "Off",
+   "kind": "off",
+   "school_claude": "",
+   "cloud": "",
+   "routine": "",
+   "step": 0,
+   "your_part": "",
+   "outcomes": {
+    "both": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    },
+    "cloud": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    },
+    "school": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    },
+    "none": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/nightly_maintenance.md"
+  },
+  {
    "id": "after_school_brief",
    "title": "After-school brief",
    "loop": 1,
@@ -619,6 +619,40 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/after_school_brief.md"
+  },
+  {
+   "id": "weekly_review",
+   "title": "School Operations Weekly Review",
+   "loop": 3,
+   "time": "Off",
+   "when": "Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern)",
+   "days": "Folded into overnight_review (11:00 p.m.) on December 10",
+   "group": "Off",
+   "kind": "off",
+   "school_claude": "",
+   "cloud": "",
+   "routine": "",
+   "step": 0,
+   "your_part": "",
+   "outcomes": {
+    "both": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    },
+    "cloud": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    },
+    "school": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    },
+    "none": {
+     "state": "unset",
+     "text": "Folded into `overnight_review`; it runs as part of that job, not on its own."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/weekly_review.md"
   }
  ],
  "loops": [
@@ -643,7 +677,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Maintain and improve",
    "worker": "UD Claude cloud routines (Claude Duet), mainly at night",
    "state": "now",
-   "note": "Now for one job only: nightly_maintenance is the read-only nightly Loop 2 check (Katherine, 2026-12-09). Fixes go in once a week through weekly_review. Other Loop 3 jobs keep their current tracks.",
+   "note": "Now for one job: overnight_review, the 11 PM nightly run led by the Project Manager skill. It checks Loop 2 every night, runs the project manager run-through, adds the weekly review on Saturdays and the skill prune on the 1st, and leaves a LAST NIGHT row for the morning brief (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\"). nightly_maintenance and weekly_review are folded into it. Other Loop 3 jobs keep their current tracks.",
    "how_to": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md"
   }
  ]

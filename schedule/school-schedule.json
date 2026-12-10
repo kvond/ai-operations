@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "authority": {
     "source": "Katherine's direct approval of the provider-neutral map and schedule on 2026-12-04",
     "canonical_schedule": "schedule/school-schedule.json",
@@ -110,7 +110,7 @@
           "worker": "UD Claude cloud routines (Claude Duet), mainly at night",
           "how_to": "schedule/executors/duet.md",
           "state": "now",
-          "note": "Now for one job only: nightly_maintenance is the read-only nightly Loop 2 check (Katherine, 2026-12-09). Fixes go in once a week through weekly_review. Other Loop 3 jobs keep their current tracks."
+          "note": "Now for one job: overnight_review, the 11 PM nightly run led by the Project Manager skill. It checks Loop 2 every night, runs the project manager run-through, adds the weekly review on Saturdays and the skill prune on the 1st, and leaves a LAST NIGHT row for the morning brief (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\"). nightly_maintenance and weekly_review are folded into it. Other Loop 3 jobs keep their current tracks."
         }
       ]
     },
@@ -177,28 +177,20 @@
       "title": "Nightly Loop 2 check",
       "loop": 3,
       "trigger": {
-        "type": "clock",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "time": "22:53",
-        "school_day_required": false,
-        "action": "authorized_work"
+        "type": "off",
+        "action": "folded",
+        "folded_into": "overnight_review",
+        "was": "Daily, 10:53 p.m. Eastern",
+        "turned_off": "2026-12-10"
       },
-      "eastern_cadence": "Daily, 10:53 p.m. Eastern",
+      "eastern_cadence": "Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was daily, 10:53 p.m. Eastern)",
       "dependencies": [
-        "Runs after the day's Loop 2 chain (7:30 a.m. to the 2:15 p.m. notes run) and before the 4:27 a.m. Morning School Brief. Do not treat a missing receipt as proof of failed teaching work."
+        "Folded into overnight_review on 2026-12-10 (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\"). It runs as one part of that job. Its old routine stays on only until Katherine has seen one good overnight_review run; then the coordinator pauses it."
       ],
       "skill_urls": [
         {
-          "title": "Loop 3 nightly check (duet.md)",
-          "url": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md#loop-3-nightly-loop-2-check"
+          "title": "Loop 3 overnight review (duet.md)",
+          "url": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md#loop-3-overnight-review"
         },
         {
           "title": "Improve System",
@@ -211,28 +203,24 @@
         "Live School System Map on claude.ai: read it, and republish it from schedule/phone-map.html on main when the two differ (Katherine, 2026-12-10: \"Yes, do both\")"
       ],
       "completion_evidence": [
-        "One break list for the day: every expected Loop 2 job checked against its Runs row and, for imports, the Ready batches and Posted log. Nothing changed, except a republish of the live School System Map when it differed from main.",
+        "None on its own: overnight_review does this work. A run started for it writes one Runs row, \"not run: folded into overnight_review\".",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_reported_unverified",
-        "detail": "The map reports a saved trigger; latest execution and enabled state have not been independently read back.",
-        "last_known_executor": "AI (the map names no specific AI; execution unverified)",
+        "state": "folded",
+        "detail": "Folded into overnight_review on 2026-12-10. Not run on its own.",
+        "last_known_executor": "none",
         "runtime_verified": false
       },
       "startup_instructions": [
-        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
-        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Read-only check while Loop 2 stabilizes (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)). Follow the Loop 3 nightly check in schedule/executors/duet.md: compare today's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break. Change nothing: no score, Schoology, Drive, sheet cell other than your own Runs row, routine or pull request. The one exception is the live School System Map: compare it with schedule/phone-map.html on main and, if they differ, republish it from main and say so (Katherine, 2026-12-10: \"Yes, do both\"). Fixes are batched once a week by weekly_review. Nightly fixes start only when Katherine turns them on after a few clean weeks."
+        "Folded into overnight_review on 2026-12-10. Do not run it on its own. If you were started for it, write one Runs row saying \"not run: folded into overnight_review\" and stop."
       ],
-      "catch_up": "Check the latest school day once. Do not replay missed nights or rerun school jobs to manufacture receipts.",
+      "catch_up": "None. overnight_review does this work.",
       "idempotency": "One break list per night; a rerun rewrites that night's list instead of adding a second.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
-        "cloud": "runs"
+        "cloud": "none"
       },
       "inputs": [
         "Runs tab",
@@ -245,13 +233,109 @@
         "Break list (no changes)",
         "Live School System Map matches main"
       ],
-      "receipt_location": "Runs tab: one check row whose \"What failed\" holds the break list",
+      "receipt_location": "Runs tab: the overnight_review row for the night",
       "cost_route": {
         "now": "chat_plan",
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "None"
       },
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
+    },
+    {
+      "id": "overnight_review",
+      "title": "Overnight review",
+      "loop": 3,
+      "trigger": {
+        "type": "clock",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "time": "23:00",
+        "school_day_required": false,
+        "action": "authorized_work"
+      },
+      "eastern_cadence": "Nightly, 11:00 p.m. Eastern; Saturdays add the weekly review; the 1st of each month adds the skill prune",
+      "dependencies": [
+        "Runs after the day's Loop 2 chain (7:30 a.m. to the 2:15 p.m. notes run) and before the 4:27 a.m. Morning School Brief, which reads its LAST NIGHT row. Do not treat a missing receipt as proof of failed teaching work.",
+        "One run, led by the Project Manager skill, replaces four routines: the nightly Loop 2 check, the 11 PM project manager run-through, the Saturday review and the monthly skill prune (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\")."
+      ],
+      "skill_urls": [
+        {
+          "title": "Project Manager: Run-through",
+          "url": "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md#run-through"
+        },
+        {
+          "title": "Loop 3 overnight review (duet.md)",
+          "url": "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md#loop-3-overnight-review"
+        },
+        {
+          "title": "Improve System (weekly review and monthly skill prune)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
+        }
+      ],
+      "capabilities": [
+        "GitHub read; write only to the day's batch branch and its one batch pull request per repo, through independent review. No merge",
+        "Grading Checklist read: Runs, Ready batches, Posted log, Posted, Sweep receipts, Last run date, Waiting on you. Writes only the run's own Runs row and new Waiting on you rows",
+        "Claude Duet channel reads (her main chat and school channels) for the run-through",
+        "Live School System Map on claude.ai: read it, and republish it from schedule/phone-map.html on main when the two differ (Katherine, 2026-12-10: \"Yes, do both\")"
+      ],
+      "completion_evidence": [
+        "One Runs row for the night whose \"What did\" starts with LAST NIGHT: and gives at most three short lines for the morning brief; \"What failed\" holds the Loop 2 break list; \"Waiting on\" holds each batch pull request that waits for her merge and the first open Waiting on you decision.",
+        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
+      ],
+      "status": {
+        "state": "not_started",
+        "detail": "New on 2026-12-10. No routine is saved for it until the coordinator creates one after this merge.",
+        "last_known_executor": "none",
+        "runtime_verified": false
+      },
+      "startup_instructions": [
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
+        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
+        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
+        "Led by the Project Manager skill (skills/project-manager/SKILL.md), as one run in four parts. Do them in order and follow the Loop 3 overnight review in schedule/executors/duet.md for each (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\").",
+        "Part A, every night: the Loop 2 check. Compare the day's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break, with no student names. Change nothing in Schoology, Drive, scores or any sheet cell other than your own rows. Compare the live School System Map with schedule/phone-map.html on main and, if they differ, republish it from main and say so (Katherine, 2026-12-10: \"Yes, do both\"). Loop 2 fixes wait for the Saturday batch (Katherine, 2026-12-09: \"I like your plan\").",
+        "Part B, every night: the project manager run-through (skills/project-manager/SKILL.md#run-through). Check each correction she gave since the last run-through against its skill on main (agreement 26), add the missing ones to the day's batch pull request through independent review, and record each decision that waits on her as a row in the Waiting on you tab. Do not ask her in a chat during the night.",
+        "Part C, Saturdays only: the weekly review (improve-system). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo through independent review. Breaks only School Claude can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.",
+        "Part D, the 1st of each month only: the monthly skill prune (improve-system, Monthly skill prune), as its own commits in the same batch pull request. Never delete a file.",
+        "Write one Runs row for the night (occurrence id overnight_review:YYYY-MM-DD:23:00). \"What did\" starts with LAST NIGHT: and gives at most three short plain lines: what School Claude finished that day, what is stuck, or \"Nothing needs you.\" \"What failed\" holds the break list. \"Waiting on\" holds each batch pull request link that waits for her merge and the first open Waiting on you decision. No student names. Post in the routine's channel only if you cannot write the Runs row, or for an urgent warning she needs now (agreement 10). The morning brief reads this row."
+      ],
+      "catch_up": "Run once for the latest night. Do not replay missed nights; a Saturday or 1st-of-month part that was missed runs at the next night's run.",
+      "idempotency": "One Runs row per night; a rerun updates that night's row and adds to the day's batch pull request instead of opening a second one.",
+      "owner_role": "AI",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "runs"
+      },
+      "inputs": [
+        "Runs tab",
+        "Ready batches",
+        "Posted log",
+        "Posted tab",
+        "Waiting on you tab",
+        "Claude Duet channels",
+        "GitHub"
+      ],
+      "outputs": [
+        "LAST NIGHT row for the morning brief",
+        "Break list",
+        "Batch pull request per repo when fixes are needed",
+        "Live School System Map matches main"
+      ],
+      "receipt_location": "Runs tab: one overnight_review row whose \"What did\" starts with LAST NIGHT:",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Chat plan AI",
+        "fallback": "None"
+      },
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-10)"
     },
     {
       "id": "morning_brief",
@@ -303,7 +387,8 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Prepare Schedule, Email, To do, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief and the same dated Hub row; report unknown sources plainly."
+        "Prepare Schedule, Email, To do, Last night, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief and the same dated Hub row; report unknown sources plainly.",
+        "Last night (Katherine, 2026-12-10: \"so something I would check whenbi first get to school innthe morning? where would I find this?\"; \"Yes, build it\"): read every overnight_review Runs row since the previous school-day brief (Monday covers the weekend and Saturday's weekly line). Right after To do, add a short Last night part: the LAST NIGHT lines, what is stuck, and each batch pull request waiting for her merge, which also becomes a To do tick box. If nothing needs her, one line says so. If no row is found, say \"Last night: no overnight review row found.\" No student names."
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One row per Eastern date; update today's row and reconcile an uncertain post before retrying.",
@@ -316,7 +401,8 @@
         "Agenda",
         "Calendar",
         "Mail",
-        "Checklist counts"
+        "Checklist counts",
+        "overnight_review Runs row (LAST NIGHT)"
       ],
       "outputs": [
         "One brief"
@@ -1150,17 +1236,15 @@
       "title": "School Operations Weekly Review",
       "loop": 3,
       "trigger": {
-        "type": "clock",
-        "days": [
-          6
-        ],
-        "time": "08:00",
-        "school_day_required": false,
-        "action": "authorized_work"
+        "type": "off",
+        "action": "folded",
+        "folded_into": "overnight_review",
+        "was": "Saturday, 8:00 a.m. Eastern",
+        "turned_off": "2026-12-10"
       },
-      "eastern_cadence": "Saturday, 8:00 a.m. Eastern",
+      "eastern_cadence": "Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern)",
       "dependencies": [
-        "Read real outcomes/receipts and incomplete school work; identify unverified sources."
+        "Folded into overnight_review on 2026-12-10 (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\"). It runs as one part of that job. Its old routine stays on only until Katherine has seen one good overnight_review run; then the coordinator pauses it."
       ],
       "skill_urls": [
         {
@@ -1177,29 +1261,24 @@
         "GitHub read; authorized review report write"
       ],
       "completion_evidence": [
-        "One weekly expected/observed review with concrete next owners and verified vs unknown outcomes.",
+        "None on its own: overnight_review does this work. A run started for it writes one Runs row, \"not run: folded into overnight_review\".",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_reported_unverified",
-        "detail": "The map reports a saved trigger; latest execution and enabled state have not been independently read back.",
-        "last_known_executor": "AI (the map names no specific AI; execution unverified)",
+        "state": "folded",
+        "detail": "Folded into overnight_review on 2026-12-10. Not run on its own.",
+        "last_known_executor": "none",
         "runtime_verified": false
       },
       "startup_instructions": [
-        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
-        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Review the three loops, unresolved receipts, readiness and recurring failures. Report once in Katherine's requested order. Drive tidy is report/proposal only until its current Dot-only execution restriction is explicitly handed over and reconciled.",
-        "Weekend fix batch (Katherine, 2026-12-09: \"I like your plan\" (nightly read-only Loop 2 check; fixes once a week)): gather the week's nightly_maintenance break lists from the Runs tab, group repeats, and draft one batch of fixes as one PR per repo, through independent review. Breaks only School Claude can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology."
+        "Folded into overnight_review on 2026-12-10. Do not run it on its own. If you were started for it, write one Runs row saying \"not run: folded into overnight_review\" and stop."
       ],
-      "catch_up": "Review the most recent school week once; do not emit one report for every missed Saturday.",
+      "catch_up": "None. overnight_review does this work.",
       "idempotency": "One review per week; continue existing fixes and decisions rather than making duplicate work.",
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
-        "cloud": "runs"
+        "cloud": "none"
       },
       "inputs": [
         "Runs tab",
@@ -1208,7 +1287,7 @@
       "outputs": [
         "One review with owners"
       ],
-      "receipt_location": "Runs tab: a review row",
+      "receipt_location": "Runs tab: the overnight_review row for the night",
       "cost_route": {
         "now": "chat_plan",
         "cheapest_that_fits": "Chat plan AI",
@@ -1230,7 +1309,7 @@
         "school_day_required": false,
         "action": "authorized_work"
       },
-      "eastern_cadence": "First Saturday of each month, 8:00 a.m. Eastern, with the weekly review",
+      "eastern_cadence": "First Saturday of each month, 8:00 a.m. Eastern",
       "dependencies": [
         "Read the price table and route table in the system architecture (sections 9 and 10) and the month's Runs tab rows with Route and Estimated cost."
       ],

@@ -188,8 +188,8 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 
 | Job | Purpose | Owner role | Inputs | Outputs | Receipt and proof |
 | --- | --- | --- | --- | --- | --- |
-| Nightly maintenance, 10:53 p.m. | Compare expected and observed runs; repair | AI | Runs tab, GitHub | Report, repair PRs | Maintenance row; each repair verified on its next real run |
-| Morning brief, 4:27 a.m. school days | Tell her the day | AI | Agenda, calendar, mail, Checklist counts | One brief | Brief read back in its destination |
+| Overnight review, 11 p.m. (Loop 3, led by the project manager) | Check the day's Loop 2 runs and her corrections; Saturdays the weekly review and fixes; the 1st the skill prune | AI | Runs tab, Waiting on you, channels, GitHub | LAST NIGHT row for the morning brief, batch PRs | One overnight_review row; each repair verified on its next real run |
+| Morning brief, 4:27 a.m. school days | Tell her the day and last night | AI | Agenda, calendar, mail, Checklist counts, LAST NIGHT row | One brief | Brief read back in its destination |
 | Intake sweep, 7:30 a.m. (Run now for earlier) | Find new work, stage grades | AI | Drive, answers, scans, Submission audit | CSV, Ready batches | Sweep receipts row and Last run date row read back |
 | Biology lesson notes, Mon and Wed | Tell families what was and wasn't done, with her make-up line | AI, on its own | Lesson site export, I-Tracker | Saved notes | Each note reopened; entered and held counts |
 | Lesson Host dismissal feedback, 2:15 to 2:59 p.m. | Post fixed feedback | Script (existing timer) | Production answers | Feedback rows | Feedback matched and read back |
@@ -239,7 +239,7 @@ A job becomes watched after its first receipt is written and read back in the Ru
 
 ### Who troubleshoots
 
-The first AI that wakes and sees a Missing or Partial label, or the nightly maintenance run at 10:53 p.m., whichever comes first. The troubleshooter writes its own claim row first, exactly as for a job, so that two AIs do not fix the same thing.
+The first AI that wakes and sees a Missing or Partial label, or the 11 p.m. overnight review, whichever comes first. The troubleshooter writes its own claim row first, exactly as for a job, so that two AIs do not fix the same thing.
 
 ### The playbook
 

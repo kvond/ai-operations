@@ -4,6 +4,20 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026 (evening): Loop 3 is one overnight review, led by the project manager
+
+Katherine, December 10, 2026, in her main chat: "I want loop 3 to run on ud claude so in the cloud. dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?", then "so something I would check whenbi first get to school innthe morning? where would I find this?", then "Yes, build it".
+
+What it means:
+
+1. **One run a night.** The new job `overnight_review` runs at 11 PM Eastern on a UD Claude cloud routine, led by the [Project Manager skill](../skills/project-manager/SKILL.md#run-through). Every night it does the Loop 2 check (with the live map compare) and the project manager run-through. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune.
+2. **Four routines become one.** `nightly_maintenance` and `weekly_review` are folded into `overnight_review`: their pages stay, and a run started for one writes "not run: folded into overnight_review" and stops. The run-through routine and the monthly prune routine are replaced by the same run. The monthly prune routine was already switched off.
+3. **She sees it in the morning brief.** The run writes one LAST NIGHT row in the Runs tab: what School Claude finished, what's stuck, any batch PR waiting for her merge, or one line that nothing needs her. The 4:27 AM morning school brief shows it as a Last night part right after To do. The run asks nothing during the night; decisions wait in the Waiting on you tab.
+4. **Fix cadence is unchanged.** Loop 2 fixes still go in on Saturday; her corrections still go into the day's batch PR the same night (agreement 26). One batch PR per repo per day, which she merges.
+5. **Changeover.** The coordinator saves the new routine in the same sitting as this merge and pauses the old ones once she has seen one good run. Until then an old routine that wakes writes one "not run" Runs row and posts nothing.
+
+Where it lives: `overnight_review` in [`schedule/school-schedule.json`](../schedule/school-schedule.json), [duet.md, Loop 3: overnight review](../schedule/executors/duet.md#loop-3-overnight-review), the Project Manager skill's Run-through, and [improve-system, Monthly skill prune](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md#8-monthly-skill-prune).
+
 ## December 10, 2026: Loop 2 runs in the morning, on three scheduled shortcuts
 
 - **Loop 2 moves to the morning** (Katherine, December 9: "one issue - students often finish work over the weekend - late Sunday night or do homework late at night I wonder if these should really run at 6:15 and 7:15 in the morning then I could have feedback ready for them", then "1 split"). Intake and the Schoology import run first in the morning on Sonnet (`loop2-daily`), the two Revision Paper jobs and the scan growth check run after it on Opus (`loop2-feedback`), and the Mon/Wed notes and the Friday letter run after school on Sonnet (`loop2-notes`), because they describe that day's class.
@@ -15,7 +29,7 @@ Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/
 
 - **Loop 2 shows only School Claude** (Katherine, December 9: "the system map says 2:30 revisionnpapers are made but thats 3:15 now and all of loop 2 is on school claide"). No Loop 2 job has a cloud role or a routine on the map, papers show at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; [duet.md](../schedule/executors/duet.md#saved-routines) lists them and tells a run of one to stop. Switching them off is her choice.
 - **The live map is republished** (Katherine, December 10: "Yes, do both"). After a batch that changes `schedule/` merges, its helper renders and republishes the live School System Map and reads it back. Each night, `nightly_maintenance` compares the live map with `schedule/phone-map.html` on main and republishes from main when they differ; that is the one write the read-only check makes.
-- **Where it lives:** [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md nightly check step 6](../schedule/executors/duet.md#loop-3-nightly-loop-2-check), `nightly_maintenance` in [school-schedule.json](../schedule/school-schedule.json).
+- **Where it lives:** [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), `nightly_maintenance` in [school-schedule.json](../schedule/school-schedule.json).
 
 ## December 9, 2026 (night): Notifications every run, papers as Google Docs, after-school brief off
 
@@ -60,7 +74,7 @@ What it means:
 3. **Nightly fixes start only after a few clean weeks,** when Katherine says so by pull request.
 4. **The Loop 3 slot is now on for this one job.** Other Loop 3 jobs keep their tracks. The 10:53 PM time stays: after the Loop 2 chain and well before the 4:27 AM Morning School Brief.
 
-Where it lives: the `nightly_maintenance` and `weekly_review` jobs in [`schedule/school-schedule.json`](../schedule/school-schedule.json) and [duet.md, Loop 3: nightly Loop 2 check](../schedule/executors/duet.md#loop-3-nightly-loop-2-check).
+Where it lives: the `nightly_maintenance` and `weekly_review` jobs in [`schedule/school-schedule.json`](../schedule/school-schedule.json) and [duet.md, Loop 3: overnight review](../schedule/executors/duet.md#loop-3-overnight-review) (folded into `overnight_review` on December 10).
 
 ## December 9, 2026: the Teaching Hub is out of the loops
 
