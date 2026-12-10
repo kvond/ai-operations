@@ -4,6 +4,16 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 9, 2026 (night): one decision at a time, with one recommendation
+
+Katherine, December 9, 2026, in her main chat: "I feel overwhelmed give me one decision at a time with your recommended option which I approve or dismissed. if dismissed offer me another option", then "remember from now on jist offer me one decion at a time with your first recommendation."
+
+What it means: every decision for her, from any channel, comes one per message with a single recommended option, which she approves or dismisses. On Dismiss, the next option comes the same way. No lists of options. This replaces the multiple-choice wording of the December 3 decision queue. The rule lives in [Agreement 11](../skills/project-manager/working-agreements.md) and step 3 of the [Project Manager skill](../skills/project-manager/SKILL.md).
+
+She added, the same night: "also be careful everthing that ends like - could not be verified or some other dead end is followed by decision questions so I dont panic". So no report ends on a dead end: a line that says something could not be verified, could not be read, was held or hit another dead end is followed right away by one such decision with the recommended next step. This covers every report, School Claude's run reports and the morning brief included. It lives in [Agreement 8](../skills/project-manager/working-agreements.md), [Report back in her order](../skills/project-manager/SKILL.md#report-back-in-her-order), [executor rule 9](../schedule/executors/README.md#rules-for-every-executor) and the last two steps of every generated job prompt.
+
+Then: "and also let me know if you then fixed the issue - I guess that would be a pull request". Once the recommended step is taken, the next report says whether it fixed the issue: a pull request waiting for her merge, a change that is live, or what is still left. Same homes.
+
 ## December 10, 2026 (evening): Loop 3 is one overnight review, led by the project manager
 
 Katherine, December 10, 2026, in her main chat: "I want loop 3 to run on ud claude so in the cloud. dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?", then "so something I would check whenbi first get to school innthe morning? where would I find this?", then "Yes, build it".

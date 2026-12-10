@@ -24,7 +24,7 @@ No student names, health, diet or money details go in this file.
 
 ## Communication preferences
 - The user wants short, airy writing: little text, short sections, lots of white space.
-- The user wants questions one at a time, with multiple-choice options that say plainly what each choice changes for them or their students.
+- The user wants one decision at a time, with one recommended option that says plainly what it changes for them or their students. They approve or dismiss it; if dismissed, offer the next option.
 - The user wants every question or report to name the exact course, lesson and date and give a direct link, so they never have to hunt.
 - The user wants complete, verified instructions with exact locations up front, never "go find it in settings."
 - The user prefers honest statements of limits over confident guesses.

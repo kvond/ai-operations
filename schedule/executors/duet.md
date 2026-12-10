@@ -68,7 +68,7 @@ Follow the [Run-through](../../skills/project-manager/SKILL.md#run-through) in t
 
 1. Read her main chat and each school channel from the later of the newest `overnight_review` Runs row and the newest run-through report in my-efficiency or Executive.
 2. Check each correction she gave against its skill on main ([agreement 26](../../skills/project-manager/working-agreements.md)). Add each missing one to the day's batch pull request for that repo, through independent review. If you have no GitHub write access, list each one as a gap in the Runs row instead.
-3. Record each decision that waits on her as one row in the Waiting on you tab, with the item, short choices and a link. Do not ask her in a chat during the night.
+3. Record each decision that waits on her as one row in the Waiting on you tab, with the item, a link, the recommended option and the next option in case she dismisses it. Do not ask her in a chat during the night.
 
 ### Part C, Saturdays only: the weekly review
 

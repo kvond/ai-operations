@@ -137,7 +137,7 @@ Check what is owed first: read the job's sources (Biology answers, the Submissio
 
 ## When you can't finish
 
-Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit handoff](README.md#usage-limit-handoff)), and say what you did and what is left (Katherine, 2026-12-07: "if school prompt can't finish it is should say what it had done and what was left"). Never stop between a Schoology import and the gradebook readback of every changed score.
+Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit handoff](README.md#usage-limit-handoff)), and say what you did and what is left (Katherine, 2026-12-07: "if school prompt can't finish it is should say what it had done and what was left"). Follow each line that says something could not be verified, could not be read or was held with one decision for her: the recommended next step, to approve or dismiss ([rule 9](README.md#rules-for-every-executor)). Never stop between a Schoology import and the gradebook readback of every changed score.
 
 ## Do not
 
