@@ -4,6 +4,21 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: every working session keeps a handoff issue
+
+Katherine, December 10, 2026, in this session's chat: "If I run out of usuage on this account I'm going to switch to kvond12 Claude so keep working from a ledger or hand off or update of this mornings work so I can put that iin new claude when the switch is needed. This seems like a fundamental thing to do as part of operating procedures - what do you suggest?" Offered one rule, she answered: "approve the handoff rule".
+
+What it means:
+
+1. Every working session opens or updates one System Hub issue for its work when it starts. One issue is one item, so a session's subagents write in its issue. Before this, an issue was opened only when an item outlasted a run.
+2. Every ledger line names the open branches and pull requests and ends with "Next:" and the next step.
+3. A Claude on another account, such as kvond12 Claude, or any other AI, takes over from the newest ledger line of the issue she names.
+4. Scheduled school runs are unchanged: they keep the usage-limit handoff in the Runs tab.
+
+The December 4 entry below removed a second Claude account from merge review and the system. This entry names kvond12 Claude only as the account Katherine may switch to when this one runs out of usage.
+
+Where it lives: [docs/system-hub.md, Keep a handoff](../docs/system-hub.md#keep-a-handoff-so-any-account-can-take-over), with pointers in [AGENTS.md](../AGENTS.md#keep-a-handoff-so-any-account-can-take-over) and the [Project Manager skill](../skills/project-manager/SKILL.md#her-issues-live-in-the-system-hub). First issue kept this way: [#100](https://github.com/kvond/ai-operations/issues/100).
+
 ## December 10, 2026: Loop 2 moves to UD Chrome on her work computer
 
 Katherine, December 10, 2026, in her main chat, after School Claude in her district-managed Red Clay Chrome made her press Allow about 100 times in 20 minutes: "I paised all tasks on school claude" and "I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open". She approved updating the directions ("Approve").

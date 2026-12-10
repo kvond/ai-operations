@@ -38,6 +38,10 @@ Katherine's goal (2026-12-07): "my goal is to send any ai agent to github and ha
 
 If you cannot open GitHub, read the files through a helper session that has GitHub access ([Project Manager skill](skills/project-manager/SKILL.md#school-work-starts-from-the-school-system-map)). A ChatGPT account may have the exact files pasted ([chatgpt.md](schedule/executors/chatgpt.md#start)). Old copies are retired; don't work from them ([where rules live](#where-rules-live)).
 
+## Keep a handoff, so any account can take over
+
+Every working session keeps one System Hub issue as its handoff, and a Claude on another account (kvond12 Claude, for example) takes over from its newest ledger line: [Keep a handoff](docs/system-hub.md#keep-a-handoff-so-any-account-can-take-over) (Katherine, 2026-12-10).
+
 ## Where rules live
 
 GitHub is the only maintained copy of Katherine's rules.
