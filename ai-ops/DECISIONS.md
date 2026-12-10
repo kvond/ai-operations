@@ -4,6 +4,14 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: the Schoology run is named "loop2 closure"
+
+Katherine, December 10, 2026, in this session: "change it to loop2 closure", after asking what directions "run loop2" follows ("I don't want a mystery step").
+
+What it means: the short UD Chrome Schoology run, called `loop2-daily` in the entry below, is now `loop2 closure`. She starts it by typing "loop2 closure" in her main chat with Chrome open; "run loop2" means the same. Its prompt and steps are unchanged. No rule changes.
+
+Where it lives: [school-claude.md, Scheduled shortcuts](../schedule/executors/school-claude.md#scheduled-shortcuts) and `runtime_policy.run_order.shortcuts` in [school-schedule.json](../schedule/school-schedule.json).
+
 ## December 10, 2026: Loop 2 work moves to the cloud; UD Chrome does the Schoology step
 
 Katherine, December 10, 2026, in this session: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step", with the split she proposed: a cloud routine on Opus reads new turn-ins, scans and Lesson Host answers from the school Drive and the Grading Checklist, writes feedback and Revision Papers, judges growth on returned scans, stages scores in the Schoology CSV Upload and marks each batch Ready; UD Chrome, in one short run, imports Ready batches into Schoology, reads the gradebook back and marks them Posted, with an extension step to list turn-ins only if some exist only in Schoology and not in Drive. After the access check, she connected the Google Drive connector, which opened her Red Clay account, then said "run tests now" (all three passed), then: "the district allows Red Clay student data in my UD Claude account", and "approve".

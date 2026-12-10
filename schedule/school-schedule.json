@@ -127,7 +127,7 @@
       ],
       "shortcuts": [
         {
-          "name": "loop2-daily",
+          "name": "loop2 closure",
           "time": "08:30",
           "repeat": "started by Katherine",
           "model": "Sonnet, medium effort",
@@ -150,7 +150,7 @@
           "starts": "Daily, 2:15 PM, once she sets it in her UD Chrome"
         }
       ],
-      "shortcut_rule": "Each run is a saved Claude in Chrome shortcut in her UD Chrome on her work computer (or her home Mac). Unchecked: whether her extension can schedule a shortcut; on 2026-12-10 she found no clock icon, so a run starts when she starts it. loop2-daily runs after the cloud run's rows are finished (about 8:30 a.m.); loop2-notes daily at 2:15 p.m. once she can schedule it. The old loop2-feedback shortcut is retired: its work is the cloud run. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them.",
+      "shortcut_rule": "Each run is a saved Claude in Chrome shortcut in her UD Chrome on her work computer (or her home Mac). Unchecked: whether her extension can schedule a shortcut; on 2026-12-10 she found no clock icon, so a run starts when she starts it. loop2 closure runs after the cloud run's rows are finished (about 8:30 a.m.); loop2-notes daily at 2:15 p.m. once she can schedule it. The old loop2-feedback shortcut is retired: its work is the cloud run. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them.",
       "cloud_run": {
         "routine": "loop 2 grading",
         "time": "06:30",
@@ -1020,7 +1020,7 @@
         "time": "08:30",
         "school_day_required": true,
         "action": "chrome_run",
-        "started_by": "UD Chrome shortcut loop2-daily, after the cloud run's Runs rows are finished; Katherine starts it in the extension (it has no clock, December 10 decision) and may start it any time after that"
+        "started_by": "UD Chrome shortcut loop2 closure, after the cloud run's Runs rows are finished; Katherine starts it in the extension (it has no clock, December 10 decision) and may start it any time after that"
       },
       "eastern_cadence": "School days, after the Loop 2 cloud run has marked its batches Ready, about 8:30 a.m.; one short UD Chrome run, no Go tap",
       "dependencies": [
@@ -1050,7 +1050,7 @@
       ],
       "status": {
         "state": "trigger_not_set",
-        "detail": "Its shortcut loop2-daily gets a shorter prompt on 2026-12-10 (schedule/executors/school-claude.md); Katherine has not yet replaced it in her UD Chrome. No run of the short version has been read back yet.",
+        "detail": "Its shortcut loop2 closure gets a shorter prompt on 2026-12-10 (schedule/executors/school-claude.md); Katherine has not yet replaced it in her UD Chrome. No run of the short version has been read back yet.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
