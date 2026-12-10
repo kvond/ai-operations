@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: all of Loop 2 on School Claude, and the live map kept current
+
+- **Loop 2 shows only School Claude** (Katherine, December 9: "the system map says 2:30 revisionnpapers are made but thats 3:15 now and all of loop 2 is on school claide"). No Loop 2 job has a cloud role or a routine on the map, papers show at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; [duet.md](../schedule/executors/duet.md#saved-routines) lists them and tells a run of one to stop. Switching them off is her choice.
+- **The live map is republished** (Katherine, December 10: "Yes, do both"). After a batch that changes `schedule/` merges, its helper renders and republishes the live School System Map and reads it back. Each night, `nightly_maintenance` compares the live map with `schedule/phone-map.html` on main and republishes from main when they differ; that is the one write the read-only check makes.
+- **Where it lives:** [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md nightly check step 6](../schedule/executors/duet.md#loop-3-nightly-loop-2-check), `nightly_maintenance` in [school-schedule.json](../schedule/school-schedule.json).
+
 ## December 9, 2026 (night): Notifications every run, papers as Google Docs, after-school brief off
 
 - **Every run reads Schoology Notifications.** A turn-in from 9 a.m. on December 9 was never graded, because the catch-up run and the 3:15 run that evening did not read Notifications. Any run that does intake or the afternoon Chrome run's work, whether started by Katherine, a rerun, a catch-up or a resumed HANDOFF, reads Notifications back to the last verified cutoff (the Source cutoff of the latest Runs row that finished that read) before it scores or enters zeros. The next run logs and scores the missed turn-in first.
