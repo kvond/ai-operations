@@ -138,7 +138,7 @@ You are UD Claude, in Katherine's UD Chrome on her work computer, signed in to R
 
 ## Saved routines (December 10, 2026)
 
-The section above says three shortcuts in her UD Chrome start Loop 2. What exists on December 10, 2026 is different: three saved Claude routines on her UD Claude account, created that day. They run in the cloud. Each reaches her Chrome through Claude in Chrome. These facts were read from the routine records on December 10, 2026.
+The section above says three shortcuts in her UD Chrome start Loop 2. What exists on December 10, 2026 is different: three saved Claude routines on her UD Claude account, created that day. They run in the cloud. Each is meant to reach her Chrome through Claude in Chrome, but see the test below. These facts were read from the routine records on December 10, 2026.
 
 | Routine | Starts | Steps |
 |---|---|---|
@@ -146,12 +146,12 @@ The section above says three shortcuts in her UD Chrome start Loop 2. What exist
 | `loop 2 feedback` | Weekdays, 8:30 AM ET, on Opus | 3 to 5. It waits up to 45 minutes for steps 1 and 2 to finish |
 | `loop2 notes` | Daily, 2:15 PM ET | 6 and 7. On days other than Monday, Wednesday and Friday it writes one Runs row and stops |
 
-- All three prompts read this file on `main`. Otherwise they match the shortcut prompts above.
+- All three prompts read this file on `main`. Otherwise they match the shortcut prompts above, except that `loop 2 grading` also says, in its step 4, to pick up any HANDOFF the job left.
 - `loop 2 grading` starts with a step 0: load the Claude in Chrome tools and call `list_connected_browsers`. If no browser is connected, stop and notify Katherine. If two are, use the work Windows one. Confirm the Red Clay account before any write. Write in each Runs row's Executor which computer it ran on (work Windows or home Mac). Its prompt also says Chrome may be open on either computer (Katherine, 2026-12-10: "it could and should be either computer"), and "Never download a file (for example a CSV export) to her computer; read sheets on screen or in an HTML view."
 - The `loop 2 feedback` prompt says "in Katherine's UD Chrome on her work computer". The `loop2 notes` prompt also says "on her work computer".
 - A routine's prompt can be changed only from the channel it posts into ([duet.md](duet.md#saved-routines)).
 
-**Unverified.** None of the three has yet done a real Loop 2 run that reached a browser.
+**Tested December 10, 2026: they cannot reach a browser as set up.** At Katherine's yes, `loop 2 grading` was started at 11:32 AM with a note to run only step 0 and the self-check and to write one Runs row. It ran in the cloud with no Claude in Chrome tools, so it found no Chrome on either computer and, as step 0 says, wrote nothing: no Runs row and no school reads (seen in its run log). `loop 2 feedback` and `loop2 notes` run in the cloud the same way. Until a routine runs on a computer that has her Chrome, it stops at step 0 and notifies her. The run itself recommended turning on "Require this computer" for each task in the Claude desktop app on her work computer; that is Katherine's call. Nothing here is a capability receipt.
 
 **Only one starter.** Only one starter should run Loop 2: the shortcuts above or these routines. If both run, the Runs-tab claim keeps one writer: when a job's row today is still open, the second run writes one Runs row saying another run is working, and stops ([Run order](#run-order)). Which starter runs Loop 2 is Katherine's call. This file does not choose.
 
