@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 10, 2026: Loop 2 uses browser Claude, not the desktop app
+
+Katherine, December 10, 2026, in her chat: "and its better to use browser claude then desktop app claude to have access on both computers". Earlier the same day she said "there is no desktop app on my work computer", after a test showed the cloud routine `loop 2 grading` had no Claude in Chrome tools and could not reach her Chrome, and after she found no clock icon in her Claude extension for scheduling shortcuts.
+
+What it means:
+
+1. Loop 2 runs in browser Claude: the Claude in Chrome extension in her Chrome, on either computer. It does not run through the Claude desktop app.
+2. No Loop 2 step depends on the desktop app.
+3. How a run starts on a schedule is still open. Her extension shows no clock icon (December 10), and the three cloud routines cannot reach Chrome as set up. Until a schedule that works is found, a run starts when Katherine starts it in the extension.
+
+Where it lives: [schedule/executors/school-claude.md](../schedule/executors/school-claude.md).
+
 ## December 10, 2026: Loop 2 may run in UD Chrome on either computer; the API is UD Claude's
 
 Katherine, December 10, 2026, as recorded in the "loop 2 grading" routine prompt: "it could and should be either computer". The same day, in her main chat: "also school claude idn't have an api but ud claude does".
