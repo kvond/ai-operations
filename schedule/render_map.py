@@ -25,6 +25,7 @@ STATES = {
     'on_demand_runtime_unverified': 'When asked; outcome unverified',
     'not_started': 'New; not run yet',
     'trigger_not_set': 'Shortcut not set yet',
+    'working_per_katherine': 'Working; Katherine saw it run',
     'off': 'Off; Katherine turned it off',
     'folded': 'Folded into the overnight review',
 }
