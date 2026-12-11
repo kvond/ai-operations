@@ -16,7 +16,7 @@ Each loop has one main worker and one how-to file (Katherine, December 8, 2026: 
 
 | Loop | Main worker | How-to file | State |
 |---|---|---|---|
-| 1 · Plan and teach | School ChatGPT (AIHS ChatGPT or personal school ChatGPT) | [chatgpt.md](chatgpt.md) | Later: slot only |
+| 1 · Plan and teach | Either AI Katherine starts: UD Claude ([duet.md](duet.md#loop-1-plan-and-teach); UD Chrome for deck edits) or OpenAI (school ChatGPT, [chatgpt.md](chatgpt.md#loop-1); UD ChatGPT Codex for brand-new lessons). The routine "School: Thursday prep" is its one schedule (Katherine, December 9 and 11, 2026) | [loop1.md](loop1.md) | Now |
 | 2 · Turn-ins and grades | The Loop 2 cloud run (routine `loop 2 grading`, weekdays 6:30 AM on Opus: intake, Revision Papers, scan growth check, staging; [duet.md](duet.md#loop-2-cloud-run)), then UD Chrome (Claude in Chrome in her UD Chrome profile, signed in to Red Clay Schoology and Drive) for the Schoology step, in its [run order](school-claude.md#run-order): the short Schoology run about 8:30 AM, which Katherine starts, and family notes on Sonnet at 2:15 PM (Katherine, December 10, 2026) | [school-claude.md](school-claude.md) and [duet.md](duet.md#loop-2-cloud-run) | Now |
 | 3 · Maintain and improve | UD Claude cloud routines (Claude Duet), mainly at night | [duet.md](duet.md) | Now for one job: `overnight_review`, the 11 PM run led by the Project Manager skill. It checks Loop 2 every night, runs the project manager run-through, adds the weekly review on Saturdays and the skill prune on the 1st, and leaves a LAST NIGHT row for the morning brief (Katherine, 2026-12-10: "Yes, build it") |
 

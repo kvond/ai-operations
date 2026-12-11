@@ -4,6 +4,14 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 11, 2026: Loop 1 runs on either AI she starts
+
+Katherine, December 9, 2026, in her main chat: "I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex. Wherever the latest directions are for updating vt decks will be followed at the preflight - preflight prepares two lessons ahead and one from the beginning of the year forward starting with all week or cycle 2s." On December 11 she answered "Approve" to recording it, then asked for Loop 1 to meet the new standards: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude".
+
+What it means: Loop 1 is not tied to one AI. Its job pages say what to do; one how-to, [loop1.md](../schedule/executors/loop1.md), gives the run order, each AI's route per tool and the end-of-run rules (claim in the Runs tab, one Runs row with what it did and what's left, at most one decision with a recommendation). UD Claude follows [duet.md](../schedule/executors/duet.md#loop-1-plan-and-teach); school ChatGPT follows [chatgpt.md](../schedule/executors/chatgpt.md#loop-1), with two extra checks, deck edits and a saved Thursday task. The Claude routine "School: Thursday prep" stays the only Thursday schedule; an OpenAI saved task replaces it only after those checks pass and she says yes. No trigger or job track changes here. Brand-new lessons go to UD ChatGPT Codex. The preflight already follows the vt-skill directions, two lessons ahead and one past week from week 2 forward ([Two Week Lesson Preparation](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#two-week-lesson-preparation)).
+
+Where it lives: `runtime_policy.loop_workers` in [school-schedule.json](../schedule/school-schedule.json), [SYSTEM_MAP.md, Loop workers](../SYSTEM_MAP.md#loop-workers) and [loop1.md](../schedule/executors/loop1.md).
+
 ## December 10, 2026: the Schoology run is named "loop2 closure"
 
 Katherine, December 10, 2026, in this session: "change it to loop2 closure", after asking what directions "run loop2" follows ("I don't want a mystery step").

@@ -49,6 +49,10 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 - **Loop 2: the work is yours, the Schoology step is not.** Since December 10, 2026 the Loop 2 cloud run does intake, Revision Papers, the scan growth check and staging, and marks batches Ready (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). UD Chrome, the Claude in Chrome extension in her UD Chrome profile, keeps the Schoology step: import, readback, Posted, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, turn-ins with no Drive copy, and the 2:15 p.m. notes. Never open Schoology or I-Tracker. If an older routine wakes you for a Loop 2 job with the generic wake-up below, write one Runs row "not run: Loop 2 work runs only in the loop 2 grading cloud run" and stop.
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has a Chrome signed in to Red Clay Schoology (UD Chrome), by Katherine's message.
 
+## Loop 1: plan and teach
+
+Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop1.md)). "run loop 1" typed in her main chat runs [Thursday prep](../jobs/two_week_prep.md) now; the routine "School: Thursday prep" runs it Thursdays at 3 PM. A cloud routine reads her Red Clay decks through the Google Drive connector but cannot edit them (the Slides connector was refused on December 10, 2026). Deck edits go to UD Chrome in her Chrome's Red Clay account while she is there; otherwise name each deck in the run's report and Runs row.
+
 ## Loop 2: cloud run
 
 One routine, `loop 2 grading`, on her UD Claude account, weekdays at 6:30 AM ET, on Opus (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). It does the Loop 2 work so that UD Chrome only does the Schoology step.

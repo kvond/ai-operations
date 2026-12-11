@@ -88,15 +88,15 @@
       "source": "Katherine, 2026-12-05, Decision 1 in docs/system-architecture.md"
     },
     "loop_workers": {
-      "source": "Katherine, 2026-12-08 (project brief): Loop 1 school ChatGPT later; Loop 2 UD Chrome now; Loop 3 UD Claude cloud routines, mainly at night, later. Build nothing for Loops 1 and 3 yet.",
+      "source": "Katherine, 2026-12-08 (project brief): Loop 1 school ChatGPT later; Loop 2 UD Chrome now; Loop 3 UD Claude cloud routines, mainly at night, later. Katherine, 2026-12-09, for Loop 1: \"I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex.\" Katherine, 2026-12-11: \"Although I'm likely to use it on open ai I'm just as likely to use it with UD claude\". So Loop 1 runs on either AI she starts.",
       "rule": "Each loop has one main worker and one how-to file in schedule/executors/. A slot marked later is a placeholder: it changes no job's tracks and assigns no work until Katherine turns that loop on by pull request.",
       "loops": [
         {
           "loop": 1,
-          "worker": "School ChatGPT (AIHS ChatGPT or personal school ChatGPT)",
-          "how_to": "schedule/executors/chatgpt.md",
-          "state": "later",
-          "note": "Loop 1 jobs keep their current tracks until Katherine moves them."
+          "worker": "Either AI Katherine starts: UD Claude (Claude Duet, with UD Chrome for deck edits) or OpenAI (school ChatGPT; UD ChatGPT Codex for brand-new lessons)",
+          "how_to": "schedule/executors/loop1.md",
+          "state": "now",
+          "note": "Job pages say what; loop1.md gives the run order, each AI's route per tool and the end-of-run rules. The Claude cloud routine School: Thursday prep stays the only Loop 1 schedule. An OpenAI scheduled task replaces it only after that account passes its self-check (chatgpt.md, Loop 1) and Katherine says yes. No job's tracks change here."
         },
         {
           "loop": 2,

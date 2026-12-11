@@ -33,6 +33,19 @@ A free account may have no connectors, no browser and no scheduled tasks. The se
 
 Run a job only when every item in its manifest `capabilities` passes this account's self-check, and only when no other executor holds it. A pasted file is not a verified read of the real Drive or Sheet. Without the school sources and a destination for the result, an account can still draft, check and prepare, and write a handoff for an AI that can finish the job.
 
+## Loop 1
+
+Loop 1 runs on either AI Katherine starts ([loop1.md](loop1.md)). Katherine, December 11, 2026: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude". When she starts a Loop 1 job here, follow [loop1.md](loop1.md) for the order and the end-of-run rules, and run the self-check above plus these two checks, recorded in the Runs tab:
+
+| Check | What passes | Why |
+|---|---|---|
+| L1 Decks | It opens one of her Red Clay Slides decks and can edit it, not only read it | Deck catch-ups need edits. Without L1, name each deck in the HANDOFF |
+| L2 Trigger | It can save a scheduled task that wakes it on Thursday afternoon | Her December 9 plan gives Thursday prep its own scheduled trigger |
+
+The Claude routine "School: Thursday prep" stays the only Thursday schedule. A saved task here replaces it only after L1 and L2 pass and Katherine says yes, so the job never runs twice. A pointer change the skill asks for goes as a handoff if this account cannot open a pull request.
+
+Brand-new lessons go to UD ChatGPT Codex. It has no how-to file yet; until one exists it uses [other-ai.md](other-ai.md) and [loop1.md](loop1.md).
+
 ## Limits
 
-Free plans cap messages and can lock a chat until the limit resets. Follow the [usage-limit handoff](README.md#usage-limit-handoff) as soon as a limit is near. This account cannot be woken by a saved task, so after releasing it waits for Katherine to open it again.
+Free plans cap messages and can lock a chat until the limit resets. Follow the [usage-limit handoff](README.md#usage-limit-handoff) as soon as a limit is near. Unless check L2 has passed, this account cannot be woken by a saved task, so after releasing it waits for Katherine to open it again.
