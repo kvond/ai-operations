@@ -88,15 +88,15 @@
       "source": "Katherine, 2026-12-05, Decision 1 in docs/system-architecture.md"
     },
     "loop_workers": {
-      "source": "Katherine, 2026-12-08 (project brief): Loop 1 school ChatGPT later; Loop 2 UD Chrome now; Loop 3 UD Claude cloud routines, mainly at night, later. Build nothing for Loops 1 and 3 yet.",
-      "rule": "Each loop has one main worker and one how-to file in schedule/executors/. A slot marked later is a placeholder: it changes no job's tracks and assigns no work until Katherine turns that loop on by pull request.",
+      "source": "Katherine, 2026-12-08 (project brief): Loop 1 school ChatGPT later; Loop 2 UD Chrome now; Loop 3 UD Claude cloud routines, mainly at night, later. Katherine, 2026-12-09, for Loop 1: \"I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex.\" She approved recording it on 2026-12-11 (\"Approve\").",
+      "rule": "Each loop has one main worker and one how-to file in schedule/executors/. A slot marked later is a placeholder: it changes no job's tracks and assigns no work until Katherine turns that loop on by pull request. A slot marked next is decided but waits for its worker to pass its access self-check: it also changes no job's tracks until Katherine approves the move.",
       "loops": [
         {
           "loop": 1,
-          "worker": "School ChatGPT (AIHS ChatGPT or personal school ChatGPT)",
+          "worker": "School ChatGPT (AIHS ChatGPT or personal school ChatGPT) for Thursday prep; UD ChatGPT Codex for brand-new lessons",
           "how_to": "schedule/executors/chatgpt.md",
-          "state": "later",
-          "note": "Loop 1 jobs keep their current tracks until Katherine moves them."
+          "state": "next",
+          "note": "Decided 2026-12-09, recorded 2026-12-11. School ChatGPT takes Thursday prep (two_week_prep) on its own scheduled trigger once its self-check passes, including opening and editing her Red Clay decks (chatgpt.md, Loop 1). Until then the Claude cloud routine School: Thursday prep keeps running it. When the self-check passes, a helper brings Katherine one decision to move the job. Brand-new lessons go to UD ChatGPT Codex, which has no how-to file yet."
         },
         {
           "loop": 2,

@@ -4,6 +4,14 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 11, 2026: Loop 1 plan recorded; school ChatGPT is next for Thursday prep
+
+Katherine, December 9, 2026, in her main chat: "I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex. Wherever the latest directions are for updating vt decks will be followed at the preflight - preflight prepares two lessons ahead and one from the beginning of the year forward starting with all week or cycle 2s." On December 11, after a Loop 1 review found that the Claude cloud routine cannot edit her Slides decks, she answered "Approve" to recording the plan, so school ChatGPT can take Thursday prep once its access check passes.
+
+What it means: Loop 1's worker slot moves from later to next. School ChatGPT takes Thursday prep on its own scheduled trigger once one account passes its self-check, including editing her Red Clay decks and saving a scheduled task. Until then the Claude cloud routine "School: Thursday prep" keeps running the job; no trigger or track changes in this step. When the check passes, a helper brings her one decision to move the job. Brand-new lessons go to UD ChatGPT Codex. The preflight already follows the vt-skill directions, two lessons ahead and one past week from week 2 forward ([Two Week Lesson Preparation](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#two-week-lesson-preparation)).
+
+Where it lives: `runtime_policy.loop_workers` in [school-schedule.json](../schedule/school-schedule.json), [SYSTEM_MAP.md, Loop workers](../SYSTEM_MAP.md#loop-workers) and [chatgpt.md, Loop 1](../schedule/executors/chatgpt.md#loop-1-thursday-prep-next).
+
 ## December 10, 2026: the Schoology run is named "loop2 closure"
 
 Katherine, December 10, 2026, in this session: "change it to loop2 closure", after asking what directions "run loop2" follows ("I don't want a mystery step").

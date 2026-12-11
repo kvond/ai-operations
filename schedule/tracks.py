@@ -270,6 +270,6 @@ def check_loop_workers(data):
     for x in lw:
         if not (HERE.parent / x['how_to']).exists():
             problems.append(f'loop {x["loop"]} how-to file {x["how_to"]} does not exist')
-        if x['state'] not in ('now', 'later'):
+        if x['state'] not in ('now', 'next', 'later'):
             problems.append(f'loop {x["loop"]}: bad state {x["state"]}')
     return problems

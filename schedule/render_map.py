@@ -96,7 +96,7 @@ def job_prompt_page(data, job):
         lines += ['**Tracks** ([which AI does what](../../SYSTEM_MAP.md#tracks-which-ai-does-what)): ' + ' '.join(who), '']
     lw = next((x for x in data['runtime_policy']['loop_workers']['loops'] if x['loop'] == job['loop']), None)
     if lw and not is_timer(job):
-        lines += [f'**Loop {lw["loop"]} worker:** {lw["worker"]} ({"now" if lw["state"] == "now" else "later; slot only, nothing assigned yet"}). How-to: [{lw["how_to"].split("/")[-1]}](../../{lw["how_to"]}).', '']
+        lines += [f'**Loop {lw["loop"]} worker:** {lw["worker"]} ({ {"now": "now", "next": "next; takes over once its self-check passes and Katherine approves the move"}.get(lw["state"], "later; slot only, nothing assigned yet") }). How-to: [{lw["how_to"].split("/")[-1]}](../../{lw["how_to"]}).', '']
     if row['step']:
         ro = data['runtime_policy']['run_order']
         lines += [f'**Run order:** step {row["step"]} of {len(ro["order"])} in {ro["worker"]}\'s Loop {ro["loop"]} chain, one job at a time ({", then ".join("`" + x + "`" for x in ro["order"])}). {ro["rule"]} See [run order](../../SYSTEM_MAP.md#loop-2-run-order).', '']
@@ -228,7 +228,7 @@ def loops_markdown(data):
     text = ['## Loop workers', '', lw['rule'] + f' Source: {lw["source"]}', '',
             '| Loop | Main worker | How-to file | State |', '|---|---|---|---|']
     for x in lw['loops']:
-        text.append(f'| {EMOJI[x["loop"]]} {x["loop"]} · {LOOPS[x["loop"]]} | {x["worker"]} | [{x["how_to"].split("/")[-1]}]({x["how_to"]}) | {"Now" if x["state"] == "now" else "Later (slot only)"}. {x["note"]} |')
+        text.append(f'| {EMOJI[x["loop"]]} {x["loop"]} · {LOOPS[x["loop"]]} | {x["worker"]} | [{x["how_to"].split("/")[-1]}]({x["how_to"]}) | { {"now": "Now", "next": "Next (waits on its self-check)"}.get(x["state"], "Later (slot only)") }. {x["note"]} |')
     text += ['', '## Loop 2 run order', '', f'{ro["worker"]} runs its Loop {ro["loop"]} jobs as one chain, one job at a time. {ro["rule"]}', '', ro['why'], '',
              '| Step | Job | Not before | Days |', '|---|---|---|---|']
     for n, job_id in enumerate(ro['order'], 1):
