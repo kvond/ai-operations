@@ -33,20 +33,18 @@ A free account may have no connectors, no browser and no scheduled tasks. The se
 
 Run a job only when every item in its manifest `capabilities` passes this account's self-check, and only when no other executor holds it. A pasted file is not a verified read of the real Drive or Sheet. Without the school sources and a destination for the result, an account can still draft, check and prepare, and write a handoff for an AI that can finish the job.
 
-## Loop 1: Thursday prep (next)
+## Loop 1
 
-Katherine, December 9, 2026: "I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex." She approved recording it on December 11 ("Approve").
-
-School ChatGPT is next in line for [Thursday prep](../jobs/two_week_prep.md). Before it takes the job, one account runs the self-check above plus these two checks, and records the result in the Runs tab:
+Loop 1 runs on either AI Katherine starts ([loop1.md](loop1.md)). Katherine, December 11, 2026: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude". When she starts a Loop 1 job here, follow [loop1.md](loop1.md) for the order and the end-of-run rules, and run the self-check above plus these two checks, recorded in the Runs tab:
 
 | Check | What passes | Why |
 |---|---|---|
-| L1 Decks | It opens one of her Red Clay Slides decks and can edit it, not only read it | The deck catch-ups and rows 28 and 29 need edits. The Claude cloud routine cannot make them |
-| L2 Trigger | It can save a scheduled task that wakes it on Thursday afternoon | Her plan gives Thursday prep its own scheduled trigger |
+| L1 Decks | It opens one of her Red Clay Slides decks and can edit it, not only read it | Deck catch-ups need edits. Without L1, name each deck in the HANDOFF |
+| L2 Trigger | It can save a scheduled task that wakes it on Thursday afternoon | Her December 9 plan gives Thursday prep its own scheduled trigger |
 
-Until both pass and Katherine approves the move, the Claude cloud routine "School: Thursday prep" keeps the job and this account does not claim it. When both pass, a helper brings her one decision to move the job. A pointer change the skill asks for still goes as a handoff if this account cannot open a pull request.
+The Claude routine "School: Thursday prep" stays the only Thursday schedule. A saved task here replaces it only after L1 and L2 pass and Katherine says yes, so the job never runs twice. A pointer change the skill asks for goes as a handoff if this account cannot open a pull request.
 
-Brand-new lessons go to UD ChatGPT Codex. It has no how-to file yet; until one exists it uses [other-ai.md](other-ai.md).
+Brand-new lessons go to UD ChatGPT Codex. It has no how-to file yet; until one exists it uses [other-ai.md](other-ai.md) and [loop1.md](loop1.md).
 
 ## Limits
 

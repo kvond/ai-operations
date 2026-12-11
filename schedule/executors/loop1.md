@@ -1,0 +1,40 @@
+# Loop 1: plan and teach (how-to for any AI)
+
+Loop 1 runs on whichever AI Katherine starts. Katherine, December 9, 2026: "I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex." Katherine, December 11, 2026: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude".
+
+So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same for both. This file gives the order, the routes and the end-of-run rules. Your own executor file still gives your self-check: [duet.md](duet.md) for UD Claude, [chatgpt.md](chatgpt.md) for school ChatGPT, [other-ai.md](other-ai.md) for UD ChatGPT Codex until it has its own file.
+
+## How a run starts
+
+- **She types it.** "run loop 1" in her UD Claude main chat, or in a school ChatGPT chat with this file pasted or opened. It means: run Thursday prep now for the next two weeks ([AGENTS.md](../../AGENTS.md#run-a-loop-when-katherine-asks)).
+- **Thursday at 3 PM.** The UD Claude routine "School: Thursday prep" runs [`two_week_prep`](../jobs/two_week_prep.md). It is the only Loop 1 schedule. An OpenAI scheduled task takes its place only after that account passes its self-check and Katherine says yes; there are never two Thursday schedules at once.
+- **Brand-new lessons.** UD ChatGPT Codex, when she asks for one.
+
+## Run order
+
+1. [`two_week_prep`](../jobs/two_week_prep.md): the next two lessons per course, one past week of revisions, the buy list.
+2. Deck, guide and worksheet work it finds ([operating map 1.3 to 1.6](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)). Do it in the same run if you can edit her Red Clay decks. If not, name each deck in the HANDOFF.
+3. Biology Lesson Host pages ([1.7](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)): build and stage. Going live needs her yes for that release.
+4. [`agenda_notes`](../jobs/agenda_notes.md) when she asks. The 4:27 AM [`morning_brief`](../jobs/morning_brief.md) reads Loop 1's Runs rows.
+
+## Routes
+
+| Need | UD Claude (Claude Duet) | OpenAI (school ChatGPT, UD ChatGPT Codex) |
+|---|---|---|
+| GitHub read | Repo in the session | Open the repo, or have the files pasted |
+| GitHub write (revision pointer, skill fixes) | A helper session from her main chat, in the day's batch PR | Codex: a draft PR on a `codex/` branch. ChatGPT: the HANDOFF |
+| Agenda, Grading Checklist, CSV Upload | Sheets connector. Her UD account opens them; an Agenda write was read back on December 11, 2026 | A connector only if it opens them; otherwise the HANDOFF |
+| Red Clay decks and folders, read | Google Drive connector (her Red Clay account) | Self-check A3 |
+| Red Clay decks, edit | Not from a cloud routine: the Slides connector was refused on December 10. With her there, UD Chrome, in her Chrome's Red Clay account | Self-check L1 in [chatgpt.md](chatgpt.md#loop-1) |
+| `kvond/lesson-host` | Attach the repo; otherwise the HANDOFF | Codex, if the repo is attached |
+| Schoology | UD Chrome only ([school-claude.md](school-claude.md)) | Never |
+
+## Every run
+
+1. Run your self-check and record it in the Runs tab of the Grading Checklist ([run ledger](README.md#run-ledger)).
+2. Claim the run in the Runs tab before any school write. One writer per job ([rules for every executor](README.md#rules-for-every-executor)).
+3. Follow the job page and its skills on GitHub `main`.
+4. Keep every original slide and edit in place, so Drive IDs and Schoology links stay the same.
+5. End with one Runs row: what it did, what's left and which AI takes it next. A run that stops partway says so too.
+6. Report in [her order](../../skills/project-manager/SKILL.md#report-back-in-her-order). Bring at most one decision, with your recommendation, for her Approve or Dismiss. Put any other decision in the Waiting on you tab, one row each ([agreement 11](../../skills/project-manager/working-agreements.md)).
+7. If the run changed anything under `schedule/`, republish the map as [schedule/README.md](../README.md) says.
