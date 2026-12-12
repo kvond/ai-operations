@@ -24,7 +24,7 @@ Use only these reads. Never read a whole tab or search all of Drive here.
 4. **Submission audit:** read only the last 30 rows; look for rows newer than the cutoff.
 5. **Ready batches:** read only the last 15 rows; note any scored batch since the last `revision_papers_slides` cutoff (a paper may be owed).
 6. **Zeros:** if a school day has ended since the last finished `intake_sweep` row (Master Agenda `1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY`, only the rows for those dates), zeros may be owed, so `intake_sweep` has work.
-7. **Biology end of cycle:** if an open Biology cycle's close date (Runs rule rows, for example "Cycle 09 open until 2026-12-23") is today or past and its end-of-cycle papers have no finished row, `revision_papers_biology` has work.
+7. **Biology end of cycle:** if an open Biology cycle's close date (Runs rows with Job `rule_change`, for example "Cycle 09 open until 2026-12-23") is today or past and its end-of-cycle papers have no finished row, `revision_papers_biology` has work.
 8. **Lesson Host follow-ups:** read the private follow-ups sheet (`1NVFpjkHG8UrBL129t6mWcsXZTvQGYLKDPeJBa4dXYfY`) through the Red Clay Drive connector (the Sheets connector cannot open it); any row "for School Claude" newer than the `revision_papers_biology` cutoff means that job has work.
 
 **If none of 2 to 8 finds anything:** write one Runs row, `loop2 cloud run: nothing new since <cutoff>` (Executor: loop 2 grading cloud run), and stop. Do not open job pages, skills, the Agenda or the CSV Upload.
@@ -42,7 +42,7 @@ Run in this order, and skip a job with nothing new (one Runs row "nothing new si
 
 Read each page and skill **once**, and only the section the job needs. Do not re-read them, and do not read pages for jobs with no work.
 
-The school-day check (Master Agenda `1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY`) is needed only for zeros and for the packet date, so read it only when a job needs one of those, and read only that day's row.
+The school-day check (Master Agenda `1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY`) is needed only for zeros and for the packet date, so read it only when a job needs one of those, and read only the rows for the dates it needs.
 
 ## 3. How to read and write
 
