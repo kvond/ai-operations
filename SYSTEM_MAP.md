@@ -238,9 +238,9 @@ Last in the Loop 2 cloud run on Opus (6:30 a.m.): each returned Revision Paper s
 
 **Your part:** Scan returned papers into SCANS.
 
-### Lesson Host feedback · Cycle 09
+### Lesson Host feedback · Cycle 09 and Cycle 10
 
-The existing Red Clay Lesson Host timer posts Cycle 09 follow-ups and inline revision boxes during the 2:15–2:59 PM school-day window. Since December 9 it posts the notes the cloud run writes and UD Chrome copies into the follow-ups sheet (School Claude mode), and its fixed line only when that mode is off. It is not an AI clock job and writes no Revision Papers.
+The existing Red Clay Lesson Host timer posts Cycle 09 and Cycle 10 follow-ups and inline revision boxes during the 2:15–2:59 PM school-day window. Since December 9 it posts the notes the cloud run writes and UD Chrome copies into the follow-ups sheet (School Claude mode), and its fixed line only when that mode is off. It is not an AI clock job and writes no Revision Papers.
 
 ### Lesson Host grades into Schoology
 
