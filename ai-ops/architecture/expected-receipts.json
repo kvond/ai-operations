@@ -156,7 +156,7 @@
     },
     {
       "id": "revision_papers_slides",
-      "name": "Google Slides Revision Papers",
+      "name": "Google Slides comments and new-unit papers",
       "owner": "Assigned authorized AI",
       "days": [
         "mon",
@@ -171,6 +171,7 @@
       "skill": "schedule/README.md",
       "procedure_urls": [
         "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+        "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#slides-comments-2026-12-12",
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09",
         "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
         "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md"

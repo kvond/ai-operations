@@ -59,7 +59,7 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 You run one job at a time, in this order ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The Loop 2 cloud run goes first, from 6:30 AM, and marks its batches Ready; you start after its Runs rows are finished (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"):
 
-1. `schoology_chrome_run`, after the cloud run's rows are finished, about 8:30 AM: import Ready batches, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
+1. `schoology_chrome_run`, after the cloud run's rows are finished, about 8:30 AM: import Ready batches, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet and post staged Slides comments on students' turned-in copies; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
 2. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
 3. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
 
