@@ -1,0 +1,53 @@
+# Loop 2 cloud run: runbook
+
+The `loop 2 grading` routine reads this page first, every weekday at 6:30 AM ET. It is the short form of [duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run). The rules still live in the job pages and skills; this page says **what to read and when**, so a run reads as little as it needs (Katherine, 2026-12-12: "how do we significantly reduce this? Plus Its Inefficient", then "approve"). Where this page and a skill disagree on a rule, the skill wins.
+
+The first run on 2026-12-11 read about 70K tokens of directions, whole sheet tabs and wide Drive searches before any work, and cost about $9 at list price. Most of that was reading, not grading.
+
+## 0. Always
+
+- **Self-check:** GitHub, the Grading Checklist and the CSV Upload (Sheets connector) and her Red Clay Drive (Google Drive connector, which must show her Red Clay account). If one fails, write one Runs row naming it, and stop.
+- **Weekday with no school:** run anyway (Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run"). Skip only what needs a class that day: no zeros for that day, papers go in the next school day's packet, the import waits for the next "loop2 closure".
+- **Biology follow-ups** go in Submission audit as Row type `Biology follow-up`, Status `Staged`; UD Chrome copies them into the private Lesson Host sheet. When a scan cannot be moved into a student folder, copy it there and leave the original in SCANS.
+- **Low on usage:** stop at a stage boundary and write the HANDOFF in the Runs tab.
+
+## 1. Gate: is there anything to do? (always, first)
+
+Use only these reads. Never read a whole tab or search all of Drive here.
+
+1. **Runs tab** of the Grading Checklist (`1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI`): read the last 40 rows only. Find the newest finished row for each of `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check`, and take its cutoff (column K, Source cutoff). If a job has no finished row in those 40, read the 40 before them, and so on, until you find it. If a row for today is still open, another run is working: stop.
+2. **Drive turn-ins:** two searches, each with `excludeContentSnippets: true` and `modifiedTime >` the intake cutoff:
+   - `'1dRlC4lB0upbNeW4kZ2SYCIMXsFYpkHkU' in ancestors` (Schoology Google Drive Assignments)
+   - `'1l-L12GODM-g_YMyz6ZRN87gk5CUTL8Hh' in ancestors` (FILES; this also covers SCANS)
+   Drop files whose last modifier is Katherine and that were saved within seconds of being created (untouched copies), and files a run made (papers, packets).
+3. **Biology answers** (`1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs`): tab `answers`: read only column L (Saved at) of the last 50 rows and compare the newest with the cutoff.
+4. **Submission audit:** read only the last 30 rows; look for rows newer than the cutoff.
+5. **Ready batches:** read only the last 15 rows; note any scored batch since the last `revision_papers_slides` cutoff (a paper may be owed).
+6. **Zeros:** if a school day has ended since the last finished `intake_sweep` row (Master Agenda `1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY`, only the rows for those dates), zeros may be owed, so `intake_sweep` has work.
+7. **Biology end of cycle:** if an open Biology cycle's close date (Runs rows with Job `rule_change`, for example "Cycle 09 open until 2026-12-23") is today or past and its end-of-cycle papers have no finished row, `revision_papers_biology` has work.
+8. **Lesson Host follow-ups:** read the private follow-ups sheet (`1NVFpjkHG8UrBL129t6mWcsXZTvQGYLKDPeJBa4dXYfY`) through the Red Clay Drive connector (the Sheets connector cannot open it); any row "for School Claude" newer than the `revision_papers_biology` cutoff means that job has work.
+
+**If none of 2 to 8 finds anything:** write one Runs row, `loop2 cloud run: nothing new since <cutoff>` (Executor: loop 2 grading cloud run), and stop. Do not open job pages, skills, the Agenda or the CSV Upload.
+
+## 2. Work: only the jobs that have something
+
+Run in this order, and skip a job with nothing new (one Runs row "nothing new since <cutoff>" for it):
+
+| Job | Has work when | Read then |
+|---|---|---|
+| `intake_sweep` | a new Drive turn-in, a new Biology answer, a new Submission audit row, or zeros owed (gate 6) | [intake_sweep.md](../jobs/intake_sweep.md) and the intake section of scheduled-school-work it links |
+| `revision_papers_biology` | new Biology answers, new follow-up rows (gate 8), or the end of an open cycle (gate 7) | [revision_papers_biology.md](../jobs/revision_papers_biology.md) |
+| `revision_papers_slides` | a scored Slides turn-in with no paper yet | [revision_papers_slides.md](../jobs/revision_papers_slides.md) |
+| `scan_growth_check` | a new file in SCANS | [scan_growth_check.md](../jobs/scan_growth_check.md) |
+
+Read each page and skill **once**, and only the section the job needs. Do not re-read them, and do not read pages for jobs with no work.
+
+The school-day check (Master Agenda `1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY`) is needed only for zeros and for the packet date, so read it only when a job needs one of those, and read only the rows for the dates it needs.
+
+## 3. How to read and write
+
+- **Sheets:** name exact ranges (the header row plus the rows you need), never `A1:Z1000`. Read a tab once per run and reuse it.
+- **Drive search:** always `excludeContentSnippets: true`, always limited by folder (`in ancestors`) and `modifiedTime`.
+- **Load tools once:** one ToolSearch for the Drive, Sheets and Docs tools you need.
+- **Papers and the packet:** Google Docs, as the job page says (no render, no PDF check; Katherine, 2026-12-09). Build each one once.
+- **Claims and receipts** are as before: claim in the Runs tab before writing, finish each job's row with what was done and what is left, write the HANDOFF if you stop early, stage scores in the CSV Upload and mark batches Ready last. Never open Schoology or I-Tracker; never import.
