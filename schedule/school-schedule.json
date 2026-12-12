@@ -119,7 +119,7 @@
       "worker": "UD Chrome",
       "source": "UD Chrome runs one browser job at a time. Proposed 2026-12-09 and approved with the batch; the feedback run and scan growth check added 2026-12-09 from Katherine's Loop 2 design. Moved to the morning on 2026-12-09 (Katherine, 2026-12-09: \"1 split\": students often finish work late at night or over the weekend, so feedback should be ready the next morning), with family notes kept after school because they describe that day's class. On 2026-12-10 the work moved to one cloud run and UD Chrome kept the Schoology step (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
       "rule": "The Loop 2 cloud run (routine loop 2 grading, weekdays 6:30 a.m., Opus) goes first and does intake, both Revision Paper jobs and the scan growth check, marking batches Ready last. UD Chrome then runs its chain below. The chain starts at the first job's clock time. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
-      "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, from 6:30 a.m., so batches are Ready before school. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:15 p.m. notes run.",
+      "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, from 6:30 a.m., so batches are Ready before school. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:15 p.m. notes run.",
       "order": [
         "schoology_chrome_run",
         "biology_lesson_notes",
@@ -134,7 +134,7 @@
           "steps": [
             "schoology_chrome_run"
           ],
-          "note": "The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; score turn-ins with no Drive copy. No papers, no growth. Not a saved shortcut: Katherine types \"loop2 closure\" in her main chat with Chrome open (\"run loop2\" means the same), and the main chat drives her UD Chrome (Katherine, 2026-12-10: \"change it to loop2 closure\"). Its trigger box stays gray until Katherine says it is her daily step.",
+          "note": "The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; post staged Slides comments; score turn-ins with no Drive copy. No papers, no growth. Not a saved shortcut: Katherine types \"loop2 closure\" in her main chat with Chrome open (\"run loop2\" means the same), and the main chat drives her UD Chrome (Katherine, 2026-12-10: \"change it to loop2 closure\"). Its trigger box stays gray until Katherine says it is her daily step.",
           "starts": "After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat"
         },
         {
@@ -812,7 +812,7 @@
     },
     {
       "id": "revision_papers_slides",
-      "title": "Google Slides Revision Papers",
+      "title": "Google Slides comments and new-unit papers",
       "loop": 2,
       "trigger": {
         "type": "clock",
@@ -840,6 +840,10 @@
           "url": "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging"
         },
         {
+          "title": "Slides comments and new-unit papers (student-feedback, 2026-12-12)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#slides-comments-2026-12-12"
+        },
+        {
           "title": "The feedback run (student-feedback, 2026-12-09)",
           "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#feedback-run-2026-12-09"
         },
@@ -856,10 +860,11 @@
         "Cloud routine with the Google Drive connector signed in to her Red Clay account and the Sheets connector that opens the Grading Checklist, CSV Upload and Biology answers (verified 2026-12-10, schedule/executors/duet.md)",
         "Approved source work read",
         "Private student folders and existing FILES print location write: a Google Doc per paper and for the packet, made with the Red Clay Drive connector (creating a Doc in the QA folder passed 2026-12-10; writing in a student folder is unverified until the first run reads it back)",
-        "Private Grading Checklist class-tab links, Submission audit and Printables write"
+        "Private Grading Checklist class-tab links, Submission audit and Printables write",
+        "Submission audit write for staged Slides comments; posting them needs UD Chrome signed in to her Red Clay account (comment route checked on her own private Slides file, 2026-12-12), not the cloud run"
       ],
       "completion_evidence": [
-        "New-only papers reopened, individual copies linked under class/lesson/student, one all-class packet verified, and Printables hyperlink/counts read back.",
+        "Comment rows staged for every answered slide of each new turn-in; on a new-unit day, new-only papers reopened, individual copies linked under class/unit/student, one all-class packet verified, and Printables hyperlink/counts read back.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -875,8 +880,8 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "The writer is the Loop 2 cloud run (routine loop 2 grading, Opus), in its order after intake (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing; papers or a packet another run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
-        "Read Forensics and A&P Notes turn-ins, plus pre-Cycle-09 Biology deck turn-ins. Reuse each verified existing paper; write missing eligible papers on the current approved route. The cloud run writes each paper as a Google Doc in the student's Red Clay folder with the Red Clay Drive connector and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
-        "Follow the feedback run in student-feedback (2026-12-09; it now runs at 8:30 a.m., 2026-12-09: \"1 split\") (Katherine, 2026-12-09: \"a 3:15 feedback run on a higher model that provides revision notes to slides but then also provides paper feedback as culminating growth and writing growth. one paper feedback on just one of their revision questions take them further.\"): one revision question per answered slide, printed as now until Katherine picks where students see them; and once a student's second answer is in, judge growth from the first answer (hold any comparison you are unsure of) and write the one growth-and-writing paper that takes one revision question further, extra credit. The Sonnet runs judge no growth.",
+        "Read Forensics and A&P Notes (`_F`) turn-ins, plus pre-Cycle-09 Biology deck turn-ins (Katherine, 2026-12-12, her growth paper timing: \"when I start a new unit\"). For each verified new turn-in, write one revision question per answered slide and stage each as a Submission audit row (Row type `Slides comment`, Status `Staged`, with the copy's Drive link, slide number, answer box and exact text); UD Chrome's short run posts them as comments on the student's copy. Skip a slide already staged or posted. No per-lesson paper. In the first run on or after the first taught day of a new unit in a course on the verified Agenda, write one growth-and-writing paper per student with at least one turn-in in the unit just finished, reusing a verified one; if the Agenda doesn't show the unit, hold that course's papers and add one line to Waiting on you. The cloud run writes each paper as a Google Doc in the student's Red Clay folder with the Red Clay Drive connector and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule; one goes in the day's packet on its own. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
+        "Follow student-feedback, 2026-12-12 (Slides comments; one growth paper when a new unit starts), which replaces for Slides the 2026-12-09 per-lesson paper and the paper written once a student's second answer is in. The new-unit paper compares each `_F` answer in the unit with the student's `_S` revision (hold any comparison you are unsure of) and takes one of that unit's comment questions further; it is extra credit in the unit's `<unit> · Revision Paper` column, never `_S`. The Sonnet runs judge no growth.",
         "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
         "Save in Katherine's Red Clay school Drive, as grading-manager says: each paper in the student's own folder, the dated all-class packet in the FILES print location, and the links on the Grading Checklist class tabs and Printables. Read each save back. Your executor file says how you reach Drive and Sheets."
       ],
@@ -899,7 +904,8 @@
         "Student folders"
       ],
       "outputs": [
-        "Papers",
+        "Staged Slides comments",
+        "New-unit papers",
         "Packet",
         "Printables link"
       ],
@@ -1063,7 +1069,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "After the Loop 2 cloud run's Runs rows are finished (about 8:30 a.m.), UD Chrome runs it; no Go tap is needed. Follow the skill order: import the cloud run's Ready batches and read back; read Schoology Notifications into Submission audit, marking which Drive copies Schoology shows as turned in; score on screen only turn-ins with no Drive copy and import them in the same run, with readback; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
+        "After the Loop 2 cloud run's Runs rows are finished (about 8:30 a.m.), UD Chrome runs it; no Go tap is needed. Follow the skill order: import the cloud run's Ready batches and read back; read Schoology Notifications into Submission audit, marking which Drive copies Schoology shows as turned in; score on screen only turn-ins with no Drive copy and import them in the same run, with readback; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; post staged Slides comments on students' turned-in copies; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates. Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
       ],
       "catch_up": "If the morning run time passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before it scores or enters zeros.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",

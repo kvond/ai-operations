@@ -4,6 +4,14 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 12, 2026: Slides revision questions are comments; one growth paper when a new unit starts
+
+Katherine, December 10, 2026, asking about Biology: "I also think it would be assume to treat the slides turned in in a similar fashion - is it possible?" On December 12 her Red Clay account's comment was checked: her "Approve" to a new private Slides file of her own, one comment saved on a text box and read back after a reload. Asked when Forensics and A&P students get their one growth paper, she answered "when I start a new unit".
+
+What it means: for Forensics and A&P, the Loop 2 cloud run writes one revision question per answered slide of each new `_F` turn-in and stages it as a Submission audit row; UD Chrome's short run posts each as a comment on that slide of the student's turned-in copy, never @-mentioning anyone or changing sharing. Students revise in the same copy and turn it in as `_S`, scored as before. There is no per-lesson Slides paper. In the first run on or after the first taught day of a new unit on the verified Agenda, each student with a turn-in in the unit just finished gets one growth-and-writing paper, extra credit in the unit's `<unit> · Revision Paper` column, never `_S`. This replaces for Slides the December 9 rule that wrote a paper once a student's second answer was in.
+
+Where it lives: [student-feedback, 2026-12-12](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md#slides-comments-2026-12-12), [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 4, `revision_papers_slides` in [school-schedule.json](../schedule/school-schedule.json) and [operating map](../OPERATING_MAP.md) row 2.3.
+
 ## December 11, 2026: Loop 1 runs on either AI she starts
 
 Katherine, December 9, 2026, in her main chat: "I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex. Wherever the latest directions are for updating vt decks will be followed at the preflight - preflight prepares two lessons ahead and one from the beginning of the year forward starting with all week or cycle 2s." On December 11 she answered "Approve" to recording it, then asked for Loop 1 to meet the new standards: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude".

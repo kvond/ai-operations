@@ -133,9 +133,9 @@
         },
         {
           "id": "revslides",
-          "title": "Revision Papers: Google Slides",
+          "title": "Google Slides: comments and new-unit papers",
           "job_id": "revision_papers_slides",
-          "summary": "In the Loop 2 cloud run on Opus, after intake, write papers as Google Docs from verified Notes turn-ins in Forensics and A&P, plus pre-Cycle-09 Biology when in scope. Add Copy Reports when required by the skill. Use the same all-class packet and serialize packet rebuilding; do not create duplicate papers. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
+          "summary": "In the Loop 2 cloud run on Opus, after intake, write one revision question per answered slide of each verified Forensics and A&P Notes turn-in (plus pre-Cycle-09 Biology) and stage it; UD Chrome posts each as a comment on the student's turned-in copy. No per-lesson paper. When a new unit starts, one growth-and-writing paper per student for the unit just finished, extra credit. Copy Reports under their rule. Same all-class packet; serialize packet rebuilding. The Batch API candidate is off; the one-lesson Apps Script writer remains a test.",
           "your_part": [
             "Print and hand out the verified packet."
           ]
@@ -462,6 +462,7 @@
     ]
   ],
   "changes": [
+    "December 12: Forensics and A&P revision questions become comments on each answered slide of the student's turned-in copy, staged by the cloud run and posted by UD Chrome; no per-lesson Slides paper. One growth-and-writing paper per student goes out when a new unit starts (Katherine: \"when I start a new unit\"). Her Red Clay account's comment was checked on a private test file of her own.",
     "December 10, evening: Loop 2's work moves to the cloud and UD Chrome keeps the Schoology step (Katherine: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). One cloud routine, loop 2 grading, weekdays 6:30 AM on Opus: intake, both Revision Paper jobs, the scan growth check, staging and Ready. Then the short UD Chrome run (loop2-daily, about 8:30 AM, started by Katherine): import, readback, Posted, zeros, due dates, copying Biology follow-ups, and turn-ins with no Drive copy. The 2:15 PM notes run is unchanged. loop2-feedback and the loop 2 feedback routine are retired.",
     "December 10: Loop 2 moves from School Claude in her Red Clay Chrome to UD Chrome, the Claude in Chrome extension in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive (Katherine: \"I can access the ud claude and browser from my work computer - so it can automatically start from that computer which I will have open\"). Her district-managed Red Clay Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks. The three shortcuts keep their times and models and stay gray until she says each one is set in UD Chrome. Unchecked: whether the district allows Red Clay sign-ins in a personal Chrome profile.",
     "December 10: Biology revision questions move onto the Lesson Host site (Katherine: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"). In the 8:30 feedback run School Claude writes the follow-up for each waiting Biology answer, and the only Biology paper is one growth-and-writing paper per student at the end of each cycle. Revisions students make on the site, for all questions, score once per cycle in its _S assignment (Katherine: \"whatever revisions they do for all wuestions are a completion score for _S\"), and the end-of-cycle growth paper stays extra credit. Slides courses keep their per-lesson paper until a comment route on the turned-in copy is checked.",
