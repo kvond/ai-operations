@@ -51,7 +51,7 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (the short Schoology run after the cloud run, no Go tap; Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (the short Schoology run after the cloud run, no Go tap; Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"), `biology_lesson_notes` (no per-note approval; you find that day's attendance yourself), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves), and `agenda_notes` (when she asks).
 - **Not yours since December 10, 2026:** `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` are the Loop 2 cloud run's. Do not score Drive turn-ins, write papers or judge growth. The one scoring you do is a turn-in that has no Drive copy (an uploaded file, for example), in `schoology_chrome_run`.
 - **Hand off the rest** unless the self-check shows the access.
 

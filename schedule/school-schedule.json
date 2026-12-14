@@ -511,9 +511,9 @@
         "action": "notes_on_own",
         "started_by": "Scheduled shortcut loop2-notes, 2:15 p.m. daily; the run checks the day itself"
       },
-      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class; no per-note approval and no attendance step",
+      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
       "dependencies": [
-        "Verify Biology met from the section Agenda. No attendance step: do not ask Katherine who was absent (Katherine, 2026-12-08: \"then no attendance step is needed\").",
+        "Verify Biology met from the section Agenda. Find that day's attendance for the section yourself in her UD Chrome; do not ask Katherine (Katherine, 2026-12-14: \"back to finding attendance\"). The attendance source is not named yet and Infinite Campus is off limits, so until she names it, attendance counts as not confirmed.",
         "Browser work needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
         "Hold affected notes until source checks and required grade posting are verified."
       ],
@@ -542,7 +542,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At the clock time, start on your own; do not ask Katherine about attendance. Draft narrative lesson notes, apply the individual-student rules, end every note with her make-up line, \"If your child was not in attendance today, please note they have up to 2 weeks to make up this work.\", and never say a student was present or absent. Enter without her approval and read each saved note back. Katherine checks the saved notes afterward."
+        "At the clock time, start on your own; do not ask Katherine about attendance. Find that day's attendance yourself as the parent-notes skill says. Draft narrative lesson notes and apply the individual-student rules. For a student the attendance record shows present who did no work, the note says, in her exact words, that the child \"was in class but chose not to work\" (Katherine, 2026-12-14: \"that wording is important\"). An absent student gets no such line; the note gives the 2-week make-up date instead. If attendance is not confirmed for a student who did no work, hold that note and list it. Enter without her approval and read each saved note back. Katherine checks the saved notes afterward."
       ],
       "catch_up": "Do not automatically send stale daily notes. Check today's existing notes and ask if an old lesson still needs a note.",
       "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend.",

@@ -17,13 +17,13 @@ Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_l
 | Trigger | Meaning |
 |---|---|
 | `clock` / `authorized_work` | Inspect the existing scheduled occurrence and authorized executor; the manifest itself starts nothing. |
-| `clock` / `notes_on_own` | Starts on its own at the clock time once Biology met, with no prompt, no reply and no attendance step (Katherine, December 8, 2026: "then no attendance step is needed"). Every Mon/Wed note ends with her make-up line. Notes go in without her approval, and she checks the saved notes afterward. |
+| `clock` / `notes_on_own` | Starts on its own at the clock time once Biology met, with no prompt and no reply. The run finds that day's attendance itself, and a student who was present and did no work gets a note that says the child "was in class but chose not to work" (Katherine, December 14, 2026). Notes go in without her approval, and she checks the saved notes afterward. |
 | `clock` / `draft_for_approval` | Starts on its own at the clock time once its inputs are verified, with no reply from Katherine, and stops at drafts. Nothing is entered or sent until she approves them. Used by the Friday letter. |
 | `window` / `existing_timer_only` | Inspect the existing Lesson Host timer window, 2:15–2:59. No polling interval is asserted and no new timer is requested. |
 | `clock` / `chrome_run` | On school days, after the Loop 2 cloud run (routine loop 2 grading, 6:30 a.m.) has marked its batches Ready, about 8:30 a.m., UD Chrome, Claude in Chrome signed in to Red Clay Schoology, does the short Schoology run; Katherine starts it, since her extension shows no clock (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"); no Go tap (Katherine, 2026-12-05). Her own message can also start it. |
 | `event` / `direct_request` | Make the specific requested Agenda edit; no clock occurrence exists. |
 
-The Friday letter starts on its own at 2:15 p.m., in the after-school notes run, once the morning grade posting is verified, with no reply from Katherine and no attendance, and stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until she approves the drafts ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5, morning answers). Mon/Wed notes start on their own with no attendance step and end with her make-up line (Katherine, December 8, 2026); entered Mon/Wed notes need no per-note approval.
+The Friday letter starts on its own at 2:15 p.m., in the after-school notes run, once the morning grade posting is verified, with no reply from Katherine and no attendance, and stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until she approves the drafts ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5, morning answers). Mon/Wed notes start on their own and find that day's attendance themselves (Katherine, December 14, 2026); entered Mon/Wed notes need no per-note approval.
 
 ## Keep the live map current
 

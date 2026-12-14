@@ -121,7 +121,7 @@ This table is built only from her existing rules. It adds no new rule.
 | Infinite Campus | No one. It fills from the Schoology sync. | November 19 and November 28 |
 | Revision Papers and the all class packet | AI | school-skills PRs 32 to 39, merged December 4 |
 | Parent notes in I-Tracker | AI enters them; she checks after | December 4, 7:15 p.m. |
-| Attendance for Biology notes | No one; no attendance step. Each Mon/Wed note ends with her 2-week make-up line | December 8: "then no attendance step is needed" |
+| Attendance for Biology notes | The notes run, in her UD Chrome, from the school attendance record for that section and date (source not named yet; Infinite Campus is off limits). A student present who did no work: the note says the child "was in class but chose not to work" | December 14: "back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important" |
 | Crime Scene Processing grading | Katherine | Working Agreement 18 |
 | Printing the Roster and packets, handing papers back | Katherine | Working Agreements 8 and 18 |
 | Agenda changes | AI, on her request | `agenda_notes` in the schedule |
