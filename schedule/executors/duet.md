@@ -154,9 +154,9 @@ The first three rows of the table, and the `loop 2 grading` rows, are the routin
 | loop 2 grading | [`revision_papers_slides`](../jobs/revision_papers_slides.md) |
 | loop 2 grading | [`scan_growth_check`](../jobs/scan_growth_check.md) |
 | loop 2 feedback (weekdays 8:30 AM) | Retired 2026-12-10: its work is the loop 2 grading cloud run. Katherine turns it off |
-| loop2 notes (daily 2:15 PM) | Loop 2 steps 6 and 7 in [school-claude.md](school-claude.md#saved-routines-december-10-2026) |
+| loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Katherine turns it off. The notes run is the `loop2-notes` shortcut in [school-claude.md](school-claude.md#saved-routines-december-10-2026) |
 
-The `loop 2 grading` rows are the Loop 2 cloud run: one routine, four jobs in order, with its own wake-up in [Loop 2: cloud run](#loop-2-cloud-run). `loop 2 feedback` is retired. `loop2 notes` still follows school-claude.md: it needs her Chrome for I-Tracker.
+The `loop 2 grading` rows are the Loop 2 cloud run: one routine, four jobs in order, with its own wake-up in [Loop 2: cloud run](#loop-2-cloud-run). `loop 2 feedback` is retired. `loop2 notes` is retired too: the notes run needs her Chrome for I-Tracker, which a cloud routine cannot reach.
 
 Three older routines are still saved until Katherine has seen one good overnight review; then the coordinator pauses them (Katherine, December 10, 2026: "Yes, build it"): School: nightly maintenance, School: Saturday review and Project manager run-through (11 PM). Their jobs are folded into `overnight_review`, so a run of one of them writes one Runs row, "not run: folded into overnight_review", posts nothing and stops. The coordinator saves the Overnight review routine in the same sitting as this merge, so no night goes without Loop 3. The Monthly skill prune routine is already switched off.
 
