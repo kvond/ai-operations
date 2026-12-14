@@ -126,7 +126,7 @@ class ScheduleTiming(unittest.TestCase):
         job = next(j for j in self.data["jobs"] if j["id"] == "overnight_review")
         self.assertEqual((job["trigger"]["time"], job["trigger"]["days"]), ("23:00", [1, 2, 3, 4, 5, 6, 7]))
         self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "runs"})
-        self.assertIn("LAST NIGHT:", " ".join(job["startup_instructions"]))
+        self.assertIn("LAST NIGHT (<weekday> <Mon> <day>):", " ".join(job["startup_instructions"]))
         brief = next(j for j in self.data["jobs"] if j["id"] == "morning_brief")
         self.assertIn("overnight_review Runs row", " ".join(brief["startup_instructions"]))
 
