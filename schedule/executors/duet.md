@@ -126,7 +126,7 @@ Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-ski
 ### Every night: the LAST NIGHT row
 
 1. Write one Runs row for the night. Job `overnight_review`, Occurrence id `overnight_review:YYYY-MM-DD:23:00`.
-   - **What it did:** starts with `LAST NIGHT:` and gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Saturday, one more line for the week.
+   - **What it did:** starts with `LAST NIGHT` and the night it covers, as `LAST NIGHT (<weekday> <Mon> <day>):`, for example `LAST NIGHT (Sun Dec 13):`, so the line names its night wherever it is shown (Katherine, 2026-12-14: "you have no dates on the runs row so I can't tell"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Saturday, one more line for the week.
    - **What failed:** the Part A break list, or "no breaks".
    - **Waiting on:** each batch pull request link that waits for her merge, and the first open Waiting on you decision. Blank if none.
    - No student names anywhere in the row.

@@ -281,7 +281,7 @@
         "Live School System Map on claude.ai: read it, and republish it from schedule/phone-map.html on main when the two differ (Katherine, 2026-12-10: \"Yes, do both\")"
       ],
       "completion_evidence": [
-        "One Runs row for the night whose \"What did\" starts with LAST NIGHT: and gives at most three short lines for the morning brief; \"What failed\" holds the Loop 2 break list; \"Waiting on\" holds each batch pull request that waits for her merge and the first open Waiting on you decision.",
+        "One Runs row for the night whose \"What did\" starts with LAST NIGHT (<weekday> <Mon> <day>):, the night it covers, and gives at most three short lines for the morning brief; \"What failed\" holds the Loop 2 break list; \"Waiting on\" holds each batch pull request that waits for her merge and the first open Waiting on you decision.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -300,7 +300,7 @@
         "Part B, every night: the project manager run-through (skills/project-manager/SKILL.md#run-through). Check each correction she gave since the last run-through against its skill on main (agreement 26), add the missing ones to the day's batch pull request through independent review, and record each decision that waits on her as a row in the Waiting on you tab. Do not ask her in a chat during the night.",
         "Part C, Saturdays only: the weekly review (improve-system). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.",
         "Part D, the 1st of each month only: the monthly skill prune (improve-system, Monthly skill prune), as its own commits in the same batch pull request. Never delete a file.",
-        "Write one Runs row for the night (occurrence id overnight_review:YYYY-MM-DD:23:00). \"What did\" starts with LAST NIGHT: and gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or \"Nothing needs you.\" \"What failed\" holds the break list. \"Waiting on\" holds each batch pull request link that waits for her merge and the first open Waiting on you decision. No student names. Post in the routine's channel only if you cannot write the Runs row, or for an urgent warning she needs now (agreement 10). The morning brief reads this row."
+        "Write one Runs row for the night (occurrence id overnight_review:YYYY-MM-DD:23:00). \"What did\" starts with LAST NIGHT and the night it covers, as LAST NIGHT (<weekday> <Mon> <day>):, for example LAST NIGHT (Sun Dec 13):, so the line still names its night wherever it is shown (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or \"Nothing needs you.\" \"What failed\" holds the break list. \"Waiting on\" holds each batch pull request link that waits for her merge and the first open Waiting on you decision. No student names. Post in the routine's channel only if you cannot write the Runs row, or for an urgent warning she needs now (agreement 10). The morning brief reads this row."
       ],
       "catch_up": "Run once for the latest night. Do not replay missed nights; a Saturday or 1st-of-month part that was missed runs at the next night's run.",
       "idempotency": "One Runs row per night; a rerun updates that night's row and adds to the day's batch pull request instead of opening a second one.",
@@ -324,7 +324,7 @@
         "Batch pull request per repo when fixes are needed",
         "Live School System Map matches main"
       ],
-      "receipt_location": "Runs tab: one overnight_review row whose \"What did\" starts with LAST NIGHT:",
+      "receipt_location": "Runs tab: one overnight_review row whose \"What did\" starts with LAST NIGHT (<weekday> <Mon> <day>):",
       "cost_route": {
         "now": "chat_plan",
         "cheapest_that_fits": "Chat plan AI",
@@ -382,7 +382,7 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Prepare Schedule, Email, To do, Last night, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief; report unknown sources plainly.",
-        "Last night (Katherine, 2026-12-10: \"so something I would check whenbi first get to school innthe morning? where would I find this?\"; \"Yes, build it\"): read every overnight_review Runs row since the previous school-day brief (Monday covers the weekend and Saturday's weekly line). Right after To do, add a short Last night part: the LAST NIGHT lines, what is stuck, and each batch pull request waiting for her merge, which also becomes a To do tick box. If nothing needs her, one line says so. If no row is found, say \"Last night: no overnight review row found.\" No student names."
+        "Last night (Katherine, 2026-12-10: \"so something I would check whenbi first get to school innthe morning? where would I find this?\"; \"Yes, build it\"): read every overnight_review Runs row since the previous school-day brief (Monday covers the weekend and Saturday's weekly line). Right after To do, add a short Last night part: the LAST NIGHT lines, each starting with the night it covers (for example \"Sun Dec 13:\"), never only \"last night\" (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"), what is stuck, and each batch pull request waiting for her merge, which also becomes a To do tick box. If nothing needs her, one line says so. If no row is found, say \"Last night: no overnight review row found.\" No student names."
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One brief per Eastern date; reconcile an uncertain post before retrying.",
