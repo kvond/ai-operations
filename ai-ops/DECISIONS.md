@@ -10,7 +10,7 @@ Katherine, December 14, 2026, 2:57 p.m., in her main chat: "can you change the s
 
 1. **The run finds attendance.** The Monday and Wednesday Biology lesson notes still start on their own at 2:15 p.m. The AI reads that day's attendance for the section itself, in her UD Chrome, and does not ask her.
 2. **Her words, exactly.** A student the attendance record shows present who did no work gets a note that says the child "was in class but chose not to work".
-3. **Absent students** get no such line; their note gives the 2-week make-up date. A student who did no work and whose attendance can't be confirmed has the note held and listed in the report (as in item 2 of the December 4 entry below).
+3. **Absent students** get no such line; their note gives the 2-week make-up date. A student who did no work and whose attendance can't be confirmed has the note held and listed in the report.
 4. **Gone:** the December 8 make-up line on every note and the rule of no attendance step.
 5. **Open:** the attendance source is not named. Infinite Campus is off limits to every AI (November 28, 2026), so until she names the source, attendance counts as not confirmed.
 6. **Unchanged:** notes go in without her approval and she checks them afterward; the Friday letter is grades only and stops at drafts.
