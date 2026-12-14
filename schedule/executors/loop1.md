@@ -25,7 +25,7 @@ So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same
 | GitHub write (revision pointer, skill fixes) | A helper session from her main chat, in the day's batch PR | Codex: a draft PR on a `codex/` branch. ChatGPT: the HANDOFF |
 | Agenda, Grading Checklist, CSV Upload | Sheets connector. Her UD account opens them; an Agenda write was read back on December 11, 2026 | A connector only if it opens them; otherwise the HANDOFF |
 | Red Clay decks and folders, read | Google Drive connector (her Red Clay account) | Self-check A3 |
-| Red Clay decks, edit | Not from a cloud routine: the Slides connector was refused on December 10. With her there, UD Chrome, in her Chrome's Red Clay account | Self-check L1 in [chatgpt.md](chatgpt.md#loop-1) |
+| Red Clay decks, edit | Slides connector, through her connected Drives. UD Chrome, in her Chrome's Red Clay account, only if an edit is refused (Katherine, 2026-12-12: "you have to edit slides here you have a connection to allm my drivews") | Self-check L1 in [chatgpt.md](chatgpt.md#loop-1) |
 | `kvond/lesson-host` | Attach the repo; otherwise the HANDOFF | Codex, if the repo is attached |
 | Schoology | UD Chrome only ([school-claude.md](school-claude.md)) | Never |
 

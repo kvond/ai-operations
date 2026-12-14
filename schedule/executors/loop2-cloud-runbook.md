@@ -9,6 +9,7 @@ The first run on 2026-12-11 read about 70K tokens of directions, whole sheet tab
 - **Self-check:** GitHub, the Grading Checklist and the CSV Upload (Sheets connector) and her Red Clay Drive (Google Drive connector, which must show her Red Clay account). If one fails, write one Runs row naming it, and stop.
 - **Weekday with no school:** run anyway (Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run"). Skip only what needs a class that day: no zeros for that day, papers go in the next school day's packet, the import waits for the next "loop2 closure".
 - **Biology follow-ups** go in Submission audit as Row type `Biology follow-up`, Status `Staged`; UD Chrome copies them into the private Lesson Host sheet. When a scan cannot be moved into a student folder, copy it there and leave the original in SCANS.
+- **No student names in Runs rows:** use row keys, batch IDs and counts instead ([run ledger rule](README.md#run-ledger)).
 - **Low on usage:** stop at a stage boundary and write the HANDOFF in the Runs tab.
 
 ## 1. Gate: is there anything to do? (always, first)
