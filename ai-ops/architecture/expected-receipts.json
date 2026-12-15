@@ -101,7 +101,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. UD Chrome's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Started by typing \"run notes\" in her main chat (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled). On 2026-12-15 the main chat entered the Monday notes this way. The cloud scheduled task loop2 notes stalled with no Chrome and is off. Not yet a daily habit, so the box stays gray. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "lesson_host_dismissal_feedback",
@@ -269,7 +269,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. UD Chrome's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Started by typing \"run notes\" in her main chat (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled). On 2026-12-15 the main chat entered the Monday notes this way. The cloud scheduled task loop2 notes stalled with no Chrome and is off. Not yet a daily habit, so the box stays gray. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "savings_scan",
