@@ -31,7 +31,7 @@ Since December 15, 2026 the live map is the **Schedule** section of her private 
 
 What keeps it current:
 
-1. **`phone-map.html` on main.** CI checks that it equals a fresh `python3 schedule/render_map.py` render, so a batch that changes `schedule/` regenerates it.
+1. **`phone-map.html` on main.** CI checks that it equals a fresh `python3 schedule/render_map.py` render, so a batch that changes `schedule/` regenerates it. The same check covers every generated file, `SYSTEM_MAP.md` among them, and some of their wording is hard-coded in `render_map.py`: a sentence edited only in the generated file is reverted by the next render and fails the check.
 2. **Its plan rows.** The 11 p.m. `overnight_review` reads the JSON in the page's `<script type="application/json" id="data">` element (its `rows` and `loops`) and rewrites the dashboard's `data/plan/jobs` and `data/plan/loops` rows from it ([duet.md, Part A step 7](executors/duet.md#part-a-every-night-the-loop-2-check)). A batch that changes that element's id or shape updates those steps before the batch merges. Past 48 hours without a refresh the page marks the rows stale.
 
 The old public School System Map page on claude.ai was deleted on December 15, 2026 (Katherine, 2026-12-15: "yes delete the old map"). Its link no longer works.
