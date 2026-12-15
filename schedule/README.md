@@ -34,7 +34,7 @@ What keeps it current:
 1. **`phone-map.html` on main.** CI checks that it equals a fresh `python3 schedule/render_map.py` render, so a batch that changes `schedule/` regenerates it.
 2. **Its plan.** The dashboard reads the JSON in the page's `<script type="application/json" id="data">` element (its `rows` and `loops`). A batch that changes that element's id or shape updates the School dashboard's loader before the batch merges.
 
-The old public [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) page is no longer republished, and it shows the plan of December 15, 2026. Nobody deletes it without Katherine's yes.
+The old public School System Map page on claude.ai was deleted on December 15, 2026 (Katherine, 2026-12-15: "yes delete the old map"). Its link no longer works.
 
 ## Loop workers and run order
 

@@ -56,7 +56,7 @@ At 1:23 PM Eastern on December 4, 2026, Katherine wrote: "did you do all this? f
 
 ## School work starts from the School System Map
 
-For any school-related work, open the School System Map first (Katherine, 2026-12-04). That is [SYSTEM_MAP.md](../../SYSTEM_MAP.md) in this repository, the one map since her December 4 merge of pull request 31 ([decision record](../../ai-ops/DECISIONS.md)). On claude.ai, the Schedule section of her School dashboard is a view of it that reads `schedule/phone-map.html` from main (Katherine, 2026-12-15). The old public School System Map page is no longer updated and can be behind (Katherine, 2026-12-07: "Fix both").
+For any school-related work, open the School System Map first (Katherine, 2026-12-04). That is [SYSTEM_MAP.md](../../SYSTEM_MAP.md) in this repository, the one map since her December 4 merge of pull request 31 ([decision record](../../ai-ops/DECISIONS.md)). On claude.ai, the Schedule section of her School dashboard is a view of it that reads `schedule/phone-map.html` from main (Katherine, 2026-12-15). The old public School System Map page, only ever a view that could be behind (Katherine, 2026-12-07: "Fix both"), was deleted (Katherine, 2026-12-15: "yes delete the old map").
 
 It links each step to its GitHub skills and files. The skill on GitHub `main` is still the rule.
 
