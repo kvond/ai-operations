@@ -45,13 +45,14 @@ Earlier cloud routines wrote Runs rows. A write to the CSV Upload works, but the
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A3 to A6 pass:** `morning_brief`, `two_week_prep` (handed to Astra while she is the current pick; [loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons)), `overnight_review`, `agenda_notes`; and, in the Loop 2 cloud run only, `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` ([Loop 2: cloud run](#loop-2-cloud-run)).
+- **Natural fit, if A3 to A6 pass:** `morning_brief`, `overnight_review`, `agenda_notes`; and, in the Loop 2 cloud run only, `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` ([Loop 2: cloud run](#loop-2-cloud-run)).
 - **Loop 2: the work is yours, the Schoology step is not.** Since December 10, 2026 the Loop 2 cloud run does intake, Revision Papers, the scan growth check and staging, and marks batches Ready (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). UD Chrome, the Claude in Chrome extension in her UD Chrome profile, keeps the Schoology step: import, readback, Posted, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments on students' turned-in copies, turn-ins with no Drive copy, and the 2:15 p.m. notes. Never open Schoology or I-Tracker. If an older routine wakes you for a Loop 2 job with the generic wake-up below, write one Runs row "not run: Loop 2 work runs only in the loop 2 grading cloud run" and stop.
+- **Thursday prep is not yours to run.** Her OpenAI scheduled task runs it (Katherine, December 15, 2026: "Loop 1 is now set to run through open ai on its schedule", then "yes pause the Claude Thursday prep routine"). A typed "run loop 1" hands it to Astra ([loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons)).
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has a Chrome signed in to Red Clay Schoology (UD Chrome), by Katherine's message.
 
 ## Loop 1: plan and teach
 
-Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop1.md)). Preflight ([Thursday prep](../jobs/two_week_prep.md)) and brand-new lessons are done in OpenAI Astra, her current pick (Katherine, 2026-12-15): when "run loop 1" typed in her main chat or the routine "School: Thursday prep" reaches them, hand them to Astra as [loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons) says and do not do them. A cloud run reads her Red Clay decks through the Google Drive connector and edits them through the Slides connector (Katherine, 2026-12-12: "you have to edit slides here you have a connection to allm my drivews"). Only if an edit is refused do deck edits go to UD Chrome in her Chrome's Red Clay account while she is there; otherwise name each deck in the run's report and Runs row.
+Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop1.md)). Preflight ([Thursday prep](../jobs/two_week_prep.md)) and brand-new lessons are done in OpenAI Astra, her current pick (Katherine, 2026-12-15): when "run loop 1" typed in her main chat reaches them, hand them to Astra as [loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons) says and do not do them. A cloud run reads her Red Clay decks through the Google Drive connector and edits them through the Slides connector (Katherine, 2026-12-12: "you have to edit slides here you have a connection to allm my drivews"). Only if an edit is refused do deck edits go to UD Chrome in her Chrome's Red Clay account while she is there; otherwise name each deck in the run's report and Runs row.
 
 ## Loop 2: cloud run
 
@@ -144,18 +145,18 @@ As lead, split work into lanes only when it helps. Give each lane its output, so
 
 Katherine's Claude Duet routines only point to GitHub (Katherine, 2026-12-07: "b"; see the [decision](../../ai-ops/DECISIONS.md#december-7-2026-each-claude-duet-routine-only-points-to-github)). Each routine's prompt is the wake-up below. The rules live on the job page and its skills, never in the prompt. A routine keeps its own time and on/off. The after-school brief routine is off; Katherine dropped it on December 9, 2026.
 
-The first three rows of the table, and the `loop 2 grading` rows, are the routines that still do a job on the map. Five more are still saved from before Loop 2 moved to the Chrome worker (School Claude, now UD Chrome), and are no longer on the map (Katherine, December 9, 2026: "all of loop 2 is on school claide"): School: weekday sweep (2:15 PM), School: daily Biology parent notes, the two Revision Papers routines (their titles still say 2:30 PM; UD Chrome now makes papers at 8:30 AM), and School: Friday parent notes. Whether to switch them off is Katherine's choice. Until then, a run of one of them stops as **Loop 2: the work is yours, the Schoology step is not** says above.
+The Morning school brief and Overnight review rows, and the `loop 2 grading` rows, are the routines that still do a job on the map. Five more are still saved from before Loop 2 moved to the Chrome worker (School Claude, now UD Chrome), and are no longer on the map (Katherine, December 9, 2026: "all of loop 2 is on school claide"): School: weekday sweep (2:15 PM), School: daily Biology parent notes, the two Revision Papers routines (their titles still say 2:30 PM; UD Chrome now makes papers at 8:30 AM), and School: Friday parent notes. Whether to switch them off is Katherine's choice. Until then, a run of one of them stops as **Loop 2: the work is yours, the Schoology step is not** says above.
 
 | Routine | Points to |
 |---|---|
 | Morning school brief | [`morning_brief`](../jobs/morning_brief.md) |
-| School: Thursday prep | [`two_week_prep`](../jobs/two_week_prep.md) |
 | Overnight review (11 PM) | [`overnight_review`](../jobs/overnight_review.md) |
 | loop 2 grading | [`intake_sweep`](../jobs/intake_sweep.md) |
 | loop 2 grading | [`revision_papers_biology`](../jobs/revision_papers_biology.md) |
 | loop 2 grading | [`revision_papers_slides`](../jobs/revision_papers_slides.md) |
 | loop 2 grading | [`scan_growth_check`](../jobs/scan_growth_check.md) |
 | loop 2 feedback (weekdays 8:30 AM) | Retired 2026-12-10: its work is the loop 2 grading cloud run. Katherine turns it off |
+| School: Thursday prep (Thu 2:57 PM) | Paused 2026-12-15 (Katherine, December 15, 2026: "Loop 1 is now set to run through open ai on its schedule", then "yes pause the Claude Thursday prep routine"): `two_week_prep` runs on her OpenAI scheduled task |
 | loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Off since 2026-12-15. The notes run is `run notes`, typed in her main chat ([school-claude.md](school-claude.md#saved-routines-december-10-2026)) |
 
 The `loop 2 grading` rows are the Loop 2 cloud run: one routine, four jobs in order, with its own wake-up in [Loop 2: cloud run](#loop-2-cloud-run). `loop 2 feedback` is retired. `loop2 notes` is retired too: the notes run needs her Chrome for I-Tracker, which a cloud routine cannot reach.

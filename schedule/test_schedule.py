@@ -268,12 +268,26 @@ class Tracks(unittest.TestCase):
         self.assertNotIn("nightly_maintenance", routines)  # folded into overnight_review, 2026-12-10
         # Katherine, 2026-12-10: the Loop 2 work is one cloud routine, loop 2 grading; UD Chrome keeps the Schoology step.
         cloud = ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"]
-        self.assertEqual(len(routines), 7)
+        # Katherine, 2026-12-15: "yes pause the Claude Thursday prep routine"; her OpenAI task runs two_week_prep.
+        self.assertNotIn("two_week_prep", routines)
+        self.assertEqual(len(routines), 6)
         self.assertEqual({routines[j] for j in cloud}, {"loop 2 grading"})
         loop2 = {j["id"] for j in self.data["jobs"] if j["loop"] == 2}
         self.assertEqual(loop2 & set(routines), set(cloud))
         self.assertNotIn("intake_sweep", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
         self.assertIn("intake_sweep", self.tracks.executor_bullet("duet.md", "Natural fit"))
+
+    def test_thursday_prep_runs_on_her_openai_task(self):
+        # Katherine, 2026-12-15: "Loop 1 is now set to run through open ai on its schedule".
+        job = self.jobs["two_week_prep"]
+        self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "none", "openai": "runs"})
+        for school_on in (True, False):
+            for cloud_on in (True, False):
+                self.assertEqual(self.tracks.outcome(job, school_on, cloud_on)[0], "runs")
+        self.assertNotIn("two_week_prep", self.tracks.executor_bullet("duet.md", "Natural fit"))
+        bad = self.copy.deepcopy(self.data)
+        next(j for j in bad["jobs"] if j["id"] == "two_week_prep")["tracks"]["openai"] = "sometimes"
+        self.assertTrue(any("bad openai" in p for p in self.tracks.check(bad)))
 
     def test_drift_is_caught(self):
         data = self.copy.deepcopy(self.data)

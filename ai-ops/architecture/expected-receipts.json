@@ -252,7 +252,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine, 2026-12-15: \"Loop 1 is now set to run through open ai on its schedule\"; her OpenAI scheduled task now runs it. Its saved time, enabled state and first run have not been read back here. The Claude routine School: Thursday prep was paused the same day (Katherine: \"yes pause the Claude Thursday prep routine\"), so there is one Thursday schedule. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "friday_grade_letter",

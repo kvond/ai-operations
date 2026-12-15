@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 15, 2026: Thursday prep runs on her OpenAI schedule; the Claude routine is paused
+
+Katherine, December 15, 2026, in a Claude Code session: "Loop 1 is now set to run through open ai on its schedule". Asked whether to pause the Claude routine so Thursday prep would not run twice, she answered: "yes pause the Claude Thursday prep routine". The routine "School: Thursday prep" was paused in that session (December 15, 2026); its next run would have been Thursday, December 17, at 2:57 p.m.
+
+What it means:
+
+1. **One Thursday schedule.** Her OpenAI scheduled task runs `two_week_prep`. The Claude routine stays paused and is not deleted, so it can be switched back on.
+2. **Claude still routes, never runs, prep.** A typed "run loop 1" in a Claude chat hands the job to Astra, as the December 15 current pick says.
+3. **Not yet read back:** the OpenAI task's saved time, its enabled state and its first run. Its first run records the chatgpt.md self-check, L1 and L2 included, in the Runs tab.
+
+This updates the December 11 entry below, where the Claude routine was Loop 1's one schedule. Where it lives: [loop1.md, How a run starts](../schedule/executors/loop1.md#how-a-run-starts), [chatgpt.md, Loop 1](../schedule/executors/chatgpt.md#loop-1), [duet.md, Saved routines](../schedule/executors/duet.md#saved-routines), and the `two_week_prep` job and `runtime_policy.loop_workers` in [`schedule/school-schedule.json`](../schedule/school-schedule.json).
+
 ## December 14 and 15, 2026: Mon/Wed lesson notes find attendance again, in Infinite Campus, read only
 
 Katherine, December 14, 2026, 2:57 p.m., in her main chat: "can you change the schedule daily biology notes to back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important".
