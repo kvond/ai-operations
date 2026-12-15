@@ -210,7 +210,7 @@ class ScheduleTiming(unittest.TestCase):
         text = (HERE / "START_HERE.md").read_text()
         self.assertEqual(text.count("Friday grade letters draft"), 2)
         self.assertEqual(text.count("enter nothing until I approve"), 2)
-        self.assertEqual(text.count("Mon/Wed lesson notes start on their own with no"), 2)
+        self.assertEqual(text.count("Mon/Wed lesson notes start on their own and find that"), 2)
         scheduler_prompt = text.split("## Reconcile an actual scheduler", 1)[1]
         self.assertIn("Preserve paused jobs", scheduler_prompt)
         self.assertIn("authorization to resume that job", scheduler_prompt)

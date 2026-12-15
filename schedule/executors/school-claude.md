@@ -31,6 +31,7 @@ Everything goes through this Chrome, in the tabs signed in to Katherine's Red Cl
 | CSV Upload (staged scores) | The [Schoology CSV Upload sheet](https://docs.google.com/spreadsheets/d/1Vi-WHFI6pOWZQPg9ZfBiZQAUm4PwJpn5R4htgoAhOfs/edit) |
 | Biology Lesson Host first answers | The [`Biology answers` sheet](https://docs.google.com/spreadsheets/d/1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs/edit), tab `answers`, rows where Version is "first answer". Read only; never edit it. Rules: [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md) and [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) |
 | Schoology and I-Tracker | The signed-in teacher view in this profile |
+| Infinite Campus attendance (Mon/Wed notes run only) | ClassLink > Infinite Campus in this profile. Read only; change nothing there (Katherine, 2026-12-15) |
 | Lesson Host follow-ups (private) | Open the Red Clay sheet "Lesson Host follow-ups (private)", tab Follow-ups, only to copy each staged `Biology follow-up` row from Submission audit into "Your edit" of the matching row; change no other column, then set the Submission audit row's Status to `Copied` |
 
 If a page shows a different account, or asks you to sign in, stop that step and say so. Do not switch accounts.
@@ -46,12 +47,13 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 | A7 Schoology | Signed-in teacher view | Expected strongest route |
 | A8 I-Tracker | Same profile | Expected |
 | A9 Lesson Host | The `Biology answers` sheet, read only | Do not change the timer |
+| A10 Infinite Campus attendance | ClassLink > Infinite Campus in this profile, read only | Notes run only. A sign-in page or IC not opening fails only this check: never type a password, attendance counts as not confirmed, and the notes job still runs (notes for students who did no work are held) |
 
 ## Jobs
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (the short Schoology run after the cloud run, no Go tap; Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"), `biology_lesson_notes` (no per-note approval; no attendance step), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves), and `agenda_notes` (when she asks).
+- **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (the short Schoology run after the cloud run, no Go tap; Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"), `biology_lesson_notes` (no per-note approval; you find that day's attendance yourself), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves), and `agenda_notes` (when she asks).
 - **Not yours since December 10, 2026:** `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` are the Loop 2 cloud run's. Do not score Drive turn-ins, write papers or judge growth. The one scoring you do is a turn-in that has no Drive copy (an uploaded file, for example), in `schoology_chrome_run`.
 - **Hand off the rest** unless the self-check shows the access.
 

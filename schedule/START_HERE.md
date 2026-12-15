@@ -49,8 +49,8 @@ The CLI does not itself start work or prove a missed run.
 
 Preserve trigger boundaries: the Schoology Chrome run starts after the Loop 2 cloud run (6:30 a.m.) has marked its batches Ready, about 8:30 a.m., when I start it, on
 school days with no Go tap, run for now by UD Chrome in my UD Chrome profile
-on my work computer, signed in to Red Clay Schoology. Mon/Wed lesson notes start on their own with no
-attendance step; those notes require no per-note approval. Friday grade letters draft
+on my work computer, signed in to Red Clay Schoology. Mon/Wed lesson notes start on their own and find that
+day's attendance themselves; those notes require no per-note approval. Friday grade letters draft
 automatically after verified Schoology posting; enter nothing until I approve
 the drafts. The two morning Revision Paper
 jobs have separate sources and share one serialized packet rebuild; the
@@ -98,8 +98,8 @@ second. The job steps stay in GitHub, not in the wake-up. Do not put
 student records, credentials or private bindings in this repository. Use the
 existing approved private binding and handoff records.
 
-Mon/Wed lesson notes start on their own with no attendance step; those notes need
-no per-note approval. Friday grade letters draft automatically after verified
+Mon/Wed lesson notes start on their own and find that day's attendance themselves;
+those notes need no per-note approval. Friday grade letters draft automatically after verified
 Schoology posting; enter nothing until I approve the drafts.
 The Schoology Chrome run starts after the Loop 2 cloud run (6:30 a.m.) has marked its batches Ready, about 8:30 a.m., when I start it, on school days with no Go tap, for
 now by UD Chrome in my UD Chrome profile on my work computer, signed in to Red Clay Schoology. Agenda edits stay on request. Preserve

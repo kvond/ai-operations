@@ -55,7 +55,7 @@ def link(label, url):
 TRIGGER_TEXT = {
     'authorized_work': 'Inspect the existing scheduled occurrence and private run record. This page starts nothing by itself.',
     'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
-    'notes_on_own': 'Starts on its own at the clock time once Biology met, with no prompt, no reply and no attendance step (Katherine, 2026-12-08). Notes go in without her approval; she checks them afterward.',
+    'notes_on_own': 'Starts on its own at the clock time once Biology met, with no prompt and no reply; the run finds that day\'s attendance itself (Katherine, 2026-12-14). Notes go in without her approval; she checks them afterward.',
     'draft_for_approval': 'Starts on its own at the clock time once its inputs are verified, with no reply from Katherine. It stops at drafts: nothing is entered or sent until Katherine approves them.',
     'chrome_run': 'On school days, after the Loop 2 cloud run has marked its batches Ready (about 8:30 a.m.), UD Chrome does the short Schoology run, signed in to Red Clay Schoology; Katherine starts it (Katherine, 2026-12-10). No Go tap.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',

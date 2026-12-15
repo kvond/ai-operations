@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 14 and 15, 2026: Mon/Wed lesson notes find attendance again, in Infinite Campus, read only
+
+Katherine, December 14, 2026, 2:57 p.m., in her main chat: "can you change the schedule daily biology notes to back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important".
+
+1. **The run finds attendance.** The Monday and Wednesday Biology lesson notes still start on their own at 2:15 p.m. The AI reads that day's attendance for the section itself, in her UD Chrome, and does not ask her.
+2. **Her words, exactly.** A student the attendance record shows present who did no work gets a note that says the child "was in class but chose not to work".
+3. **Absent students** get no such line; their note gives the 2-week make-up date. A student who did no work and whose attendance can't be confirmed has the note held and listed in the report.
+4. **Gone:** the December 8 make-up line on every note and the rule of no attendance step.
+5. **Source (December 15):** the run reads the section's attendance for that date in Infinite Campus, read only, and changes nothing there. Katherine, December 15, answering whether the notes run may read Biology attendance in Infinite Campus, read only: "Read it", then "Add it to the PRs". This is a read-only exception to the November 28 rule that no AI reads or writes Infinite Campus. A sign-in page or an Infinite Campus that won't open means attendance is not confirmed; no AI types a password.
+6. **Unchanged:** notes go in without her approval and she checks them afterward; the Friday letter is grades only and stops at drafts.
+
+This replaces the December 8 entry below. Where it lives: the [parent-notes skill](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md) and the `biology_lesson_notes` job in [`schedule/school-schedule.json`](../schedule/school-schedule.json).
+
 ## December 12, 2026: Slides revision questions are comments; one growth paper when a new unit starts
 
 Katherine, December 10, 2026, asking about Biology: "I also think it would be assume to treat the slides turned in in a similar fashion - is it possible?" On December 12 her Red Clay account's comment was checked: her "Approve" to a new private Slides file of her own, one comment saved on a text box and read back after a reload. Asked when Forensics and A&P students get their one growth paper, she answered "when I start a new unit".
