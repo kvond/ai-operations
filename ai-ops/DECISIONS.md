@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 15, 2026: the dashboard keeps its own plan rows
+
+Katherine, December 15, 2026, in a Claude Code session, asked why two of the dashboard's sources did not load, and approved the fix: "yes".
+
+What it means:
+
+1. **Why they did not load.** Both sources read `schedule/phone-map.html` from `main` through the GitHub connector. The connector returns a file's text as an attachment and only a one-line note in the answer, so the page was handed 81 characters instead of the file, and its Schedule and Loops sections stayed empty. It was not the file, its size or access: the dashboard's GitHub pull-request sources, whose answers are JSON in the answer itself, load.
+2. **The plan rows live in the dashboard.** `data/plan/jobs` and `data/plan/loops` hold one row per job and one per loop. The Schedule and Loops sections read those rows; the last runs and the cloud routines stay live.
+3. **The 11 p.m. `overnight_review` rewrites them** each night from `schedule/phone-map.html` on `main`, which stays the one source of truth. Past 48 hours without a refresh the page marks the rows stale.
+4. **Unchanged:** nothing is republished, and [SYSTEM_MAP.md](../SYSTEM_MAP.md) is still the one map any AI reads.
+
+Where it lives: [duet.md overnight review, Part A step 7](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5. This amends item 1 of the entry below: the dashboard no longer reads `schedule/phone-map.html` each time she opens it.
+
 ## December 15, 2026: the live map is a section of her School dashboard
 
 Katherine, December 15, 2026, in a Claude Code session: "Can we change the school system map to a dashboard". Offered three ways, she chose "Fold into School dashboard": add a Schedule section to her School dashboard that reads the plan live from GitHub, so no more republishing, with the old public map page staying until the docs and the overnight review switch to the dashboard.
