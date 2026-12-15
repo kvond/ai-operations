@@ -82,7 +82,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). Katherine has not yet switched the loop 2 grading routine to its new time, model and prompt. No cloud run of it has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. This job's own output has not been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "biology_lesson_notes",
@@ -153,7 +153,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_slides",
@@ -180,7 +180,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "scan_growth_check",
@@ -206,7 +206,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). No real run yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. No real scan has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_chrome_run",

@@ -460,9 +460,9 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_not_set",
-        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). Katherine has not yet switched the loop 2 grading routine to its new time, model and prompt. No cloud run of it has been read back yet.",
-        "last_known_executor": "AI (the map names no specific AI; execution unverified)",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. This job's own output has not been read back yet.",
+        "last_known_executor": "Loop 2 cloud run (UD Claude routine loop 2 grading); output unverified",
         "runtime_verified": false
       },
       "startup_instructions": [
@@ -765,7 +765,7 @@
       ],
       "status": {
         "state": "reported_broken_unverified_repair",
-        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated.",
+        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -873,7 +873,7 @@
       ],
       "status": {
         "state": "reported_broken_unverified_repair",
-        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated.",
+        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -977,9 +977,9 @@
         "Read back the Runs row with actual start/finish, scans found, growth checked, held comparisons (student, lesson, slide), scores staged and posted. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "not_started",
-        "detail": "New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). No real run yet.",
-        "last_known_executor": "none yet",
+        "state": "trigger_verified_output_unverified",
+        "detail": "New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. No real scan has been read back yet.",
+        "last_known_executor": "Loop 2 cloud run (UD Claude routine loop 2 grading); output unverified",
         "runtime_verified": false
       },
       "startup_instructions": [
