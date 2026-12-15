@@ -21,7 +21,7 @@ She chose this "currently", so it can change. When she names another tool, chang
 ## How a run starts
 
 - **She types it.** "run loop 1" in her UD Claude main chat, or in a school ChatGPT chat with this file pasted or opened. It means: run Thursday prep now for the next two weeks ([AGENTS.md](../../AGENTS.md#run-a-loop-when-katherine-asks)). A Claude run hands it to Astra.
-- **Thursday at 3 PM.** Her OpenAI scheduled task wakes Astra for [`two_week_prep`](../jobs/two_week_prep.md) (Katherine, December 15, 2026: "Loop 1 is now set to run through open ai on its schedule", then "yes pause the Claude Thursday prep routine"). It is the only Loop 1 schedule. The UD Claude routine "School: Thursday prep" is paused, so there are never two Thursday schedules at once. Its first run records the [chatgpt.md](chatgpt.md#loop-1) self-check, L1 and L2 included, in the Runs tab.
+- **Thursday (job time 3 PM).** Her OpenAI scheduled task runs [`two_week_prep`](../jobs/two_week_prep.md) (Katherine, December 15, 2026: "Loop 1 is now set to run through open ai on its schedule", then "yes pause the Claude Thursday prep routine"). Its saved time, enabled state and first run are not read back yet. It is the only Loop 1 schedule. The UD Claude routine "School: Thursday prep" is paused, so there are never two Thursday schedules at once. Its first run records the [chatgpt.md](chatgpt.md#loop-1) self-check, L1 and L2 included, in the Runs tab.
 - **Brand-new lessons.** OpenAI Astra, when she asks for one (before December 15, 2026: UD ChatGPT Codex).
 
 ## Run order

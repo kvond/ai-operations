@@ -64,7 +64,7 @@ Each job by the AI that does it, and what happens when one is out. **UD Chrome**
 | Off · Off since December 9 | [After-school brief](schedule/jobs/after_school_brief.md) | — | — | Off. Katherine turned it off; no AI runs it. | Off. Katherine turned it off; no AI runs it. |
 | Off · Folded into overnight_review (11:00 p.m.) on December 10 | [School Operations Weekly Review](schedule/jobs/weekly_review.md) | — | — | Folded into `overnight_review`; it runs as part of that job, not on its own. | Folded into `overnight_review`; it runs as part of that job, not on its own. |
 
-With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.
+With neither on, only the Lesson Host timer and her OpenAI scheduled task (Thursday prep) run; every other job waits for the next AI and resumes from the handoff in the Runs tab.
 
 ## Loop workers
 

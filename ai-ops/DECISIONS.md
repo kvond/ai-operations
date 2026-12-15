@@ -10,7 +10,7 @@ Katherine, December 15, 2026, in a Claude Code session: "Loop 1 is now set to ru
 
 What it means:
 
-1. **One Thursday schedule.** Her OpenAI scheduled task wakes Astra for `two_week_prep`. The Claude routine stays paused and is not deleted, so it can be switched back on.
+1. **One Thursday schedule.** Her OpenAI scheduled task runs `two_week_prep`. The Claude routine stays paused and is not deleted, so it can be switched back on.
 2. **Claude still routes, never runs, prep.** A typed "run loop 1" in a Claude chat hands the job to Astra, as the December 15 current pick says.
 3. **Not yet read back:** the OpenAI task's saved time, its enabled state and its first run. Its first run records the chatgpt.md self-check, L1 and L2 included, in the Runs tab.
 

@@ -220,7 +220,7 @@ def tracks_markdown(data, pieces):
         cap = lambda x: x[:1].upper() + x[1:]
         cloud = cap(r['cloud']) + (f' ({r["routine"]})' if r['routine'] else '')
         text.append(f'| {r["time"]} · {r["days"]} | [{r["title"]}]({r["job_file"].replace(GITHUB, "")}) | {cap(r["school_claude"]) or "—"} | {cloud or "—"} | {r["outcomes"]["cloud"]["text"]} | {r["outcomes"]["school"]["text"]} |')
-    text += ['', 'With neither on, only the Lesson Host timer runs; every other job waits for the next AI and resumes from the handoff in the Runs tab.', '']
+    text += ['', 'With neither on, only the Lesson Host timer and her OpenAI scheduled task (Thursday prep) run; every other job waits for the next AI and resumes from the handoff in the Runs tab.', '']
     return text + loops_markdown(data)
 
 def loops_markdown(data):
