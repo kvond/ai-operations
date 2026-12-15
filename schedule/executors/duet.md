@@ -45,13 +45,13 @@ Earlier cloud routines wrote Runs rows. A write to the CSV Upload works, but the
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A3 to A6 pass:** `morning_brief`, `two_week_prep`, `overnight_review`, `agenda_notes`; and, in the Loop 2 cloud run only, `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` ([Loop 2: cloud run](#loop-2-cloud-run)).
+- **Natural fit, if A3 to A6 pass:** `morning_brief`, `two_week_prep` (handed to Astra while she is the current pick; [loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons)), `overnight_review`, `agenda_notes`; and, in the Loop 2 cloud run only, `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` ([Loop 2: cloud run](#loop-2-cloud-run)).
 - **Loop 2: the work is yours, the Schoology step is not.** Since December 10, 2026 the Loop 2 cloud run does intake, Revision Papers, the scan growth check and staging, and marks batches Ready (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). UD Chrome, the Claude in Chrome extension in her UD Chrome profile, keeps the Schoology step: import, readback, Posted, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments on students' turned-in copies, turn-ins with no Drive copy, and the 2:15 p.m. notes. Never open Schoology or I-Tracker. If an older routine wakes you for a Loop 2 job with the generic wake-up below, write one Runs row "not run: Loop 2 work runs only in the loop 2 grading cloud run" and stop.
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has a Chrome signed in to Red Clay Schoology (UD Chrome), by Katherine's message.
 
 ## Loop 1: plan and teach
 
-Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop1.md)). "run loop 1" typed in her main chat runs [Thursday prep](../jobs/two_week_prep.md) now; the routine "School: Thursday prep" runs it Thursdays at 3 PM. A cloud run reads her Red Clay decks through the Google Drive connector and edits them through the Slides connector (Katherine, 2026-12-12: "you have to edit slides here you have a connection to allm my drivews"). Only if an edit is refused do deck edits go to UD Chrome in her Chrome's Red Clay account while she is there; otherwise name each deck in the run's report and Runs row.
+Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop1.md)). Preflight ([Thursday prep](../jobs/two_week_prep.md)) and brand-new lessons are done in OpenAI Astra, her current pick (Katherine, 2026-12-15): when "run loop 1" typed in her main chat or the routine "School: Thursday prep" reaches them, hand them to Astra as [loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons) says and do not do them. A cloud run reads her Red Clay decks through the Google Drive connector and edits them through the Slides connector (Katherine, 2026-12-12: "you have to edit slides here you have a connection to allm my drivews"). Only if an edit is refused do deck edits go to UD Chrome in her Chrome's Red Clay account while she is there; otherwise name each deck in the run's report and Runs row.
 
 ## Loop 2: cloud run
 
@@ -115,6 +115,8 @@ Follow the [Run-through](../../skills/project-manager/SKILL.md#run-through) in t
 2. Check each correction she gave against its skill on main ([agreement 26](../../skills/project-manager/working-agreements.md)). Add each missing one to the day's batch pull request for that repo, through independent review. If you have no GitHub write access, list each one as a gap in the Runs row instead.
 3. Record each decision that waits on her as one row in the Waiting on you tab, with the item, a link, the recommended option and the next option in case she dismisses it. Do not ask her in a chat during the night.
 
+4. Review [preflight evidence](../../skills/project-manager/SKILL.md#preflight-evidence) for new and unresolved Loop 1 attempts, even with no Loop 2 day or new corrections. Include the check in this night's single row.
+
 ### Part C, Saturdays only: the weekly review
 
 Follow [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo, through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.
@@ -127,7 +129,7 @@ Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-ski
 
 1. Write one Runs row for the night. Job `overnight_review`, Occurrence id `overnight_review:YYYY-MM-DD:23:00`.
    - **What it did:** starts with `LAST NIGHT` and the night it covers, as `LAST NIGHT (<weekday> <Mon> <day>):`, for example `LAST NIGHT (Sun Dec 13):`, so the line names its night wherever it is shown (Katherine, 2026-12-14: "you have no dates on the runs row so I can't tell"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Saturday, one more line for the week.
-   - **What failed:** the Part A break list, or "no breaks".
+   - **What failed:** the Part A break list and Part B preflight gaps with owner and next action. Use "no breaks" only after checking both.
    - **Waiting on:** each batch pull request link that waits for her merge, and the first open Waiting on you decision. Blank if none.
    - No student names anywhere in the row.
 2. That row is the record. Post in the routine's channel only if you could not write it, or for an urgent warning she needs now ([agreement 10](../../skills/project-manager/working-agreements.md)).

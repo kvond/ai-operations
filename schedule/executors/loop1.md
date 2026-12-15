@@ -2,13 +2,27 @@
 
 Loop 1 runs on whichever AI Katherine starts. Katherine, December 9, 2026: "I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex." Katherine, December 11, 2026: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude".
 
-So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same for both. This file gives the order, the routes and the end-of-run rules. Your own executor file still gives your self-check: [duet.md](duet.md) for UD Claude, [chatgpt.md](chatgpt.md) for school ChatGPT, [other-ai.md](other-ai.md) for UD ChatGPT Codex until it has its own file.
+Katherine, December 15, 2026: "Currently Open AI astra GPT 6.3 is the best for preflight and new lesson creating", then "Yes, do that" to naming Astra for those two jobs. See [Current pick](#current-pick-astra-for-preflight-and-new-lessons).
+
+So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same for both. This file gives the order, the routes and the end-of-run rules. Your own executor file still gives your self-check: [duet.md](duet.md) for UD Claude, [chatgpt.md](chatgpt.md) for Astra and school ChatGPT, [other-ai.md](other-ai.md) for UD ChatGPT Codex until it has its own file.
+
+## Current pick: Astra for preflight and new lessons
+
+She chose this "currently", so it can change. When she names another tool, change this section and the Loop 1 line in [school-schedule.json](../school-schedule.json).
+
+- **Preflight** is [`two_week_prep`](../jobs/two_week_prep.md), Thursday prep, with its one past week of revisions. It is done in OpenAI Astra (GPT-6.3).
+- **Every preflight includes the [three instructional reviews](https://github.com/kvond/school-skills/blob/main/skills/vt-skill/reference/21-instructional-quality.md)** (Katherine, December 15, 2026, “without my asking”). Whoever performs it must inspect visuals, test each simulation against the student task and trace conceptual sequencing. Record all three outcomes per lesson in the existing private report, including past lessons and unchanged decks. Include the lesson, slide number or page, what's wrong and a suggested fix for each gap. Read back that report and its coverage before claiming completion. A pending handoff, a prior checkpoint or a passing script cannot certify these checks.
+- **Brand-new lessons** are made in OpenAI Astra.
+- **A Claude run routes either job to Astra without doing the same work.** This includes a typed Loop 1 request and Thursday prep. Before claiming prep, check the existing occurrence, ownership and verified results. Respect active or uncertain ownership and completed work. Use only an already authorized and verified handoff route. Check the receiving attempt for that occurrence before saying Astra started. Do not introduce a second schedule, activate a dispatcher or ask Katherine to paste a routine prompt.
+- **If delivery is unavailable**, keep the next owner and next action in the existing private HANDOFF. Record the routing attempt as Blocked if it could not transfer, Partial for a confirmed handoff pending completion, or Uncertain if delivery may have occurred. Reconcile before retry. Follow the [ledger rules](README.md#run-ledger) for any record write. A handoff is never a Completed prep. No automatic wake is assumed. Surface an unresolved route in the existing morning brief.
+- **Astra resumes the same occurrence** under [chatgpt.md](chatgpt.md#loop-1) or [other-ai.md](other-ai.md), with its own self-check, exclusive claim, attempt and verified report. Never replay a confirmed stage or advance the past-week pointer twice.
+- **The rest of Loop 1 stays on either AI**: deck, guide and worksheet edits she asks for, Lesson Host pages, `agenda_notes` and the morning brief.
 
 ## How a run starts
 
-- **She types it.** "run loop 1" in her UD Claude main chat, or in a school ChatGPT chat with this file pasted or opened. It means: run Thursday prep now for the next two weeks ([AGENTS.md](../../AGENTS.md#run-a-loop-when-katherine-asks)).
-- **Thursday at 3 PM.** The UD Claude routine "School: Thursday prep" runs [`two_week_prep`](../jobs/two_week_prep.md). It is the only Loop 1 schedule. An OpenAI scheduled task takes its place only after that account passes its self-check and Katherine says yes; there are never two Thursday schedules at once.
-- **Brand-new lessons.** UD ChatGPT Codex, when she asks for one.
+- **She types it.** "run loop 1" in her UD Claude main chat, or in a school ChatGPT chat with this file pasted or opened. It means: run Thursday prep now for the next two weeks ([AGENTS.md](../../AGENTS.md#run-a-loop-when-katherine-asks)). A Claude run hands it to Astra.
+- **Thursday at 3 PM.** The UD Claude routine "School: Thursday prep" wakes for [`two_week_prep`](../jobs/two_week_prep.md) and hands it to Astra, as [Current pick](#current-pick-astra-for-preflight-and-new-lessons) says. It is the only Loop 1 schedule. An OpenAI scheduled task takes its place only after that account passes its self-check and Katherine says yes; there are never two Thursday schedules at once.
+- **Brand-new lessons.** OpenAI Astra, when she asks for one (before December 15, 2026: UD ChatGPT Codex).
 
 ## Run order
 
@@ -19,7 +33,7 @@ So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same
 
 ## Routes
 
-| Need | UD Claude (Claude Duet) | OpenAI (school ChatGPT, UD ChatGPT Codex) |
+| Need | UD Claude (Claude Duet) | OpenAI (Astra, school ChatGPT, UD ChatGPT Codex) |
 |---|---|---|
 | GitHub read | Repo in the session | Open the repo, or have the files pasted |
 | GitHub write (revision pointer, skill fixes) | A helper session from her main chat, in the day's batch PR | Codex: a draft PR on a `codex/` branch. ChatGPT: the HANDOFF |
@@ -37,4 +51,4 @@ So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same
 4. Keep every original slide and edit in place, so Drive IDs and Schoology links stay the same.
 5. End with one Runs row: what it did, what's left and which AI takes it next. A run that stops partway says so too.
 6. Report in [her order](../../skills/project-manager/SKILL.md#report-back-in-her-order). Bring at most one decision, with your recommendation, for her Approve or Dismiss. Put any other decision in the Waiting on you tab, one row each ([agreement 11](../../skills/project-manager/working-agreements.md)).
-7. If the run changed anything under `schedule/`, republish the map as [schedule/README.md](../README.md) says.
+7. After Katherine merges changes under `schedule/`, follow [schedule/README.md](../README.md) for the map. Never publish an unmerged branch.

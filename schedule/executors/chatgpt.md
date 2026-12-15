@@ -44,7 +44,7 @@ Loop 1 runs on either AI Katherine starts ([loop1.md](loop1.md)). Katherine, Dec
 
 The Claude routine "School: Thursday prep" stays the only Thursday schedule. A saved task here replaces it only after L1 and L2 pass and Katherine says yes, so the job never runs twice. A pointer change the skill asks for goes as a handoff if this account cannot open a pull request.
 
-Brand-new lessons go to UD ChatGPT Codex. It has no how-to file yet; until one exists it uses [other-ai.md](other-ai.md) and [loop1.md](loop1.md).
+Preflight (Thursday prep) and brand-new lessons are done in OpenAI Astra on GPT-6.3, her current pick (Katherine, December 15, 2026: "Currently Open AI astra GPT 6.3 is the best for preflight and new lesson creating"). When Astra runs in one of the two accounts above, it uses this file's self-check and claims as that account; in another OpenAI account it uses [other-ai.md](other-ai.md), and her request to run the job makes it that job's Writer. It follows [loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons); its preflight also checks the visuals, simulations and conceptual sequencing. Before December 15, brand-new lessons went to UD ChatGPT Codex.
 
 ## Limits
 
