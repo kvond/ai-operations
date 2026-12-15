@@ -191,6 +191,7 @@ function render() {
     lanes.push(`<span class="chip lp">Loop ${esc(row.loop)}${row.step ? ' · step ' + esc(row.step) : ''}</span>`);
     if (row.school_claude) lanes.push(`<span class="chip sc">UD Chrome ${esc(row.school_claude)}</span>`);
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
+    if (row.openai) lanes.push(`<span class="chip lp">OpenAI task ${esc(row.openai)}</span>`);
     html += `<article class="job">
       <div class="t">${esc(row.time)}<small>${esc(row.days)}</small></div>
       <div>

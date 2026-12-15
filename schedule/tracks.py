@@ -25,6 +25,11 @@ CLOUD_TEXT = {
     'reads_only': 'only reads; writes nothing',
     'none': '',
 }
+# A saved scheduled task in her OpenAI account. Optional; missing means none.
+# It runs whether or not UD Chrome or the cloud routines are on.
+OPENAI_ROLES = {'runs', 'none'}
+OPENAI_TEXT = {'runs': 'does it', 'none': ''}
+OPENAI_RUNS = 'Her OpenAI scheduled task does it; it needs neither UD Chrome nor a cloud routine.'
 # Scenarios she can be in, by which AI is available.
 SCENARIOS = [
     ('both', 'Both on', True, True),
@@ -80,6 +85,8 @@ def outcome(job, school_on, cloud_on):
         if school_on or cloud_on:
             return 'ask', 'When you ask, whichever AI you are talking to does it.'
         return 'ask', 'When you ask, in any AI you open.'
+    if tr.get('openai') == 'runs':
+        return 'runs', OPENAI_RUNS
     if sc == 'writes':
         if school_on:
             if cl == 'prepares' and cloud_on:
@@ -173,6 +180,7 @@ def plan(data, routines=None):
             'kind': kind(job),
             'school_claude': SC_TEXT[tr['school_claude']],
             'cloud': CLOUD_TEXT[tr['cloud']],
+            'openai': OPENAI_TEXT[tr.get('openai', 'none')],
             'routine': routines.get(job['id'], ''),
             'step': order.index(job['id']) + 1 if job['id'] in order else 0,
             'your_part': part,
@@ -218,6 +226,8 @@ def check(data, routines=None):
             problems.append(f'{job["id"]}: bad school_claude {tr.get("school_claude")}')
         if tr.get('cloud') not in CLOUD_ROLES:
             problems.append(f'{job["id"]}: bad cloud {tr.get("cloud")}')
+        if tr.get('openai', 'none') not in OPENAI_ROLES:
+            problems.append(f'{job["id"]}: bad openai {tr.get("openai")}')
         if job['id'] in routines and tr.get('cloud') == 'none':
             problems.append(f'{job["id"]}: has a saved routine but no cloud role')
     for job_id in routines:

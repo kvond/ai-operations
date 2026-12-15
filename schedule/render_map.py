@@ -92,6 +92,8 @@ def job_prompt_page(data, job):
             who.append(f'UD Chrome {row["school_claude"]}.')
         if row['cloud']:
             who.append(f'Cloud routine{" “" + row["routine"] + "”" if row["routine"] else ""} {row["cloud"]}.')
+        if row['openai']:
+            who.append(f'Her OpenAI scheduled task {row["openai"]}.')
         who.append(f'If UD Chrome is off: {row["outcomes"]["cloud"]["text"]} If cloud routines are off: {row["outcomes"]["school"]["text"]}')
         lines += ['**Tracks** ([which AI does what](../../SYSTEM_MAP.md#tracks-which-ai-does-what)): ' + ' '.join(who), '']
     lw = next((x for x in data['runtime_policy']['loop_workers']['loops'] if x['loop'] == job['loop']), None)
@@ -212,7 +214,7 @@ def handoff_markdown(data):
 def tracks_markdown(data, pieces):
     rows = tracks.plan(data)
     text = ['', '## Tracks: which AI does what', '',
-            'Each job by the AI that does it, and what happens when one is out. **UD Chrome** is Claude in Chrome in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive, the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map]('+pieces['phone_artifact']+'), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 11 PM overnight review republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").', '',
+            'Each job by the AI that does it, and what happens when one is out. **UD Chrome** is Claude in Chrome in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive, the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. An **OpenAI scheduled task** is a saved task in her OpenAI account; a job that has one runs whether or not UD Chrome or the cloud routines are on, so both scenario columns say so. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); her private copy on claude.ai is [School System Map]('+pieces['phone_artifact']+'), a view that reads runs live. It does not update by itself: the helper that made a batch republishes it after the batch merges, and the 11 PM overnight review republishes it from main whenever it differs (Katherine, 2026-12-10: "Yes, do both").', '',
             '| Time | Job | UD Chrome | Cloud routine | If UD Chrome is off | If cloud routines are off |', '|---|---|---|---|---|---|']
     for r in rows:
         cap = lambda x: x[:1].upper() + x[1:]
