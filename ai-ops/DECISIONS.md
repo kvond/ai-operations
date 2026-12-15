@@ -11,7 +11,7 @@ Katherine, December 15, 2026, in a Claude Code session, asked why two of the das
 What it means:
 
 1. **Why they did not load.** Both sources read `schedule/phone-map.html` from `main` through the GitHub connector. The connector returns a file's text as an attachment and only a one-line note in the answer, so the page was handed 81 characters instead of the file, and its Schedule and Loops sections stayed empty. It was not the file, its size or access: the dashboard's GitHub pull-request sources, whose answers are JSON in the answer itself, load.
-2. **The plan rows live in the dashboard.** `data/plan/jobs` and `data/plan/loops` hold one row per job and one per loop. The Schedule and Loops sections read those rows; the last runs and the cloud routines stay live.
+2. **The plan rows live in the dashboard.** `data/plan/jobs` and `data/plan/loops` hold one row per job and one per loop. The Schedule and Loops sections read those rows, and the last runs stay live from the Runs tab. The cloud routines' state became rows as well, written by the 4:27 a.m. `morning_brief`: a dashboard cannot query Claude Duet's saved scheduled tasks, which failed with "A dashboard can't query Claude Code Remote: it isn't a data connector".
 3. **The 11 p.m. `overnight_review` rewrites them** each night from `schedule/phone-map.html` on `main`, which stays the one source of truth. Past 48 hours without a refresh the page marks the rows stale.
 4. **Unchanged:** nothing is republished, and [SYSTEM_MAP.md](../SYSTEM_MAP.md) is still the one map any AI reads.
 
