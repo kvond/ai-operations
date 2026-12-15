@@ -195,7 +195,7 @@
       "capabilities": [
         "GitHub read",
         "Grading Checklist read: Runs, Ready batches, Posted log, Posted, Sweep receipts, Last run date. No writes except the check's own Runs row",
-        "Live School System Map on claude.ai: read it, and republish it from schedule/phone-map.html on main when the two differ (Katherine, 2026-12-10: \"Yes, do both\")"
+        "Live School System Map on claude.ai: read it, and republish it from schedule/phone-map.html on main when the two differ (Katherine, 2026-12-10: \"Yes, do both\"; ended 2026-12-15: the live map is a School dashboard section)"
       ],
       "completion_evidence": [
         "None on its own: overnight_review does this work. A run started for it writes one Runs row, \"not run: folded into overnight_review\".",
@@ -226,7 +226,7 @@
       ],
       "outputs": [
         "Break list (no changes)",
-        "Live School System Map matches main"
+        "Live School System Map matches main (ended 2026-12-15)"
       ],
       "receipt_location": "Runs tab: the overnight_review row for the night",
       "cost_route": {

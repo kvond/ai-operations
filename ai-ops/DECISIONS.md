@@ -10,12 +10,12 @@ Katherine, December 15, 2026, in a Claude Code session: "Can we change the schoo
 
 What it means:
 
-1. **One live map.** The Schedule section of her private [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) shows each school job, its time, who runs it, what happens when an AI is off, the routine's on/off state and last wake, and the job's last Runs row. It also shows the loops and each AI's latest self-check. It reads `schedule/phone-map.html` from GitHub `main` each time she opens it.
+1. **One live map.** The Schedule section of her private [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) shows each school job, its time, who runs it, what happens when an AI is off, the routine's on/off state and last wake, and the job's last Runs row. Its Loops and AI checks sections show the loops and each AI's latest self-check. The dashboard reads `schedule/phone-map.html` from GitHub `main` each time she opens it.
 2. **Nothing is republished.** No helper republishes a map after a merge, and the 11 PM `overnight_review` no longer checks or republishes one.
 3. **The old public page goes stale.** The public [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) page is no longer updated and shows the plan of December 15, 2026. It is deleted only with her yes.
 4. **Unchanged:** [SYSTEM_MAP.md](../SYSTEM_MAP.md), generated from `schedule/school-schedule.json`, is still the one map any AI reads.
 
-This replaces the "live map is republished" part of the December 10 entry below. Where it lives: [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), and the `overnight_review` job in [school-schedule.json](../schedule/school-schedule.json).
+This replaces the "live map is republished" part of the December 10 entry "all of Loop 2 on School Claude, and the live map kept current", and the live map compare in item 1 of the December 10 (evening) entry. Where it lives: [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), and the `overnight_review` job in [school-schedule.json](../schedule/school-schedule.json).
 
 ## December 15, 2026: Thursday prep runs on her OpenAI schedule; the Claude routine is paused
 
@@ -164,7 +164,7 @@ Katherine, December 10, 2026, in her main chat: "I want loop 3 to run on ud clau
 
 What it means:
 
-1. **One run a night.** The new job `overnight_review` runs at 11 PM Eastern on a UD Claude cloud routine, led by the [Project Manager skill](../skills/project-manager/SKILL.md#run-through). Every night it does the Loop 2 check (with the live map compare) and the project manager run-through. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune.
+1. **One run a night.** The new job `overnight_review` runs at 11 PM Eastern on a UD Claude cloud routine, led by the [Project Manager skill](../skills/project-manager/SKILL.md#run-through). Every night it does the Loop 2 check (with the live map compare, ended December 15, 2026) and the project manager run-through. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune.
 2. **Four routines become one.** `nightly_maintenance` and `weekly_review` are folded into `overnight_review`: their pages stay, and a run started for one writes "not run: folded into overnight_review" and stops. The run-through routine and the monthly prune routine are replaced by the same run. The monthly prune routine was already switched off.
 3. **She sees it in the morning brief.** The run writes one LAST NIGHT row in the Runs tab: what School Claude finished, what's stuck, any batch PR waiting for her merge, or one line that nothing needs her. The 4:27 AM morning school brief shows it as a Last night part right after To do. The run asks nothing during the night; decisions wait in the Waiting on you tab.
 4. **Fix cadence is unchanged.** Loop 2 fixes still go in on Saturday; her corrections still go into the day's batch PR the same night (agreement 26). One batch PR per repo per day, which she merges.

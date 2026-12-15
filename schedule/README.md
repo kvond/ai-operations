@@ -27,12 +27,12 @@ The Friday letter starts on its own at 2:15 p.m., in the after-school notes run,
 
 ## Keep the live map current
 
-Since December 15, 2026 the live map is the **Schedule** section of her private [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) on claude.ai (Katherine, 2026-12-15: "Can we change the school system map to a dashboard"; her pick: "Fold into School dashboard"). Each time she opens it, it reads [phone-map.html](phone-map.html) from GitHub `main`, the last runs from the Runs tab and the cloud routines from Claude Duet. Nobody republishes it: a merged batch reaches it the next time she opens the page.
+Since December 15, 2026 the live map is the **Schedule** section of her private [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) on claude.ai (Katherine, 2026-12-15: "Can we change the school system map to a dashboard"; her pick: "Fold into School dashboard"). Each time she opens it, it reads [phone-map.html](phone-map.html) from GitHub `main`, the last runs from the Runs tab and the cloud routines from Claude Duet. Its Loops and AI checks sections, beside it, read the same file and the Runs tab. Nobody republishes it: a merged batch reaches it the next time she opens the page.
 
 What keeps it current:
 
 1. **`phone-map.html` on main.** CI checks that it equals a fresh `python3 schedule/render_map.py` render, so a batch that changes `schedule/` regenerates it.
-2. **Its plan.** The dashboard reads the JSON in the page's `<script type="application/json" id="data">` element (its `rows` and `loops`). A change to that element's id or shape must update the School dashboard's loader in the same batch.
+2. **Its plan.** The dashboard reads the JSON in the page's `<script type="application/json" id="data">` element (its `rows` and `loops`). A batch that changes that element's id or shape updates the School dashboard's loader before the batch merges.
 
 The old public [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) page is no longer republished, and it shows the plan of December 15, 2026. Nobody deletes it without Katherine's yes.
 
