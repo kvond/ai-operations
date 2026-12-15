@@ -51,7 +51,7 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 ## Loop 1: plan and teach
 
-Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop1.md)). "run loop 1" typed in her main chat runs [Thursday prep](../jobs/two_week_prep.md) now; the routine "School: Thursday prep" runs it Thursdays at 3 PM. A cloud run reads her Red Clay decks through the Google Drive connector and edits them through the Slides connector (Katherine, 2026-12-12: "you have to edit slides here you have a connection to allm my drivews"). Only if an edit is refused do deck edits go to UD Chrome in her Chrome's Red Clay account while she is there; otherwise name each deck in the run's report and Runs row.
+Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop1.md)). Preflight ([Thursday prep](../jobs/two_week_prep.md)) and brand-new lessons are done in OpenAI Astra, her current pick (Katherine, 2026-12-15): when "run loop 1" typed in her main chat or the routine "School: Thursday prep" reaches them, hand them to Astra as [loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons) says and do not do them. A cloud run reads her Red Clay decks through the Google Drive connector and edits them through the Slides connector (Katherine, 2026-12-12: "you have to edit slides here you have a connection to allm my drivews"). Only if an edit is refused do deck edits go to UD Chrome in her Chrome's Red Clay account while she is there; otherwise name each deck in the run's report and Runs row.
 
 ## Loop 2: cloud run
 

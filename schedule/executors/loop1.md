@@ -2,13 +2,25 @@
 
 Loop 1 runs on whichever AI Katherine starts. Katherine, December 9, 2026: "I have now decided loop 1 preflights can happen via school chatgpt and get a scheduled trigger. Initial or brand new lessons can be done via UD chatgpt codex." Katherine, December 11, 2026: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude".
 
-So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same for both. This file gives the order, the routes and the end-of-run rules. Your own executor file still gives your self-check: [duet.md](duet.md) for UD Claude, [chatgpt.md](chatgpt.md) for school ChatGPT, [other-ai.md](other-ai.md) for UD ChatGPT Codex until it has its own file.
+Katherine, December 15, 2026: "Currently Open AI astra GPT 6.3 is the best for preflight and new lesson creating", then "Yes, do that" to naming Astra for those two jobs. See [Current pick](#current-pick-astra-for-preflight-and-new-lessons).
+
+So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same for both. This file gives the order, the routes and the end-of-run rules. Your own executor file still gives your self-check: [duet.md](duet.md) for UD Claude, [chatgpt.md](chatgpt.md) for Astra and school ChatGPT, [other-ai.md](other-ai.md) for UD ChatGPT Codex until it has its own file.
+
+## Current pick: Astra for preflight and new lessons
+
+She chose this "currently", so it can change. When she names another tool, change this section and the Loop 1 line in [school-schedule.json](../school-schedule.json).
+
+- **Preflight** is [`two_week_prep`](../jobs/two_week_prep.md), Thursday prep, with its one past week of revisions. It is done in OpenAI Astra (GPT-6.3).
+- **Astra's preflight also checks** the quality of the visuals, the simulations and the conceptual sequencing of each lesson it prepares (Katherine, December 15, 2026: "I just had it assess the quality of the visuals sinumations and cocneptural sequencing so that when it does the preflight it will automatically do that"). A Claude run does not repeat that check.
+- **Brand-new lessons** are made in OpenAI Astra.
+- **A Claude run that reaches either job hands it to Astra and does not do it.** That includes "run loop 1" in her main chat and the routine "School: Thursday prep". The run claims nothing, writes one Runs row with status `handed to Astra` and a HANDOFF line naming Astra as the next AI, and posts "Your Thursday prep: handed to Astra", with the line to paste: "Read github.com/kvond/ai-operations AGENTS.md and follow it. Run loop 1: two_week_prep." Astra then runs it under [chatgpt.md](chatgpt.md#loop-1).
+- **The rest of Loop 1 stays on either AI**: deck, guide and worksheet edits she asks for, Lesson Host pages, `agenda_notes` and the morning brief.
 
 ## How a run starts
 
 - **She types it.** "run loop 1" in her UD Claude main chat, or in a school ChatGPT chat with this file pasted or opened. It means: run Thursday prep now for the next two weeks ([AGENTS.md](../../AGENTS.md#run-a-loop-when-katherine-asks)).
-- **Thursday at 3 PM.** The UD Claude routine "School: Thursday prep" runs [`two_week_prep`](../jobs/two_week_prep.md). It is the only Loop 1 schedule. An OpenAI scheduled task takes its place only after that account passes its self-check and Katherine says yes; there are never two Thursday schedules at once.
-- **Brand-new lessons.** UD ChatGPT Codex, when she asks for one.
+- **Thursday at 3 PM.** The UD Claude routine "School: Thursday prep" wakes for [`two_week_prep`](../jobs/two_week_prep.md) and hands it to Astra, as [Current pick](#current-pick-astra-for-preflight-and-new-lessons) says. It is the only Loop 1 schedule. An OpenAI scheduled task takes its place only after that account passes its self-check and Katherine says yes; there are never two Thursday schedules at once.
+- **Brand-new lessons.** OpenAI Astra, when she asks for one (before December 15, 2026: UD ChatGPT Codex).
 
 ## Run order
 
@@ -19,7 +31,7 @@ So every Loop 1 job page in [schedule/jobs/](../jobs/) says what to do, the same
 
 ## Routes
 
-| Need | UD Claude (Claude Duet) | OpenAI (school ChatGPT, UD ChatGPT Codex) |
+| Need | UD Claude (Claude Duet) | OpenAI (Astra, school ChatGPT, UD ChatGPT Codex) |
 |---|---|---|
 | GitHub read | Repo in the session | Open the repo, or have the files pasted |
 | GitHub write (revision pointer, skill fixes) | A helper session from her main chat, in the day's batch PR | Codex: a draft PR on a `codex/` branch. ChatGPT: the HANDOFF |
