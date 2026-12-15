@@ -6,6 +6,7 @@ her saved routines through her connectors. No run data is ever written here.
 """
 from __future__ import annotations
 import json
+import re
 import tracks
 
 TEMPLATE = r'''<!DOCTYPE html>
@@ -151,7 +152,8 @@ function latestRun(id) {
 }
 function routineFor(name) {
   if (!routines || !name) return null;
-  return routines.find(t => t.name === name) || null;
+  const same = routines.filter(t => t.name === name);
+  return same.find(t => t.enabled) || same[0] || null;
 }
 
 function liveHtml(row) {
@@ -193,11 +195,12 @@ function render() {
     if (row.cloud) lanes.push(`<span class="chip cl">Cloud routine ${esc(row.cloud)}</span>`);
     if (row.openai) lanes.push(`<span class="chip lp">OpenAI task ${esc(row.openai)}</span>`);
     html += `<article class="job">
-      <div class="t">${esc(row.time)}<small>${esc(row.days)}</small></div>
+      <div class="t">${row.start ? 'You start' : esc(row.time)}<small>${esc(row.days)}</small></div>
       <div>
         <p class="title">${esc(row.title)}</p>
         <div class="lanes">${lanes.join('')}</div>
         ${o.state === 'part' ? `<p class="out part">${esc(o.text)}</p>` : ''}
+        ${row.start ? `<p class="out unset">${esc(row.start)}</p>` : ''}
         ${row.your_part ? `<p class="you"><b>Your part:</b> ${esc(row.your_part)}</p>` : ''}
         ${liveHtml(row)}
         <a class="more" href="${esc(row.job_file)}">Job file on GitHub</a>
@@ -293,6 +296,16 @@ render();
 '''
 
 
+def start_line(job, row):
+    """'Starts when you type ...' for a job Katherine starts in her main chat, else ''."""
+    by = job['trigger'].get('started_by', '')
+    said = re.findall(r'"([^"]+)"', by)
+    if not by.startswith('Katherine types') or not said:
+        return ''
+    after = 'after ' + row['time'] if 'after 2:15' in by else 'after the morning cloud run'
+    return f'Starts when you type \u201c{said[0]}\u201d in your main chat, {after}.'
+
+
 def page(data):
     plan = {
         'updated': data['updated'],
@@ -302,5 +315,8 @@ def page(data):
         'loops': [dict(loop=x['loop'], title=next(l['title'] for l in data['loops'] if l['id'] == x['loop']), worker=x['worker'], state=x['state'], note=x['note'],
                        how_to='https://github.com/kvond/ai-operations/blob/main/' + x['how_to']) for x in data['runtime_policy']['loop_workers']['loops']],
     }
+    jobs = {j['id']: j for j in data['jobs']}
+    for row in plan['rows']:
+        row['start'] = start_line(jobs[row['id']], row)
     blob = json.dumps(plan, ensure_ascii=False, indent=1).replace('<', '\\u003c')
     return TEMPLATE.replace('__PLAN__', blob)
