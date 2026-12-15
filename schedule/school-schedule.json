@@ -403,7 +403,8 @@
         "overnight_review Runs row (LAST NIGHT)"
       ],
       "outputs": [
-        "One brief"
+        "One brief in her main chat",
+        "School dashboard This morning rows (data/brief/lines) and routine rows (data/plan/routines)"
       ],
       "receipt_location": "Runs tab row; the brief read back in its destination",
       "cost_route": {

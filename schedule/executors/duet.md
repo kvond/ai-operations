@@ -145,6 +145,8 @@ Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-ski
 
 The 4:27 AM [`morning_brief`](../jobs/morning_brief.md) reads every `overnight_review` row since the previous school-day brief and shows a short **Last night** part right after To do. That is where Katherine sees it when she gets to school.
 
+**What the 4:27 AM run may write** (Katherine, 2026-12-15: "this dashboard is kinda all I need as a report in the morning"): its own Runs row, its one message in her main chat, and in the School dashboard the rows of its own brief, `data/brief/lines`, and the saved routines' state, `data/plan/routines`, with the `updated.at` of `datasets/brief` and `datasets/routines` — this run is their one writer. Nothing else: no score, Schoology, I-Tracker, Drive file, sheet cell or saved routine, and never `data/plan/jobs` or `data/plan/loops`, which the 11 PM run owns. The step, with the fields to write, is [Morning School Brief, step 6](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) in school-skills.
+
 ## Running workers
 
 As lead, split work into lanes only when it helps. Give each lane its output, source, write boundary and acceptance check. One integrator, one writer per destination. Use the lowest-cost model that meets the check (Haiku, Sonnet, Opus, then Fable for the hardest part). Workers send questions and results to you, and you ask Katherine one decision at a time.
