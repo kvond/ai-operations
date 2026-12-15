@@ -31,7 +31,7 @@ Read the [Working Agreements](../../skills/project-manager/working-agreements.md
 
 Historical sanitized backup of the October 27 **Grading and Roster** and **Friday Parent Notes** Pages, amended by the November 28 supersession below. It is not a mirror of current Pages. The existing workbook is **Grading Checklist**; earlier references to Feedback Checklist mean the same workbook. Private workbook/Page bindings remain outside this backup.
 
-**November 28, 2026 supersession:** Do not read or write Infinite Campus. Hold roster-dependent work without already-approved complete non-IC roster evidence; continue independent intake. Use Schoology CSV Upload for prepared scores and track verified Schoology saves separately.
+**November 28, 2026 supersession:** Do not read or write Infinite Campus. (Later read-only exception, Katherine, 2026-12-15: the Mon/Wed Biology notes run reads that day's attendance there and changes nothing; see the [parent-notes skill](https://github.com/kvond/school-skills/blob/main/skills/parent-notes/SKILL.md).) Hold roster-dependent work without already-approved complete non-IC roster evidence; continue independent intake. Use Schoology CSV Upload for prepared scores and track verified Schoology saves separately.
 
 #### Grading and Roster
 

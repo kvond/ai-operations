@@ -121,7 +121,7 @@ This table is built only from her existing rules. It adds no new rule.
 | Infinite Campus | No one. It fills from the Schoology sync. | November 19 and November 28 |
 | Revision Papers and the all class packet | AI | school-skills PRs 32 to 39, merged December 4 |
 | Parent notes in I-Tracker | AI enters them; she checks after | December 4, 7:15 p.m. |
-| Attendance for Biology notes | The notes run, in her UD Chrome, from the school attendance record for that section and date (source not named yet; Infinite Campus is off limits). A student present who did no work: the note says the child "was in class but chose not to work" | December 14: "back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important" |
+| Attendance for Biology notes | The notes run, in her UD Chrome, from that section's attendance for the date in Infinite Campus, read only (Katherine, December 15). A student present who did no work: the note says the child "was in class but chose not to work" | December 14: "back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important" |
 | Crime Scene Processing grading | Katherine | Working Agreement 18 |
 | Printing the Roster and packets, handing papers back | Katherine | Working Agreements 8 and 18 |
 | Agenda changes | AI, on her request | `agenda_notes` in the schedule |
@@ -191,7 +191,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Overnight review, 11 p.m. (Loop 3, led by the project manager) | Check the day's Loop 2 runs and her corrections; Saturdays the weekly review and fixes; the 1st the skill prune | AI | Runs tab, Waiting on you, channels, GitHub | LAST NIGHT row for the morning brief, batch PRs | One overnight_review row; each repair verified on its next real run |
 | Morning brief, 4:27 a.m. school days | Tell her the day and last night | AI | Agenda, calendar, mail, Checklist counts, LAST NIGHT row | One brief | Brief read back in its destination |
 | Intake sweep, 7:30 a.m. (Run now for earlier) | Find new work, stage grades | AI | Drive, answers, scans, Submission audit | CSV, Ready batches | Sweep receipts row and Last run date row read back |
-| Biology lesson notes, Mon and Wed | Tell families what was and wasn't done; a student present who did no work: "was in class but chose not to work" | AI, on its own | Lesson site export, I-Tracker, that day's attendance (source not named yet; not Infinite Campus) | Saved notes | Each note reopened; entered and held counts |
+| Biology lesson notes, Mon and Wed | Tell families what was and wasn't done; a student present who did no work: "was in class but chose not to work" | AI, on its own | Lesson site export, I-Tracker, that day's attendance in Infinite Campus (read only) | Saved notes | Each note reopened; entered and held counts |
 | Lesson Host dismissal feedback, 2:15 to 2:59 p.m. | Post fixed feedback | Script (existing timer) | Production answers | Feedback rows | Feedback matched and read back |
 | After school brief (off since December 9, 2026) | Tell her what came in | AI | Checklist, chats | One brief | Brief read back |
 | Revision Papers, two lanes, 8:30 a.m., after the morning grade run (then the scan growth check) | New papers and one packet | AI | Source work, student folders | Papers, packet, Printables link | Packet reopened; Printables counts read back |
