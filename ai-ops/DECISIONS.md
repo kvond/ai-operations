@@ -4,6 +4,19 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 15, 2026: the live map is a section of her School dashboard
+
+Katherine, December 15, 2026, in a Claude Code session: "Can we change the school system map to a dashboard". Offered three ways, she chose "Fold into School dashboard": add a Schedule section to her School dashboard that reads the plan live from GitHub, so no more republishing, with the old public map page staying until the docs and the overnight review switch to the dashboard.
+
+What it means:
+
+1. **One live map.** The Schedule section of her private [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) shows each school job, its time, who runs it, what happens when an AI is off, the routine's on/off state and last wake, and the job's last Runs row. Its Loops and AI checks sections show the loops and each AI's latest self-check. The dashboard reads `schedule/phone-map.html` from GitHub `main` each time she opens it.
+2. **Nothing is republished.** No helper republishes a map after a merge, and the 11 PM `overnight_review` no longer checks or republishes one.
+3. **The old public page goes stale.** The public [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) page is no longer updated and shows the plan of December 15, 2026. It is deleted only with her yes.
+4. **Unchanged:** [SYSTEM_MAP.md](../SYSTEM_MAP.md), generated from `schedule/school-schedule.json`, is still the one map any AI reads.
+
+This replaces the "live map is republished" part of the December 10 entry "all of Loop 2 on School Claude, and the live map kept current", and the live map compare in item 1 of the December 10 (evening) entry. Where it lives: [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), and the `overnight_review` job in [school-schedule.json](../schedule/school-schedule.json).
+
 ## December 15, 2026: Thursday prep runs on her OpenAI schedule; the Claude routine is paused
 
 Katherine, December 15, 2026, in a Claude Code session: "Loop 1 is now set to run through open ai on its schedule". Asked whether to pause the Claude routine so Thursday prep would not run twice, she answered: "yes pause the Claude Thursday prep routine". The routine "School: Thursday prep" was paused in that session (December 15, 2026); its next run would have been Thursday, December 17, at 2:57 p.m.
@@ -151,7 +164,7 @@ Katherine, December 10, 2026, in her main chat: "I want loop 3 to run on ud clau
 
 What it means:
 
-1. **One run a night.** The new job `overnight_review` runs at 11 PM Eastern on a UD Claude cloud routine, led by the [Project Manager skill](../skills/project-manager/SKILL.md#run-through). Every night it does the Loop 2 check (with the live map compare) and the project manager run-through. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune.
+1. **One run a night.** The new job `overnight_review` runs at 11 PM Eastern on a UD Claude cloud routine, led by the [Project Manager skill](../skills/project-manager/SKILL.md#run-through). Every night it does the Loop 2 check (with the live map compare, ended December 15, 2026) and the project manager run-through. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune.
 2. **Four routines become one.** `nightly_maintenance` and `weekly_review` are folded into `overnight_review`: their pages stay, and a run started for one writes "not run: folded into overnight_review" and stops. The run-through routine and the monthly prune routine are replaced by the same run. The monthly prune routine was already switched off.
 3. **She sees it in the morning brief.** The run writes one LAST NIGHT row in the Runs tab: what School Claude finished, what's stuck, any batch PR waiting for her merge, or one line that nothing needs her. The 4:27 AM morning school brief shows it as a Last night part right after To do. The run asks nothing during the night; decisions wait in the Waiting on you tab.
 4. **Fix cadence is unchanged.** Loop 2 fixes still go in on Saturday; her corrections still go into the day's batch PR the same night (agreement 26). One batch PR per repo per day, which she merges.
@@ -169,7 +182,7 @@ Where it lives: `overnight_review` in [`schedule/school-schedule.json`](../sched
 ## December 10, 2026: all of Loop 2 on School Claude, and the live map kept current
 
 - **Loop 2 shows only School Claude** (Katherine, December 9: "the system map says 2:30 revisionnpapers are made but thats 3:15 now and all of loop 2 is on school claide"). No Loop 2 job has a cloud role or a routine on the map, papers show at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; [duet.md](../schedule/executors/duet.md#saved-routines) lists them and tells a run of one to stop. Switching them off is her choice.
-- **The live map is republished** (Katherine, December 10: "Yes, do both"). After a batch that changes `schedule/` merges, its helper renders and republishes the live School System Map and reads it back. Each night, `nightly_maintenance` compares the live map with `schedule/phone-map.html` on main and republishes from main when they differ; that is the one write the read-only check makes.
+- **The live map is republished** (Katherine, December 10: "Yes, do both"). After a batch that changes `schedule/` merges, its helper renders and republishes the live School System Map and reads it back. Each night, `nightly_maintenance` compares the live map with `schedule/phone-map.html` on main and republishes from main when they differ; that is the one write the read-only check makes. (Replaced on December 15, 2026: the live map is a section of her School dashboard and is not republished; see that entry above.)
 - **Where it lives:** [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), `nightly_maintenance` in [school-schedule.json](../schedule/school-schedule.json).
 
 ## December 9, 2026 (night): Notifications every run, papers as Google Docs, after-school brief off

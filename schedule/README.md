@@ -27,12 +27,14 @@ The Friday letter starts on its own at 2:15 p.m., in the after-school notes run,
 
 ## Keep the live map current
 
-The live [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) on claude.ai is a copy of [phone-map.html](phone-map.html) and does not update by itself (Katherine, 2026-12-10: "Yes, do both"):
+Since December 15, 2026 the live map is the **Schedule** section of her private [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) on claude.ai (Katherine, 2026-12-15: "Can we change the school system map to a dashboard"; her pick: "Fold into School dashboard"). Each time she opens it, it reads [phone-map.html](phone-map.html) from GitHub `main`, the last runs from the Runs tab and the cloud routines from Claude Duet. Its Loops and AI checks sections, beside it, read the same file and the Runs tab. Nobody republishes it: a merged batch reaches it the next time she opens the page.
 
-1. **After a batch merges.** When a merged batch PR changed anything under `schedule/`, the helper that made it runs `python3 schedule/render_map.py` on main, republishes the live map with the new `phone-map.html` as its whole page (it is shared publicly; keep the title "School System Map"), reads it back, and says so in its report.
-2. **Every night.** The 11 p.m. [`overnight_review`](jobs/overnight_review.md) compares the live map with `phone-map.html` on main and, if they differ, republishes from main and says so in its Runs row ([duet.md, Part A step 6](executors/duet.md#part-a-every-night-the-loop-2-check)).
+What keeps it current:
 
-Never publish the map from an unmerged branch.
+1. **`phone-map.html` on main.** CI checks that it equals a fresh `python3 schedule/render_map.py` render, so a batch that changes `schedule/` regenerates it.
+2. **Its plan.** The dashboard reads the JSON in the page's `<script type="application/json" id="data">` element (its `rows` and `loops`). A batch that changes that element's id or shape updates the School dashboard's loader before the batch merges.
+
+The old public [School System Map](https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17) page is no longer republished, and it shows the plan of December 15, 2026. Nobody deletes it without Katherine's yes.
 
 ## Loop workers and run order
 

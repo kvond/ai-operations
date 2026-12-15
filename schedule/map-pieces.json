@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-10",
   "original_artifact": "https://claude.ai/artifact/Nop4sPaa641N53KidExAfE#g-sc",
-  "phone_artifact": "https://claude.ai/artifact/MNwz8v3bkpHPXEyGAuve17",
+  "live_map": "https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc",
   "groups": [
     {
       "id": "loop1",
@@ -205,7 +205,7 @@
           "id": "maintenance",
           "title": "Overnight review",
           "job_id": "overnight_review",
-          "summary": "Nightly at 11 PM, one run led by the project manager skill: check the day's Loop 2 records for breaks, check her corrections landed in the skills, and keep the live map current. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune. Findings go in the morning brief's Last night part. Drive tidy is report-only for other AIs. Dot is its one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner; this schedule grants no broader Drive authority.",
+          "summary": "Nightly at 11 PM, one run led by the project manager skill: check the day's Loop 2 records for breaks, and check her corrections landed in the skills. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune. Findings go in the morning brief's Last night part. Drive tidy is report-only for other AIs. Dot is its one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner; this schedule grants no broader Drive authority.",
           "your_part": [
             "Read Last night in the morning brief and merge any batch pull request it lists.",
             "Decide any proposed Drive moves.",
