@@ -115,6 +115,8 @@ Follow the [Run-through](../../skills/project-manager/SKILL.md#run-through) in t
 2. Check each correction she gave against its skill on main ([agreement 26](../../skills/project-manager/working-agreements.md)). Add each missing one to the day's batch pull request for that repo, through independent review. If you have no GitHub write access, list each one as a gap in the Runs row instead.
 3. Record each decision that waits on her as one row in the Waiting on you tab, with the item, a link, the recommended option and the next option in case she dismisses it. Do not ask her in a chat during the night.
 
+4. Review [preflight evidence](../../skills/project-manager/SKILL.md#preflight-evidence) for new and unresolved Loop 1 attempts, even with no Loop 2 day or new corrections. Include the check in this night's single row.
+
 ### Part C, Saturdays only: the weekly review
 
 Follow [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo, through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.
@@ -127,7 +129,7 @@ Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-ski
 
 1. Write one Runs row for the night. Job `overnight_review`, Occurrence id `overnight_review:YYYY-MM-DD:23:00`.
    - **What it did:** starts with `LAST NIGHT` and the night it covers, as `LAST NIGHT (<weekday> <Mon> <day>):`, for example `LAST NIGHT (Sun Dec 13):`, so the line names its night wherever it is shown (Katherine, 2026-12-14: "you have no dates on the runs row so I can't tell"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Saturday, one more line for the week.
-   - **What failed:** the Part A break list, or "no breaks".
+   - **What failed:** the Part A break list and Part B preflight gaps with owner and next action. Use "no breaks" only after checking both.
    - **Waiting on:** each batch pull request link that waits for her merge, and the first open Waiting on you decision. Blank if none.
    - No student names anywhere in the row.
 2. That row is the record. Post in the routine's channel only if you could not write it, or for an urgent warning she needs now ([agreement 10](../../skills/project-manager/working-agreements.md)).

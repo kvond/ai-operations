@@ -130,6 +130,25 @@ class ScheduleTiming(unittest.TestCase):
         brief = next(j for j in self.data["jobs"] if j["id"] == "morning_brief")
         self.assertIn("overnight_review Runs row", " ".join(brief["startup_instructions"]))
 
+    def test_preflight_and_overnight_review_require_the_same_three_checks(self):
+        jobs = {j["id"]: j for j in self.data["jobs"]}
+        prep = jobs["two_week_prep"]
+        night = jobs["overnight_review"]
+        self.assertEqual((prep["trigger"]["time"], prep["trigger"]["days"]), ("15:00", [4]))
+        for job, target in ((prep, "21-instructional-quality.md"), (night, "#preflight-evidence")):
+            self.assertTrue(any(item["url"].endswith(target) for item in job["skill_urls"]))
+            instructions = " ".join(job["startup_instructions"])
+            for review in ("visuals", "simulations", "conceptual sequencing"):
+                self.assertIn(review, instructions)
+            self.assertIn("unresolved counts", " ".join(job["completion_evidence"]))
+        steps = prep["startup_instructions"]
+        self.assertLess(next(i for i, s in enumerate(steps) if "routing-only" in s),
+                        next(i for i, s in enumerate(steps) if "then claim" in s))
+        self.assertIn("three results per lesson", " ".join(prep["completion_evidence"]))
+        self.assertTrue(any(s.startswith("Part B,") and "two_week_prep" in s
+                            for s in night["startup_instructions"]))
+        self.assertIn("Part B preflight gaps", " ".join(night["completion_evidence"]))
+
     def test_folded_job_must_name_a_clock_job(self):
         import copy, tempfile
         data = copy.deepcopy(self.data)

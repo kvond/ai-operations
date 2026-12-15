@@ -28,7 +28,8 @@
       "procedure_urls": [
         "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md#run-through",
         "https://github.com/kvond/ai-operations/blob/main/schedule/executors/duet.md#loop-3-overnight-review",
-        "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
+        "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md",
+        "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md#preflight-evidence"
       ],
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
@@ -245,7 +246,8 @@
       "procedure_urls": [
         "https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#two-week-lesson-preparation",
         "https://github.com/kvond/school-skills/blob/main/skills/vt-skill/SKILL.md",
-        "https://github.com/kvond/school-skills/blob/main/skills/teacher-guide/SKILL.md"
+        "https://github.com/kvond/school-skills/blob/main/skills/teacher-guide/SKILL.md",
+        "https://github.com/kvond/school-skills/blob/main/skills/vt-skill/reference/21-instructional-quality.md"
       ],
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
