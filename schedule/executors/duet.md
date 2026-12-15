@@ -154,7 +154,7 @@ The first three rows of the table, and the `loop 2 grading` rows, are the routin
 | loop 2 grading | [`revision_papers_slides`](../jobs/revision_papers_slides.md) |
 | loop 2 grading | [`scan_growth_check`](../jobs/scan_growth_check.md) |
 | loop 2 feedback (weekdays 8:30 AM) | Retired 2026-12-10: its work is the loop 2 grading cloud run. Katherine turns it off |
-| loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Katherine turns it off. The notes run is the `loop2-notes` shortcut in [school-claude.md](school-claude.md#saved-routines-december-10-2026) |
+| loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Off since 2026-12-15. The notes run is `run notes`, typed in her main chat ([school-claude.md](school-claude.md#saved-routines-december-10-2026)) |
 
 The `loop 2 grading` rows are the Loop 2 cloud run: one routine, four jobs in order, with its own wake-up in [Loop 2: cloud run](#loop-2-cloud-run). `loop 2 feedback` is retired. `loop2 notes` is retired too: the notes run needs her Chrome for I-Tracker, which a cloud routine cannot reach.
 

@@ -138,19 +138,19 @@
           "starts": "After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat"
         },
         {
-          "name": "loop2-notes",
+          "name": "run notes",
           "time": "14:15",
-          "repeat": "daily",
-          "model": "Sonnet, medium effort",
+          "repeat": "typed by Katherine",
+          "model": "her main chat's model",
           "steps": [
             "biology_lesson_notes",
             "friday_grade_letter"
           ],
-          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Scheduled daily at 2:15 p.m. (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters and 7:45 seems to soon - 8:30?\"). The extension has no school-days option, so on a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says she has set it.",
-          "starts": "Daily, 2:15 PM, once she sets it in her UD Chrome"
+          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Not a saved shortcut or scheduled task: Katherine types \"run notes\" in her main chat after 2:15 p.m. on Mon/Wed/Fri with Chrome open, and the main chat drives her UD Chrome (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled; the cloud scheduled task loop2 notes could not reach Chrome and is off). On a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says it is her daily step.",
+          "starts": "After 2:15 PM on Mon/Wed/Fri; Katherine types it in her main chat"
         }
       ],
-      "shortcut_rule": "Each run works in her UD Chrome on her work computer (or her home Mac). loop2 closure is typed by Katherine in her main chat, which drives that Chrome; loop2-notes is a saved Claude in Chrome shortcut. Unchecked: whether her extension can schedule a shortcut; on 2026-12-10 she found no clock icon, so a shortcut runs when she starts it. loop2 closure runs after the cloud run's rows are finished (about 8:30 a.m.); loop2-notes daily at 2:15 p.m. once she can schedule it. The old loop2-feedback shortcut is retired: its work is the cloud run. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine sets the shortcuts up; a job run never edits them.",
+      "shortcut_rule": "Each run works in her UD Chrome on her work computer (or her home Mac). loop2 closure is typed by Katherine in her main chat, which drives that Chrome; run notes is typed the same way. Unchecked: whether either run can start on its own; a cloud scheduled task cannot reach her Chrome, and on 2026-12-10 she found no clock icon to schedule an extension shortcut. loop2 closure runs after the cloud run's rows are finished (about 8:30 a.m.); run notes after 2:15 p.m. on Mon/Wed/Fri. The old loop2-feedback shortcut is retired: its work is the cloud run. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine starts both runs; a job run never starts the other.",
       "cloud_run": {
         "routine": "loop 2 grading",
         "time": "06:30",
@@ -509,9 +509,9 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "notes_on_own",
-        "started_by": "Scheduled shortcut loop2-notes, 2:15 p.m. daily; the run checks the day itself"
+        "started_by": "Katherine types \"run notes\" in her main chat after 2:15 p.m.; the run checks the day itself"
       },
-      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
+      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (run notes, typed in her main chat), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
       "dependencies": [
         "Verify Biology met from the section Agenda. Find that day's attendance for the section yourself in her UD Chrome; do not ask Katherine (Katherine, 2026-12-14: \"back to finding attendance\"). Read the section's attendance for that date in Infinite Campus, read only; change nothing there (Katherine, 2026-12-15: \"Read it\", \"Add it to the PRs\"). If Infinite Campus shows a sign-in page or won't open, never type a password; attendance then counts as not confirmed.",
         "Browser work needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
@@ -533,7 +533,7 @@
       ],
       "status": {
         "state": "trigger_not_set",
-        "detail": "UD Chrome's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused.",
+        "detail": "Started by typing \"run notes\" in her main chat (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled). On 2026-12-15 the main chat entered the Monday notes this way. The cloud scheduled task loop2 notes stalled with no Chrome and is off. Not yet a daily habit, so the box stays gray.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -1185,9 +1185,9 @@
         "time": "14:15",
         "school_day_required": true,
         "action": "draft_for_approval",
-        "started_by": "Scheduled shortcut loop2-notes, 2:15 p.m. daily; the run checks the day itself"
+        "started_by": "Katherine types \"run notes\" in her main chat after 2:15 p.m.; the run checks the day itself"
       },
-      "eastern_cadence": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (scheduled shortcut loop2-notes); drafts once the morning grade posting is verified and stops at drafts for Katherine",
+      "eastern_cadence": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (run notes, typed in her main chat); drafts once the morning grade posting is verified and stops at drafts for Katherine",
       "dependencies": [
         "Actual letter needs current verified Schoology grades and required import readback; otherwise hold affected letters and name the pending import.",
         "Starts on its own with no reply from Katherine. No attendance is needed, even if Biology met.",
@@ -1210,7 +1210,7 @@
       ],
       "status": {
         "state": "trigger_not_set",
-        "detail": "UD Chrome's 2:15 p.m. loop2-notes shortcut is written in its directions (Katherine, 2026-12-09: \"I still need a scheduled task for bio parent letters\"); Katherine has not said she has set it yet. The old cloud routines for these notes are paused.",
+        "detail": "Started by typing \"run notes\" in her main chat (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled). On 2026-12-15 the main chat entered the Monday notes this way. The cloud scheduled task loop2 notes stalled with no Chrome and is off. Not yet a daily habit, so the box stays gray.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
