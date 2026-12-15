@@ -525,8 +525,7 @@
       ],
       "capabilities": [
         "Approved school records read",
-        "Signed-in UDEL Chrome with I-Tracker and Schoology",
-        "Infinite Campus attendance, read only"
+        "Signed-in UDEL Chrome with I-Tracker and Schoology"
       ],
       "completion_evidence": [
         "Each entered note is reopened to verify text, student and SIS-verified recipients; entered/held counts reported.",

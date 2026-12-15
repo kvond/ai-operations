@@ -324,7 +324,7 @@ The private scheduler registry remains the inventory of provider-level schedule 
 
 ### Roster changes and student folders (roster and submission tidy)
 
-**Current rule, November 28, 2026.** Use only already-available approved non-IC roster evidence to update a roster, move its student rows, create new student folders or apply the `~delete ` naming convention. Never query Infinite Campus. Without complete current evidence, preserve the last complete roster and hold all roster-dependent actions; continue independent intake. Do not move or delete student folders.
+**Current rule, November 28, 2026.** Use only already-available approved non-IC roster evidence to update a roster, move its student rows, create new student folders or apply the `~delete ` naming convention. Never query Infinite Campus (later read-only exceptions: the class roster read in the schoology-interface skill, and the Mon/Wed Biology notes run's attendance read, Katherine, 2026-12-15). Without complete current evidence, preserve the last complete roster and hold all roster-dependent actions; continue independent intake. Do not move or delete student folders.
 
 The `~delete ` folder rename belongs to this roster job, not to the [Drive tidy skill](https://github.com/kvond/school-skills/blob/main/skills/drive-tidy/SKILL.md), which never renames anything.
 

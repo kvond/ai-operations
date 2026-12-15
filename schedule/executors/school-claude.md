@@ -31,6 +31,7 @@ Everything goes through this Chrome, in the tabs signed in to Katherine's Red Cl
 | CSV Upload (staged scores) | The [Schoology CSV Upload sheet](https://docs.google.com/spreadsheets/d/1Vi-WHFI6pOWZQPg9ZfBiZQAUm4PwJpn5R4htgoAhOfs/edit) |
 | Biology Lesson Host first answers | The [`Biology answers` sheet](https://docs.google.com/spreadsheets/d/1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs/edit), tab `answers`, rows where Version is "first answer". Read only; never edit it. Rules: [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md) and [vt-lesson-site](https://github.com/kvond/school-skills/blob/main/skills/vt-lesson-site/SKILL.md) |
 | Schoology and I-Tracker | The signed-in teacher view in this profile |
+| Infinite Campus attendance (Mon/Wed notes run only) | ClassLink > Infinite Campus in this profile. Read only; change nothing there (Katherine, 2026-12-15) |
 | Lesson Host follow-ups (private) | Open the Red Clay sheet "Lesson Host follow-ups (private)", tab Follow-ups, only to copy each staged `Biology follow-up` row from Submission audit into "Your edit" of the matching row; change no other column, then set the Submission audit row's Status to `Copied` |
 
 If a page shows a different account, or asks you to sign in, stop that step and say so. Do not switch accounts.
@@ -46,6 +47,7 @@ If a page shows a different account, or asks you to sign in, stop that step and 
 | A7 Schoology | Signed-in teacher view | Expected strongest route |
 | A8 I-Tracker | Same profile | Expected |
 | A9 Lesson Host | The `Biology answers` sheet, read only | Do not change the timer |
+| A10 Infinite Campus attendance | ClassLink > Infinite Campus in this profile, read only | Notes run only. A sign-in page or IC not opening fails only this check: never type a password, attendance counts as not confirmed, and the notes job still runs (notes for students who did no work are held) |
 
 ## Jobs
 
