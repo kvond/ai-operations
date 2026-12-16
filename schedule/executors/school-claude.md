@@ -82,6 +82,8 @@ Two named runs. `loop2 closure` is a prompt Katherine types in her main chat in 
 
 **The computer must be awake**, with Chrome open in her UD profile, on either computer (work Windows or home Mac). If both are connected, use the work Windows one.
 
+**Which Chrome to drive.** Schoology runs in the same Chrome where the Claude extension is signed in to her UD Claude account, never a Red Clay school-account Chrome (Katherine, 2026-12-16: "it comes from the same browser laude is signed into UD not a school one - it wourks here"). Before any Schoology step, list the connected Chromes and open Schoology Notifications in the one you pick. If that tab shows the Schoology sign-in page, check each other connected Chrome the same way. If every one shows the sign-in page, stop before any write and tell her which Chromes you checked, by name and computer (for example Browser 1, Windows), and that each opened the sign-in page; then ask one thing: that she sign in on the Schoology tab in the Claude tab group of the Chrome she is using. Never type her sign-in yourself.
+
 **`run notes` stays gray on the map until Katherine says it is her daily step.**
 
 Setup, done once by Katherine (a job run never edits them):
