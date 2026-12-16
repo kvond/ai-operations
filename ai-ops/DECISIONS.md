@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 16, 2026: one 100-point assignment per lesson, all classes
+
+Katherine, December 16, 2026, in her Claude Duet main chat: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points (though later I'll have to make every other biology assignment be summative. Can you write a prompt to that end I can put in school claude ext?", "also update relevant skills in github" and "do it for ALL assignments moving forward in all classes".
+
+What it means:
+
+1. **One assignment per lesson.** Biology: one per cycle from Cycle 10, `Cycle NN · <title>`. A&P and Forensics: one per Agenda lesson, from the first lesson not yet made on December 16. Each is 100 points, Formative. Notes, labs, activities, revisions and Revision Papers are its parts; no separate part column is added in Schoology. Cycle 09 keeps its day columns.
+2. **Defaults until she answers:** each part keeps its own points (10 per Biology notes day); score = earned ÷ possible × 100 to the tenth; extra credit adds points up to 100. Parts sit in CSV Upload part columns that are never imported. The combined score, and any zero, posts in the first morning run after the due date. Old items keep counting until she says to turn them off; none is deleted without her yes. A part that needs its own turn-in is held until she says where students turn it in.
+3. **Not in force yet:** her note that later every other Biology assignment will be summative.
+
+Where it lives: [one assignment per lesson](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/one-assignment-per-lesson.md) in kvond/school-skills.
+
 ## December 15, 2026: the dashboard keeps its own plan rows
 
 Katherine, December 15, 2026, in a Claude Code session, asked why two of the dashboard's sources did not load, and approved the fix: "yes".

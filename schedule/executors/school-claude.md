@@ -55,6 +55,7 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 - **Natural fit, if A7 and A8 pass:** `schoology_chrome_run` (the short Schoology run after the cloud run, no Go tap; Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"), `biology_lesson_notes` (no per-note approval; you find that day's attendance yourself), `friday_grade_letter` (draft the letters and stop at the drafts; enter them only after she approves), and `agenda_notes` (when she asks).
 - **Not yours since December 10, 2026:** `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check` are the Loop 2 cloud run's. Do not score Drive turn-ins, write papers or judge growth. The one scoring you do is a turn-in that has no Drive copy (an uploaded file, for example), in `schoology_chrome_run`.
+- **One assignment per lesson, once, when Katherine pastes it:** [prompt 19](https://github.com/kvond/school-skills/blob/main/prompts/school-ai-workflow/19-cycle-10-one-assignment.md) makes each new lesson's one 100-point Formative assignment in every class (Katherine, December 16, 2026: "do it for ALL assignments moving forward in all classes"). The rule is [one assignment per lesson](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/one-assignment-per-lesson.md).
 - **Hand off the rest** unless the self-check shows the access.
 
 ## Run order

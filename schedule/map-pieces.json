@@ -126,7 +126,7 @@
           "id": "revbio",
           "title": "Biology Lesson Host: follow-ups on the site, papers at cycle end",
           "job_id": "revision_papers_biology",
-          "summary": "In the Loop 2 cloud run on Opus, after intake, the cloud writes the follow-up for each Biology answer waiting on it and stages it for UD Chrome to copy into the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet, scored as extra credit; the same run stages each student's typed revisions for the cycle, all questions, as one completion score in the cycle's existing _S assignment; the returned scans go through the scan growth check.",
+          "summary": "In the Loop 2 cloud run on Opus, after intake, the cloud writes the follow-up for each Biology answer waiting on it and stages it for UD Chrome to copy into the private Lesson Host follow-ups sheet; the site posts it, and students revise there. No per-lesson paper. At the end of each cycle it writes one growth-and-writing paper per student that takes one follow-up further, into the day's all-class packet, scored as extra credit; the same run stages each student's typed revisions for the cycle, all questions, as one completion score in the cycle's existing _S assignment (Cycle 09 only; from Cycle 10, the revision part of the cycle's one 100-point assignment); the returned scans go through the scan growth check.",
           "your_part": [
             "Print and hand out the end-of-cycle papers in the packet."
           ]
@@ -144,7 +144,7 @@
           "id": "scangrowth",
           "title": "Scan growth check: returned papers",
           "job_id": "scan_growth_check",
-          "summary": "Last in the Loop 2 cloud run on Opus (6:30 a.m.): each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
+          "summary": "Last in the Loop 2 cloud run on Opus (6:30 a.m.): each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column; for a one-per-lesson assignment since December 16, its Revision Paper part), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.",
           "your_part": [
             "Scan returned papers into SCANS."
           ]
@@ -159,7 +159,7 @@
           "id": "lhgrades",
           "title": "Lesson Host grades into Schoology",
           "state": "Outcome unverified",
-          "summary": "Cycle 09 onward: one column per taught lesson day. A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Staged by the 6:30 AM cloud run; imported in UD Chrome's Schoology run. Typed revisions are not day scores: since December 10 they score once per cycle in its _S assignment, staged by the cloud run at the cycle's end.",
+          "summary": "Cycle 09: one column per taught lesson day. From Cycle 10 on (Katherine, December 16: all classes), each cycle is one 100-point Formative assignment, Cycle NN · <title>; day notes, labs and revisions are parts in CSV Upload part columns, never imported, and the combined score posts in the first morning run after the cycle's due date. Cycle 09 rules: A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Staged by the 6:30 AM cloud run; imported in UD Chrome's Schoology run. Typed revisions are not day scores: since December 10 they score once per cycle in its _S assignment, staged by the cloud run at the cycle's end.",
           "links": [
             [
               "Lesson Host grading route",
