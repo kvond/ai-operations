@@ -41,7 +41,7 @@ YOUR_PART = {
     'draft_for_approval': 'You approve the drafts.',
     'direct_request': 'You ask for it.',
     'notes_on_own': 'You check the notes afterward.',
-    'chrome_run': 'Keep her UD Chrome open on her work computer, signed in to Red Clay.',
+    'chrome_run': 'Keep your work computer awake, with the Chrome where Claude is signed in with UD open. If Schoology is signed out, Claude opens its sign-in tab first, then you sign in on that tab.',
 }
 NEXT_AI = 'AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab.'
 
