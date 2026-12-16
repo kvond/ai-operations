@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 16, 2026: one Biology assignment per cycle, from Cycle 10 on
+
+Katherine, December 16, 2026, in her Claude Duet main chat: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points (though later I'll have to make every other biology assignment be summative. Can you write a prompt to that end I can put in school claude ext?" and "also update relevant skills in github".
+
+What it means:
+
+1. **One assignment per cycle.** From Cycle 10 on, each Biology cycle is one Schoology assignment, `Cycle NN · <title>`, 100 points, Formative. Day notes, labs, activities, typed revisions and the Revision Paper are its parts. No day, `_F`, `_S`, lab or Revision Paper column is added. Cycle 09 keeps its day columns.
+2. **Defaults until she answers:** each part counts by its own points (10 per taught notes day), score = earned ÷ possible × 100 to the tenth, extra credit adds points up to 100, and the score posts once on the cycle's due date. Cycle 10's separate items keep counting until the combined score is read back, then stop counting; none is deleted without her yes.
+3. **Not in force yet:** her note that later every other Biology assignment will be summative.
+
+Where it lives: [Lesson Host grades into Schoology, one assignment per cycle](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/lesson-host-to-schoology.md#one-assignment-per-cycle-from-cycle-10-on) in kvond/school-skills.
+
 ## December 15, 2026: the dashboard keeps its own plan rows
 
 Katherine, December 15, 2026, in a Claude Code session, asked why two of the dashboard's sources did not load, and approved the fix: "yes".
