@@ -87,6 +87,8 @@ Two named runs. `loop2 closure` is a prompt Katherine types in her main chat in 
 
 **Open the sign-in page first, then ask.** When Schoology needs a sign-in, first open the Schoology sign-in page yourself in a tab of your own Claude tab group in the Chrome you will drive, then ask her to sign in on that exact tab, naming the Chrome (for example Browser 1, Windows) and the tab ("Log in to Schoology" in the Claude tab group), and wait for her message before you look again. Do not ask her to sign in first and then go looking: when she signed in elsewhere, the run could not find it (Katherine, 2026-12-16: "you should probably note that I need for you to wait to log in until you pull the login because even if I am logged in you can't seem to find it").
 
+**Use the right Schoology address.** Red Clay's Schoology is `https://redclayschools.schoology.com`. The short address `redclay.schoology.com` shows the sign-in page even when she is signed in, so a check there reads as signed out (seen 2026-12-16). Open Notifications at `https://redclayschools.schoology.com/home/notifications`.
+
 **`run notes` stays gray on the map until Katherine says it is her daily step.**
 
 Setup, done once by Katherine (a job run never edits them):
