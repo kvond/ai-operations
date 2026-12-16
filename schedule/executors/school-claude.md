@@ -82,13 +82,16 @@ Two named runs. `loop2 closure` is a prompt Katherine types in her main chat in 
 
 **The computer must be awake**, with Chrome open in her UD profile, on either computer (work Windows or home Mac). If both are connected, use the work Windows one.
 
+<a id="which-chrome-to-drive"></a>
 **Which Chrome to drive.** Schoology runs in the same Chrome where the Claude extension is signed in to her UD Claude account, never a Red Clay school-account Chrome (Katherine, 2026-12-16: "it comes from the same browser laude is signed into UD not a school one - it wourks here"). Before any Schoology step, list the connected Chromes and open Schoology Notifications in the one you pick. If that tab shows the Schoology sign-in page, check each other connected Chrome the same way. If every one shows the sign-in page, stop before any write and tell her which Chromes you checked, by name and computer (for example Browser 1, Windows), and that each opened the sign-in page; then ask one thing: that she sign in on the Schoology tab in the Claude tab group of the Chrome she is using. Never type her sign-in yourself.
+
+**Open the sign-in page first, then ask.** When Schoology needs a sign-in, first open the Schoology sign-in page yourself in a tab of your own Claude tab group in the Chrome you will drive, then ask her to sign in on that exact tab, naming the Chrome (for example Browser 1, Windows) and the tab ("Log in to Schoology" in the Claude tab group), and wait for her message before you look again. Do not ask her to sign in first and then go looking: when she signed in elsewhere, the run could not find it (Katherine, 2026-12-16: "you should probably note that I need for you to wait to log in until you pull the login because even if I am logged in you can't seem to find it").
 
 **`run notes` stays gray on the map until Katherine says it is her daily step.**
 
 Setup, done once by Katherine (a job run never edits them):
 
-1. `loop2 closure` needs no setup: nothing is saved in the extension. In her UD Chrome profile, keep Red Clay Schoology and Red Clay Drive signed in and the Claude extension connected.
+1. `loop2 closure` needs no setup: nothing is saved in the extension. In her UD Chrome profile, the same Chrome where the Claude extension is signed in to her UD Claude account, keep Red Clay Schoology and Red Clay Drive signed in and the Claude extension connected. If Schoology is signed out, the run opens its sign-in page in the Claude tab group and asks her to sign in on that tab ([Which Chrome to drive](#which-chrome-to-drive)).
 2. `run notes` needs no setup either. Any saved `loop2-notes` shortcut is no longer used.
 3. Delete or stop the `loop2-feedback` shortcut.
 4. Each school morning, once the cloud run's rows are finished (about 8:30 AM), Katherine types **loop2 closure** in her main chat, with Chrome open ("run loop2" means the same). The main chat drives her Chrome and follows the `loop2 closure` prompt below.
