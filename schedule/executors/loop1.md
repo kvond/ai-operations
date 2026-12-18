@@ -27,9 +27,18 @@ She chose this "currently", so it can change. When she names another tool, chang
 ## Run order
 
 1. [`two_week_prep`](../jobs/two_week_prep.md): the next two lessons per course, one past week of revisions, the buy list.
-2. Deck, guide and worksheet work it finds ([operating map 1.3 to 1.6](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)). Do it in the same run if you can edit her Red Clay decks. If not, name each deck in the HANDOFF.
+2. [Repair and verify the issues it finds](#repair-and-verify-before-calling-a-lesson-ready) in the same run, including deck, guide and worksheet work ([operating map 1.3 to 1.6](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)).
 3. Biology Lesson Host pages ([1.7](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)): build and stage. Going live needs her yes for that release.
 4. [`agenda_notes`](../jobs/agenda_notes.md) when she asks. The 4:27 AM [`morning_brief`](../jobs/morning_brief.md) reads Loop 1's Runs rows.
+
+## Repair and verify before calling a lesson ready
+
+This is the closeout for every Thursday preflight, manual run and catch-up. Finding a problem is not correcting it.
+
+1. **Fix what you can in this run.** Work in teaching-date order. Once you verify an unambiguous, reversible correction within the existing scope, apply it to the exact bound material as the verified exclusive writer. Examples: repair a broken link to the intended activity, make a label readable, or correct a clear mismatch between a caption and its figure. Use the [current skill on main](../jobs/two_week_prep.md#linked-skills); preserve originals, student work, response IDs and approved bindings. Don't wait until all findings are logged. If the activity still cannot work, use an existing approved fallback only if it supports the same student task.
+2. **Read back and retest.** Reopen the saved version from the exact teaching route (not a substitute file). Inspect the changed slide or page and the surrounding sequence. For a link or interactive, run the actual student task through the assigned route, including opening, using and returning from it. Record what changed, where it was saved, and what you saw. A saved draft or successful teacher-side read is not student access. Keep each affected lesson open until required repairs and checks are verified.
+3. **Make blocked work actionable.** Prioritize the next lesson and time-box each access or ownership blocker: try the allowed route and a safe, in-scope alternative if available, then continue unaffected work. Preserve the last verified stage. For every remaining item, record one named owner, one concrete next action and a needed-by date or class meeting in the existing private report and Runs handoff. Verify acceptance before saying another worker started; if no approved handoff is available, say so and retain the next action. Show the earliest classroom blocker first. Ask Katherine for at most one unavoidable decision at the end, with your recommendation; put any others in the existing Waiting on you tab.
+4. **Keep ownership and release separate.** Do not claim an uncertain occurrence, start a duplicate schedule, or bypass the approved school route. Student-facing Schoology checks and writes stay in signed-in UD Chrome with the existing owner. Lesson Host changes remain staged until separately approved for the specific live release. Report what is fixed and verified, staged, or still open; never count a flagged problem, a handoff, or a scheduled retry as a completed correction.
 
 ## Routes
 
