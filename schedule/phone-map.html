@@ -520,7 +520,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "openai": "",
    "routine": "Overnight review (11 PM)",
    "step": 0,
-   "your_part": "",
+   "your_part": "Nothing. It starts by itself; nobody has to tell it to run.",
    "outcomes": {
     "both": {
      "state": "runs",
@@ -540,7 +540,8 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/overnight_review.md",
-   "start": ""
+   "start": "",
+   "auto": "Automatic: starts by itself every night at 11:07 PM, from the scheduled task “Overnight review (11 PM)” in your main chat. You don’t have to tell it to run."
   },
   {
    "id": "agenda_notes",
@@ -815,6 +816,7 @@ function render() {
         <div class="lanes">${lanes.join('')}</div>
         ${o.state === 'part' ? `<p class="out part">${esc(o.text)}</p>` : ''}
         ${row.start ? `<p class="out unset">${esc(row.start)}</p>` : ''}
+        ${row.auto ? `<p class="out runs"><b>${esc(row.auto)}</b></p>` : ''}
         ${row.your_part ? `<p class="you"><b>Your part:</b> ${esc(row.your_part)}</p>` : ''}
         ${liveHtml(row)}
         <a class="more" href="${esc(row.job_file)}">Job file on GitHub</a>

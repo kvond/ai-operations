@@ -34,7 +34,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. The coordinator created the routine \"Overnight review (11 PM)\" on the night of 2026-12-09; it runs daily at 11:07 p.m. Eastern and posts in my-efficiency. No run has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Automatic: nobody has to tell it to run. Checked 2026-12-18: the scheduled task \"Overnight review (11 PM)\" in her main chat is on, fires daily at 11:07 p.m. Eastern, and last fired 2026-12-17 at 11:10 p.m. (succeeded); the Runs tab has an overnight_review row every night from December 9 to December 17. The older my-efficiency copy is off since 2026-12-15. She can also ask for it by name in her main chat. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "morning_brief",

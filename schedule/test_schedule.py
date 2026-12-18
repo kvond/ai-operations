@@ -130,6 +130,12 @@ class ScheduleTiming(unittest.TestCase):
         brief = next(j for j in self.data["jobs"] if j["id"] == "morning_brief")
         self.assertIn("overnight_review Runs row", " ".join(brief["startup_instructions"]))
 
+    def test_schedule_says_the_overnight_review_starts_by_itself(self):
+        # Katherine, 2026-12-18: "you did not put this information on my schoology schedule!!!! for loop3 to be told to run or if its automatic"
+        page = (HERE / "phone-map.html").read_text()
+        self.assertIn("Automatic: starts by itself every night at 11:07 PM", page)
+        self.assertNotIn("Automatic:", page.split('"id": "morning_brief"')[1].split('"id":')[0])
+
     def test_preflight_and_overnight_review_require_the_same_three_checks(self):
         jobs = {j["id"]: j for j in self.data["jobs"]}
         prep = jobs["two_week_prep"]
