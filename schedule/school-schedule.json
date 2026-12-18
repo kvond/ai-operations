@@ -253,7 +253,9 @@
         ],
         "time": "23:00",
         "school_day_required": false,
-        "action": "authorized_work"
+        "action": "authorized_work",
+        "started_by": "Automatic. The saved scheduled task \"Overnight review (11 PM)\" in her main chat (UD Claude, Claude Duet) starts it every night at 11:07 p.m. Eastern; nobody has to tell it to run",
+        "starts_itself": "every night at 11:07 PM, from the scheduled task “Overnight review (11 PM)” in your main chat"
       },
       "eastern_cadence": "Nightly, 11:00 p.m. Eastern; Saturdays add the weekly review; the 1st of each month adds the skill prune",
       "dependencies": [
@@ -289,9 +291,9 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_reported_unverified",
-        "detail": "The coordinator created the routine \"Overnight review (11 PM)\" on the night of 2026-12-09; it runs daily at 11:07 p.m. Eastern and posts in my-efficiency. No run has been read back yet.",
-        "last_known_executor": "UD Claude cloud routine (Claude Duet); execution unverified",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Automatic: nobody has to tell it to run. Checked 2026-12-18: the scheduled task \"Overnight review (11 PM)\" in her main chat is on, fires daily at 11:07 p.m. Eastern, and last fired 2026-12-17 at 11:10 p.m. (succeeded); the Runs tab has an overnight_review row every night from December 9 to December 17. The older my-efficiency copy is off since 2026-12-15. She can also ask for it by name in her main chat.",
+        "last_known_executor": "UD Claude scheduled task \"Overnight review (11 PM)\" (Claude Duet), main chat; each night's outcome is its own Runs row",
         "runtime_verified": false
       },
       "startup_instructions": [

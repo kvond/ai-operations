@@ -201,6 +201,7 @@ function render() {
         <div class="lanes">${lanes.join('')}</div>
         ${o.state === 'part' ? `<p class="out part">${esc(o.text)}</p>` : ''}
         ${row.start ? `<p class="out unset">${esc(row.start)}</p>` : ''}
+        ${row.auto ? `<p class="out runs"><b>${esc(row.auto)}</b></p>` : ''}
         ${row.your_part ? `<p class="you"><b>Your part:</b> ${esc(row.your_part)}</p>` : ''}
         ${liveHtml(row)}
         <a class="more" href="${esc(row.job_file)}">Job file on GitHub</a>
@@ -296,6 +297,12 @@ render();
 '''
 
 
+def auto_line(job):
+    """'Automatic: starts by itself ...' for a job a scheduled task starts with nobody telling it, else ''."""
+    when = job['trigger'].get('starts_itself', '')
+    return f'Automatic: starts by itself {when}. You don\u2019t have to tell it to run.' if when else ''
+
+
 def start_line(job, row):
     """'Starts when you type ...' for a job Katherine starts in her main chat, else ''."""
     by = job['trigger'].get('started_by', '')
@@ -318,5 +325,7 @@ def page(data):
     jobs = {j['id']: j for j in data['jobs']}
     for row in plan['rows']:
         row['start'] = start_line(jobs[row['id']], row)
+        if auto_line(jobs[row['id']]):
+            row['auto'] = auto_line(jobs[row['id']])
     blob = json.dumps(plan, ensure_ascii=False, indent=1).replace('<', '\\u003c')
     return TEMPLATE.replace('__PLAN__', blob)

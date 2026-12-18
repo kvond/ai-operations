@@ -167,6 +167,8 @@ def plan(data, routines=None):
     for job in sorted(data['jobs'], key=sort_key):
         tr = job.get('tracks', {'school_claude': 'none', 'cloud': 'none'})
         part = YOUR_PART.get(job['trigger'].get('action'), '')
+        if job['trigger'].get('starts_itself') and not part:
+            part = 'Nothing. It starts by itself; nobody has to tell it to run.'
         if job['status']['state'] == 'reported_broken_unverified_repair':
             part = (part + ' Reported broken; not yet proven fixed.').strip()
         rows.append({
