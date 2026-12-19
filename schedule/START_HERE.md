@@ -95,7 +95,8 @@ for this AI, set to the job times in the manifest, whose prompt only says:
 "Read kvond/ai-operations SYSTEM_MAP.md and follow it for the job due now."
 Retire job-specific triggers into that one wake-up rather than adding a
 second. The job steps stay in GitHub, not in the wake-up. Do not put
-student records, credentials or private bindings in this repository. Use the
+student records, credentials or private bindings in this repository.
+Agreement 19 (changed 2026-12-19) permits student records only in a repository GitHub reports **private**; both of hers are public today, so this still holds. Use the
 existing approved private binding and handoff records.
 
 Mon/Wed lesson notes start on their own and find that day's attendance themselves;

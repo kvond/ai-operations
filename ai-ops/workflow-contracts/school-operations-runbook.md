@@ -106,7 +106,7 @@ Matching backup of the generic **School Operations Schedule** handoff instructio
 
 ## Current skill completion evidence — October 27, 2026
 
-Matching sanitized backup of the owner-approved canonical Page additions saved October 27. These additions extend the existing instructions; historical source text below is preserved. Private Page bindings and live student evidence remain outside GitHub. This documentation does not grant new authority or establish a successful school run.
+Matching sanitized backup of the owner-approved canonical Page additions saved October 27. These additions extend the existing instructions; historical source text below is preserved. Private Page bindings and live student evidence remain outside any repository GitHub reports public, as both of hers are today (agreement 19, changed 2026-12-19). This documentation does not grant new authority or establish a successful school run.
 
 Apply [Current Working Agreements](../../skills/project-manager/working-agreements.md) (agreement 21) to each batch.
 
