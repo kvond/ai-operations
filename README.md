@@ -39,5 +39,5 @@ Katherine's December 4, 2026 instruction makes execution provider neutral. A cap
 
 ## Rules
 
-Changes go up as pull requests, and no agent merges its own. No student data in this repository.
+Changes go up as pull requests, and no agent merges its own. No student data in this repository. Agreement 19 (changed 2026-12-19) permits student records only in a repository GitHub reports **private**; both of hers are public today, so this still holds.
 

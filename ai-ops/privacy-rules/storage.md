@@ -1,6 +1,6 @@
 # Privacy boundaries
 
-Private GitHub: reusable code, schemas, contracts, distilled operational rules, source pointers and sanitized manifests, and student records. Katherine overturned the blanket ban on 2026-12-19: "overturn agreement 19 student records can be in a private repo". No raw chat, health/financial history, family birthdates, credentials, tokens, cookies or full memory dumps. A private repository is not permission to store everything.
+Private GitHub: reusable code, schemas, contracts, distilled operational rules, source pointers and sanitized manifests, and student records — names, IDs, grades, identity mappings and identifiable feedback text all count as student records here, and are permitted in a private repository only. Katherine overturned the blanket ban on 2026-12-19: "overturn agreement 19 student records can be in a private repo". No raw chat, health/financial history, family birthdates, credentials, tokens, cookies or full memory dumps. A private repository is not permission to store everything.
 
 **Check visibility, not labels.** A repository counts as private only when GitHub reports it private. On 2026-12-19 `kvond/ai-operations` carried the description "Private: AI operations for Katherine's workers" while GitHub reported `visibility: public`, and `kvond/school-skills` was public too — both on purpose while access was hard (Katherine, 2026-12-19). Student records stay out of both until one is confirmed private.
 
