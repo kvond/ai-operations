@@ -128,7 +128,7 @@ Follow the [Run-through](../../skills/project-manager/SKILL.md#run-through) in t
 
 ### Part C, Sundays only: the weekly review
 
-Follow [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo, through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.
+Follow [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo, through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT, and one line for API spend, `API this week: $X over N runs`, as [the weekly API total](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) says (Katherine, 2026-12-21: "I'm trying to decide if the API runs are worth it").
 
 ### Part D, the 1st of each month (or the Sunday after it, when the 1st is a Friday or Saturday): the skill prune
 
@@ -137,7 +137,7 @@ Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-ski
 ### Every night: the LAST NIGHT row
 
 1. Write one Runs row for the night. Job `overnight_review`, Occurrence id `overnight_review:YYYY-MM-DD:23:00`.
-   - **What it did:** starts with `LAST NIGHT` and the night it covers, as `LAST NIGHT (<weekday> <Mon> <day>):`, for example `LAST NIGHT (Sun Dec 13):`, so the line names its night wherever it is shown (Katherine, 2026-12-14: "you have no dates on the runs row so I can't tell"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Sunday, one more line for the week.
+   - **What it did:** starts with `LAST NIGHT` and the night it covers, as `LAST NIGHT (<weekday> <Mon> <day>):`, for example `LAST NIGHT (Sun Dec 13):`, so the line names its night wherever it is shown (Katherine, 2026-12-14: "you have no dates on the runs row so I can't tell"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Sunday, one more line for the week and one for API spend.
    - **What failed:** the Part A break list and Part B preflight gaps with owner and next action. Use "no breaks" only after checking both.
    - **Waiting on:** each batch pull request link that waits for her merge, and the first open Waiting on you decision. Blank if none.
    - No student names anywhere in the row.
