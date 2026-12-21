@@ -151,7 +151,7 @@ Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit hand
 
 - Use a connector for school files.
 - Edit, rewrite or reconcile a saved routine or trigger. The old "Schoology: Import CSV" routine is off and retired; `schoology_chrome_run` does the upload. Routine setup is not job work.
-- Write to Infinite Campus, ever.
+- Write to Infinite Campus, ever. Pressing Sync Changes inside Schoology, [schoology-interface §6 step 6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-morning-chrome-run), is not this and is not skipped.
 - Start a second browser writer, or a second run while one is active.
 - Import a batch the preview does not match exactly.
 - Download a file to her computer (for example a CSV export). Read sheets on screen or in an HTML view (from the "loop 2 grading" routine prompt, 2026-12-10). The Schoology import attaches a CSV file ([scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), intake step 6). Whether that file may be saved to her computer is not decided. If the import cannot go on without it, hold the import, write it in the Runs row and follow it with one decision for Katherine ([rule 9](README.md#rules-for-every-executor)).

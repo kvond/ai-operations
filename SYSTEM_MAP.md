@@ -250,7 +250,7 @@ Cycle 09: one column per taught lesson day. From Cycle 10 on (Katherine, Decembe
 
 ### Schoology run: import, read, zeros, dates
 
-Right after the morning intake, for now UD Chrome, on her work computer, signed in to Red Clay Schoology and Drive, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
+Right after the morning intake, for now UD Chrome, on her work computer, signed in to Red Clay Schoology and Drive, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates; 6. press Sync Changes to Infinite Campus in each course and log each status (2.7). Record Posted log, Ready batch status and Last run date. Infinite Campus fills from that Schoology sync.
 
 **Your part:** Keep her work computer on with her UD Chrome open and Red Clay Schoology signed in. Review outcomes afterward.
 
