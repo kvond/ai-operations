@@ -118,7 +118,7 @@ This table is built only from her existing rules. It adds no new rule.
 | --- | --- | --- |
 | Score Lesson Host work and stage a Schoology CSV | AI | Grading Manager skill; Working Agreement 17 |
 | Import Ready CSVs into Schoology and set due dates | AI driving her signed in Chrome | December 4, 7:15 p.m.: no Go tap |
-| Infinite Campus | No one. It fills from the Schoology sync. | November 19 and November 28 |
+| Infinite Campus | No one. It fills from the Schoology sync, which `loop2 closure` presses from Schoology at its end. | November 19, November 28 and December 21 |
 | Revision Papers and the all class packet | AI | school-skills PRs 32 to 39, merged December 4 |
 | Parent notes in I-Tracker | AI enters them; she checks after | December 4, 7:15 p.m. |
 | Attendance for Biology notes | The notes run, in her UD Chrome, from that section's attendance for the date in Infinite Campus, read only (Katherine, December 15). A student present who did no work: the note says the child "was in class but chose not to work" | December 14: "back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important" |

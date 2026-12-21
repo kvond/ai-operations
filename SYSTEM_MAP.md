@@ -92,7 +92,7 @@ The cloud run reads, scores, writes papers, judges growth and stages scores firs
 
 | Shortcut | Starts | Model | Steps |
 |---|---|---|---|
-| `loop2 closure` | After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat | her main chat's model | 1. The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; post staged Slides comments; score turn-ins with no Drive copy. No papers, no growth. Not a saved shortcut: Katherine types "loop2 closure" in her main chat with Chrome open ("run loop2" means the same), and the main chat drives her UD Chrome (Katherine, 2026-12-10: "change it to loop2 closure"). Its trigger box stays gray until Katherine says it is her daily step. |
+| `loop2 closure` | After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat | her main chat's model | 1. The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; post staged Slides comments; score turn-ins with no Drive copy; last, press Sync Changes to Infinite Campus in each course and log each status (Katherine, 2026-12-21: "Add the sync step"). No papers, no growth. Not a saved shortcut: Katherine types "loop2 closure" in her main chat with Chrome open ("run loop2" means the same), and the main chat drives her UD Chrome (Katherine, 2026-12-10: "change it to loop2 closure"). Its trigger box stays gray until Katherine says it is her daily step. |
 | `run notes` | After 2:15 PM on Mon/Wed/Fri; Katherine types it in her main chat | her main chat's model | 2, 3. The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: "1 split"). Not a saved shortcut or scheduled task: Katherine types "run notes" in her main chat after 2:15 p.m. on Mon/Wed/Fri with Chrome open, and the main chat drives her UD Chrome (Katherine, 2026-12-15: "Yes", choosing "run notes" in her main chat after the 2:15 scheduled task stalled; the cloud scheduled task loop2 notes could not reach Chrome and is off). On a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says it is her daily step. |
 
 
@@ -250,7 +250,7 @@ Cycle 09: one column per taught lesson day. From Cycle 10 on (Katherine, Decembe
 
 ### Schoology run: import, read, zeros, dates
 
-Right after the morning intake, for now UD Chrome, on her work computer, signed in to Red Clay Schoology and Drive, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates. Record Posted log, Ready batch status and Last run date. Infinite Campus fills from Schoology sync.
+Right after the morning intake, for now UD Chrome, on her work computer, signed in to Red Clay Schoology and Drive, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates; 6. press Sync Changes to Infinite Campus in each course and log each status (2.7). Record Posted log, Ready batch status and Last run date. Infinite Campus fills from that Schoology sync.
 
 **Your part:** Keep her work computer on with her UD Chrome open and Red Clay Schoology signed in. Review outcomes afterward.
 
@@ -302,7 +302,7 @@ The apps, sheets and repositories the system uses.
 
 ### Schoology
 
-The one grade destination: assignments, due dates, turned-in work and gradebook. Infinite Campus copies through the existing sync; no AI writes to Infinite Campus.
+The one grade destination: assignments, due dates, turned-in work and gradebook. Infinite Campus copies through the Schoology sync, which the last step of `loop2 closure` presses (Sync Changes, since 2026-12-21); no AI writes in Infinite Campus itself.
 
 [Schoology](https://redclayschools.schoology.com/) · [Notifications](https://redclayschools.schoology.com/home/notifications)
 
