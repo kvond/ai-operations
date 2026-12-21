@@ -285,7 +285,7 @@
           "id": "schoology",
           "title": "Schoology",
           "state": "School system",
-          "summary": "The one grade destination: assignments, due dates, turned-in work and gradebook. Infinite Campus copies through the existing sync; no AI writes to Infinite Campus.",
+          "summary": "The one grade destination: assignments, due dates, turned-in work and gradebook. Infinite Campus copies through the Schoology sync, which the last step of `loop2 closure` presses (Sync Changes, since 2026-12-21); no AI writes in Infinite Campus itself.",
           "links": [
             [
               "Schoology",
