@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "authority": {
     "source": "Katherine's direct approval of the provider-neutral map and schedule on 2026-12-04",
     "canonical_schedule": "schedule/school-schedule.json",
@@ -119,7 +119,7 @@
       "worker": "UD Chrome",
       "source": "UD Chrome runs one browser job at a time. Proposed 2026-12-09 and approved with the batch; the feedback run and scan growth check added 2026-12-09 from Katherine's Loop 2 design. Moved to the morning on 2026-12-09 (Katherine, 2026-12-09: \"1 split\": students often finish work late at night or over the weekend, so feedback should be ready the next morning), with family notes kept after school because they describe that day's class. On 2026-12-10 the work moved to one cloud run and UD Chrome kept the Schoology step (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
       "rule": "The Loop 2 cloud run (routine loop 2 grading, weekdays 6:30 a.m., Opus) goes first and does intake, both Revision Paper jobs and the scan growth check, marking batches Ready last. UD Chrome then runs its chain below. The chain starts at the first job's clock time. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
-      "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, from 6:30 a.m., so batches are Ready before school. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:15 p.m. notes run.",
+      "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, from 6:30 a.m., so batches are Ready before school. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:30 p.m. notes run, after the 2:15 p.m. closure.",
       "order": [
         "schoology_chrome_run",
         "biology_lesson_notes",
@@ -128,29 +128,29 @@
       "shortcuts": [
         {
           "name": "loop2 closure",
-          "time": "08:30",
-          "repeat": "typed by Katherine",
+          "time": "14:15",
+          "repeat": "weekdays, scheduled task in her main chat",
           "model": "her main chat's model",
           "steps": [
             "schoology_chrome_run"
           ],
-          "note": "The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; post staged Slides comments; score turn-ins with no Drive copy; last, press Sync Changes to Infinite Campus in each course and log each status (Katherine, 2026-12-21: \"Add the sync step\"). No papers, no growth. Not a saved shortcut: Katherine types \"loop2 closure\" in her main chat with Chrome open (\"run loop2\" means the same), and the main chat drives her UD Chrome (Katherine, 2026-12-10: \"change it to loop2 closure\"). Its trigger box stays gray until Katherine says it is her daily step.",
-          "starts": "After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat"
+          "note": "The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; post staged Slides comments; score turn-ins with no Drive copy; last, press Sync Changes to Infinite Campus in each course and log each status (Katherine, 2026-12-21: \"Add the sync step\"). No papers, no growth. Since 2026-12-21 a scheduled task in her main chat starts it at 2:15 p.m., while she is still at school (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Before the routine started it, Katherine typed \"loop2 closure\" (\"run loop2\" means the same; Katherine, 2026-12-10: \"change it to loop2 closure\"). Its trigger box stays gray until its first run is read back.",
+          "starts": "Automatic at 2:15 PM on school days: the scheduled task \"loop2 closure (2:15 PM)\" in her main chat wakes the closure task, which opens Schoology in her UD browser on her work Windows computer. She can also type \"loop2 closure\" in her main chat"
         },
         {
-          "name": "run notes",
-          "time": "14:15",
-          "repeat": "typed by Katherine",
+          "name": "parent notes",
+          "time": "14:30",
+          "repeat": "Mon/Wed/Fri, scheduled task in her main chat",
           "model": "her main chat's model",
           "steps": [
             "biology_lesson_notes",
             "friday_grade_letter"
           ],
-          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter drafts, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Not a saved shortcut or scheduled task: Katherine types \"run notes\" in her main chat after 2:15 p.m. on Mon/Wed/Fri with Chrome open, and the main chat drives her UD Chrome (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled; the cloud scheduled task loop2 notes could not reach Chrome and is off). On a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until Katherine says it is her daily step.",
-          "starts": "After 2:15 PM on Mon/Wed/Fri; Katherine types it in her main chat"
+          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Since 2026-12-21 a scheduled task in her main chat starts it at 2:30 p.m. on Mon/Wed/Fri (Katherine, 2026-12-21: \"Add parent notes\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Notes go into I-Tracker; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). On a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until its first run is read back.",
+          "starts": "Automatic at 2:30 PM on Mon/Wed/Fri: the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat wakes the closure task, right after the closure if it is still running. Typing \"run notes\" in her main chat still starts it"
         }
       ],
-      "shortcut_rule": "Each run works in her UD Chrome on her work computer (or her home Mac). loop2 closure is typed by Katherine in her main chat, which drives that Chrome; run notes is typed the same way. Unchecked: whether either run can start on its own; a cloud scheduled task cannot reach her Chrome, and on 2026-12-10 she found no clock icon to schedule an extension shortcut. loop2 closure runs after the cloud run's rows are finished (about 8:30 a.m.); run notes after 2:15 p.m. on Mon/Wed/Fri. The old loop2-feedback shortcut is retired: its work is the cloud run. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine starts both runs; a job run never starts the other.",
+      "shortcut_rule": "Each run works in her UD Chrome on her work computer (Windows), signed in to her UD Claude account; the home Mac only when she starts a run there herself. Since 2026-12-21 two scheduled tasks in her main chat start them: \"loop2 closure (2:15 PM)\" on weekdays and \"parent notes (2:30 PM Mon/Wed/Fri)\"; both wake the same closure task, which drives that Chrome with Claude Duet (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Unchecked: the first scheduled runs (2026-12-21) are not read back yet; the computer must be on with that Chrome open. All day, the hourly Schoology timer posts Ready batches on its own; the closure posts what is still Ready and reads back the rest. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine can still start either run by typing \"loop2 closure\" or \"run notes\" in her main chat.",
       "cloud_run": {
         "routine": "loop 2 grading",
         "time": "06:30",
@@ -162,7 +162,7 @@
           "revision_papers_slides",
           "scan_growth_check"
         ],
-        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt. It runs on weekdays with no school too, so turn-ins from the night before are scored and staged; on those days it skips only what needs a class that day (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\")."
+        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt. It runs on weekdays with no school too, so turn-ins from the night before are scored and staged; on those days it skips only what needs a class that day (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Since 2026-12-21 the routine that starts it is the copy \"loop 2 grading (6:30 AM)\" in her main chat (Katherine, 2026-12-21: \"Yes, automate it\"); the older saved loop 2 grading routine is off."
       }
     }
   },
@@ -247,17 +247,15 @@
           2,
           3,
           4,
-          5,
-          6,
           7
         ],
         "time": "23:00",
         "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Automatic. The saved scheduled task \"Overnight review (11 PM)\" in her main chat (UD Claude, Claude Duet) starts it every night at 11:07 p.m. Eastern; nobody has to tell it to run",
-        "starts_itself": "every night at 11:07 PM, from the scheduled task “Overnight review (11 PM)” in your main chat"
+        "started_by": "Automatic. The saved scheduled task \"Overnight review (11 PM)\" in her main chat (UD Claude, Claude Duet) starts it Sunday through Thursday nights at 11:07 p.m. Eastern, so each run feeds a school-day brief (Katherine, 2026-12-21: \"Sun to Thu only\"); nobody has to tell it to run",
+        "starts_itself": "Sunday through Thursday nights at 11:07 PM, from the scheduled task “Overnight review (11 PM)” in your main chat"
       },
-      "eastern_cadence": "Nightly, 11:00 p.m. Eastern; Saturdays add the weekly review; the 1st of each month adds the skill prune",
+      "eastern_cadence": "Sunday through Thursday nights, 11:00 p.m. Eastern; Sundays add the weekly review; the 1st of each month adds the skill prune (the next run on or after the 1st when the 1st is a Friday or Saturday)",
       "dependencies": [
         "Runs after the day's Loop 2 runs (the 6:30 a.m. cloud run, UD Chrome's Schoology run and the 2:15 p.m. notes run) and before the 4:27 a.m. Morning School Brief, which reads its LAST NIGHT row. Do not treat a missing receipt as proof of failed teaching work.",
         "One run, led by the Project Manager skill, replaces four routines: the nightly Loop 2 check, the 11 PM project manager run-through, the Saturday review and the monthly skill prune (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\")."
@@ -292,7 +290,7 @@
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "Automatic: nobody has to tell it to run. Checked 2026-12-18: the scheduled task \"Overnight review (11 PM)\" in her main chat is on, fires daily at 11:07 p.m. Eastern, and last fired 2026-12-17 at 11:10 p.m. (succeeded); the Runs tab has an overnight_review row every night from December 9 to December 17. The older my-efficiency copy is off since 2026-12-15. She can also ask for it by name in her main chat.",
+        "detail": "Automatic: nobody has to tell it to run. Checked 2026-12-18: the scheduled task \"Overnight review (11 PM)\" in her main chat is on, fires daily at 11:07 p.m. Eastern, and last fired 2026-12-17 at 11:10 p.m. (succeeded); the Runs tab has an overnight_review row every night from December 9 to December 17. The older my-efficiency copy is off since 2026-12-15. She can also ask for it by name in her main chat. Since 2026-12-21 it runs Sunday through Thursday only, and the weekly review moved from Saturday to Sunday night (Katherine, 2026-12-21: \"Sun to Thu only\").",
         "last_known_executor": "UD Claude scheduled task \"Overnight review (11 PM)\" (Claude Duet), main chat; each night's outcome is its own Runs row",
         "runtime_verified": false
       },
@@ -302,10 +300,10 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Led by the Project Manager skill (skills/project-manager/SKILL.md), as one run in four parts. Do them in order and follow the Loop 3 overnight review in schedule/executors/duet.md for each (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\").",
-        "Part A, every night: the Loop 2 check. Compare the day's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break, with no student names. Change nothing in Schoology, Drive, scores or any sheet cell other than your own rows. Do not check or republish the live map: since 2026-12-15 it is the Schedule section of her School dashboard, whose plan rows this run rewrites in Part A step 7 of schedule/executors/duet.md (Katherine, 2026-12-15). Loop 2 fixes wait for the Saturday batch (Katherine, 2026-12-09: \"I like your plan\").",
+        "Part A, every night: the Loop 2 check. Compare the day's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break, with no student names. Change nothing in Schoology, Drive, scores or any sheet cell other than your own rows. Do not check or republish the live map: since 2026-12-15 it is the Schedule section of her School dashboard, whose plan rows this run rewrites in Part A step 7 of schedule/executors/duet.md (Katherine, 2026-12-15). Loop 2 fixes wait for the Sunday batch (Katherine, 2026-12-09: \"I like your plan\").",
         "Part B, every night: the project manager run-through (skills/project-manager/SKILL.md#run-through). Check each correction she gave since the last run-through against its skill on main (agreement 26), add the missing ones to the day's batch pull request through independent review, and record each decision that waits on her as a row in the Waiting on you tab. Do not ask her in a chat during the night. In Part B also follow the preflight evidence check for every new and unresolved two_week_prep occurrence, even with no corrections. Check each lesson for visuals, simulations and conceptual sequencing. Flag unsupported claims and unconfirmed handoffs without rerunning prep.",
-        "Part C, Saturdays only: the weekly review (improve-system). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.",
-        "Part D, the 1st of each month only: the monthly skill prune (improve-system, Monthly skill prune), as its own commits in the same batch pull request. Never delete a file.",
+        "Part C, Sundays only (moved from Saturday on 2026-12-21; Katherine: \"Sun to Thu only\"): the weekly review (improve-system). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.",
+        "Part D, the 1st of each month only, or the Sunday after it when the 1st is a Friday or Saturday: the monthly skill prune (improve-system, Monthly skill prune), as its own commits in the same batch pull request. Never delete a file.",
         "Write one Runs row for the night (occurrence id overnight_review:YYYY-MM-DD:23:00). \"What did\" starts with LAST NIGHT and the night it covers, as LAST NIGHT (<weekday> <Mon> <day>):, for example LAST NIGHT (Sun Dec 13):, so the line still names its night wherever it is shown (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or \"Nothing needs you.\" \"What failed\" includes Loop 2 breaks and Part B preflight gaps with owner and next action. \"Waiting on\" holds each batch pull request link that waits for her merge and the first open Waiting on you decision. No student names. Post in the routine's channel only if you cannot write the Runs row, or for an urgent warning she needs now (agreement 10). The morning brief reads this row."
       ],
       "catch_up": "Run once for the latest night. Do not replay missed nights; a Saturday or 1st-of-month part that was missed runs at the next night's run.",
@@ -513,12 +511,13 @@
           1,
           3
         ],
-        "time": "14:15",
+        "time": "14:30",
         "school_day_required": true,
         "action": "notes_on_own",
-        "started_by": "Katherine types \"run notes\" in her main chat after 2:15 p.m.; the run checks the day itself"
+        "started_by": "Automatic. The saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet) wakes the closure task at 2:30 p.m.; if the closure is still running, the notes start right after it. It drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
+        "starts_itself": "Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat"
       },
-      "eastern_cadence": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (run notes, typed in her main chat), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
+      "eastern_cadence": "Monday and Wednesday after Biology, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
       "dependencies": [
         "Verify Biology met from the section Agenda. Find that day's attendance for the section yourself in her UD Chrome; do not ask Katherine (Katherine, 2026-12-14: \"back to finding attendance\"). Read the section's attendance for that date in Infinite Campus, read only; change nothing there (Katherine, 2026-12-15: \"Read it\", \"Add it to the PRs\"). If Infinite Campus shows a sign-in page or won't open, never type a password; attendance then counts as not confirmed.",
         "Browser work needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
@@ -539,8 +538,8 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_not_set",
-        "detail": "Started by typing \"run notes\" in her main chat (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled). On 2026-12-15 the main chat entered the Monday notes this way. The cloud scheduled task loop2 notes stalled with no Chrome and is off. Not yet a daily habit, so the box stays gray.",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat is on; its first run is 2026-12-21 and is not read back yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\").",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -1024,7 +1023,7 @@
     },
     {
       "id": "schoology_chrome_run",
-      "title": "Schoology morning Chrome run",
+      "title": "Schoology closure (2:15 PM)",
       "loop": 2,
       "trigger": {
         "type": "clock",
@@ -1035,12 +1034,13 @@
           4,
           5
         ],
-        "time": "08:30",
+        "time": "14:15",
         "school_day_required": true,
         "action": "chrome_run",
-        "started_by": "Katherine types \"loop2 closure\" in her main chat (\"run loop2\" means the same) after the cloud run's Runs rows are finished; the main chat drives her UD Chrome. No clock (December 10 decision); she may start it any time after that"
+        "started_by": "Automatic. The saved scheduled task \"loop2 closure (2:15 PM)\" in her main chat (UD Claude, Claude Duet) wakes the closure task every weekday at 2:15 p.m.; it opens Schoology in her UD browser (the Chrome signed in to her UD Claude account) on her work Windows computer and runs the closure (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). She can still start it any time by typing \"loop2 closure\" in her main chat",
+        "starts_itself": "every weekday at 2:15 PM, from the scheduled task “loop2 closure (2:15 PM)” in your main chat"
       },
-      "eastern_cadence": "School days, after the Loop 2 cloud run has marked its batches Ready, about 8:30 a.m.; one short UD Chrome run, no Go tap",
+      "eastern_cadence": "School days, 2:15 p.m. Eastern, while Katherine is still at school: one UD Chrome run on her work Windows computer, started by the scheduled task \"loop2 closure (2:15 PM)\"; no Go tap",
       "dependencies": [
         "UD Chrome, signed in to Red Clay Schoology, is the one Schoology writer (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"); no Go tap (Katherine, 2026-12-05).",
         "Import only verified Ready CSVs; no batch does not cancel the zeros, due-date and Schoology-only turn-in checks.",
@@ -1067,8 +1067,8 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_not_set",
-        "detail": "Started by typing \"loop2 closure\" (or \"run loop2\") in her main chat; no saved shortcut. On 2026-12-10 the main chat ran it as \"run loop2\" and two imports were read back (Posted log). Not yet a daily habit, so the box stays gray.",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Automatic since 2026-12-21 (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"loop2 closure (2:15 PM)\" in her main chat is on, weekdays 2:15 p.m.; its first run is 2026-12-21 and is not read back yet. Before that, Katherine typed \"loop2 closure\" in her main chat; she still can.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -1077,9 +1077,9 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "After the Loop 2 cloud run's Runs rows are finished (about 8:30 a.m.), UD Chrome runs it; no Go tap is needed. Follow the skill order: import the cloud run's Ready batches and read back; read Schoology Notifications into Submission audit, marking which Drive copies Schoology shows as turned in; score on screen only turn-ins with no Drive copy and import them in the same run, with readback; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; post staged Slides comments on students' turned-in copies; stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates; last, press Sync Changes in each course's Infinite Campus app in Schoology, read each item's status back and log the counts in the Runs row, never opening Infinite Campus itself (Katherine, 2026-12-21: \"Add the sync step\"). Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
+        "At 2:15 p.m. on school days UD Chrome runs it on her work Windows computer, after the Loop 2 cloud run's Runs rows are finished; no Go tap is needed. The hourly Schoology timer (the Apps Script in kvond/school-skills scripts/schoology-api) may already have posted some Ready batches during the day: read each batch's Status, post only what is still Ready, and read back what the timer marked Posted. Follow the skill order: import the cloud run's Ready batches and read back; read Schoology Notifications into Submission audit, marking which Drive copies Schoology shows as turned in; score on screen only turn-ins with no Drive copy and import them in the same run, with readback; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; post staged Slides comments on students' turned-in copies, and on each copy that got comments add the one \"feedback is ready\" grade comment in Schoology, as the schoology-interface skill says (Katherine, 2026-12-21: \"yes a memo to them on schoology on the assignment that says feedback is ready for you to answer\"); stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates; last, press Sync Changes in each course's Infinite Campus app in Schoology, read each item's status back and log the counts in the Runs row, never opening Infinite Campus itself (Katherine, 2026-12-21: \"Add the sync step\"). Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
       ],
-      "catch_up": "If the morning run time passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before it scores or enters zeros.",
+      "catch_up": "If 2:15 p.m. passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before it scores or enters zeros.",
       "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",
       "owner_role": "AI driving her Chrome",
       "tracks": {
@@ -1198,12 +1198,13 @@
         "days": [
           5
         ],
-        "time": "14:15",
+        "time": "14:30",
         "school_day_required": true,
         "action": "draft_for_approval",
-        "started_by": "Katherine types \"run notes\" in her main chat after 2:15 p.m.; the run checks the day itself"
+        "started_by": "Automatic. The saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet) wakes the closure task at 2:30 p.m.; if the closure is still running, the notes start right after it. It drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
+        "starts_itself": "Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat"
       },
-      "eastern_cadence": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (run notes, typed in her main chat); drafts once the morning grade posting is verified and stops at drafts for Katherine",
+      "eastern_cadence": "Friday, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure); drafts once the morning grade posting is verified and stops at drafts for Katherine",
       "dependencies": [
         "Actual letter needs current verified Schoology grades and required import readback; otherwise hold affected letters and name the pending import.",
         "Starts on its own with no reply from Katherine. No attendance is needed, even if Biology met.",
@@ -1225,8 +1226,8 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_not_set",
-        "detail": "Started by typing \"run notes\" in her main chat (Katherine, 2026-12-15: \"Yes\", choosing \"run notes\" in her main chat after the 2:15 scheduled task stalled). On 2026-12-15 the main chat entered the Monday notes this way. The cloud scheduled task loop2 notes stalled with no Chrome and is off. Not yet a daily habit, so the box stays gray.",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat is on; its first run is 2026-12-21 and is not read back yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\").",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -1270,7 +1271,7 @@
         "was": "Saturday, 8:00 a.m. Eastern",
         "turned_off": "2026-12-10"
       },
-      "eastern_cadence": "Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern)",
+      "eastern_cadence": "Folded into overnight_review (11:00 p.m., Sunday nights since 2026-12-21) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern)",
       "dependencies": [
         "Folded into overnight_review on 2026-12-10 (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\"). It runs as one part of that job. Its old routine stays on only until Katherine has seen one good overnight_review run; then the coordinator pauses it."
       ],
@@ -1333,11 +1334,13 @@
           6
         ],
         "week_of_month": 1,
-        "time": "08:00",
+        "time": "07:47",
         "school_day_required": false,
-        "action": "authorized_work"
+        "action": "authorized_work",
+        "started_by": "Automatic. The saved scheduled task \"savings scan\" in her main chat (Claude Duet) wakes Saturdays at 7:47 a.m. Eastern and runs only when the date is the 1st to the 7th, so the first Saturday (Katherine, 2026-12-21: \"can you schedule the savings scan? That should show up in the morning school brief report\")",
+        "starts_itself": "the first Saturday of each month at 7:47 AM, from the scheduled task “savings scan” in your main chat"
       },
-      "eastern_cadence": "First Saturday of each month, 8:00 a.m. Eastern",
+      "eastern_cadence": "First Saturday of each month, 7:47 a.m. Eastern; its suggestions show in the next morning school brief",
       "dependencies": [
         "Read the price table and route table in the system architecture (sections 9 and 10) and the month's Runs tab rows with Route and Estimated cost."
       ],
@@ -1361,8 +1364,8 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "not_started",
-        "detail": "Added to the map December 5, 2026 (Katherine's approved order of work, step 7). No AI has run it yet.",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Added to the map December 5, 2026 (Katherine's approved order of work, step 7). Scheduled 2026-12-21 as a main-chat scheduled task, Saturdays 7:47 a.m., first Saturday only (Katherine, 2026-12-21: \"can you schedule the savings scan? That should show up in the morning school brief report\"). No run yet.",
         "last_known_executor": "None yet",
         "runtime_verified": false
       },
@@ -1371,7 +1374,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Recheck each estimated price in the table, update the figures and dates by PR, and compare them with the run costs the receipts reported that month. Look for new offers for US K-12 teachers and for university instructors, and for skills, tools or plugins that would move a part to a cheaper tier. Write at most three suggestions as Waiting on you rows.",
+        "Recheck each estimated price in the table, update the figures and dates by PR, and compare them with the run costs the receipts reported that month. Look for new offers for US K-12 teachers and for university instructors, and for skills, tools or plugins that would move a part to a cheaper tier. Write at most three suggestions, each one plain sentence, in the \"Waiting on\" column of this run's savings_scan Runs row; the next morning school brief tells Katherine in a short Savings part, since she does not read Waiting on you rows (Katherine, 2026-12-21: \"That should show up in the morning school brief report\").",
         "Never buy, sign up, install, accept terms or connect an account. Suggest only."
       ],
       "catch_up": "Run once for the current month if the first Saturday was missed; never run twice in one month.",
@@ -1379,7 +1382,7 @@
       "owner_role": "AI",
       "tracks": {
         "school_claude": "none",
-        "cloud": "none"
+        "cloud": "runs"
       },
       "inputs": [
         "Price table",
@@ -1412,7 +1415,7 @@
       "eastern_cadence": "On Katherine's request; no clock trigger",
       "dependencies": [
         "Exact requested lesson/section/date change and approved Agenda edit access.",
-        "Schoology changes are separately carried by the next morning Chrome run."
+        "Schoology changes are separately carried by the next 2:15 PM closure."
       ],
       "skill_urls": [
         {

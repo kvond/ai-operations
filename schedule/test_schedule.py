@@ -43,8 +43,9 @@ class ScheduleTiming(unittest.TestCase):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})
         # Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run":
         # the Loop 2 cloud run's four jobs run on a weekday with no school; the Chrome steps do not.
+        # Dec 25, 2026 is a Friday; the overnight review runs Sunday through Thursday only (Katherine, 2026-12-21: "Sun to Thu only").
         self.assertEqual([i["id"] for i in items],
-                         ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check", "overnight_review"])
+                         ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
         for i in items[:4]:
             self.assertEqual(i["calendar_status"], "not_required")
             self.assertIn("Weekdays with no school still run", {j["id"]: j for j in self.data["jobs"]}[i["id"]]["startup_instructions"][0])
@@ -61,10 +62,11 @@ class ScheduleTiming(unittest.TestCase):
 
     def test_schoology_run_follows_the_cloud_run_with_no_go_tap(self):
         # Katherine, 2026-12-10: the cloud does the work, UD Chrome only the Schoology step, after the cloud run.
-        friday = self.items("2026-12-04T08:00:00-05:00", "2026-12-04T09:00:00-05:00")
+        # Katherine, 2026-12-21: "change the time to 2:15 and the notes to 2:30 so Im still at school".
+        friday = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
         run = [i for i in friday if i["id"] == "schoology_chrome_run"]
         self.assertEqual(len(run), 1)
-        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T08:30:00-05:00")
+        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T14:15:00-05:00")
         self.assertEqual(run[0]["trigger_action"], "chrome_run")
         saturday = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
         self.assertNotIn("schoology_chrome_run", {i["id"] for i in saturday})
@@ -111,20 +113,24 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual(len(window), 1)
         self.assertEqual(window[0]["window_ends"], "2026-12-04T14:59:00-05:00")
 
-    def test_saturday_review_has_no_schoolday_jobs(self):
+    def test_saturday_has_no_schoolday_jobs_and_no_review(self):
+        # Katherine, 2026-12-21: "Sun to Thu only".
         items = self.items("2026-12-12T00:00:00-05:00", "2026-12-12T23:59:00-05:00")
-        self.assertEqual([i["id"] for i in items], ["overnight_review"])
+        self.assertEqual([i["id"] for i in items], [])
+        sunday = self.items("2026-12-13T00:00:00-05:00", "2026-12-13T23:59:00-05:00")
+        self.assertEqual([i["id"] for i in sunday], ["overnight_review"])
 
     def test_savings_scan_runs_on_the_first_saturday_only(self):
         first = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
-        self.assertEqual([i["id"] for i in first], ["savings_scan", "overnight_review"])
+        self.assertEqual([i["id"] for i in first], ["savings_scan"])
         month = self.items("2027-01-01T00:00:00-05:00", "2027-01-31T23:59:00-05:00")
-        self.assertEqual([i["scheduled_for"] for i in month if i["id"] == "savings_scan"], ["2027-01-02T08:00:00-05:00"])
+        self.assertEqual([i["scheduled_for"] for i in month if i["id"] == "savings_scan"], ["2027-01-02T07:47:00-05:00"])
 
     def test_overnight_review_is_the_one_loop3_night_run(self):
         # Katherine, 2026-12-10: "Yes, build it"
         job = next(j for j in self.data["jobs"] if j["id"] == "overnight_review")
-        self.assertEqual((job["trigger"]["time"], job["trigger"]["days"]), ("23:00", [1, 2, 3, 4, 5, 6, 7]))
+        self.assertEqual((job["trigger"]["time"], job["trigger"]["days"]), ("23:00", [1, 2, 3, 4, 7]))
+        self.assertTrue(any(s.startswith("Part C, Sundays only") for s in job["startup_instructions"]))
         self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "runs"})
         self.assertIn("LAST NIGHT (<weekday> <Mon> <day>):", " ".join(job["startup_instructions"]))
         brief = next(j for j in self.data["jobs"] if j["id"] == "morning_brief")
@@ -133,7 +139,7 @@ class ScheduleTiming(unittest.TestCase):
     def test_schedule_says_the_overnight_review_starts_by_itself(self):
         # Katherine, 2026-12-18: "you did not put this information on my schoology schedule!!!! for loop3 to be told to run or if its automatic"
         page = (HERE / "phone-map.html").read_text()
-        self.assertIn("Automatic: starts by itself every night at 11:07 PM", page)
+        self.assertIn("Automatic: starts by itself Sunday through Thursday nights at 11:07 PM", page)
         self.assertNotIn("Automatic:", page.split('"id": "morning_brief"')[1].split('"id":')[0])
 
     def test_preflight_and_overnight_review_require_the_same_three_checks(self):
@@ -276,7 +282,8 @@ class Tracks(unittest.TestCase):
         cloud = ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"]
         # Katherine, 2026-12-15: "yes pause the Claude Thursday prep routine"; her OpenAI task runs two_week_prep.
         self.assertNotIn("two_week_prep", routines)
-        self.assertEqual(len(routines), 6)
+        self.assertEqual(len(routines), 7)
+        self.assertEqual(routines["savings_scan"], "savings scan")
         self.assertEqual({routines[j] for j in cloud}, {"loop 2 grading"})
         loop2 = {j["id"] for j in self.data["jobs"] if j["loop"] == 2}
         self.assertEqual(loop2 & set(routines), set(cloud))
@@ -321,7 +328,7 @@ class Tracks(unittest.TestCase):
     def test_with_both_on_only_unset_jobs_fail_to_run(self):
         states = {r["id"]: r["outcomes"]["both"]["state"] for r in self.tracks.plan(self.data)}
         self.assertEqual({k for k, v in states.items() if v in ("waits", "part")}, set())
-        self.assertEqual({k for k, v in states.items() if v == "unset"}, {"savings_scan", "after_school_brief", "nightly_maintenance", "weekly_review"})
+        self.assertEqual({k for k, v in states.items() if v == "unset"}, {"after_school_brief", "nightly_maintenance", "weekly_review"})
 
     def test_loop2_work_is_the_cloud_run(self):
         # Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome)
@@ -346,7 +353,7 @@ class Tracks(unittest.TestCase):
         ro = self.data["runtime_policy"]["run_order"]
         self.assertEqual(ro["order"], ["schoology_chrome_run", "biology_lesson_notes", "friday_grade_letter"])
         self.assertEqual([(x["name"], x["time"]) for x in ro["shortcuts"]],
-                         [("loop2 closure", "08:30"), ("run notes", "14:15")])
+                         [("loop2 closure", "14:15"), ("parent notes", "14:30")])
         self.assertIn("main chat", ro["shortcuts"][0]["starts"])
         self.assertIn("main chat", ro["shortcuts"][1]["starts"])
         self.assertNotIn("Opus", ro["shortcuts"][0]["model"] + ro["shortcuts"][1]["model"])

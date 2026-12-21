@@ -4,17 +4,17 @@ UD Chrome is the Claude in Chrome extension in Katherine's UD (University of Del
 
 Until December 10, 2026 this worker was School Claude, the same extension in her district-managed Red Clay Chrome profile. That Chrome made her press Allow about 100 times in 20 minutes, so she paused all School Claude tasks (Katherine, December 10, 2026: "I paised all tasks on school claude"). This file keeps its old name, `school-claude.md`, so the saved shortcuts that point to it still work.
 
-**Browser Claude, not the desktop app.** Loop 2 runs in the Claude in Chrome extension in her Chrome, on either computer, never through the Claude desktop app (Katherine, December 10, 2026: "and its better to use browser claude then desktop app claude to have access on both computers"; her work computer has no desktop app). How a run starts on a schedule is still open: her extension shows no clock icon (December 10), and the saved cloud routines cannot reach Chrome ([Saved routines](#saved-routines-december-10-2026)). Until a schedule that works is found, a run starts when Katherine starts it in the extension.
+**Browser Claude, not the desktop app.** Loop 2 runs in the Claude in Chrome extension in her Chrome, on either computer, never through the Claude desktop app (Katherine, December 10, 2026: "and its better to use browser claude then desktop app claude to have access on both computers"; her work computer has no desktop app). Since December 21, 2026 the runs start on their own: scheduled tasks in her Claude Duet main chat wake the closure task, and that task drives this Chrome on her work Windows computer through Claude Duet (Katherine, December 21, 2026: "I don't want to be the one to trigger this"; "2:15 should say open schoology in UD browser work computer with claude duet - change the time to 2:15 and the notes to 2:30 so Im still at school"). See [Scheduled shortcuts](#scheduled-shortcuts). Katherine can still start a run by typing it in her main chat.
 
 **Unchecked:** nobody has confirmed that the district allows Red Clay sign-ins in a personal Chrome profile. If a page refuses the sign-in or warns about it, stop that step, write it in the Runs row, and follow it with one decision for Katherine: recommended, she asks the district; the next option is to run that step by hand in her Red Clay Chrome ([rule 9](README.md#rules-for-every-executor)).
 
-**Since December 10, 2026 you do only the Schoology step of Loop 2** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). The Loop 2 cloud run ([duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run)) reads turn-ins, writes Revision Papers, judges growth, stages scores and marks batches Ready before you start. You import, read back, mark Posted, enter zeros, reconcile due dates, copy the staged Biology follow-ups into the private Lesson Host sheet, handle turn-ins with no Drive copy, and run the 2:15 PM notes.
+**Since December 10, 2026 you do only the Schoology step of Loop 2** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). The Loop 2 cloud run ([duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run)) reads turn-ins, writes Revision Papers, judges growth, stages scores and marks batches Ready before you start. You import, read back, mark Posted, enter zeros, reconcile due dates, copy the staged Biology follow-ups into the private Lesson Host sheet, handle turn-ins with no Drive copy, run the 2:15 PM closure and the 2:30 PM notes.
 
 Status: **access unverified.** Nothing in this file is a capability receipt.
 
 ## Start
 
-Katherine's message starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both").
+The 2:15 PM or 2:30 PM scheduled task, or Katherine's message, starts you. Then read, in order: this file, [README rules](README.md), [school-schedule.json](../school-schedule.json), [SYSTEM_MAP.md](../../SYSTEM_MAP.md), [schedule/README.md](../README.md), the [Project Manager skill](../../skills/project-manager/SKILL.md), then the job's linked skill on `kvond/school-skills` `main`. For any Loop 2 grading work, start from [grading-manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md#run-loop-2-for-a-course-section-and-assignment), the Loop 2 entry point, which gives the next step for each piece of student work (Katherine, 2026-12-07: "Add it to both").
 
 A job's start prompt in [schedule/jobs/](../jobs/) says what to do. This file says how you do it.
 
@@ -62,11 +62,11 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 You run one job at a time, in this order ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The Loop 2 cloud run goes first, from 6:30 AM, and marks its batches Ready; you start after its Runs rows are finished (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"):
 
-1. `schoology_chrome_run`, after the cloud run's rows are finished, about 8:30 AM: import Ready batches, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet and post staged Slides comments on students' turned-in copies; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
-2. `biology_lesson_notes`, Monday and Wednesday only, from 2:15 PM
-3. `friday_grade_letter`, Friday only, from 2:15 PM, stops at drafts
+1. `schoology_chrome_run`, the closure, at 2:15 PM on school days: post the Ready batches the hourly Schoology timer has not posted, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet and post staged Slides comments on students' turned-in copies and add the one "feedback is ready" grade comment in Schoology on each copy that got comments; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
+2. `biology_lesson_notes`, Monday and Wednesday only, from 2:30 PM
+3. `friday_grade_letter`, Friday only, from 2:30 PM, stops at drafts
 
-Each job starts when the one before it has finished (done, held, or not due today). If the cloud run's rows are not finished, wait and check every 5 minutes for up to 45 minutes, then import whatever is Ready and write in your Runs row what was not. A job that is not due today gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on. The Lesson Host feedback timer is a script, not one of your steps. Step 1 runs in the `loop2 closure` shortcut on Sonnet; steps 2 and 3 in `run notes`, after 2:15 PM ([Scheduled shortcuts](#scheduled-shortcuts)). You judge no growth.
+Each job starts when the one before it has finished (done, held, or not due today). The cloud run starts at 6:30 AM, so by 2:15 PM its rows are normally finished. If they are not, wait and check every 5 minutes for up to 45 minutes, then post whatever is Ready and write in your Runs row what was not. A job that is not due today gets a "not due" line in your Runs row and you go on. If a job stops early, write its HANDOFF and go on. The Lesson Host feedback timer is a script, not one of your steps. Step 1 runs in `loop2 closure` at 2:15 PM; steps 2 and 3 in `run notes` at 2:30 PM on Mon/Wed/Fri, right after the closure if it is still running ([Scheduled shortcuts](#scheduled-shortcuts)). You judge no growth.
 
 **A second run the same day redoes nothing.** Before each job, read today's Runs rows. If that job already has a finished row today (done, held or handed off), read back from its cutoff: if nothing new has arrived since, write one short Runs row, "nothing new since <cutoff>", and go on; if something has, do only the new work. Never redo, re-import or rewrite what a finished row already did. If that job's row today is still open, another run is working: write one Runs row saying so and stop, so there is one writer.
 
@@ -74,14 +74,18 @@ Each job starts when the one before it has finished (done, held, or not due toda
 
 ## Scheduled shortcuts
 
-Two named runs. `loop2 closure` is a prompt Katherine types in her main chat in the Claude app; the main chat drives her UD Chrome through the Claude extension (Katherine, 2026-12-10: "change it to loop2 closure"; it ran this way on 2026-12-10 as "run loop2"). `run notes` is typed the same way, after 2:15 PM on Mon/Wed/Fri (Katherine, 2026-12-15: "Yes", choosing "run notes" in her main chat after the 2:15 scheduled task stalled). Neither starts on its own: the cloud scheduled task `loop2 notes` had no Chrome and stalled, and on December 10 her extension showed no clock icon for scheduling a shortcut. The old `loop2-feedback` shortcut is retired: its work is the Loop 2 cloud run.
+Two named runs. Since December 21, 2026 each starts on its own from a scheduled task in Katherine's Claude Duet main chat (Katherine, December 21, 2026: "I don't want to be the one to trigger this"; "2:15 should say open schoology in UD browser work computer with claude duet - change the time to 2:15 and the notes to 2:30 so Im still at school"). Both scheduled tasks wake the same closure task (the "Run loop2 closure on its own after school" task), which drives her UD browser, the Chrome signed in to her UD Claude account, on her work Windows computer through Claude Duet. She can still start either run by typing `loop2 closure` or `run notes` in her main chat. The old `loop2-feedback` shortcut is retired: its work is the Loop 2 cloud run.
 
-| Run | Starts | Model | Steps |
-|---|---|---|---|
-| `loop2 closure` | After the cloud run's rows are finished, about 8:30 AM; Katherine types it in her main chat | Her main chat's model | 1: the short Schoology run |
-| `run notes` | After 2:15 PM on Mon/Wed/Fri; Katherine types it in her main chat | Her main chat's model | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
+| Run | Starts | Steps |
+|---|---|---|
+| `loop2 closure` | 2:15 PM on weekdays, from the scheduled task "loop2 closure (2:15 PM)" in her main chat, while she is still at school. It opens Schoology in her UD browser on her work Windows computer | 1: the closure |
+| `run notes` | 2:30 PM Mon/Wed/Fri, from the scheduled task "parent notes (2:30 PM Mon/Wed/Fri)", right after the closure if it is still running | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
-**The computer must be awake**, with Chrome open in her UD profile, on either computer (work Windows or home Mac). If both are connected, use the work Windows one.
+**Through the day** the hourly Schoology timer (the Apps Script in `kvond/school-skills` `scripts/schoology-api`) posts Ready batches on its own and marks them Posted. The closure posts only what is still Ready and reads the rest back.
+
+**Parent notes are entered, not sent.** Mon/Wed notes and approved Friday letters go into I-Tracker, where families see them; nothing else is sent (Katherine, December 21, 2026: "Notes to family are put in itracker and there is no send they are there").
+
+**The computer must be awake**: her work Windows computer, with Chrome open in her UD profile. If the work Windows Chrome is not connected at 2:15 PM, use the home Mac one only if it is connected; if neither is, write one Runs row, "not run: no Chrome connected", and tell her in one line.
 
 <a id="which-chrome-to-drive"></a>
 **Which Chrome to drive.** Schoology runs in the same Chrome where the Claude extension is signed in to her UD Claude account, never a Red Clay school-account Chrome (Katherine, 2026-12-16: "it comes from the same browser laude is signed into UD not a school one - it wourks here"). Before any Schoology step, list the connected Chromes and open Schoology Notifications in the one you pick. If that tab shows the Schoology sign-in page, check each other connected Chrome the same way. If every one shows the sign-in page, stop before any write and tell her which Chromes you checked, by name and computer (for example Browser 1, Windows), and that each opened the sign-in page; then ask one thing: that she sign in on the Schoology tab in the Claude tab group of the Chrome she is using. Never type her sign-in yourself.
@@ -90,18 +94,18 @@ Two named runs. `loop2 closure` is a prompt Katherine types in her main chat in 
 
 **Use the right Schoology address.** Red Clay's Schoology is `https://redclayschools.schoology.com`. The short address `redclay.schoology.com` shows the sign-in page even when she is signed in, so a check there reads as signed out (seen 2026-12-16). Open Notifications at `https://redclayschools.schoology.com/home/notifications`.
 
-**`run notes` stays gray on the map until Katherine says it is her daily step.**
+**Both trigger boxes stay gray on the map until their first scheduled runs are read back.**
 
 Setup, done once by Katherine (a job run never edits them):
 
 1. `loop2 closure` needs no setup: nothing is saved in the extension. In her UD Chrome profile, the same Chrome where the Claude extension is signed in to her UD Claude account, keep Red Clay Schoology and Red Clay Drive signed in and the Claude extension connected. If Schoology is signed out, the run opens its sign-in page in the Claude tab group and asks her to sign in on that tab ([Which Chrome to drive](#which-chrome-to-drive)).
 2. `run notes` needs no setup either. Any saved `loop2-notes` shortcut is no longer used.
 3. Delete or stop the `loop2-feedback` shortcut.
-4. Each school morning, once the cloud run's rows are finished (about 8:30 AM), Katherine types **loop2 closure** in her main chat, with Chrome open ("run loop2" means the same). The main chat drives her Chrome and follows the `loop2 closure` prompt below.
+4. Each school day, leave the work Windows computer on with her UD Chrome open. At 2:15 PM the scheduled task starts the closure, which follows the `loop2 closure` prompt below; at 2:30 PM on Mon/Wed/Fri the notes follow `run notes`. Typing **loop2 closure** or **run notes** in her main chat still starts them by hand.
 
 The prompts hold no rules of their own. Everything they do comes from GitHub `main`.
 
-`loop2 closure` (typed in her main chat, after the cloud run):
+`loop2 closure` (2:15 PM, from the scheduled task, or typed in her main chat):
 
 ```text
 You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and Drive. This is the Loop 2 Schoology run, step 1. The Loop 2 cloud run has already read turn-ins, written papers and staged scores.
@@ -114,7 +118,7 @@ You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and
 6. End with one report in Katherine's order: what she asked for, then Done, In progress, Waiting on you, leaving out empty headings.
 ```
 
-`run notes` (typed in her main chat, after 2:15 PM on Mon/Wed/Fri):
+`run notes` (2:30 PM Mon/Wed/Fri, from the scheduled task, or typed in her main chat):
 
 ```text
 You are UD Claude, in Katherine's UD Chrome, signed in to Red Clay Schoology and Drive. This is the Loop 2 notes run, steps 2 and 3: the Biology parent notes and letters.
@@ -137,7 +141,7 @@ Three Claude routines were saved on her UD Claude account on December 10, 2026. 
 | `loop 2 feedback` | Retired: its work is the cloud run. Katherine turns it off |
 | `loop2 notes` | Retired 2026-12-14 (Katherine: "Switch it off"). It ran in the cloud with no Chrome, so from December 10 to 14 it wrote no notes and no Runs row. Katherine switched it off on 2026-12-15; it is not a starter for the notes run |
 
-A routine's prompt can be changed only from the channel it posts into ([duet.md](duet.md#saved-routines)). **One starter for the notes run:** `run notes`, typed in her main chat. The `loop2 notes` cloud routine is retired, because a cloud routine cannot reach her Chrome.
+A routine's prompt can be changed only from the channel it posts into ([duet.md](duet.md#saved-routines)). Since December 21, 2026 the notes run starts from the main-chat scheduled task "parent notes (2:30 PM Mon/Wed/Fri)", or from `run notes` typed in her main chat. The `loop2 notes` cloud routine is retired, because a cloud routine cannot reach her Chrome.
 
 ## Before you ask
 
