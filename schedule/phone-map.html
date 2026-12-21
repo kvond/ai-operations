@@ -89,7 +89,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
 </footer>
 </div>
 <script type="application/json" id="data">{
- "updated": "2026-12-15",
+ "updated": "2026-12-21",
  "sheet": "1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI",
  "scenarios": [
   [
@@ -291,42 +291,6 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "start": ""
   },
   {
-   "id": "schoology_chrome_run",
-   "title": "Schoology morning Chrome run",
-   "loop": 2,
-   "time": "8:30 AM",
-   "when": "School days, after the Loop 2 cloud run has marked its batches Ready, about 8:30 a.m.",
-   "days": "School days",
-   "group": "School days",
-   "kind": "clock",
-   "school_claude": "does it",
-   "cloud": "",
-   "openai": "",
-   "routine": "",
-   "step": 1,
-   "your_part": "Keep your work computer awake, with the Chrome where Claude is signed in with UD open. If Schoology is signed out, Claude opens its sign-in tab first, then you sign in on that tab.",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "cloud": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    },
-    "school": {
-     "state": "runs",
-     "text": "UD Chrome does it."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/schoology_chrome_run.md",
-   "start": "Starts when you type “loop2 closure” in your main chat, after the morning cloud run."
-  },
-  {
    "id": "lesson_host_dismissal_feedback",
    "title": "Biology Lesson Host inline feedback",
    "loop": 2,
@@ -363,11 +327,48 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "start": ""
   },
   {
+   "id": "schoology_chrome_run",
+   "title": "Schoology closure (2:15 PM)",
+   "loop": 2,
+   "time": "2:15 PM",
+   "when": "School days, 2:15 p.m. Eastern, while Katherine is still at school: one UD Chrome run on her work Windows computer, started by the scheduled task \"loop2 closure (2:15 PM)\"",
+   "days": "School days",
+   "group": "School days",
+   "kind": "clock",
+   "school_claude": "does it",
+   "cloud": "",
+   "openai": "",
+   "routine": "",
+   "step": 1,
+   "your_part": "Keep your work computer awake, with the Chrome where Claude is signed in with UD open. If Schoology is signed out, Claude opens its sign-in tab first, then you sign in on that tab.",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "UD Chrome does it."
+    },
+    "cloud": {
+     "state": "waits",
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
+    },
+    "school": {
+     "state": "runs",
+     "text": "UD Chrome does it."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits for UD Chrome. Nothing is entered; the morning brief lists it."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/schoology_chrome_run.md",
+   "start": "",
+   "auto": "Automatic: starts by itself every weekday at 2:15 PM, from the scheduled task “loop2 closure (2:15 PM)” in your main chat. You don’t have to tell it to run."
+  },
+  {
    "id": "biology_lesson_notes",
    "title": "Biology lesson notes",
    "loop": 2,
-   "time": "2:15 PM",
-   "when": "Monday and Wednesday after Biology, 2:15 p.m. Eastern, in UD Chrome's short notes run (run notes, typed in her main chat), because the note is about that day's class",
+   "time": "2:30 PM",
+   "when": "Monday and Wednesday after Biology, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure), because the note is about that day's class",
    "days": "Monday and Wednesday after Biology",
    "group": "Some days of the week",
    "kind": "clock",
@@ -396,7 +397,45 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/biology_lesson_notes.md",
-   "start": "Starts when you type “run notes” in your main chat, after 2:15 PM."
+   "start": "",
+   "auto": "Automatic: starts by itself Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat. You don’t have to tell it to run."
+  },
+  {
+   "id": "overnight_review",
+   "title": "Overnight review",
+   "loop": 3,
+   "time": "11:00 PM",
+   "when": "Sunday through Thursday nights, 11:00 p.m. Eastern",
+   "days": "Sunday through Thursday nights",
+   "group": "Some days of the week",
+   "kind": "clock",
+   "school_claude": "",
+   "cloud": "does it",
+   "openai": "",
+   "routine": "Overnight review (11 PM)",
+   "step": 0,
+   "your_part": "Nothing. It starts by itself; nobody has to tell it to run.",
+   "outcomes": {
+    "both": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "cloud": {
+     "state": "runs",
+     "text": "The cloud routine does it."
+    },
+    "school": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    },
+    "none": {
+     "state": "waits",
+     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
+    }
+   },
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/overnight_review.md",
+   "start": "",
+   "auto": "Automatic: starts by itself Sunday through Thursday nights at 11:07 PM, from the scheduled task “Overnight review (11 PM)” in your main chat. You don’t have to tell it to run."
   },
   {
    "id": "two_week_prep",
@@ -438,8 +477,8 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "id": "friday_grade_letter",
    "title": "Friday Biology grades-letter prompt",
    "loop": 2,
-   "time": "2:15 PM",
-   "when": "Friday, 2:15 p.m. Eastern, in UD Chrome's short notes run (run notes, typed in her main chat)",
+   "time": "2:30 PM",
+   "when": "Friday, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure)",
    "days": "Friday",
    "group": "Some days of the week",
    "kind": "clock",
@@ -468,57 +507,22 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
     }
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/friday_grade_letter.md",
-   "start": "Starts when you type “run notes” in your main chat, after 2:15 PM."
+   "start": "",
+   "auto": "Automatic: starts by itself Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat. You don’t have to tell it to run."
   },
   {
    "id": "savings_scan",
    "title": "Savings and deals scan",
    "loop": 3,
-   "time": "8:00 AM",
-   "when": "First Saturday of each month, 8:00 a.m. Eastern",
+   "time": "7:47 AM",
+   "when": "First Saturday of each month, 7:47 a.m. Eastern",
    "days": "First Saturday of each month",
    "group": "Some days of the week",
    "kind": "clock",
    "school_claude": "",
-   "cloud": "",
-   "openai": "",
-   "routine": "",
-   "step": 0,
-   "your_part": "",
-   "outcomes": {
-    "both": {
-     "state": "unset",
-     "text": "No AI is set up for it yet."
-    },
-    "cloud": {
-     "state": "unset",
-     "text": "No AI is set up for it yet."
-    },
-    "school": {
-     "state": "unset",
-     "text": "No AI is set up for it yet."
-    },
-    "none": {
-     "state": "unset",
-     "text": "No AI is set up for it yet."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/savings_scan.md",
-   "start": ""
-  },
-  {
-   "id": "overnight_review",
-   "title": "Overnight review",
-   "loop": 3,
-   "time": "11:00 PM",
-   "when": "Nightly, 11:00 p.m. Eastern",
-   "days": "Nightly",
-   "group": "Every night",
-   "kind": "clock",
-   "school_claude": "",
    "cloud": "does it",
    "openai": "",
-   "routine": "Overnight review (11 PM)",
+   "routine": "savings scan",
    "step": 0,
    "your_part": "Nothing. It starts by itself; nobody has to tell it to run.",
    "outcomes": {
@@ -539,9 +543,9 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
      "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
     }
    },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/overnight_review.md",
+   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/savings_scan.md",
    "start": "",
-   "auto": "Automatic: starts by itself every night at 11:07 PM, from the scheduled task “Overnight review (11 PM)” in your main chat. You don’t have to tell it to run."
+   "auto": "Automatic: starts by itself the first Saturday of each month at 7:47 AM, from the scheduled task “savings scan” in your main chat. You don’t have to tell it to run."
   },
   {
    "id": "agenda_notes",
@@ -656,8 +660,8 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "School Operations Weekly Review",
    "loop": 3,
    "time": "Off",
-   "when": "Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern)",
-   "days": "Folded into overnight_review (11:00 p.m.) on December 10",
+   "when": "Folded into overnight_review (11:00 p.m., Sunday nights since 2026-12-21) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern)",
+   "days": "Folded into overnight_review (11:00 p.m.",
    "group": "Off",
    "kind": "off",
    "school_claude": "",

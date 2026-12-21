@@ -80,7 +80,7 @@ Your instructions are on GitHub, not in this prompt.
 
 ## Loop 3: overnight review
 
-Katherine, December 10, 2026: "dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?" and then "Yes, build it". Loop 3 is one run a night: the job [`overnight_review`](../jobs/overnight_review.md), 11:00 PM Eastern every day, automatic: the scheduled task "Overnight review (11 PM)" in her main chat starts it at 11:07 PM and nobody has to tell it to run (checked 2026-12-18), led by the [Project Manager skill](../../skills/project-manager/SKILL.md#run-through). It replaces four routines: the nightly Loop 2 check (10:53 PM), the project manager run-through (11 PM), the Saturday review and the monthly skill prune. The jobs `nightly_maintenance` and `weekly_review` are folded into it. It runs after the day's Loop 2 runs (the 6:30 AM cloud run, UD Chrome's Schoology run and the 2:15 PM notes run) and well before the 4:27 AM Morning School Brief, which reads its LAST NIGHT row.
+Katherine, December 10, 2026: "dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?" and then "Yes, build it". Loop 3 is one run a night: the job [`overnight_review`](../jobs/overnight_review.md), 11:00 PM Eastern Sunday through Thursday nights, so each run feeds a school-day brief (Katherine, 2026-12-21: "Sun to Thu only"), automatic: the scheduled task "Overnight review (11 PM)" in her main chat starts it at 11:07 PM and nobody has to tell it to run (checked 2026-12-18), led by the [Project Manager skill](../../skills/project-manager/SKILL.md#run-through). It replaces four routines: the nightly Loop 2 check (10:53 PM), the project manager run-through (11 PM), the Saturday review and the monthly skill prune. The jobs `nightly_maintenance` and `weekly_review` are folded into it. It runs after the day's Loop 2 runs (the 6:30 AM cloud run, UD Chrome's 2:15 PM closure and the 2:30 PM notes run) and well before the 4:27 AM Morning School Brief, which reads its LAST NIGHT row.
 
 **What it may write:** its own Runs row, new rows in the Waiting on you tab, the School dashboard's plan rows (`data/plan/jobs`, `data/plan/loops` and the `updated.at` of `datasets/plan` and `datasets/plan_loops`, Part A step 7 below — this run is their one writer), the day's batch branch and one batch pull request per repo through independent review (never a merge). Nothing else: no score, Schoology, Drive file, other sheet cell or saved routine. It asks Katherine nothing during the night; decisions wait in the Waiting on you tab for the morning brief.
 
@@ -102,8 +102,8 @@ A cloud AI cannot open Schoology, so it compares the records UD Chrome writes af
    - no batch is still `Ready` after a finished Chrome run without a hold reason;
    - the Posted tab's newest posting date and counts agree with the Posted log;
    - Sweep receipts and Last run date carry today's date if `intake_sweep` ran.
-   - turn-ins with no Drive copy: count the Submission audit rows UD Chrome logged with Source `Schoology only` that day. If five school days in a row have none, list one proposal for Saturday: remove the scoring part of UD Chrome's step for turn-ins with no Drive copy (Katherine, 2026-12-10: "only if some exist only in Schoology and not in Drive").
-5. List every break, one per line: job, what was expected, what the record shows, and who would fix it (UD Chrome for anything that needs Schoology or Chrome; the Saturday batch for a rule or file). Write no student names; use batch IDs and counts.
+   - turn-ins with no Drive copy: count the Submission audit rows UD Chrome logged with Source `Schoology only` that day. If five school days in a row have none, list one proposal for Sunday: remove the scoring part of UD Chrome's step for turn-ins with no Drive copy (Katherine, 2026-12-10: "only if some exist only in Schoology and not in Drive").
+5. List every break, one per line: job, what was expected, what the record shows, and who would fix it (UD Chrome for anything that needs Schoology or Chrome; the Sunday batch for a rule or file). Write no student names; use batch IDs and counts.
 6. Do not check or republish the live map (Katherine, 2026-12-15: "Can we change the school system map to a dashboard"; her pick: "Fold into School dashboard"). The live map is the Schedule section of her School dashboard ([schedule README](../README.md#keep-the-live-map-current)). The old public School System Map page was deleted on 2026-12-15 (Katherine, 2026-12-15: "yes delete the old map").
 7. **Rewrite the dashboard's plan rows**, every night, after the break list. The page cannot read the plan from GitHub itself: the connector hands a file's text back as an attachment the page cannot open, so its Schedule and Loops sections sat empty until the rows were kept in the dashboard (Katherine, 2026-12-15: "yes"). Read the `<script type="application/json" id="data">` element of [`phone-map.html`](../phone-map.html) on `main` and write it into the [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) store:
    - `data/plan/jobs`: one document per job, its `id` as the document name, leaving out every job whose `kind` is `off`. Write `id`, `title`, `group`, `time`, `days`, `loop`, `step`, `kind`, `school_claude`, `cloud`, `openai`, `routine`, `your_part` and `job_file` as text. Then, for each of the four choices `both`, `cloud`, `school` and `none`, write `st_<choice>` from that choice's `state` in the job's `outcomes` and `out_<choice>` from its `text`, giving `st_both`, `out_both`, `st_cloud`, `out_cloud`, `st_school`, `out_school`, `st_none`, `out_none`. Write `start` too, which the page shows as what Katherine types to start a job she starts herself. Write `updated` from the element's own `updated`, and `sort`: 10 for the first job in the element, 20 for the second, and so on, which is the order the page shows them in. The element's `when` is not written; the page does not use it.
@@ -114,7 +114,7 @@ A cloud AI cannot open Schoology, so it compares the records UD Chrome writes af
 
    Keep each job's `id` exactly as the plan has it: the page matches a job to its last Runs row by that id.
 
-Loop 2 fixes are not made tonight. They wait for Part C on Saturday (Katherine, December 9, 2026: "I like your plan"). Nightly Loop 2 fixes start only after a few clean weeks, when Katherine says so by pull request.
+Loop 2 fixes are not made tonight. They wait for Part C on Sunday night (moved from Saturday on 2026-12-21; Katherine, December 9, 2026: "I like your plan"). Nightly Loop 2 fixes start only after a few clean weeks, when Katherine says so by pull request.
 
 ### Part B, every night: the project manager run-through
 
@@ -126,18 +126,18 @@ Follow the [Run-through](../../skills/project-manager/SKILL.md#run-through) in t
 
 4. Review [preflight evidence](../../skills/project-manager/SKILL.md#preflight-evidence) for new and unresolved Loop 1 attempts, even with no Loop 2 day or new corrections. Include the check in this night's single row.
 
-### Part C, Saturdays only: the weekly review
+### Part C, Sundays only: the weekly review
 
 Follow [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo, through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT.
 
-### Part D, the 1st of each month only: the skill prune
+### Part D, the 1st of each month (or the Sunday after it, when the 1st is a Friday or Saturday): the skill prune
 
 Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md#8-monthly-skill-prune), as its own commits in the same batch pull request. Never delete a file.
 
 ### Every night: the LAST NIGHT row
 
 1. Write one Runs row for the night. Job `overnight_review`, Occurrence id `overnight_review:YYYY-MM-DD:23:00`.
-   - **What it did:** starts with `LAST NIGHT` and the night it covers, as `LAST NIGHT (<weekday> <Mon> <day>):`, for example `LAST NIGHT (Sun Dec 13):`, so the line names its night wherever it is shown (Katherine, 2026-12-14: "you have no dates on the runs row so I can't tell"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Saturday, one more line for the week.
+   - **What it did:** starts with `LAST NIGHT` and the night it covers, as `LAST NIGHT (<weekday> <Mon> <day>):`, for example `LAST NIGHT (Sun Dec 13):`, so the line names its night wherever it is shown (Katherine, 2026-12-14: "you have no dates on the runs row so I can't tell"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or "Nothing needs you." On Sunday, one more line for the week.
    - **What failed:** the Part A break list and Part B preflight gaps with owner and next action. Use "no breaks" only after checking both.
    - **Waiting on:** each batch pull request link that waits for her merge, and the first open Waiting on you decision. Blank if none.
    - No student names anywhere in the row.
@@ -165,9 +165,12 @@ The Morning school brief and Overnight review rows, and the `loop 2 grading` row
 | loop 2 grading | [`revision_papers_biology`](../jobs/revision_papers_biology.md) |
 | loop 2 grading | [`revision_papers_slides`](../jobs/revision_papers_slides.md) |
 | loop 2 grading | [`scan_growth_check`](../jobs/scan_growth_check.md) |
+| savings scan | [`savings_scan`](../jobs/savings_scan.md) |
 | loop 2 feedback (weekdays 8:30 AM) | Retired 2026-12-10: its work is the loop 2 grading cloud run. Katherine turns it off |
 | School: Thursday prep (Thu 2:57 PM) | Paused 2026-12-15 (Katherine, December 15, 2026: "Loop 1 is now set to run through open ai on its schedule", then "yes pause the Claude Thursday prep routine"): `two_week_prep` runs on her OpenAI scheduled task |
-| loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Off since 2026-12-15. The notes run is `run notes`, typed in her main chat ([school-claude.md](school-claude.md#saved-routines-december-10-2026)) |
+| loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Off since 2026-12-15. The notes run is started at 2:30 PM Mon/Wed/Fri by the main-chat scheduled task "parent notes (2:30 PM Mon/Wed/Fri)", which drives her UD Chrome ([school-claude.md](school-claude.md#scheduled-shortcuts)) |
+
+Since 2026-12-21 the `loop 2 grading` rows run from the main-chat copy "loop 2 grading (6:30 AM)"; the older saved routine is off (Katherine, 2026-12-21: "Yes, automate it"). The `savings scan` routine wakes Saturdays at 7:47 AM and runs only on the 1st to the 7th (Katherine, 2026-12-21: "can you schedule the savings scan?"). The Overnight review runs Sunday through Thursday nights only (Katherine, 2026-12-21: "Sun to Thu only").
 
 The `loop 2 grading` rows are the Loop 2 cloud run: one routine, four jobs in order, with its own wake-up in [Loop 2: cloud run](#loop-2-cloud-run). `loop 2 feedback` is retired. `loop2 notes` is retired too: the notes run needs her Chrome for I-Tracker, which a cloud routine cannot reach.
 
