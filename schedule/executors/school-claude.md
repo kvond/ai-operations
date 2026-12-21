@@ -62,7 +62,7 @@ Run a job only when every item in its manifest `capabilities` passes your self-c
 
 You run one job at a time, in this order ([Loop 2 run order](../../SYSTEM_MAP.md#loop-2-run-order); data in `runtime_policy.run_order` of [school-schedule.json](../school-schedule.json)). The Loop 2 cloud run goes first, from 6:30 AM, and marks its batches Ready; you start after its Runs rows are finished (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"):
 
-1. `schoology_chrome_run`, the closure, at 2:15 PM on school days: post the Ready batches the hourly Schoology timer has not posted, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet and post staged Slides comments on students' turned-in copies and add the one "feedback is ready" grade comment in Schoology on each copy that got comments; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
+1. `schoology_chrome_run`, the closure, at 2:15 PM on school days: post the Ready batches the 7 AM Schoology timer has not posted, read the gradebook back, mark Posted; zeros and due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet and post staged Slides comments on students' turned-in copies and add the one "feedback is ready" grade comment in Schoology on each copy that got comments; read Notifications and score on screen any turn-in with no Drive copy, and mark in Submission audit which Drive copies Schoology shows as turned in
 2. `biology_lesson_notes`, Monday and Wednesday only, from 2:30 PM
 3. `friday_grade_letter`, Friday only, from 2:30 PM, stops at drafts
 
@@ -81,7 +81,7 @@ Two named runs. Since December 21, 2026 each starts on its own from a scheduled 
 | `loop2 closure` | 2:15 PM on weekdays, from the scheduled task "loop2 closure (2:15 PM)" in her main chat, while she is still at school. It opens Schoology in her UD browser on her work Windows computer | 1: the closure |
 | `run notes` | 2:30 PM Mon/Wed/Fri, from the scheduled task "parent notes (2:30 PM Mon/Wed/Fri)", right after the closure if it is still running | 2 and 3: Mon/Wed Biology lesson notes, Friday Biology letter drafts; on other days one short Runs row |
 
-**Through the day** the hourly Schoology timer (the Apps Script in `kvond/school-skills` `scripts/schoology-api`) posts Ready batches on its own and marks them Posted. The closure posts only what is still Ready and reads the rest back.
+**In the morning** the Schoology timer (the Apps Script in `kvond/school-skills` `scripts/schoology-api`) posts the morning's Ready batches on its own in the 7 AM hour on weekdays and marks them Posted (Katherine, December 21, 2026: "its not needed if it runs at 2:15 and 6:30 or 7 am"). The closure posts only what is still Ready and reads the rest back.
 
 **Parent notes are entered, not sent.** Mon/Wed notes and approved Friday letters go into I-Tracker, where families see them; nothing else is sent (Katherine, December 21, 2026: "Notes to family are put in itracker and there is no send they are there").
 
