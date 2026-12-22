@@ -28,7 +28,7 @@ Use only these reads. Never read a whole tab or search all of Drive here.
 7. **Biology end of cycle:** if an open Biology cycle's close date (Runs rows with Job `rule_change`, for example "Cycle 09 open until 2026-12-23") is today or past and its end-of-cycle papers have no finished row, `revision_papers_biology` has work.
 8. **Lesson Host follow-ups:** read the private follow-ups sheet (`1NVFpjkHG8UrBL129t6mWcsXZTvQGYLKDPeJBa4dXYfY`) through the Red Clay Drive connector (the Sheets connector cannot open it); any row "for School Claude" newer than the `revision_papers_biology` cutoff means that job has work.
 
-**If none of 2 to 8 finds anything:** write one Runs row, `loop2 cloud run: nothing new since <cutoff>` (Executor: loop 2 grading cloud run), and stop. Do not open job pages, skills, the Agenda or the CSV Upload.
+**If none of 2 to 8 finds anything:** write one Runs row, `loop2 cloud run: nothing new since <cutoff>` (Executor: loop 2 grading cloud run), do [section 4](#4-before-you-stop-every-run), and stop. Do not open job pages, skills, the Agenda or the CSV Upload.
 
 ## 2. Work: only the jobs that have something
 
@@ -54,3 +54,13 @@ The school-day check (Master Agenda `1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-u
 - **Papers and the packet:** Google Docs, as the job page says (no render, no PDF check; Katherine, 2026-12-09). Build each one once.
 - **Score turn-ins as they come in** (Katherine, 2026-12-19: "always score as things come in don't hold til the due date just don't score anything 2 weeks from due date"). Score and stage each new turn-in this run, even before its due date, and mark its batch Ready. Give no zero before the due date. Don't score work turned in more than 2 weeks after its due date, except Blood Spatter. The rule lives in school-skills [one assignment per lesson, When it posts](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/one-assignment-per-lesson.md#when-it-posts).
 - **Claims and receipts** are as before: claim in the Runs tab before writing, finish each job's row with what was done and what is left, write the HANDOFF if you stop early, stage scores in the CSV Upload and mark batches Ready last. Never open Schoology or I-Tracker; never import.
+
+## 4. Before you stop (every run)
+
+Katherine, 2026-12-22: "grading checklist doesn't show a 12-222 run". That morning's run did its work but wrote no Last run date row, and its Runs row landed in a gap mid-tab. So every run, even one that found nothing new, does these three before it stops:
+
+1. **Last run date** (Grading Checklist tab `Last run date`, newest row on top): read `'Last run date'!A1:B3`. If row 2's date is today (Eastern), add ` | <time> loop 2 grading cloud run: <counts>` to the end of its IC handoff cell (B2). If not, insert a new row at row 2 with the date as plain text (`'2026-12-22`) and the line in B2. Counts only, no student names, such as `1 batch Ready (1 score); 8 Biology follow-ups staged; 1 copy held`. Read it back.
+2. **Sweep receipts:** when `intake_sweep` ran, write its one row, as [intake_sweep.md](../jobs/intake_sweep.md) says, and read it back.
+3. **Runs rows go after the last filled row.** The Sheets append call stops at the first blank row, so it can drop a row into a gap mid-tab. Read column A of the Runs tab (`Runs!A1:A1200`, one column only) to find the last filled row, write your row to the row after it, and read back its row number. Do the same for Ready batches, Posted log and Submission audit rows.
+
+The rule lives in school-skills [scheduled-school-work, Keep the Last run date tab current](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job).
