@@ -56,7 +56,7 @@ Loop 1 runs on whichever AI Katherine starts, this one included ([loop1.md](loop
 
 ## Loop 2: cloud run
 
-One routine, `loop 2 grading`, on her UD Claude account, weekdays at 6:30 AM ET, on Opus (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). It does the Loop 2 work so that UD Chrome only does the Schoology step.
+One routine, `loop 2 grading`, on her UD Claude account, weekdays at 6:30 AM ET, on Sonnet 5.6, with Opus only for a complex failure or an architectural change ([Models](README.md#rules-for-every-executor); Katherine, 2026-12-22) (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). It does the Loop 2 work so that UD Chrome only does the Schoology step.
 
 1. Run the self-check above. You need GitHub, the Grading Checklist and the CSV Upload (Sheets connector) and her Red Clay Drive (Google Drive connector, which must show her Red Clay account). If one fails, write one Runs row naming it, and stop.
 2. Note whether today is a school day (the section Agenda in the Master Agenda) in your Runs row, but run either way on a weekday (Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run"). On a weekday with no school, skip only what needs a class that day: no zeros for that day (nothing was assigned or due; zeros for earlier taught days follow the usual rule), papers go in the next school day's packet, and the import waits for the next "loop2 closure".
@@ -66,7 +66,7 @@ One routine, `loop 2 grading`, on her UD Claude account, weekdays at 6:30 AM ET,
 6. Stage every score in the CSV Upload and mark each batch Ready last. Never open Schoology or I-Tracker; never import.
 7. If you run low on usage, stop at a stage boundary and write the HANDOFF in the Runs tab.
 
-Wake-up for the `loop 2 grading` routine (Katherine pastes it from the routine's channel; Opus; weekdays 6:30 AM):
+Wake-up for the `loop 2 grading` routine (Katherine pastes it from the routine's channel; Sonnet 5.6; weekdays 6:30 AM):
 
 ```text
 You are UD Claude, the Loop 2 cloud run. Katherine's saved schedule has woken you for Loop 2's work: intake, Revision Papers, the scan growth check and staging.
@@ -149,7 +149,7 @@ The 4:27 AM [`morning_brief`](../jobs/morning_brief.md) reads every `overnight_r
 
 ## Running workers
 
-As lead, split work into lanes only when it helps. Give each lane its output, source, write boundary and acceptance check. One integrator, one writer per destination. Use the lowest-cost model that meets the check (Haiku, Sonnet, Opus, then Fable for the hardest part). Workers send questions and results to you, and you ask Katherine one decision at a time.
+As lead, split work into lanes only when it helps. Give each lane its output, source, write boundary and acceptance check. One integrator, one writer per destination. Run each lane on Sonnet 5.6, Haiku where a lane only writes cells and reads them back, and Opus only for a complex failure or an architectural change ([Models](README.md#rules-for-every-executor)). Workers send questions and results to you, and you ask Katherine one decision at a time.
 
 ## Saved routines
 

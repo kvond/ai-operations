@@ -335,7 +335,8 @@ class Tracks(unittest.TestCase):
         # does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve".
         ro = self.data["runtime_policy"]["run_order"]
         cloud = ro["cloud_run"]
-        self.assertEqual((cloud["routine"], cloud["time"], cloud["model"]), ("loop 2 grading", "06:30", "Opus"))
+        # Katherine, 2026-12-22: Sonnet 5.6 for scheduled work, Opus only for complex failures or architectural changes.
+        self.assertEqual((cloud["routine"], cloud["time"], cloud["model"]), ("loop 2 grading", "06:30", "Sonnet 5.6"))
         self.assertEqual(cloud["steps"], ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
         self.assertEqual(cloud["steps"][-1], "scan_growth_check")
         for job_id in cloud["steps"]:
