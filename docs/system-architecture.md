@@ -472,7 +472,7 @@ PR 33, the "Each AI checks" map rule, merged on December 5.
 1. Apply Decision 1 to PR 32, then merge it.
 2. Add the Runs tab and the Waiting on you tab to the Grading Checklist. This changes her canonical file, so it waits on Decisions 1 and 2.
 3. Add the optional route and estimated cost fields to receipts in `run_receipts.py`.
-4. Port the check to the Hub (`school-workflow-hub`), following Decision 4.
+4. ~~Port the check to the Hub (`school-workflow-hub`), following Decision 4.~~ *Superseded December 9, 2026: the Teaching Hub only displays Katherine's agenda and is not part of any loop.*
 5. Add the part card fields, including the cost estimate, to the schedule JSON and the System Map.
 6. Write the troubleshooting playbook and the cost review into the nightly maintenance and weekly review skills in `school-skills`.
 7. Add `savings_scan` to the schedule.
