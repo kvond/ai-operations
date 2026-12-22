@@ -1065,7 +1065,7 @@
         "Canonical CSV Upload and private Grading Checklist read/write"
       ],
       "completion_evidence": [
-        "Each saved score reopened/read back; turned-in rows recorded; due dates reopened; Posted log, Ready batch statuses, Last run date and Posted tab reconciled; each course's Infinite Campus sync counts (Successful, Queued, Error, Not yet synced) in the Runs row.",
+        "Each saved score reopened/read back; turned-in rows recorded; due dates reopened; records closed as the closure's Close the records step says (Posted log rows, Ready batch statuses with times, Submission audit statuses, Last run date; the Posted tab fills itself); each course's Infinite Campus sync counts (Successful, Queued, Error, Not yet synced) in the Runs row.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
