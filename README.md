@@ -12,9 +12,9 @@ Copied from `kvond/optimized-system` (folder `ai-ops/` and the pieces it uses) o
 - `ai-ops/` – decisions, handoff, names, ownership and schedules, workflow contracts, runtime, Slack gateway, knowledge, runbooks and reports.
 - `skills/ai-operations-router/` – the router skill the runtime reads.
 - [Project Manager](skills/project-manager/SKILL.md) – one decision conversation, parallel work and verified handoffs. Its [Working Agreements](skills/project-manager/working-agreements.md) are the only maintained copy.
-- `tools/github-maintenance/` – account maintenance for the kvond GitHub account.
+- `tools/github-maintenance/` – moved to the private [`kvond/github-maintenance`](https://github.com/kvond/github-maintenance) repository, which runs the live monthly schedule.
 - `tools/skills_audit.py` – checks how readable a skill is.
-- `.github/workflows/` – checks on pull requests, and the maintenance job (manual only for now).
+- `.github/workflows/` – checks on pull requests and System Hub rendering.
 - [Operating map](OPERATING_MAP.md) and [system index](SYSTEM_INDEX.md), the dated backup prompts in `prompts/`, the live deck ID list and baseline in `docs/`, and the Page snapshots in `reference/pages/` (moved from `kvond/optimized-system` on 2026-12-03).
 
 ## Where other things live
