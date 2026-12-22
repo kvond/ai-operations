@@ -137,7 +137,7 @@ Three Claude routines were saved on her UD Claude account on December 10, 2026. 
 
 | Routine | Now |
 |---|---|
-| `loop 2 grading` | The Loop 2 cloud run: weekdays 6:30 AM, Opus, with the wake-up in [duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run). It no longer looks for a Chrome. Until Katherine switches its time, model and prompt, it keeps its old step 0, which stops when no Chrome is connected |
+| `loop 2 grading` | The Loop 2 cloud run: weekdays 6:30 AM, Sonnet 5.6, with the wake-up in [duet.md, Loop 2: cloud run](duet.md#loop-2-cloud-run). It no longer looks for a Chrome. Until Katherine switches its time, model and prompt, it keeps its old step 0, which stops when no Chrome is connected |
 | `loop 2 feedback` | Retired: its work is the cloud run. Katherine turns it off |
 | `loop2 notes` | Retired 2026-12-14 (Katherine: "Switch it off"). It ran in the cloud with no Chrome, so from December 10 to 14 it wrote no notes and no Runs row. Katherine switched it off on 2026-12-15; it is not a starter for the notes run |
 

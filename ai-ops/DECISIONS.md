@@ -4,6 +4,15 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 22, 2026: scheduled work runs on Sonnet 5.6; Opus only for complex failures or architectural changes
+
+Katherine, December 22, 2026, 8:39 AM ET, in her main chat: "looking over my scheduled tasks and routines in github Claude thinks Sonnet 5.6 can handle almost all of it with opus researved for complext failures or architectural changes - can you fix each workflow to follow this?"
+
+1. **Sonnet 5.6 by default.** Every scheduled job, routine and shortcut, including the Loop 2 cloud run `loop 2 grading` and its Revision Paper and scan growth jobs (on Opus since December 10), names Sonnet 5.6.
+2. **Opus only on escalation:** a complex failure (a run that still fails after one retry, or a cause Sonnet cannot find) or an architectural change (a new workflow, repository structure or integration). Haiku keeps the trivial steps a skill already gives it; Fable is not used for scheduled work.
+3. **Where it lives:** the Models rule in [schedule/executors/README.md](../schedule/executors/README.md#rules-for-every-executor) and working agreement 25. Older dated entries below keep the models they had at the time.
+4. **Not changed by this:** a Claude Duet routine's real model is the Model setting in her Claude Duet app, which no AI changes from here; the API scripts keep the model IDs Katherine picked for them.
+
 ## December 16, 2026: one 100-point assignment per lesson, all classes
 
 Katherine, December 16, 2026, in her Claude Duet main chat: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points (though later I'll have to make every other biology assignment be summative. Can you write a prompt to that end I can put in school claude ext?", "also update relevant skills in github" and "do it for ALL assignments moving forward in all classes".

@@ -118,7 +118,7 @@
       "loop": 2,
       "worker": "UD Chrome",
       "source": "UD Chrome runs one browser job at a time. Proposed 2026-12-09 and approved with the batch; the feedback run and scan growth check added 2026-12-09 from Katherine's Loop 2 design. Moved to the morning on 2026-12-09 (Katherine, 2026-12-09: \"1 split\": students often finish work late at night or over the weekend, so feedback should be ready the next morning), with family notes kept after school because they describe that day's class. On 2026-12-10 the work moved to one cloud run and UD Chrome kept the Schoology step (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
-      "rule": "The Loop 2 cloud run (routine loop 2 grading, weekdays 6:30 a.m., Opus) goes first and does intake, both Revision Paper jobs and the scan growth check, marking batches Ready last. UD Chrome then runs its chain below. The chain starts at the first job's clock time. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
+      "rule": "The Loop 2 cloud run (routine loop 2 grading, weekdays 6:30 a.m., Sonnet 5.6) goes first and does intake, both Revision Paper jobs and the scan growth check, marking batches Ready last. UD Chrome then runs its chain below. The chain starts at the first job's clock time. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
       "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, from 6:30 a.m., so batches are Ready before school. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:30 p.m. notes run, after the 2:15 p.m. closure.",
       "order": [
         "schoology_chrome_run",
@@ -130,7 +130,7 @@
           "name": "loop2 closure",
           "time": "14:15",
           "repeat": "weekdays, scheduled task in her main chat",
-          "model": "her main chat's model",
+          "model": "her main chat's model (Sonnet 5.6)",
           "steps": [
             "schoology_chrome_run"
           ],
@@ -141,7 +141,7 @@
           "name": "parent notes",
           "time": "14:30",
           "repeat": "Mon/Wed/Fri, scheduled task in her main chat",
-          "model": "her main chat's model",
+          "model": "her main chat's model (Sonnet 5.6)",
           "steps": [
             "biology_lesson_notes",
             "friday_grade_letter"
@@ -155,14 +155,14 @@
         "routine": "loop 2 grading",
         "time": "06:30",
         "days": "weekdays, school or not",
-        "model": "Opus",
+        "model": "Sonnet 5.6",
         "steps": [
           "intake_sweep",
           "revision_papers_biology",
           "revision_papers_slides",
           "scan_growth_check"
         ],
-        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt. It runs on weekdays with no school too, so turn-ins from the night before are scored and staged; on those days it skips only what needs a class that day (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Since 2026-12-21 the routine that starts it is the copy \"loop 2 grading (6:30 AM)\" in her main chat (Katherine, 2026-12-21: \"Yes, automate it\"); the older saved loop 2 grading routine is off."
+        "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It runs on Sonnet 5.6; Opus only for a complex failure or an architectural change (Katherine, 2026-12-22; the rule is in schedule/executors/README.md, Models). It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt. It runs on weekdays with no school too, so turn-ins from the night before are scored and staged; on those days it skips only what needs a class that day (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Since 2026-12-21 the routine that starts it is the copy \"loop 2 grading (6:30 AM)\" in her main chat (Katherine, 2026-12-21: \"Yes, automate it\"); the older saved loop 2 grading routine is off."
       }
     }
   },
@@ -432,9 +432,9 @@
         "time": "06:30",
         "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Sonnet 5.6; the run checks the school day itself"
       },
-      "eastern_cadence": "Weekdays, school or not, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Opus); it reads back to the last verified cutoff, so work turned in late at night, over the weekend or on a day with no school is in",
+      "eastern_cadence": "Weekdays, school or not, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Sonnet 5.6); it reads back to the last verified cutoff, so work turned in late at night, over the weekend or on a day with no school is in",
       "dependencies": [
         "The writer is the Loop 2 cloud run (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). It does not open Schoology; Schoology-only turn-ins are found and scored by UD Chrome in the Schoology run.",
         "Read the last verified cutoff and Submission audit rows, including rows UD Chrome logged as Schoology only.",
@@ -465,7 +465,7 @@
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. This job's own output has not been read back yet.",
+        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern (on Opus through 2026-12-22, Sonnet 5.6 after), and its December 15 run finished without an error in her saved routines. This job's own output has not been read back yet.",
         "last_known_executor": "Loop 2 cloud run (UD Claude routine loop 2 grading); output unverified",
         "runtime_verified": false
       },
@@ -475,7 +475,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "The writer is the Loop 2 cloud run (routine loop 2 grading, 6:30 a.m., Opus; Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing. Writes another run already made today with no Runs claim are not an active owner: check each against its source, keep what is verified, add no duplicate row or batch, and carry on as the writer. Read every source the job lists (School Drive FILES and the Schoology Google Drive Assignments folders, files changed since the cutoff; SCANS; the CSV Upload sheet; Biology answers; Submission audit rows UD Chrome logged) and name any you could not read. A copy saved within seconds of being created is untouched, not a turn-in. Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not open Schoology and do not import. Turn-ins with no Drive copy are scored by UD Chrome in the Schoology run."
+        "The writer is the Loop 2 cloud run (routine loop 2 grading, 6:30 a.m., Sonnet 5.6; Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing. Writes another run already made today with no Runs claim are not an active owner: check each against its source, keep what is verified, add no duplicate row or batch, and carry on as the writer. Read every source the job lists (School Drive FILES and the Schoology Google Drive Assignments folders, files changed since the cutoff; SCANS; the CSV Upload sheet; Biology answers; Submission audit rows UD Chrome logged) and name any you could not read. A copy saved within seconds of being created is untouched, not a turn-in. Run intake from each item's last verified stage. Apply the existing approved score rules and keep higher verified scores. Stage eligible scores and mark verified batches Ready. Do not open Schoology and do not import. Turn-ins with no Drive copy are scored by UD Chrome in the Schoology run."
       ],
       "catch_up": "Resume from the last verified cutoff; later on-demand intake may recover unread work. Never assert no new work for unchecked sources.",
       "idempotency": "Match exact section/student/assignment/source version; one current staged batch; reconcile uncertain writes before retrying.",
@@ -723,9 +723,9 @@
         "time": "06:30",
         "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Sonnet 5.6; the run checks the school day itself"
       },
-      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
+      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Sonnet 5.6 after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
       "dependencies": [
         "The Loop 2 cloud run writes the papers, the packet and the Printables links (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
         "Verify source work, identity and approved private student folders/FILES print location.",
@@ -770,7 +770,7 @@
       ],
       "status": {
         "state": "reported_broken_unverified_repair",
-        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working.",
+        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern (on Opus through 2026-12-22, Sonnet 5.6 after), and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -780,7 +780,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "The writer is the Loop 2 cloud run (routine loop 2 grading, Opus), in its order after intake (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing; papers or a packet another run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
+        "The writer is the Loop 2 cloud run (routine loop 2 grading, Sonnet 5.6), in its order after intake (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing; papers or a packet another run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
         "Biology revision questions live on the Lesson Host site (Katherine, 2026-12-10: \"what I want is for biology kids to get revision questions on the site - then they only need thebgrowth and writing scans and only at the end of each cycle\"; she approved the plan that evening). First write the follow-up for every row with Status \"for School Claude\" (the Lesson Host's own label) in the Red Clay sheet \"Lesson Host follow-ups (private)\", tab Follow-ups. The cloud run cannot write that private sheet, so it stages each note as a Submission audit row (Row type Biology follow-up, Status Staged) and UD Chrome copies it into \"Your edit\" in the Schoology run, starting with {first_name}, in the voice student-feedback (2026-12-10) gives; change no other column; the Lesson Host posts it on its next run under that cycle's own rules. This covers every cycle the Lesson Host lists there, Cycle 10 included (Katherine, 2026-12-12: \"cycle 10 gets follow up feedback in loop 2\"); the Unit column says which cycle a row is. A taught lesson day gets no per-lesson Revision Paper. Then, only in the first feedback run after a cycle's last taught day on the verified Agenda, write one growth-and-writing paper per student with an answer in that cycle, from that student's first answers in the `Biology answers` sheet (ID 1C-787MdIEtbb4CJ5r8ybnmEVoIK5Mwwuo6Kwo1wguvs, tab `answers`; read only, never edit it) and their revisions on the site. Reuse each verified existing paper. The cloud run writes each paper as a Google Doc in the student's Red Clay folder with the Red Clay Drive connector and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Follow shared_packet_policy; do not use the off API candidate or its test as the live writer. Cycle 09 stays open for revisions (Katherine, 2026-12-10: \"no they can do revisions\", then \"Approve\" for her make-up window): its end-of-cycle work waits until the first run on or after Wed 2026-12-23, two weeks after its last taught day. Before then, stage no Cycle 09 _S revision score and no zero for it, and write no Cycle 09 growth-and-writing paper; record \"Cycle 09 open until 2026-12-23\" in the Runs row.",
         "Follow the feedback run in student-feedback (2026-12-09; since 2026-12-10 it is the Loop 2 cloud run) as the 2026-12-10 update changes it for Biology: the follow-ups on the site are the revision questions, and the one growth-and-writing paper comes only at the end of each cycle, taking one of that cycle's follow-ups further (one the student revised, or else one not yet answered); judge growth from the first answers and revisions on the site, hold any comparison you are unsure of; the returned paper scores as extra credit by completion in the cycle's own Revision Paper column, never in _S (Katherine approved, 2026-12-10). In that same end-of-cycle run, stage each student's typed-revision completion score for the cycle, for all questions, in the cycle's existing _S revision assignment, in its own batch (Katherine, 2026-12-10: \"but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones\"; \"I already tag these with _S\"), as grading-manager lh_revision.staged says; hold a cycle whose revisions are inline until they can be read. The Sonnet runs judge no growth.",
         "First count the follow-ups waiting for a note and, on a cycle's end, the papers owed. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
@@ -835,9 +835,9 @@
         "time": "06:30",
         "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Sonnet 5.6; the run checks the school day itself"
       },
-      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Opus after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
+      "eastern_cadence": "Weekdays, school or not, in the Loop 2 cloud run on Sonnet 5.6 after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet",
       "dependencies": [
         "The Loop 2 cloud run writes the papers, the packet and the Printables links (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
         "Verify source work, identity and approved private student folders/FILES print location.",
@@ -878,7 +878,7 @@
       ],
       "status": {
         "state": "reported_broken_unverified_repair",
-        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working.",
+        "detail": "Moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The map reported these runs broken; a verified save and a successful real paper/packet run have not been demonstrated. The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern (on Opus through 2026-12-22, Sonnet 5.6 after), and its December 15 run finished without an error in her saved routines. The papers stay marked not yet proven fixed until a run shows them working.",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -888,7 +888,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "The writer is the Loop 2 cloud run (routine loop 2 grading, Opus), in its order after intake (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing; papers or a packet another run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
+        "The writer is the Loop 2 cloud run (routine loop 2 grading, Sonnet 5.6), in its order after intake (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing; papers or a packet another run already wrote today with no Runs claim are checked against their sources, kept if verified and never duplicated.",
         "Read Forensics and A&P Notes (`_F`) turn-ins, plus pre-Cycle-09 Biology deck turn-ins (Katherine, 2026-12-12, her growth paper timing: \"when I start a new unit\"). For each verified new turn-in, write one revision question per answered slide and stage each as a Submission audit row (Row type `Slides comment`, Status `Staged`, with the copy's Drive link, slide number, answer box and exact text); UD Chrome's short run posts them as comments on the student's copy. Skip a slide already staged or posted. No per-lesson paper. In the first run on or after the first taught day of a new unit in a course on the verified Agenda, write one growth-and-writing paper per student with at least one turn-in in the unit just finished, reusing a verified one; if the Agenda doesn't show the unit, hold that course's papers and add one line to Waiting on you. The cloud run writes each paper as a Google Doc in the student's Red Clay folder with the Red Clay Drive connector and the day's all-class packet as one Google Doc in FILES, linked in Printables and on the Grading Checklist; it runs no render.py and makes no PDF (Katherine, 2026-12-09, choosing \"Google Docs\": \"1 easy\"). Add Copy Reports only under their existing rule; one goes in the day's packet on its own. Follow shared_packet_policy; do not use the off API candidate or its test as the live writer.",
         "Follow student-feedback, 2026-12-12 (Slides comments; one growth paper when a new unit starts), which replaces for Slides the 2026-12-09 per-lesson paper and the paper written once a student's second answer is in. The new-unit paper compares each `_F` answer in the unit with the student's `_S` revision (hold any comparison you are unsure of) and takes one of that unit's comment questions further; it is extra credit in the unit's `<unit> · Revision Paper` column, never `_S`. The Sonnet runs judge no growth.",
         "First count the papers owed from the inputs above. If none are owed, record 0 in the Runs row and report it; do not ask about Drive paths or Lesson Host locations.",
@@ -942,11 +942,11 @@
         "time": "06:30",
         "school_day_required": false,
         "action": "authorized_work",
-        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Opus; the run checks the school day itself"
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Sonnet 5.6; the run checks the school day itself"
       },
-      "eastern_cadence": "Weekdays, school or not, last job in the Loop 2 cloud run on Opus (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs",
+      "eastern_cadence": "Weekdays, school or not, last job in the Loop 2 cloud run on Sonnet 5.6 (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs",
       "dependencies": [
-        "The Loop 2 cloud run does it, on Opus (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The Schoology import of its score is UD Chrome's Schoology run.",
+        "The Loop 2 cloud run does it, on Sonnet 5.6 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The Schoology import of its score is UD Chrome's Schoology run.",
         "Katherine's design, 2026-12-09: \"If I scan a bunch of student papers - those scans need to be evaluated for growth then stored in individual student folders and the final step - revision completions get graded. Papers on growth and writing get turned in for extra credit - th elast step still at schoology\". The Sonnet runs judge no growth (\"Sonnet is the model for this trigger and it shouldn't be judging here\").",
         "Verify each scan's student, section, lesson and the Revision Paper it answers before judging or filing it.",
         "Runs after both Revision Paper jobs have finished, so it never races the shared packet rebuild."
@@ -983,7 +983,7 @@
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern on Opus, and its December 15 run finished without an error in her saved routines. No real scan has been read back yet.",
+        "detail": "New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern (on Opus through 2026-12-22, Sonnet 5.6 after), and its December 15 run finished without an error in her saved routines. No real scan has been read back yet.",
         "last_known_executor": "Loop 2 cloud run (UD Claude routine loop 2 grading); output unverified",
         "runtime_verified": false
       },
@@ -993,7 +993,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed filing, scores or imports. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "The writer is the Loop 2 cloud run, last in its order on Opus, after both Revision Paper jobs (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing. When the Drive connector cannot move a scan into the student folder, copy it there and leave the original in SCANS.",
+        "The writer is the Loop 2 cloud run, last in its order on Sonnet 5.6, after both Revision Paper jobs (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing. When the Drive connector cannot move a scan into the student folder, copy it there and leave the original in SCANS.",
         "Do the scan growth check in student-feedback (2026-12-09), in order: match each new Revision Paper scan in SCANS once; evaluate growth against the answer the paper was written from and add a Growth record row, holding any comparison you are unsure of; store the scan once in the student's own folder and add its Submission audit row; grade the revision completion in the lesson's `<lesson> · Revision Paper` extra credit column (completion, not correctness; growth never changes a score); last, check the batch and mark it Ready; UD Chrome imports it in the Schoology run. Scans of other completion work stay with intake in the same cloud run.",
         "First count the new Revision Paper scans. If none, record 0 in the Runs row and report it.",
         "Stage the completion score and mark its batch Ready; UD Chrome imports it in the Schoology run. Your executor file says how you reach SCANS, Drive and Sheets."
@@ -1018,7 +1018,7 @@
       "receipt_location": "Runs tab row; the filed scans reopened, the Ready batch and the Schoology gradebook read back",
       "cost_route": {
         "now": "chat_plan",
-        "cheapest_that_fits": "Opus in the Loop 2 cloud run for the growth judgment; scripts only for matching file names, after one verified real run",
+        "cheapest_that_fits": "Sonnet 5.6 in the Loop 2 cloud run for the growth judgment (Opus only after a failed retry); scripts only for matching file names, after one verified real run",
         "fallback": "AI for all of it"
       },
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-09)"
