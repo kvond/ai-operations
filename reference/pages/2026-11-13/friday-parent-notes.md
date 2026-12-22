@@ -1,6 +1,6 @@
 # Friday Parent Notes
 
-> **Superseded. Do not run from this file.** Biology parent notes follow [Sunday Biology Parent Notes](../../../skills/sunday-biology-parent-notes/SKILL.md) (Katherine's November 22 workflow). The Page this was copied from no longer exists. The text below is kept as history only (added November 26, 2026).
+> **Superseded. Do not run from this file.** Biology parent notes follow [Sunday Biology Parent Notes](https://github.com/kvond/school-skills/blob/main/skills/sunday-biology-parent-notes/SKILL.md) (Katherine's November 22 workflow). The Page this was copied from no longer exists. The text below is kept as history only (added November 26, 2026).
 
 > Sanitized reference snapshot captured November 13, 2026 from the canonical Page. Source last updated: 2026-11-02T13:25:45.666705Z. Private Page/document/Slack bindings and private message references are omitted. This is not a new live rule source or proof of a scheduled run. Read the current Page and later owner corrections before acting. Known conflicts are listed in SYSTEM_INDEX.md.
 

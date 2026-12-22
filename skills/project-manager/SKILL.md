@@ -1,6 +1,6 @@
 ---
 name: project-manager
-description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step. Also runs the nightly Run-through, and the same Run-through when she says "use the project manager skill" in her main chat. Its report-back rule sets the order of every report to Katherine.
+description: Turn Katherine's requested outcome into coordinated work across agents and verify it at the destination. Use on demand for multi-step changes, blocked handoffs, releases, and batches of routine PRs when Katherine should not have to coordinate or verify each step. Also runs the nightly Run-through, and the same Run-through when she says "use the project manager skill" in her main chat. Its report-back rule sets the order of every report to Katherine. Triggers - "use the project manager skill", "run the Run-through", "coordinate this", "batch of routine PRs".
 ---
 
 # Finish and Verify a Change
