@@ -234,6 +234,7 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "None"
       },
+      "model_level": "Sonnet 5.6, inside the overnight review; Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -335,6 +336,7 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "None"
       },
+      "model_level": "Sonnet 5.6; Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-10)"
     },
     {
@@ -414,6 +416,7 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "Haiku API, which needs a new mail credential: an access change"
       },
+      "model_level": "Sonnet 5.6; Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for; about 6 cents a month on the API fallback (estimated 2026-12-05)"
     },
     {
@@ -501,6 +504,7 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "Haiku batch for scoring short answers, if a plan is out of usage"
       },
+      "model_level": "Sonnet 5.6 in the Loop 2 cloud run; Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 to a few cents a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -573,6 +577,7 @@
         "cheapest_that_fits": "Chat plan AI driving her Chrome",
         "fallback": "Katherine by hand"
       },
+      "model_level": "Her main chat's model, Sonnet 5.6 (UD Chrome run); Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -644,6 +649,7 @@
         "cheapest_that_fits": "Same",
         "fallback": "None"
       },
+      "model_level": "No model: a script (the Lesson Host timer)",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -705,6 +711,7 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "Haiku API"
       },
+      "model_level": "Off; no model",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -817,6 +824,7 @@
         "cheapest_that_fits": "Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run)",
         "fallback": "AI for all of it"
       },
+      "model_level": "Sonnet 5.6 in the Loop 2 cloud run; Opus only for a complex failure or an architectural change; a comparison it is unsure of is held, not guessed",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -924,6 +932,7 @@
         "cheapest_that_fits": "Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run)",
         "fallback": "AI for all of it"
       },
+      "model_level": "Sonnet 5.6 in the Loop 2 cloud run; Opus only for a complex failure or an architectural change; a comparison it is unsure of is held, not guessed",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -1021,6 +1030,7 @@
         "cheapest_that_fits": "Sonnet 5.6 in the Loop 2 cloud run for the growth judgment (Opus only after a failed retry); scripts only for matching file names, after one verified real run",
         "fallback": "AI for all of it"
       },
+      "model_level": "Sonnet 5.6 in the Loop 2 cloud run for the growth judgment; Opus only after a failed retry or for an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-09)"
     },
     {
@@ -1102,6 +1112,7 @@
         "cheapest_that_fits": "The only route: an AI driving that Chrome",
         "fallback": "Katherine by hand"
       },
+      "model_level": "Her main chat's model, Sonnet 5.6 (UD Chrome run); Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -1189,6 +1200,7 @@
         "cheapest_that_fits": "Chat plan, strongest model",
         "fallback": "None"
       },
+      "model_level": "OpenAI Astra on GPT-6.3, her current pick (2026-12-15); a Claude run that reaches it hands it to Astra",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -1260,6 +1272,7 @@
         "cheapest_that_fits": "Chat plan AI driving her Chrome",
         "fallback": "Katherine by hand"
       },
+      "model_level": "Her main chat's model, Sonnet 5.6 (UD Chrome run); Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -1324,6 +1337,7 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "None"
       },
+      "model_level": "Sonnet 5.6, inside the overnight review; Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -1402,6 +1416,7 @@
         "cheapest_that_fits": "Chat plan AI with web search, monthly",
         "fallback": "None"
       },
+      "model_level": "Sonnet 5.6; Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
@@ -1464,6 +1479,7 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "None"
       },
+      "model_level": "The model of whichever chat she asks in; the December 22 rule covers scheduled work only",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     }
   ]

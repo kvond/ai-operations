@@ -12,7 +12,7 @@ All times use `America/New_York`, including daylight saving changes. This manife
 
 ISO weekdays are Monday `1` through Sunday `7`. A weekday is only a candidate school day: check the Building Calendar for holidays and closures and the section Agenda for actual class meetings. Thursday prep and Saturday/nightly maintenance have their own cadence; their school-work targets still use the verified teaching calendar. A clock trigger with `week_of_month` runs only in that week of the month: `savings_scan` has `days: [6]` and `week_of_month: 1`, so it runs on the first Saturday.
 
-Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_location`, `cost_route` (`now` is `script`, `chat_plan` or `api_model`, plus the cheapest route that fits and the fallback) and `cost_estimate`. A dollar estimate names the date its prices were read. The [System Map](../SYSTEM_MAP.md#part-cards) prints the cards.
+Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_location`, `cost_route` (`now` is `script`, `chat_plan` or `api_model`, plus the cheapest route that fits and the fallback), `model_level` (the model an AI should run the job on, from the [Models rule](executors/README.md#rules-for-every-executor); a guide that nothing enforces) and `cost_estimate`. A dollar estimate names the date its prices were read. The [System Map](../SYSTEM_MAP.md#part-cards) prints the cards.
 
 | Trigger | Meaning |
 |---|---|
