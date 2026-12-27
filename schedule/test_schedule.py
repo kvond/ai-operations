@@ -120,6 +120,12 @@ class ScheduleTiming(unittest.TestCase):
         self.assertIn("gradebook readback", closure["summary"])
         self.assertIn("same Batch ID", closure["summary"])
 
+        grades = next(piece for piece in loop2["pieces"] if piece["id"] == "lhgrades")
+        self.assertIn("API timer alone posts eligible Ready batches", grades["summary"])
+        self.assertIn("from Cycle 10 on they are part of the combined cycle assignment score",
+                      grades["summary"])
+        self.assertNotIn("imported in UD Chrome", grades["summary"])
+
         due_dates = next(row for row in pieces["retired_jobs"]
                          if row[0] == "3 PM Agenda and Schoology due dates")
         self.assertIn("Agenda on request", due_dates[1])
