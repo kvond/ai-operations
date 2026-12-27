@@ -78,6 +78,8 @@ def outcome(job, school_on, cloud_on):
             return 'unset', f"Folded into `{job['trigger']['folded_into']}`; it runs as part of that job, not on its own."
         return 'unset', 'Off. Katherine turned it off; no AI runs it.'
     if k == 'timer':
+        if job.get('owner_role') == 'Existing Red Clay Apps Script Schoology API timer':
+            return 'runs', 'The existing Schoology API timer posts eligible Ready batches; an AI inspects its receipts.'
         return 'runs', 'Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes.'
     tr = job['tracks']
     sc, cl = tr['school_claude'], tr['cloud']
@@ -151,7 +153,7 @@ def time_label(job):
     if kind(job) == 'off':
         return 'Off'
     if kind(job) == 'timer':
-        return clock(t['start'])
+        return f"{clock(t['start'])}–{clock(t['end'])}"
     return clock(t['time'])
 
 

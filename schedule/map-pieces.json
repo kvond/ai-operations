@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-27",
   "original_artifact": "https://claude.ai/artifact/Nop4sPaa641N53KidExAfE#g-sc",
   "live_map": "https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc",
   "groups": [
@@ -77,7 +77,7 @@
           "id": "agenda",
           "title": "Agenda and Schoology updates",
           "job_id": "agenda_notes",
-          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the morning Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.",
+          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation and sync. No timer is added or changed.",
           "your_part": [
             "Say what moved after class."
           ],
