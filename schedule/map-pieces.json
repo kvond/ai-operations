@@ -169,9 +169,9 @@
         },
         {
           "id": "import",
-          "title": "Schoology run: import, read, zeros, dates",
+          "title": "Schoology browser closure",
           "job_id": "schoology_chrome_run",
-          "summary": "Right after the morning intake, for now UD Chrome, on her work computer, signed in to Red Clay Schoology and Drive, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates; 6. press Sync Changes to Infinite Campus in each course and log each status (2.7). Record Posted log, Ready batch status and Last run date. Infinite Campus fills from that Schoology sync.",
+          "summary": "At 2:15 PM, UD Chrome runs the browser-only closure after the 6:30 AM Claude Duet grading and staging run: read Notifications and record turn-ins for Duet, reconcile approved due dates, deliver Duet-staged feedback, close browser records and press Sync Changes to Infinite Campus. Chrome never scores, stages, imports or posts grades. The existing Schoology API timer alone posts eligible Ready batches in its 7 AM run and independent 2:20–2:50 PM backup. If the backup posts after the closure sync, those scores remain pending sync until the next authorized closure. Empty timer passes are verified by today's Last run date; posted batches require gradebook readback and a matching Posted log row with the same Batch ID.",
           "your_part": [
             "Keep her work computer on with her UD Chrome open and Red Clay Schoology signed in.",
             "Review outcomes afterward."
@@ -181,7 +181,7 @@
           "id": "notes",
           "title": "Parent and student notes",
           "state": "Defined; live trigger unverified",
-          "summary": "Mon/Wed at 2:30 PM, in UD Chrome's short notes run (started on its own by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" since December 21, after the 2:15 PM closure), which checks the day itself (they describe that day's class): Biology lesson notes start on their own and find that day's attendance themselves (Katherine, December 14). Fri 2:30 PM: the grade letters draft on their own once the morning grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. A student who was present and did no work gets a note that says the child was in class but chose not to work, in her words. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.",
+          "summary": "The 2:30 PM notes wake must wait until the 2:15 browser closure has a finished Runs receipt; never let the notes run overlap the closure. Mon/Wed notes use only grades posted and read back by the 7 AM API timer, not the independent afternoon backup. The run checks that day's class and attendance; notes go into I-Tracker and are reopened to verify. Friday letters draft only after required grade posting is verified and stop for Katherine's approval.",
           "your_part": [
             "Check the saved Mon/Wed notes afterward and delete any wrong note.",
             "Approve or change the Friday letter drafts; nothing is entered until you approve."
@@ -442,7 +442,7 @@
     ],
     [
       "3 PM Agenda and Schoology due dates",
-      "Agenda on request; due dates at the end of the morning Chrome run."
+      "Agenda on request; due-date reconciliation in the 2:15 PM browser-only closure."
     ],
     [
       "Mon/Wed/Thu 11 PM maintenance",

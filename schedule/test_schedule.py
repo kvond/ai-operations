@@ -109,6 +109,36 @@ class ScheduleTiming(unittest.TestCase):
         self.assertIn("No alternate score writer", timer["cost_route"]["fallback"])
         self.assertIn("No alternate score writer", backup["cost_route"]["fallback"])
 
+    def test_active_map_ownership_due_dates_and_notes_serialization(self):
+        pieces = json.loads((HERE / "map-pieces.json").read_text())
+        loop2 = next(group for group in pieces["groups"] if group["id"] == "loop2")
+        closure = next(piece for piece in loop2["pieces"] if piece["id"] == "import")
+        self.assertEqual(closure["job_id"], "schoology_chrome_run")
+        self.assertIn("never scores, stages, imports or posts grades", closure["summary"])
+        self.assertNotIn("import existing Ready batches", closure["summary"])
+        self.assertIn("independent 2:20–2:50 PM backup", closure["summary"])
+        self.assertIn("gradebook readback", closure["summary"])
+        self.assertIn("same Batch ID", closure["summary"])
+
+        due_dates = next(row for row in pieces["retired_jobs"]
+                         if row[0] == "3 PM Agenda and Schoology due dates")
+        self.assertIn("Agenda on request", due_dates[1])
+        self.assertIn("2:15 PM browser-only closure", due_dates[1])
+        self.assertNotIn("morning Chrome", due_dates[1])
+
+        jobs = {job["id"]: job for job in self.data["jobs"]}
+        for job_id in ("biology_lesson_notes", "friday_grade_letter"):
+            job = jobs[job_id]
+            gate = " ".join([job["trigger"]["started_by"], *job["startup_instructions"]])
+            self.assertIn("wait until it is finished", gate)
+            self.assertIn("Never overlap", gate)
+            self.assertTrue(any("schoology_chrome_run must have a finished Runs receipt" in dep
+                                for dep in job["dependencies"]))
+        self.assertIn("only grades posted by the 7 AM API timer",
+                      " ".join(jobs["biology_lesson_notes"]["dependencies"]))
+        self.assertIn("do not wait for or include the independent afternoon backup",
+                      " ".join(jobs["biology_lesson_notes"]["dependencies"]))
+
     def test_openai_owns_preflight_and_two_week_preparation(self):
         prep = next(j for j in self.data["jobs"] if j["id"] == "two_week_prep")
         self.assertEqual(prep["owner_role"], "OpenAI Astra (GPT-6.3; current pick)")
