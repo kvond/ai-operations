@@ -93,6 +93,29 @@ class ScheduleTiming(unittest.TestCase):
             self.assertEqual(occurrence["scheduled_for"], start)
             self.assertEqual(occurrence["action"], "inspect only; no executor claimed or started")
 
+    def test_schoology_timer_is_only_score_poster(self):
+        jobs = {j["id"]: j for j in self.data["jobs"]}
+        closure = jobs["schoology_chrome_run"]
+        timer = jobs["schoology_api_post_morning"]
+        backup = jobs["schoology_api_post_backup"]
+        instructions = " ".join(closure["startup_instructions"])
+        self.assertIn("only score poster", instructions)
+        self.assertIn("do not score, stage, import", instructions)
+        self.assertNotIn("posts a Ready batch", instructions)
+        self.assertIn("remain pending until the next authorized closure", self.data["runtime_policy"]["run_order"]["shortcut_rule"])
+        self.assertIn("sole score poster", closure["idempotency"])
+        self.assertIn("timer receipts", closure["receipt_location"])
+        self.assertNotIn("posts what the 7 AM timer has not", (HERE / "render_map.py").read_text())
+        self.assertIn("No alternate score writer", timer["cost_route"]["fallback"])
+        self.assertIn("No alternate score writer", backup["cost_route"]["fallback"])
+
+    def test_openai_owns_preflight_and_two_week_preparation(self):
+        prep = next(j for j in self.data["jobs"] if j["id"] == "two_week_prep")
+        self.assertEqual(prep["owner_role"], "OpenAI Astra (GPT-6.3; current pick)")
+        self.assertEqual(prep["tracks"]["openai"], "runs")
+        self.assertEqual(prep["tracks"]["school_claude"], "none")
+        self.assertIn("OpenAI Astra", (HERE.parent / "OPERATING_MAP.md").read_text())
+
     def test_parent_prompts_remain_distinct_from_execution(self):
         monday = self.items("2026-12-07T14:00:00-05:00", "2026-12-07T15:00:00-05:00")
         friday = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
