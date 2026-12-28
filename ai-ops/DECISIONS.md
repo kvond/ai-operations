@@ -10,7 +10,7 @@ Katherine, December 28, 2026, in a Claude Code session: "Archive the repo", answ
 
 What it means:
 
-1. **The monthly account check stops.** It looked for abandoned repositories, old branches and storage problems. Its five reports, September 15 to December 2, 2026, proposed no actions. Nothing replaces it.
+1. **The monthly account check stops.** It looked for abandoned repositories, old branches and storage problems. Its five reports, September 15 to December 2, 2026, proposed no actions; the November 1 report raised two visibility flags. No replacement is set up here.
 2. **The repository is archived, not deleted.** Its reports stay as history, and archiving can be undone in the repository's settings.
 3. **Not affected:** the overnight review with its Sunday weekly review, and the manual `weekly-maintenance-baseline` workflow in this repository.
 
