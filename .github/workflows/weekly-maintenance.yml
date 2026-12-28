@@ -1,0 +1,45 @@
+name: weekly-maintenance-baseline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-maintenance-baseline
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check out public school-skills
+        run: git clone --depth 1 https://github.com/kvond/school-skills.git "$RUNNER_TEMP/school-skills"
+      - name: Run deterministic baseline
+        shell: bash
+        run: |
+          if python tools/maintenance_baseline.py \
+            --school-skills-root "$RUNNER_TEMP/school-skills" \
+            --output "$RUNNER_TEMP/maintenance-report.md" \
+            2> "$RUNNER_TEMP/maintenance-status.txt"; then
+            echo "0" > "$RUNNER_TEMP/maintenance-exit-code.txt"
+          else
+            echo "$?" > "$RUNNER_TEMP/maintenance-exit-code.txt"
+          fi
+          cat "$RUNNER_TEMP/maintenance-report.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/maintenance-status.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upsert the single maintenance backlog issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_PATH: ${{ runner.temp }}/maintenance-report.md
+          REPOSITORY: ${{ github.repository }}
+        run: python tools/maintenance_backlog.py
+      - name: Fail visibly if a public Actions API could not be read
+        run: test "$(cat "$RUNNER_TEMP/maintenance-exit-code.txt")" = "0"
