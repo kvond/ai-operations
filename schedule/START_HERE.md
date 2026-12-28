@@ -106,7 +106,8 @@ approximate 3:00–3:30 p.m. backup. UD Chrome runs the browser-only closure at
 2:15 p.m. on school days, with the notes run following at 2:30 p.m. Agenda
 edits stay on request. Preserve existing timer windows as inventory only;
 inspect their saved definitions without adding, replacing or changing timers
-(apart from the one December 28 reinstall of the afternoon pass),
+(apart from the one December 28 reinstall of the afternoon pass, done only
+when Katherine asks for it in her main chat),
 and do not invent a polling frequency. Follow the exclusive-writer rule
 in schedule/executors/README.md for the browser run and the shared packet
 rebuild. If exclusivity is unverified, hold that write and record the blocker.
