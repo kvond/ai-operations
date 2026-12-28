@@ -47,7 +47,7 @@ continue from its last verified stage. Otherwise prepare the exact startup
 handoff and name the missing access/owner; do not pretend the work ran.
 The CLI does not itself start work or prove a missed run.
 
-Preserve trigger boundaries: Claude Duet owns Loop 2 grading and feedback and stages score batches Ready at 6:30 a.m. The existing Schoology Apps Script timer posts eligible Ready batches during its weekday 7 a.m. window and has an existing approximate 3:00–3:30 p.m. backup window; these windows describe existing triggers, not a request to add or change one. Empty passes require today's Last run date readback; posted batches require gradebook readback for every intended cell and a Posted log row with the same Batch ID. UD Chrome runs the browser-only Schoology closure at 2:15 p.m. on school days, after morning staging and timer posting; do not duplicate any batch the timer has claimed or posted. Mon/Wed lesson notes start on their own and find that
+Preserve trigger boundaries: Claude Duet owns Loop 2 grading and feedback and stages score batches Ready at 6:30 a.m. The existing Schoology Apps Script timer posts eligible Ready batches during its weekday 7 a.m. window and has an existing approximate 3:00–3:30 p.m. backup window; these windows describe existing triggers, not a request to add or change one, apart from the one December 28, 2026 reinstall that moves the afternoon pass to about 3:00 p.m. (Katherine: "keep same day zeros"), done only when Katherine asks for it in her main chat; until that reinstall is read back the live backup still fires at about 2:20–2:50 p.m. Empty passes require today's Last run date readback; posted batches require gradebook readback for every intended cell and a Posted log row with the same Batch ID. UD Chrome runs the browser-only Schoology closure at 2:15 p.m. on school days, after morning staging and timer posting; do not duplicate any batch the timer has claimed or posted. Mon/Wed lesson notes start on their own and find that
 day's attendance themselves; those notes require no per-note approval. Friday grade letters draft
 automatically after verified Schoology posting; enter nothing until I approve
 the drafts. The two morning Revision Paper
@@ -105,7 +105,8 @@ timer posts eligible staged scores in its weekday 7 a.m. window and existing
 approximate 3:00–3:30 p.m. backup. UD Chrome runs the browser-only closure at
 2:15 p.m. on school days, with the notes run following at 2:30 p.m. Agenda
 edits stay on request. Preserve existing timer windows as inventory only;
-inspect their saved definitions without adding, replacing or changing timers,
+inspect their saved definitions without adding, replacing or changing timers
+(apart from the one December 28 reinstall of the afternoon pass),
 and do not invent a polling frequency. Follow the exclusive-writer rule
 in schedule/executors/README.md for the browser run and the shared packet
 rebuild. If exclusivity is unverified, hold that write and record the blocker.

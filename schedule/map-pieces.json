@@ -77,7 +77,7 @@
           "id": "agenda",
           "title": "Agenda and Schoology updates",
           "job_id": "agenda_notes",
-          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation and sync. No timer is added or changed.",
+          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: \"keep same day zeros\").",
           "your_part": [
             "Say what moved after class."
           ],

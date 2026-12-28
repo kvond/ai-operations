@@ -155,7 +155,7 @@ Stop at a stage boundary, write your Runs row and the HANDOFF ([usage-limit hand
 ## Do not
 
 - Use a connector for school files.
-- Edit, rewrite or reconcile a saved routine or trigger. The old "Schoology: Import CSV" routine is off and retired; `schoology_chrome_run` does browser-only work and the existing Apps Script timer posts eligible score batches. Routine setup is not job work.
+- Edit, rewrite or reconcile a saved routine or trigger, apart from the one December 28, 2026 reinstall that moves the afternoon pass to about 3:00 p.m. (Katherine: "keep same day zeros"), done only when Katherine asks for it in her main chat. The old "Schoology: Import CSV" routine is off and retired; `schoology_chrome_run` does browser-only work and the existing Apps Script timer posts eligible score batches. Routine setup is not job work.
 - Write to Infinite Campus, ever. Pressing Sync Changes inside Schoology, [schoology-interface §6 step 7](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-closure), is not this and is not skipped.
 - Start a second browser writer, or a second run while one is active.
 - Post or import a score through Chrome; the existing API timer is the only score poster.

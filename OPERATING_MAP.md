@@ -144,7 +144,7 @@ See the [GitHub schedule](schedule/README.md) for the maintained timing, trigger
 | School mornings | Morning School Brief at 4:27 (1.9). Other work only if assigned or an enabled task actually ran |
 | Weekdays 6:30 a.m., Claude Duet routine `loop 2 grading` on Sonnet 5.6 | Loop 2 intake, grading, feedback, both Revision Paper jobs sharing one packet, scan growth check and score staging (2.1–2.5); batches are marked Ready last. Runs on weekdays even when school is closed; never opens Schoology |
 | Weekdays, existing Schoology API timer during the 7 a.m. hour | Posts eligible staged Ready batches; empty pass receipt is today's Last run date readback, posted batches require all intended gradebook cells read back plus a matching Posted log Batch ID |
-| School days at 2:15 p.m., UD Chrome browser closure | Browser-only Schoology work, due dates, turn-in checks and handoffs, follow-up/comment application and Sync Changes (2.6–2.7); no scoring, staging, importing or posting grades |
+| School days at 2:15 p.m., UD Chrome browser closure | Browser-only Schoology work, due dates, turn-in checks and handoffs, follow-up/comment application and Sync Changes (2.6–2.7); no scoring, importing or posting grades; it stages only that day's due-date zeros for the timer's afternoon pass (2.6) |
 | Weekdays, existing Schoology API timer about 3:00–3:30 p.m. | Existing backup window after the 2:15 closure; no new trigger or polling interval is requested |
 | 8:45 a.m. | Katherine prints and hands out the packet the cloud run made (2.4) |
 | School day | Katherine teaches (1.12) |
