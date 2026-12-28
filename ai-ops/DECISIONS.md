@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 28, 2026: the monthly GitHub maintenance check is retired
+
+Katherine, December 28, 2026, in a Claude Code session: "Archive the repo", answering whether to archive `kvond/github-maintenance` and fix the pages that point to it.
+
+What it means:
+
+1. **The monthly account check stops.** It looked for abandoned repositories, old branches and storage problems. Its five reports, September 15 to December 2, 2026, proposed no actions; the November 1 report raised two visibility flags. No replacement is set up here.
+2. **The repository is archived, not deleted.** Its reports stay as history, and archiving can be undone in the repository's settings.
+3. **Not affected:** the overnight review with its Sunday weekly review, and the manual `weekly-maintenance-baseline` workflow in this repository.
+
+Where it lives: row 3.9 of the [operating map](../OPERATING_MAP.md) and the retired [github-maintenance skill](https://github.com/kvond/school-skills/blob/main/skills/github-maintenance/SKILL.md).
+
 ## December 28, 2026: zeros still go in on the due date; the afternoon timer pass moves to about 3 PM
 
 Katherine, December 28, 2026, 9:20 AM ET, in her Claude Duet main chat: "keep same day zeros". She was answering the task question "Should Sunday's pull requests keep your Dec 16 zeros rule?", whose option read "The 2:15 closure stages the day's zeros; the afternoon timer moves to about 3 PM."
