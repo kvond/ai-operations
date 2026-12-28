@@ -30,6 +30,8 @@ import json
 import os
 import subprocess
 import sys
+import time
+from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -45,15 +47,19 @@ CHECKLIST = "skills/project-manager/weekly-system-review.md"
 LEDGER_NAME = "weekly-system-review workflow"
 
 
-def gh_json(path: str, token: str | None = None) -> object:
-    env = dict(os.environ)
-    if token:
-        env["GH_TOKEN"] = token
-    out = subprocess.check_output(
-        ["gh", "api", "-H", "Accept: application/vnd.github+json",
-         "-H", "X-GitHub-Api-Version: 2022-11-28", path],
-        text=True, env=env)
-    return json.loads(out)
+def gh_json(path: str, paginate: bool = False) -> object:
+    """Read the GitHub API with the workflow's own token. With paginate, return all pages as one list."""
+    args = ["gh", "api", "-H", "Accept: application/vnd.github+json",
+            "-H", "X-GitHub-Api-Version: 2022-11-28"]
+    if paginate:
+        args += ["--paginate", "--slurp"]
+    out = json.loads(subprocess.check_output(args + [path], text=True))
+    if not paginate:
+        return out
+    items = []
+    for page in out:
+        items += page.get("workflow_runs", []) if isinstance(page, dict) else page
+    return items
 
 
 def gh_post(path: str, payload: dict, token: str) -> dict:
@@ -185,23 +191,47 @@ CUSTOM_INSTRUCTIONS = (
 )
 
 
+def copilot_assigned(issue: dict) -> bool:
+    logins = {a.get("login", "") for a in issue.get("assignees") or []}
+    return bool(logins & {COPILOT, "Copilot"})
+
+
 def ledger_line(now: datetime, text: str) -> str:
     return f"{now.astimezone(EASTERN).strftime('%Y-%m-%d')} · {LEDGER_NAME} · {text}"
 
 
 # ---------- Wiring ----------
 
+def pull_with_state(repo: str, number: int) -> dict:
+    """GitHub computes mergeable_state lazily; ask a second time when the first answer is unknown."""
+    pr = gh_json(f"repos/{repo}/pulls/{number}")
+    if (pr.get("mergeable_state") or "unknown") == "unknown":
+        time.sleep(5)
+        pr = gh_json(f"repos/{repo}/pulls/{number}")
+    return pr
+
+
 def gather(now: datetime) -> dict:
     runs, skipped, pulls = [], 0, []
+    since = (now - timedelta(days=7)).strftime("%Y-%m-%d")
     for repo in PUBLIC_REPOS:
-        data = gh_json(f"repos/{repo}/actions/runs?per_page=100")
-        lines, count = run_facts(repo, data.get("workflow_runs", []), now)
+        listed_runs = gh_json(f"repos/{repo}/actions/runs?per_page=100&created=%3E%3D{since}", paginate=True)
+        lines, count = run_facts(repo, listed_runs, now)
         runs += lines
         skipped += count
-        listed = gh_json(f"repos/{repo}/pulls?state=open&per_page=100")
-        detailed = [gh_json(f"repos/{repo}/pulls/{pr['number']}") for pr in listed]
-        pulls += pr_facts(repo, detailed, now)
+        listed = gh_json(f"repos/{repo}/pulls?state=open&per_page=100", paginate=True)
+        pulls += pr_facts(repo, [pull_with_state(repo, pr["number"]) for pr in listed], now)
     return {"runs": runs, "skipped": skipped, "pulls": pulls}
+
+
+def set_status(repo: str, number: int, label: str, token: str) -> None:
+    """Swap the issue's status label, as docs/system-hub.md asks before a ledger line."""
+    env = dict(os.environ, GH_TOKEN=token)
+    for old in ("status: in progress", "status: not started"):
+        subprocess.run(["gh", "api", "--method", "DELETE",
+                        f"repos/{repo}/issues/{number}/labels/{quote(old)}"],
+                       env=env, capture_output=True, text=True)
+    gh_post(f"repos/{repo}/issues/{number}/labels", {"labels": [label]}, token)
 
 
 def main() -> int:
@@ -212,31 +242,32 @@ def main() -> int:
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
 
-    open_issues = gh_json(f"repos/{args.repo}/issues?state=open&per_page=100")
-    previous = previous_open_review(open_issues)
+    token = os.environ.get("COPILOT_ASSIGN_TOKEN", "").strip()
+    if args.publish and not token:
+        print("COPILOT_ASSIGN_TOKEN is not set. Katherine adds it once; see "
+              "skills/project-manager/weekly-system-review.md, Setup.", file=sys.stderr)
+        return 1
+
+    open_items = gh_json(f"repos/{args.repo}/issues?state=open&per_page=100", paginate=True)
+    previous = previous_open_review(open_items)
     if previous:
+        # One line each Sunday the issue stays open, so the System Hub page shows it is waiting.
         note = ledger_line(now, (
             f"This week's review was not started, because #{previous['number']} is still open. "
-            "Now: close it after its report is read; the next Sunday run then starts a new one. "
-            "Next: the Sunday night weekly review."))
+            "Now: it waits to be read and closed. "
+            "Next: the Sunday night weekly review reads the report and closes it."))
         print(note)
         if args.publish:
-            gh_post(f"repos/{args.repo}/issues/{previous['number']}/comments",
-                    {"body": note}, os.environ["COPILOT_ASSIGN_TOKEN"])
+            gh_post(f"repos/{args.repo}/issues/{previous['number']}/comments", {"body": note}, token)
         return 0
 
     facts = gather(now)
-    facts["quiet"] = quiet_issue_facts(open_issues, now)
+    facts["quiet"] = quiet_issue_facts(open_items, now)
     title, body = issue_title(now), issue_body(args.repo, facts, now)
     if not args.publish:
         print(f"# {title}\n\n{body}")
         return 0
 
-    token = os.environ.get("COPILOT_ASSIGN_TOKEN", "")
-    if not token:
-        print("COPILOT_ASSIGN_TOKEN is not set. Katherine adds it once; see "
-              "skills/project-manager/weekly-system-review.md, Setup.", file=sys.stderr)
-        return 1
     assignment = {"target_repo": args.repo, "base_branch": "main",
                   "custom_instructions": CUSTOM_INSTRUCTIONS}
     model = os.environ.get("COPILOT_REVIEW_MODEL", "").strip()
@@ -245,19 +276,25 @@ def main() -> int:
     issue = gh_post(f"repos/{args.repo}/issues", {
         "title": title, "body": body, "labels": LABELS,
         "assignees": [COPILOT], "agent_assignment": assignment}, token)
-    assignees = [a["login"] for a in issue.get("assignees", [])]
-    note = ledger_line(now, (
-        f"Opened this week's review and assigned it to GitHub Copilot. "
-        "Now: in progress; Copilot answers in a draft pull request. "
-        "Next: the Sunday night weekly review reads the report and closes this issue."))
-    gh_post(f"repos/{args.repo}/issues/{issue['number']}/comments", {"body": note}, token)
+    number = issue["number"]
     print(issue["html_url"])
-    if COPILOT not in assignees and "Copilot" not in assignees:
-        print(f"Copilot was not assigned (assignees: {assignees}). Check that the Copilot cloud "
-              "agent is on for this repository and that the token has the permissions in the "
-              "checklist's Setup.", file=sys.stderr)
-        return 1
-    return 0
+    if copilot_assigned(issue):
+        note = ledger_line(now, (
+            "Opened this week's review and saw it assigned to GitHub Copilot. "
+            "Now: in progress; Copilot answers in a draft pull request. "
+            "Next: the Sunday night weekly review reads the report and closes this issue."))
+        gh_post(f"repos/{args.repo}/issues/{number}/comments", {"body": note}, token)
+        return 0
+    set_status(args.repo, number, "status: waiting on Katherine", token)
+    note = ledger_line(now, (
+        "Opened this week's review, but GitHub did not assign it to Copilot, so no review started. "
+        "Now: waiting on Katherine to check that the Copilot cloud agent is on for this repository "
+        "and that COPILOT_ASSIGN_TOKEN is current, as the checklist's Setup says. "
+        "Next: any AI may take this issue by hand and follow the checklist."))
+    gh_post(f"repos/{args.repo}/issues/{number}/comments", {"body": note}, token)
+    print(f"Copilot was not assigned (assignees: {[a.get('login') for a in issue.get('assignees', [])]}).",
+          file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

@@ -68,5 +68,12 @@ class WeeklySystemReviewTest(unittest.TestCase):
         self.assertNotIn("(", w.issue_title(NOW))
 
 
+    def test_copilot_assignment_is_read_from_what_github_returned(self):
+        self.assertTrue(w.copilot_assigned({"assignees": [{"login": "Copilot"}]}))
+        self.assertTrue(w.copilot_assigned({"assignees": [{"login": "copilot-swe-agent[bot]"}]}))
+        self.assertFalse(w.copilot_assigned({"assignees": []}))
+        self.assertFalse(w.copilot_assigned({"assignees": None}))
+
+
 if __name__ == "__main__":
     unittest.main()

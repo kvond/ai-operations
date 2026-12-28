@@ -37,7 +37,7 @@ The repositories are public. Write no student name, email, score, piece of work 
 
 Work through each part. For each finding, write what you saw, where, and the one next step you recommend.
 
-1. **Errors: failed or skipped workflow runs.** Start from the facts in the issue. For each failed or stopped run, open its log and give the cause in one sentence. Say whether it failed again later or recovered. A run that is skipped every week may mean a job that no longer does anything.
+1. **Errors: failed or skipped workflow runs.** Start from the facts in the issue. For each failed or stopped run, open its log and give the cause in one sentence. If you cannot open a log, for example in `kvond/school-skills`, say "not visible from GitHub" for that run. Say whether it failed again later or recovered. A run that is skipped every week may mean a job that no longer does anything.
 2. **Errors: pull requests that are stuck.** From the facts in the issue, list pull requests that conflict with `main`, that have waited 7 days or more, or that wait for a review that has not come. Say what each one waits on and who moves it next.
 3. **The map against what actually runs.** Compare [SYSTEM_MAP.md](../../SYSTEM_MAP.md) and [schedule/school-schedule.json](../../schedule/school-schedule.json) with the workflow files in `.github/workflows/` of each public repository and with the recent runs. Report a scheduled workflow the map does not list, a map entry with no workflow or saved task behind it that GitHub can show, and a job the map calls retired that still runs. Example from December 28, 2026: the monthly maintenance kept running from the old `kvond/github-maintenance` repository after the `optimized-system` copy had its schedule removed on December 7; that repository was archived the same day.
 4. **Duplicates.** Look for two scripts, skills, workflows or schedule entries that do the same job, and for a rule written in two places that now disagree. Name both copies and say which one the [rules on where rules live](../../AGENTS.md#where-rules-live) make the maintained one.
@@ -67,7 +67,7 @@ Use plain, whole sentences and define any term she would not know. Leave out a h
 
 ## After the review
 
-The Sunday night weekly review, Part C of the [overnight review](../../schedule/executors/duet.md#part-c-sundays-only-the-weekly-review), reads the report. That AI writes the issue's ledger line in the [System Hub format](../../docs/system-hub.md#writing-the-ledger), takes the findings that need fixes into its own batch only where the review's pull request does not already hold them, and closes the issue once the report is read. Copilot does not write ledger lines, because it answers in its pull request.
+The Sunday night weekly review, Part C of the [overnight review](../../schedule/executors/duet.md#part-c-sundays-only-the-weekly-review), reads the report. That AI writes the issue's ledger line in the [System Hub format](../../docs/system-hub.md#writing-the-ledger), takes the findings that need fixes into its own batch only where the review's pull request does not already hold them, and closes the issue once the report is read. Copilot does not write ledger lines, because it answers in its pull request. The lines the workflow writes are signed with the name of the workflow, `weekly-system-review workflow` ([canonical names](../../ai-ops/NAMES.md)).
 
 If an issue from an earlier week is still open on Sunday morning, the workflow writes one ledger line on it and starts no new Copilot session.
 
@@ -77,6 +77,6 @@ GitHub starts Copilot only when a person's token assigns the issue; the workflow
 
 1. **Make the token.** On github.com, open Settings, then Developer settings, then Personal access tokens, then Fine-grained tokens, then Generate new token. Name it "Weekly system review". Set Repository access to Only select repositories and pick `kvond/ai-operations`. Under Repository permissions give Read and write to Actions, Contents, Issues and Pull requests (Metadata is read-only on its own), as GitHub's page asks. Pick an expiration date and generate it.
 2. **Save it as a secret.** In `kvond/ai-operations`, open Settings, then Secrets and variables, then Actions, then New repository secret. Name it `COPILOT_ASSIGN_TOKEN` and paste the token.
-3. **Optional, the model.** To choose Copilot's model instead of its automatic choice, add a repository variable (same page, Variables tab) named `COPILOT_REVIEW_MODEL` with a model name Copilot lists. Leave it out to let Copilot choose.
+3. **The model, recommended.** Her December 22, 2026 rule puts scheduled work on Sonnet. On the same page, Variables tab, add a repository variable named `COPILOT_REVIEW_MODEL` with the name of a Sonnet model that Copilot lists. Without it, Copilot chooses its own model, which may cost more credits.
 
 Until the secret exists, the Sunday run fails with a message that names this section. When the token expires, the run fails the same way until she makes a new one.

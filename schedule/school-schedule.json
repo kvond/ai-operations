@@ -1548,12 +1548,12 @@
       ],
       "receipt_location": "The week's \"Weekly system review\" System Hub issue: the workflow's ledger line, Copilot's linked draft pull request, and the closing ledger line from the Sunday night weekly review",
       "cost_route": {
-        "now": "api_model",
+        "now": "copilot_plan",
         "cheapest_that_fits": "A script gathers the facts; Copilot only for the judgment, once a week",
         "fallback": "Any AI with GitHub access follows the checklist by hand from the open issue"
       },
-      "model_level": "Copilot's automatic model choice, or the model in the repository variable COPILOT_REVIEW_MODEL if Katherine sets one; under her December 22 rule that would be a Sonnet-class model, never Opus or Fable for this routine job",
-      "cost_estimate": "AI credits from her Copilot Pro allowance of 1,500 a month (1 credit is $0.01), charged by model and tokens; the first run's use is not measured yet, so record it from github.com/settings/billing after the first Sunday. Actions minutes are free in this public repository (prices read 2026-12-28)"
+      "model_level": "A Sonnet-class model under her December 22 rule: set the repository variable COPILOT_REVIEW_MODEL to a Sonnet model that Copilot lists; until she sets it, Copilot chooses automatically and may pick a costlier model. Never Opus or Fable for this routine job",
+      "cost_estimate": "Estimate: AI credits from her Copilot Pro allowance, which GitHub gives as 1,500 credits a month at $0.01 each, charged by model and tokens (GitHub, Usage-based billing for individuals, read 2026-12-28); the first run is not measured yet, so record its use from github.com/settings/billing after the first Sunday. Actions minutes are free in this public repository"
     },
     {
       "id": "savings_scan",

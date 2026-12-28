@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 DEFAULT_SCHEDULE = Path(__file__).with_name("school-schedule.json")
 CLOCK_TYPES = {"clock", "window"}
-ROUTES = {"script", "chat_plan", "api_model"}
+ROUTES = {"script", "chat_plan", "api_model", "copilot_plan"}
 CARD_FIELDS = ("owner_role", "inputs", "outputs", "receipt_location", "cost_route", "model_level", "cost_estimate")
 
 
