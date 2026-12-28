@@ -42,5 +42,5 @@ This prompt says what to do. How you reach each tool (GitHub, the Runs tab, Driv
 
 ## Linked skills
 
-- [Schoology API timer and receipt contract](https://github.com/kvond/school-skills/blob/main/scripts/schoology-api/README.md#the-7-am-timer-and-the-220-pm-backup)
+- [Schoology API timer and receipt contract](https://github.com/kvond/school-skills/blob/main/scripts/schoology-api/README.md#the-7-am-timer-and-the-3-pm-backup)
 - [Grading Manager](https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md)

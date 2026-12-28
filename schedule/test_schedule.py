@@ -116,7 +116,7 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual(closure["job_id"], "schoology_chrome_run")
         self.assertIn("never scores, stages, imports or posts grades", closure["summary"])
         self.assertNotIn("import existing Ready batches", closure["summary"])
-        self.assertIn("independent 2:20–2:50 PM backup", closure["summary"])
+        self.assertIn("independent 3:00–3:30 PM backup", closure["summary"])
         self.assertIn("gradebook readback", closure["summary"])
         self.assertIn("same Batch ID", closure["summary"])
 
