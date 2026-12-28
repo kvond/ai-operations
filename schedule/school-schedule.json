@@ -303,7 +303,7 @@
         "Led by the Project Manager skill (skills/project-manager/SKILL.md), as one run in four parts. Do them in order and follow the Loop 3 overnight review in schedule/executors/duet.md for each (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\").",
         "Part A, every night: the Loop 2 check. Compare the day's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break, with no student names. Change nothing in Schoology, Drive, scores or any sheet cell other than your own rows. Do not check or republish the live map: since 2026-12-15 it is the Schedule section of her School dashboard, whose plan rows this run rewrites in Part A step 7 of schedule/executors/duet.md (Katherine, 2026-12-15). Loop 2 fixes wait for the Sunday batch (Katherine, 2026-12-09: \"I like your plan\").",
         "Part B, every night: the project manager run-through (skills/project-manager/SKILL.md#run-through). Check each correction she gave since the last run-through against its skill on main (agreement 26), add the missing ones to the day's batch pull request through independent review, and record each decision that waits on her as a row in the Waiting on you tab. Do not ask her in a chat during the night. In Part B also follow the preflight evidence check for every new and unresolved two_week_prep occurrence, even with no corrections. Check each lesson for visuals, simulations and conceptual sequencing. Flag unsupported claims and unconfirmed handoffs without rerunning prep.",
-        "Part C, Sundays only (moved from Saturday on 2026-12-21; Katherine: \"Sun to Thu only\"): the weekly review (improve-system). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT, and one line for API spend: `API this week: $X over N runs`, summed from the Estimated cost of the week's Runs rows whose Route starts `API:` (improve-system, the weekly API total; Katherine, 2026-12-21: \"I'm trying to decide if the API runs are worth it\").",
+        "Part C, Sundays only (moved from Saturday on 2026-12-21; Katherine: \"Sun to Thu only\"): the weekly review (improve-system). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT, and one line for API spend: `API this week: $X over N runs`, summed from the Estimated cost of the week's Runs rows whose Route starts `API:` (improve-system, the weekly API total; Katherine, 2026-12-21: \"I'm trying to decide if the API runs are worth it\"). Also read the morning's open \"Weekly system review\" issue and GitHub Copilot's draft pull request for it: write its ledger line, take into the batch only findings that pull request does not already hold, and close the issue once the report is read (skills/project-manager/weekly-system-review.md; Katherine, 2026-12-28: \"Draft it as designed\").",
         "Part D, the 1st of each month only, or the Sunday after it when the 1st is a Friday or Saturday: the monthly skill prune (improve-system, Monthly skill prune), as its own commits in the same batch pull request. Never delete a file.",
         "Write one Runs row for the night (occurrence id overnight_review:YYYY-MM-DD:23:00). \"What did\" starts with LAST NIGHT and the night it covers, as LAST NIGHT (<weekday> <Mon> <day>):, for example LAST NIGHT (Sun Dec 13):, so the line still names its night wherever it is shown (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or \"Nothing needs you.\" \"What failed\" includes Loop 2 breaks and Part B preflight gaps with owner and next action. \"Waiting on\" holds each batch pull request link that waits for her merge and the first open Waiting on you decision. No student names. Post in the routine's channel only if you cannot write the Runs row, or for an urgent warning she needs now (agreement 10). The morning brief reads this row.",
         "Before this report, brief or question names a pull request as waiting for Katherine's merge, check its live state on GitHub. If it is merged or closed, leave it out; if its state cannot be checked, tell her which pull request it is and that its state could not be checked, never present it as waiting (Katherine, 2026-12-22: \"you should check if PRs are done before telling me they aren't\"; \"if it can't be checked I should be told\")."
@@ -1504,6 +1504,84 @@
       },
       "model_level": "Sonnet 5.6, inside the overnight review; Opus only for a complex failure or an architectural change",
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
+    },
+    {
+      "id": "copilot_system_review",
+      "title": "Weekly system review by GitHub Copilot",
+      "loop": 3,
+      "trigger": {
+        "type": "clock",
+        "days": [
+          7
+        ],
+        "time": "08:17",
+        "school_day_required": false,
+        "action": "authorized_work",
+        "started_by": "Automatic. The GitHub Actions workflow weekly-system-review in kvond/ai-operations runs Sundays at 13:17 UTC (8:17 a.m. Eastern in winter, 9:17 a.m. in summer), opens one System Hub issue and assigns it to GitHub Copilot with Katherine's token (Katherine, 2026-12-28: \"how can we set up co-pilot to automate the system project manager - that is its looking for errors, ways to be more efficient or cost cutting, anything else it notices\", then \"Draft it as designed\")",
+        "starts_itself": "Sunday mornings at about 8:17 AM, from the GitHub Actions workflow weekly-system-review, once you have added its token"
+      },
+      "eastern_cadence": "Sundays, 8:17 a.m. Eastern (9:17 a.m. during daylight saving time, because GitHub's timer runs on UTC); GitHub may start a scheduled workflow some minutes late",
+      "dependencies": [
+        "The repository secret COPILOT_ASSIGN_TOKEN, a fine-grained token Katherine makes once (skills/project-manager/weekly-system-review.md, Setup). Until it exists the workflow fails visibly and no Copilot session starts.",
+        "The Copilot cloud agent turned on for kvond/ai-operations (on since 2026-12-28) and AI credits left in her Copilot Pro allowance."
+      ],
+      "skill_urls": [
+        {
+          "title": "Weekly system review checklist",
+          "url": "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/weekly-system-review.md"
+        },
+        {
+          "title": "Project Manager skill",
+          "url": "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md"
+        }
+      ],
+      "capabilities": [
+        "GitHub read: this repository and public kvond/school-skills; the workflow gathers the cross-repository facts",
+        "One draft pull request in kvond/ai-operations, opened by Copilot for the issue",
+        "No Drive, Grading Checklist, Schoology, Infinite Campus, private repository or billing access"
+      ],
+      "completion_evidence": [
+        "This week's \"Weekly system review\" issue exists with the workflow's ledger line, and Copilot's draft pull request holds the report in Katherine's order.",
+        "The Sunday night weekly review writes the issue's ledger line from the report and closes the issue. A workflow run or an assigned issue is not proof the review was done."
+      ],
+      "status": {
+        "state": "not_started",
+        "detail": "Added 2026-12-28 (Katherine, 2026-12-28: \"how can we set up co-pilot to automate the system project manager - that is its looking for errors, ways to be more efficient or cost cutting, anything else it notices\", then \"Draft it as designed\"). Not run yet: it waits for Katherine's merge and her token step.",
+        "last_known_executor": "None yet",
+        "runtime_verified": false
+      },
+      "startup_instructions": [
+        "Follow skills/project-manager/weekly-system-review.md on main. The issue the workflow opens is the job; any AI may take it by hand if Copilot cannot.",
+        "The open issue is the claim. If another AI already works it, or a pull request for it is open, do not start a second one; hold any live write whose exclusive ownership cannot be verified.",
+        "Report only, in the pull request description, in Katherine's order. A fix is a commit in that draft pull request, only where the checklist allows it. Merge nothing; change nothing under .github, no schedule, secret or setting.",
+        "Write no student data: the repository is public."
+      ],
+      "catch_up": "None. A missed Sunday is not replayed; the next Sunday covers the last 7 days. Katherine or an AI may start the workflow by hand from the Actions tab.",
+      "idempotency": "One review issue open at a time. If last week's issue is still open, the workflow writes one ledger line there and starts no new Copilot session.",
+      "owner_role": "GitHub Actions timer opens the issue; GitHub Copilot reviews",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "none",
+        "github": "runs"
+      },
+      "inputs": [
+        "Facts the workflow gathers: failed and skipped runs, open pull requests, quiet System Hub issues (public repositories only)",
+        "SYSTEM_MAP.md and schedule/school-schedule.json",
+        "Workflow files and skills in the public repositories",
+        "Last week's review issue and the Weekly maintenance baseline backlog issue"
+      ],
+      "outputs": [
+        "One System Hub issue a week",
+        "One draft pull request with the report and any small fixes"
+      ],
+      "receipt_location": "The week's \"Weekly system review\" System Hub issue: the workflow's ledger line, Copilot's linked draft pull request, and the closing ledger line from the Sunday night weekly review",
+      "cost_route": {
+        "now": "copilot_plan",
+        "cheapest_that_fits": "A script gathers the facts; Copilot only for the judgment, once a week",
+        "fallback": "Any AI with GitHub access follows the checklist by hand from the open issue"
+      },
+      "model_level": "A Sonnet-class model under her December 22 rule: set the repository variable COPILOT_REVIEW_MODEL to a Sonnet model that Copilot lists; until she sets it, Copilot chooses automatically and may pick a costlier model. Never Opus or Fable for this routine job",
+      "cost_estimate": "Estimate: AI credits from her Copilot Pro allowance, which GitHub gives as 1,500 credits a month at $0.01 each, charged by model and tokens (GitHub, Usage-based billing for individuals, read 2026-12-28); the first run is not measured yet, so record its use from github.com/settings/billing after the first Sunday. Actions minutes are free in this public repository"
     },
     {
       "id": "agenda_notes",

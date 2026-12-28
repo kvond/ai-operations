@@ -1,0 +1,47 @@
+# Opens one System Hub issue each Sunday morning and assigns it to GitHub Copilot,
+# which reviews the system as the System Project Manager and reports in a draft
+# pull request. Katherine, 2026-12-28: "how can we set up co-pilot to automate the
+# system project manager - that is its looking for errors, ways to be more efficient
+# or cost cutting, anything else it notices", then "Draft it as designed".
+#
+# The script gathers facts from the public repositories with this workflow's own
+# read-only token, then opens the issue with Katherine's token, because GitHub
+# starts Copilot only for an assignment made with a user token, never the
+# workflow's own token. Checklist and setup: skills/project-manager/weekly-system-review.md
+#
+# Cost: Actions minutes are free in this public repository. Each Copilot session
+# uses AI credits from her Copilot Pro allowance; if last week's issue is still
+# open, the script writes one ledger line and starts no new session.
+
+name: weekly-system-review
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Sundays 13:17 UTC: 8:17 a.m. Eastern in winter, 9:17 a.m. in summer.
+    - cron: "17 13 * * 0"
+
+permissions:
+  contents: read
+  issues: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: weekly-system-review
+  cancel-in-progress: false
+
+jobs:
+  open-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Open this week's review and assign it to Copilot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COPILOT_ASSIGN_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+          COPILOT_REVIEW_MODEL: ${{ vars.COPILOT_REVIEW_MODEL }}
+        run: python3 tools/weekly_system_review.py --repo "$GITHUB_REPOSITORY" --publish

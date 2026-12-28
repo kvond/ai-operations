@@ -249,6 +249,26 @@
       "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:15 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
     },
     {
+      "id": "copilot_system_review",
+      "name": "Weekly system review by GitHub Copilot",
+      "owner": "Assigned authorized AI",
+      "days": [
+        "sun"
+      ],
+      "time": "08:17",
+      "receipt_due_minutes": 60,
+      "work_bucket": "copilot_system_review",
+      "skill": "schedule/README.md",
+      "procedure_urls": [
+        "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/weekly-system-review.md",
+        "https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md"
+      ],
+      "runtime": "runtime_unverified",
+      "receipt_channel_verified": false,
+      "skip_non_school_days": false,
+      "note": "Generated intent only. Added 2026-12-28 (Katherine, 2026-12-28: \"how can we set up co-pilot to automate the system project manager - that is its looking for errors, ways to be more efficient or cost cutting, anything else it notices\", then \"Draft it as designed\"). Not run yet: it waits for Katherine's merge and her token step. Verify the saved trigger and receipt path before enabling expectations."
+    },
+    {
       "id": "schoology_api_ready_batch_post",
       "name": "Schoology API post of a Ready batch",
       "owner": "Existing Red Clay Apps Script timer",
