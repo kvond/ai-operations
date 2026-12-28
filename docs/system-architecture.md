@@ -24,7 +24,7 @@ The same ask, split into the eight parts this document answers:
 5. When something stops, AI troubleshoots. [Section 7](#7-troubleshooting-when-a-part-stops)
 6. Troubleshooting and iterative architecture are built into the program. [Section 8](#8-iterative-architecture-how-the-system-changes)
 7. The system chooses among AIs, models, agents, APIs, Google Cloud and GitHub for the lowest cost per part. [Section 9](#9-cost-routing)
-8. The system scans for new saving skills, tools, plugins and AI deals, and suggests them. [Section 10](#10-scans-for-savings-and-deals)
+8. The system scans for new saving skills, tools, plugins and AI deals, and suggests them (retired December 28, 2026). [Section 10](#10-scans-for-savings-and-deals)
 
 ## 1. Terms used in this document
 
@@ -182,7 +182,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Check | Labels every due occurrence | Script | Map and Runs tab | Runs and Problems list | The list on the Hub and in the briefs |
 | Troubleshooter | Diagnoses and fixes stopped parts | AI | Check report, skills, last good run | Retry, repair PR or escalation | Troubleshoot row in the Runs tab |
 | Change loop | Changes the system safely | AI writes; a different AI reviews | Problem and evidence | Merged PR | Next real run's receipt shows the fix worked |
-| Scans | Finds savings and deals | AI | Price table, vendor pages, skill catalogs | At most three suggestions | Scan row and a PR updating prices |
+| Scans (retired December 28, 2026) | Finds savings and deals | AI | Price table, vendor pages, skill catalogs | At most three suggestions | Scan row and a PR updating prices |
 
 ### School jobs
 
@@ -477,6 +477,6 @@ PR 33, the "Each AI checks" map rule, merged on December 5.
 4. ~~Port the check to the Hub (`school-workflow-hub`), following Decision 4.~~ *Superseded December 9, 2026: the Teaching Hub only displays Katherine's agenda and is not part of any loop.*
 5. Add the part card fields, including the cost estimate, to the schedule JSON and the System Map.
 6. Write the troubleshooting playbook and the cost review into the nightly maintenance and weekly review skills in `school-skills`.
-7. Add `savings_scan` to the schedule.
+7. Add `savings_scan` to the schedule (done, then retired December 28, 2026).
 
 Each step is its own PR, reviewed by a second AI, and each is verified by the next real run it affects.
