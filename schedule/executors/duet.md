@@ -167,12 +167,11 @@ The Morning school brief and Overnight review rows, and the `loop 2 grading` row
 | loop 2 grading | [`revision_papers_biology`](../jobs/revision_papers_biology.md) |
 | loop 2 grading | [`revision_papers_slides`](../jobs/revision_papers_slides.md) |
 | loop 2 grading | [`scan_growth_check`](../jobs/scan_growth_check.md) |
-| savings scan | [`savings_scan`](../jobs/savings_scan.md) |
 | loop 2 feedback (weekdays 8:30 AM) | Retired 2026-12-10: its work is the loop 2 grading cloud run. Katherine turns it off |
 | School: Thursday prep (Thu 2:57 PM) | Paused 2026-12-15 (Katherine, December 15, 2026: "Loop 1 is now set to run through open ai on its schedule", then "yes pause the Claude Thursday prep routine"): `two_week_prep` runs on her OpenAI scheduled task |
-| loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Off since 2026-12-15. The notes run is started at 2:30 PM Mon/Wed/Fri by the main-chat scheduled task "parent notes (2:30 PM Mon/Wed/Fri)", which drives her UD Chrome ([school-claude.md](school-claude.md#scheduled-shortcuts)) |
+| loop2 notes (daily 2:15 PM) | Retired 2026-12-14 (Katherine: "Switch it off"): a cloud routine has no Chrome, so it never wrote notes. Off since 2026-12-15. The notes run starts right after the 2:15 closure on Mon/Wed/Fri, from the main-chat scheduled task "loop2 closure (2:15 PM)", which drives her UD Chrome ([school-claude.md](school-claude.md#scheduled-shortcuts)) |
 
-Since 2026-12-21 the `loop 2 grading` rows run from the main-chat copy "loop 2 grading (6:30 AM)"; the older saved routine is off (Katherine, 2026-12-21: "Yes, automate it"). The `savings scan` routine wakes Saturdays at 7:47 AM and runs only on the 1st to the 7th (Katherine, 2026-12-21: "can you schedule the savings scan?"). The Overnight review runs Sunday through Thursday nights only (Katherine, 2026-12-21: "Sun to Thu only").
+Since 2026-12-21 the `loop 2 grading` rows run from the main-chat copy "loop 2 grading (6:30 AM)"; the older saved routine is off (Katherine, 2026-12-21: "Yes, automate it"). The `savings scan` routine is retired (Katherine, 2026-12-28: "Savings scan can be deleted"). The Overnight review runs Sunday through Thursday nights only (Katherine, 2026-12-21: "Sun to Thu only").
 
 The `loop 2 grading` rows are the Loop 2 cloud run: one routine, four jobs in order, with its own wake-up in [Loop 2: cloud run](#loop-2-cloud-run). `loop 2 feedback` is retired. `loop2 notes` is retired too: the notes run needs her Chrome for I-Tracker, which a cloud routine cannot reach.
 

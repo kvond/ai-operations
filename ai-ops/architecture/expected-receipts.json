@@ -55,7 +55,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. The map reports a saved trigger; latest execution and enabled state have not been independently read back. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine, 2026-12-28: \"morning brief moves out of claude duet to muse\". Not handed over yet: Muse's schedule and access are not set up or checked. Until one Muse brief is read back, the Claude Duet scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) stays the one sender; it is then switched off, so there are never two briefs. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "intake_sweep",
@@ -100,7 +100,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat is on; its first run is 2026-12-21 and is not read back yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:15 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_biology",
@@ -227,7 +227,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
-      "note": "Generated intent only. Katherine, 2026-12-15: \"Loop 1 is now set to run through open ai on its schedule\"; her OpenAI scheduled task now runs it. Its saved time, enabled state and first run have not been read back here. The Claude routine School: Thursday prep was paused the same day (Katherine: \"yes pause the Claude Thursday prep routine\"), so there is one Thursday schedule. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Katherine, 2026-12-15: \"Loop 1 is now set to run through open ai on its schedule\"; her OpenAI scheduled task now runs it. Katherine confirmed on 2026-12-28 that it is scheduled (\"Thursday is scheduled on open ai\"); no run has been read back here. The Claude routine School: Thursday prep was paused the same day (Katherine: \"yes pause the Claude Thursday prep routine\"), so there is one Thursday schedule. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "friday_grade_letter",
@@ -246,7 +246,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat is on; its first run is 2026-12-21 and is not read back yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:15 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "copilot_system_review",
@@ -267,27 +267,6 @@
       "receipt_channel_verified": false,
       "skip_non_school_days": false,
       "note": "Generated intent only. Added 2026-12-28 (Katherine, 2026-12-28: \"how can we set up co-pilot to automate the system project manager - that is its looking for errors, ways to be more efficient or cost cutting, anything else it notices\", then \"Draft it as designed\"). Not run yet: it waits for Katherine's merge and her token step. Verify the saved trigger and receipt path before enabling expectations."
-    },
-    {
-      "id": "savings_scan",
-      "name": "Savings and deals scan",
-      "owner": "Assigned authorized AI",
-      "days": [
-        "sat"
-      ],
-      "time": "07:47",
-      "receipt_due_minutes": 60,
-      "work_bucket": "savings_scan",
-      "skill": "schedule/README.md",
-      "procedure_urls": [
-        "https://github.com/kvond/ai-operations/blob/main/docs/system-architecture.md#10-scans-for-savings-and-deals",
-        "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
-      ],
-      "runtime": "runtime_unverified",
-      "receipt_channel_verified": false,
-      "skip_non_school_days": false,
-      "week_of_month": 1,
-      "note": "Generated intent only. Added to the map December 5, 2026 (Katherine's approved order of work, step 7). Scheduled 2026-12-21 as a main-chat scheduled task, Saturdays 7:47 a.m., first Saturday only (Katherine, 2026-12-21: \"can you schedule the savings scan? That should show up in the morning school brief report\"). No run yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "schoology_api_ready_batch_post",

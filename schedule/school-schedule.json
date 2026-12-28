@@ -118,8 +118,8 @@
       "loop": 2,
       "worker": "UD Chrome",
       "source": "UD Chrome runs one browser job at a time. The feedback run and scan growth check were added 2026-12-09; on 2026-12-10 Loop 2 work moved to one Claude Duet cloud run and UD Chrome kept the browser-only Schoology steps. The existing Schoology API timer now posts eligible staged scores; it is not an AI worker and this inventory does not install or change it.",
-      "rule": "The Claude Duet cloud run (routine loop 2 grading, weekdays 6:30 a.m., Sonnet 5.6) goes first and does intake, grading, feedback, both Revision Paper jobs and the scan growth check, marking validated score batches Ready last. The existing API timer is the only score poster: it posts eligible Ready batches in the 7 a.m. hour and retries them in its existing 3:00–3:30 p.m. backup window. UD Chrome's 2:15 p.m. closure handles browser-only work; it does not score, stage, import or post grades, except that it stages that day's due-date zeros in its Chrome tab of the CSV Upload for the timer's afternoon pass (Katherine, 2026-12-28: \"keep same day zeros\"). The 2:30 notes wake must wait for the closure's finished Runs receipt before starting browser work; these runs never overlap. Each job runs only after its dependency is finished; jobs not due are recorded as not due. A stopped job writes its HANDOFF; dependent work holds while independent work may continue.",
-      "why": "Claude Duet grades, prepares feedback and stages validated scores first at 6:30 a.m.; the existing API timer alone posts eligible staged batches in the 7 a.m. hour and retries remaining Ready batches in its afternoon backup window. UD Chrome runs the 2:15 p.m. closure for browser-only work: Notifications and turn-in receipts, due dates, copying staged Biology follow-ups, posting staged Slides comments, closing records and pressing Sync Changes. It does not score, stage or post grades, apart from staging that day's due-date zeros for the timer's afternoon pass, so zeros still go in on the due date. A Schoology-only turn-in is recorded and handed off for Duet; if its work is not available through an approved source, it stays held for the owner rather than being scored in Chrome. The Mon/Wed notes and Friday letter follow the closure in the 2:30 p.m. notes run.",
+      "rule": "The Claude Duet cloud run (routine loop 2 grading, weekdays 6:30 a.m., Sonnet 5.6) goes first and does intake, grading, feedback, both Revision Paper jobs and the scan growth check, marking validated score batches Ready last. The existing API timer is the only score poster: it posts eligible Ready batches in the 7 a.m. hour and retries them in its existing 3:00–3:30 p.m. backup window. UD Chrome's 2:15 p.m. closure handles browser-only work; it does not score, stage, import or post grades, except that it stages that day's due-date zeros in its Chrome tab of the CSV Upload for the timer's afternoon pass (Katherine, 2026-12-28: \"keep same day zeros\"). The notes run must wait for the closure's finished Runs receipt before starting browser work; these runs never overlap. Each job runs only after its dependency is finished; jobs not due are recorded as not due. A stopped job writes its HANDOFF; dependent work holds while independent work may continue.",
+      "why": "Claude Duet grades, prepares feedback and stages validated scores first at 6:30 a.m.; the existing API timer alone posts eligible staged batches in the 7 a.m. hour and retries remaining Ready batches in its afternoon backup window. UD Chrome runs the 2:15 p.m. closure for browser-only work: Notifications and turn-in receipts, due dates, copying staged Biology follow-ups, posting staged Slides comments, closing records and pressing Sync Changes. It does not score, stage or post grades, apart from staging that day's due-date zeros for the timer's afternoon pass, so zeros still go in on the due date. A Schoology-only turn-in is recorded and handed off for Duet; if its work is not available through an approved source, it stays held for the owner rather than being scored in Chrome. The Mon/Wed notes and Friday letter follow as soon as the closure finishes.",
       "order": [
         "schoology_chrome_run",
         "biology_lesson_notes",
@@ -140,17 +140,17 @@
         {
           "name": "parent notes",
           "time": "14:30",
-          "repeat": "Mon/Wed/Fri, scheduled task in her main chat",
+          "repeat": "Mon/Wed/Fri, right after the 2:15 closure",
           "model": "her main chat's model (Sonnet 5.6)",
           "steps": [
             "biology_lesson_notes",
             "friday_grade_letter"
           ],
-          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Since 2026-12-21 a scheduled task in her main chat starts it at 2:30 p.m. on Mon/Wed/Fri (Katherine, 2026-12-21: \"Add parent notes\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Notes go into I-Tracker; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). On a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until its first run is read back.",
-          "starts": "Automatic at 2:30 PM on Mon/Wed/Fri: the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat wakes the closure task, right after the closure if it is still running. Typing \"run notes\" in her main chat still starts it"
+          "note": "The short after-school notes run: Mon/Wed Biology lesson notes and the Friday Biology letter, because they describe that day's class (Katherine, 2026-12-09: \"1 split\"). Since 2026-12-22 the closure task starts it as soon as the 2:15 closure finishes, planned for about 2:30 p.m. on Mon/Wed/Fri (Katherine, 2026-12-22: \"Yes, chain them\"). Notes go into I-Tracker; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). On a day that is not a school day, or a Tuesday or Thursday, it writes one short Runs row and stops. Its trigger box stays gray until its first run is read back.",
+          "starts": "Automatic on Mon/Wed/Fri: the closure task runs it as soon as the 2:15 closure finishes; the separate 2:30 task is off. Typing \"run notes\" in her main chat still starts it"
         }
       ],
-      "shortcut_rule": "Each run works in her UD Chrome on her work computer (Windows), signed in to her UD Claude account; the home Mac only when she starts a run there herself. Since 2026-12-21 two scheduled tasks in her main chat start them: \"loop2 closure (2:15 PM)\" on weekdays and \"parent notes (2:30 PM Mon/Wed/Fri)\"; both wake the same closure task, which drives that Chrome with Claude Duet (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The 2:30 wake is not permission to overlap: check the 2:15 closure's Runs row and wait until it is finished before starting any notes or letter browser work. If closure is still active or has no finished receipt, hold notes; never run both browser tasks concurrently. Unchecked: the first scheduled runs (2026-12-21) are not read back yet; the computer must be on with that Chrome open. The existing Schoology API timer posts eligible Ready batches in its weekday 7 AM run and independent 3:00–3:30 PM backup. The 2:15 browser closure does not post grades; it syncs before the afternoon backup, so any scores posted after that sync remain pending until the next authorized closure. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine can still start either run by typing \"loop2 closure\" or \"run notes\" in her main chat.",
+      "shortcut_rule": "Each run works in her UD Chrome on her work computer (Windows), signed in to her UD Claude account; the home Mac only when she starts a run there herself. One scheduled task in her main chat starts both: \"loop2 closure (2:15 PM)\" on weekdays wakes the closure task, which drives that Chrome with Claude Duet and runs the notes right after the closure on Mon/Wed/Fri (Katherine, 2026-12-22: \"Yes, chain them\"); the separate 2:30 task is off (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Never overlap the two: check the 2:15 closure's Runs row and wait until it is finished before starting any notes or letter browser work. If closure is still active or has no finished receipt, hold notes; never run both browser tasks concurrently. Unchecked: the first scheduled runs (2026-12-21) are not read back yet; the computer must be on with that Chrome open. The existing Schoology API timer posts eligible Ready batches in its weekday 7 AM run and independent 3:00–3:30 PM backup. The 2:15 browser closure does not post grades; it syncs before the afternoon backup, so any scores posted after that sync remain pending until the next authorized closure. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine can still start either run by typing \"loop2 closure\" or \"run notes\" in her main chat.",
       "cloud_run": {
         "routine": "loop 2 grading",
         "time": "06:30",
@@ -379,8 +379,8 @@
       ],
       "status": {
         "state": "trigger_reported_unverified",
-        "detail": "The map reports a saved trigger; latest execution and enabled state have not been independently read back.",
-        "last_known_executor": "AI (the map names no specific AI; execution unverified)",
+        "detail": "Katherine, 2026-12-28: \"morning brief moves out of claude duet to muse\". Not handed over yet: Muse's schedule and access are not set up or checked. Until one Muse brief is read back, the Claude Duet scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) stays the one sender; it is then switched off, so there are never two briefs.",
+        "last_known_executor": "Claude Duet scheduled task \"Morning school brief\"",
         "runtime_verified": false
       },
       "startup_instructions": [
@@ -394,7 +394,7 @@
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One brief per Eastern date; reconcile an uncertain post before retrying.",
-      "owner_role": "AI",
+      "owner_role": "Moving to Muse (Katherine, 2026-12-28); Claude Duet until the handover",
       "tracks": {
         "school_claude": "none",
         "cloud": "runs"
@@ -520,10 +520,10 @@
         "time": "14:30",
         "school_day_required": true,
         "action": "notes_on_own",
-        "started_by": "Automatic wake from the saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet). Before browser work, read the 2:15 closure's Runs row and wait until it is finished; if it is active or lacks a finished receipt, hold the notes run. Never overlap the two browser runs. The notes task drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
-        "starts_itself": "Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat"
+        "started_by": "Automatic: the scheduled task \"loop2 closure (2:15 PM)\" in her main chat (Claude Duet) tells the closure task to run the notes as soon as the closure finishes (Katherine, 2026-12-22: \"Yes, chain them\"); the separate 2:30 task is off. Before browser work, read the 2:15 closure's Runs row and wait until it is finished; if it is active or lacks a finished receipt, hold the notes run. Never overlap the two browser runs. The notes task drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
+        "starts_itself": "Mon and Wed right after the 2:15 closure finishes, from the scheduled task “loop2 closure (2:15 PM)” in your main chat"
       },
-      "eastern_cadence": "Monday and Wednesday after Biology, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
+      "eastern_cadence": "Monday and Wednesday after Biology, about 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the 2:15 closure task as soon as the closure finishes, planned for about 2:30), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
       "dependencies": [
         "The 2:15 schoology_chrome_run must have a finished Runs receipt before notes browser work starts; if it is still active or has no finished receipt, hold and wait. Never overlap browser runs.",
         "Verify Biology met from the section Agenda. Find that day's attendance for the section yourself in her UD Chrome; do not ask Katherine (Katherine, 2026-12-14: \"back to finding attendance\"). Read the section's attendance for that date in Infinite Campus, read only; change nothing there (Katherine, 2026-12-15: \"Read it\", \"Add it to the PRs\"). If Infinite Campus shows a sign-in page or won't open, never type a password; attendance then counts as not confirmed.",
@@ -546,7 +546,7 @@
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat is on; its first run is 2026-12-21 and is not read back yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\").",
+        "detail": "Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:15 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\").",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -1040,7 +1040,13 @@
       "loop": 2,
       "trigger": {
         "type": "window",
-        "days": [1, 2, 3, 4, 5],
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "start": "07:00",
         "end": "08:00",
         "school_day_required": false,
@@ -1085,8 +1091,16 @@
         "school_claude": "none",
         "cloud": "none"
       },
-      "inputs": ["Ready batches", "Schoology CSV Upload"],
-      "outputs": ["Schoology gradebook", "Posted log", "Last run date", "Runs receipt"],
+      "inputs": [
+        "Ready batches",
+        "Schoology CSV Upload"
+      ],
+      "outputs": [
+        "Schoology gradebook",
+        "Posted log",
+        "Last run date",
+        "Runs receipt"
+      ],
       "receipt_location": "Empty pass: today's Last run date timer entry, read back. Posted batch: gradebook readback for every intended cell plus matching Posted log row by Batch ID; timer Runs receipt is also read back.",
       "receipt_contract": {
         "empty_pass": "Verify the timer's entry in today's Last run date row after readback; no Posted log row is expected.",
@@ -1106,14 +1120,20 @@
       "loop": 2,
       "trigger": {
         "type": "window",
-        "days": [1, 2, 3, 4, 5],
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "start": "15:00",
         "end": "15:30",
         "school_day_required": false,
         "action": "existing_timer_only",
         "started_by": "Existing Apps Script timer `loop2PostReadyBatches`, scheduled at hour 15 with nearMinute(15) since Katherine's December 28, 2026 decision (\"keep same day zeros\"); until the new Timer.gs is pasted into the live project and loop2InstallTimer is run and read back, the live trigger still fires at about 2:20 to 2:50 p.m. This inventory does not install or change it."
       },
-      "eastern_cadence": "Weekdays, in the existing approximately 3:00–3:30 p.m. Apps Script backup window after the 2:15 browser closure",
+      "eastern_cadence": "Weekdays, in the existing approximately 3:00–3:30 p.m. Apps Script backup window after the 2:15 browser closure (the live timer still runs at about 2:20–2:50 p.m. until its reinstall is read back)",
       "dependencies": [
         "This is the same existing Apps Script handler as the 7 a.m. timer, not a second writer or a new trigger request.",
         "The existing timer posts eligible batches whose Status is exactly Ready; the browser closure is not a score poster."
@@ -1151,8 +1171,16 @@
         "school_claude": "none",
         "cloud": "none"
       },
-      "inputs": ["Ready batches", "Schoology CSV Upload"],
-      "outputs": ["Schoology gradebook", "Posted log", "Last run date", "Runs receipt"],
+      "inputs": [
+        "Ready batches",
+        "Schoology CSV Upload"
+      ],
+      "outputs": [
+        "Schoology gradebook",
+        "Posted log",
+        "Last run date",
+        "Runs receipt"
+      ],
       "receipt_location": "Empty pass: today's Last run date timer entry, read back. Posted batch: gradebook readback for every intended cell plus matching Posted log row by Batch ID; timer Runs receipt is also read back.",
       "receipt_contract": {
         "empty_pass": "Verify the timer's entry in today's Last run date row after readback; no Posted log row is expected.",
@@ -1299,7 +1327,7 @@
       ],
       "status": {
         "state": "trigger_reported_unverified",
-        "detail": "Katherine, 2026-12-15: \"Loop 1 is now set to run through open ai on its schedule\"; her OpenAI scheduled task now runs it. Its saved time, enabled state and first run have not been read back here. The Claude routine School: Thursday prep was paused the same day (Katherine: \"yes pause the Claude Thursday prep routine\"), so there is one Thursday schedule.",
+        "detail": "Katherine, 2026-12-15: \"Loop 1 is now set to run through open ai on its schedule\"; her OpenAI scheduled task now runs it. Katherine confirmed on 2026-12-28 that it is scheduled (\"Thursday is scheduled on open ai\"); no run has been read back here. The Claude routine School: Thursday prep was paused the same day (Katherine: \"yes pause the Claude Thursday prep routine\"), so there is one Thursday schedule.",
         "last_known_executor": "Her OpenAI scheduled task (Katherine reported 2026-12-15; execution unverified)",
         "runtime_verified": false
       },
@@ -1351,10 +1379,10 @@
         "time": "14:30",
         "school_day_required": true,
         "action": "draft_for_approval",
-        "started_by": "Automatic wake from the saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet). Before browser work, read the 2:15 closure's Runs row and wait until it is finished; if it is active or lacks a finished receipt, hold the notes run. Never overlap the two browser runs. The notes task drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
-        "starts_itself": "Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat"
+        "started_by": "Automatic: the scheduled task \"loop2 closure (2:15 PM)\" in her main chat (Claude Duet) tells the closure task to run the notes as soon as the closure finishes (Katherine, 2026-12-22: \"Yes, chain them\"); the separate 2:30 task is off. Before browser work, read the 2:15 closure's Runs row and wait until it is finished; if it is active or lacks a finished receipt, hold the notes run. Never overlap the two browser runs. The notes task drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
+        "starts_itself": "Fri right after the 2:15 closure finishes, from the scheduled task “loop2 closure (2:15 PM)” in your main chat"
       },
-      "eastern_cadence": "Friday, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure); drafts once the morning grade posting is verified and stops at drafts for Katherine",
+      "eastern_cadence": "Friday, about 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the 2:15 closure task as soon as the closure finishes, planned for about 2:30); drafts once the morning grade posting is verified and stops at drafts for Katherine",
       "dependencies": [
         "The 2:15 schoology_chrome_run must have a finished Runs receipt before letter-draft browser work starts; if it is still active or has no finished receipt, hold and wait. Never overlap browser runs.",
         "Actual letter needs current verified Schoology grades posted by the API timer, with gradebook readback and the matching Posted log receipt; otherwise hold affected letters and name the pending batch.",
@@ -1378,7 +1406,7 @@
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
-        "detail": "Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat is on; its first run is 2026-12-21 and is not read back yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\").",
+        "detail": "Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:15 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\").",
         "last_known_executor": "AI (the map names no specific AI; execution unverified)",
         "runtime_verified": false
       },
@@ -1554,85 +1582,6 @@
       },
       "model_level": "A Sonnet-class model under her December 22 rule: set the repository variable COPILOT_REVIEW_MODEL to a Sonnet model that Copilot lists; until she sets it, Copilot chooses automatically and may pick a costlier model. Never Opus or Fable for this routine job",
       "cost_estimate": "Estimate: AI credits from her Copilot Pro allowance, which GitHub gives as 1,500 credits a month at $0.01 each, charged by model and tokens (GitHub, Usage-based billing for individuals, read 2026-12-28); the first run is not measured yet, so record its use from github.com/settings/billing after the first Sunday. Actions minutes are free in this public repository"
-    },
-    {
-      "id": "savings_scan",
-      "title": "Savings and deals scan",
-      "loop": 3,
-      "trigger": {
-        "type": "clock",
-        "days": [
-          6
-        ],
-        "week_of_month": 1,
-        "time": "07:47",
-        "school_day_required": false,
-        "action": "authorized_work",
-        "started_by": "Automatic. The saved scheduled task \"savings scan\" in her main chat (Claude Duet) wakes Saturdays at 7:47 a.m. Eastern and runs only when the date is the 1st to the 7th, so the first Saturday (Katherine, 2026-12-21: \"can you schedule the savings scan? That should show up in the morning school brief report\")",
-        "starts_itself": "the first Saturday of each month at 7:47 AM, from the scheduled task “savings scan” in your main chat"
-      },
-      "eastern_cadence": "First Saturday of each month, 7:47 a.m. Eastern; its suggestions show in the next morning school brief",
-      "dependencies": [
-        "Read the price table and route table in the system architecture (sections 9 and 10) and the month's Runs tab rows with Route and Estimated cost."
-      ],
-      "skill_urls": [
-        {
-          "title": "Savings scan design",
-          "url": "https://github.com/kvond/ai-operations/blob/main/docs/system-architecture.md#10-scans-for-savings-and-deals"
-        },
-        {
-          "title": "Improve System (weekly cost review)",
-          "url": "https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md"
-        }
-      ],
-      "capabilities": [
-        "GitHub read; PR write for the price table",
-        "Web search and vendor pages read",
-        "Grading Checklist Runs and Waiting on you tabs write"
-      ],
-      "completion_evidence": [
-        "A scan row in the Runs tab, read back; the PR that updates prices; at most three Waiting on you rows, each with what it saves, what it costs, the risk and a pick.",
-        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
-      ],
-      "status": {
-        "state": "trigger_verified_output_unverified",
-        "detail": "Added to the map December 5, 2026 (Katherine's approved order of work, step 7). Scheduled 2026-12-21 as a main-chat scheduled task, Saturdays 7:47 a.m., first Saturday only (Katherine, 2026-12-21: \"can you schedule the savings scan? That should show up in the morning school brief report\"). No run yet.",
-        "last_known_executor": "None yet",
-        "runtime_verified": false
-      },
-      "startup_instructions": [
-        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
-        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
-        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Recheck each estimated price in the table, update the figures and dates by PR, and compare them with the run costs the receipts reported that month. Look for new offers for US K-12 teachers and for university instructors, and for skills, tools or plugins that would move a part to a cheaper tier. Write at most three suggestions, each one plain sentence, in the \"Waiting on\" column of this run's savings_scan Runs row; the next morning school brief tells Katherine in a short Savings part, since she does not read Waiting on you rows (Katherine, 2026-12-21: \"That should show up in the morning school brief report\").",
-        "Never buy, sign up, install, accept terms or connect an account. Suggest only."
-      ],
-      "catch_up": "Run once for the current month if the first Saturday was missed; never run twice in one month.",
-      "idempotency": "One scan per calendar month, keyed by its occurrence id; continue an open price PR rather than opening another.",
-      "owner_role": "AI",
-      "tracks": {
-        "school_claude": "none",
-        "cloud": "runs"
-      },
-      "inputs": [
-        "Price table",
-        "Plans and accounts in use",
-        "Skill and plugin catalogs",
-        "Vendor pages"
-      ],
-      "outputs": [
-        "At most three suggestions",
-        "A PR updating prices"
-      ],
-      "receipt_location": "Runs tab: a scan row, and the PR that updates prices",
-      "cost_route": {
-        "now": "chat_plan",
-        "cheapest_that_fits": "Chat plan AI with web search, monthly",
-        "fallback": "None"
-      },
-      "model_level": "Sonnet 5.6; Opus only for a complex failure or an architectural change",
-      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
     },
     {
       "id": "agenda_notes",

@@ -412,7 +412,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Schoology API Ready-batch timer backup (3:00–3:30 PM)",
    "loop": 2,
    "time": "3:00 PM–3:30 PM",
-   "when": "Weekdays, in the existing approximately 3:00–3:30 p.m. Apps Script backup window after the 2:15 browser closure",
+   "when": "Weekdays, in the existing approximately 3:00–3:30 p.m. Apps Script backup window after the 2:15 browser closure (the live timer still runs at about 2:20–2:50 p.m. until its reinstall is read back)",
    "days": "Weekdays",
    "group": "School days",
    "kind": "timer",
@@ -449,7 +449,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Biology lesson notes",
    "loop": 2,
    "time": "2:30 PM",
-   "when": "Monday and Wednesday after Biology, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure), because the note is about that day's class",
+   "when": "Monday and Wednesday after Biology, about 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the 2:15 closure task as soon as the closure finishes, planned for about 2:30), because the note is about that day's class",
    "days": "Monday and Wednesday after Biology",
    "group": "Some days of the week",
    "kind": "clock",
@@ -480,7 +480,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/biology_lesson_notes.md",
    "start": "",
-   "auto": "Automatic: starts by itself Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat. You don’t have to tell it to run."
+   "auto": "Automatic: starts by itself Mon and Wed right after the 2:15 closure finishes, from the scheduled task “loop2 closure (2:15 PM)” in your main chat. You don’t have to tell it to run."
   },
   {
    "id": "overnight_review",
@@ -562,7 +562,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    "title": "Friday Biology grades-letter prompt",
    "loop": 2,
    "time": "2:30 PM",
-   "when": "Friday, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure)",
+   "when": "Friday, about 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the 2:15 closure task as soon as the closure finishes, planned for about 2:30)",
    "days": "Friday",
    "group": "Some days of the week",
    "kind": "clock",
@@ -593,45 +593,7 @@ footer{margin-top:36px;color:var(--soft);font-size:14px}
    },
    "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/friday_grade_letter.md",
    "start": "",
-   "auto": "Automatic: starts by itself Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat. You don’t have to tell it to run."
-  },
-  {
-   "id": "savings_scan",
-   "title": "Savings and deals scan",
-   "loop": 3,
-   "time": "7:47 AM",
-   "when": "First Saturday of each month, 7:47 a.m. Eastern",
-   "days": "First Saturday of each month",
-   "group": "Some days of the week",
-   "kind": "clock",
-   "school_claude": "",
-   "cloud": "does it",
-   "openai": "",
-   "github": "",
-   "routine": "savings scan",
-   "step": 0,
-   "your_part": "Nothing. It starts by itself; nobody has to tell it to run.",
-   "outcomes": {
-    "both": {
-     "state": "runs",
-     "text": "The cloud routine does it."
-    },
-    "cloud": {
-     "state": "runs",
-     "text": "The cloud routine does it."
-    },
-    "school": {
-     "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
-    },
-    "none": {
-     "state": "waits",
-     "text": "Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab."
-    }
-   },
-   "job_file": "https://github.com/kvond/ai-operations/blob/main/schedule/jobs/savings_scan.md",
-   "start": "",
-   "auto": "Automatic: starts by itself the first Saturday of each month at 7:47 AM, from the scheduled task “savings scan” in your main chat. You don’t have to tell it to run."
+   "auto": "Automatic: starts by itself Fri right after the 2:15 closure finishes, from the scheduled task “loop2 closure (2:15 PM)” in your main chat. You don’t have to tell it to run."
   },
   {
    "id": "copilot_system_review",

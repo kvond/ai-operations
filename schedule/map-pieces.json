@@ -181,7 +181,7 @@
           "id": "notes",
           "title": "Parent and student notes",
           "state": "Defined; live trigger unverified",
-          "summary": "The 2:30 PM notes wake must wait until the 2:15 browser closure has a finished Runs receipt; never let the notes run overlap the closure. Mon/Wed notes use only grades posted and read back by the 7 AM API timer, not the independent afternoon backup. The run checks that day's class and attendance; notes go into I-Tracker and are reopened to verify. Friday letters draft only after required grade posting is verified and stop for Katherine's approval.",
+          "summary": "The 2:15 closure task starts the notes as soon as the closure finishes, at about 2:30 PM; they wait until the closure has a finished Runs receipt; never let the notes run overlap the closure. Mon/Wed notes use only grades posted and read back by the 7 AM API timer, not the independent afternoon backup. The run checks that day's class and attendance; notes go into I-Tracker and are reopened to verify. Friday letters draft only after required grade posting is verified and stop for Katherine's approval.",
           "your_part": [
             "Check the saved Mon/Wed notes afterward and delete any wrong note.",
             "Approve or change the Friday letter drafts; nothing is entered until you approve."
@@ -462,6 +462,7 @@
     ]
   ],
   "changes": [
+    "December 28: the savings scan is deleted (Katherine: \"Savings scan can be deleted\"). The morning brief is moving to Muse; Claude Duet sends it until one Muse brief is read back. Parent notes and the Friday letter start right after the 2:15 closure; the separate 2:30 task is off.",
     "December 22: scheduled work runs on Sonnet 5.6, including the 6:30 AM loop 2 grading run that was on Opus; Opus only for a complex failure or an architectural change (Katherine: \"Claude thinks Sonnet 5.6 can handle almost all of it with opus researved for complext failures or architectural changes\"). Her Claude Duet Model setting decides what a routine actually runs on.",
     "December 21: Loop 2 starts on its own (Katherine: \"I don't want to be the one to trigger this\"). Scheduled tasks in her main chat: \"loop 2 grading (6:30 AM)\" weekdays; \"loop2 closure (2:15 PM)\" weekdays, which opens Schoology in her UD browser on her work Windows computer with Claude Duet; \"parent notes (2:30 PM Mon/Wed/Fri)\" (Katherine: \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). A Schoology timer posts the morning's Ready batches in the 7 AM hour on weekdays (Katherine: \"its not needed if it runs at 2:15 and 6:30 or 7 am\"), and the closure presses Sync Changes to Infinite Campus. The overnight review runs Sunday through Thursday only, with the weekly review on Sunday night (Katherine: \"Sun to Thu only\"). The savings scan is scheduled for the first Saturday, 7:47 AM, and shows in the next morning brief (Katherine: \"can you schedule the savings scan?\").",
     "December 15: Mon/Wed Biology notes and the Friday letter start when Katherine types \"run notes\" in her main chat after 2:15 PM, which drives her UD Chrome (December 15: \"Yes\"). The cloud scheduled task loop2 notes had no Chrome, stalled, and is off.",
