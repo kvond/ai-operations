@@ -1,7 +1,3 @@
-# github-maintenance (moved)
+# github-maintenance (retired)
 
-The live GitHub account maintenance engine, policy (`retention.yml`), reports, state, and monthly scheduled workflow live exclusively in the **private** repository:
-
-- **`https://github.com/kvond/github-maintenance`**
-
-The duplicate copy that lived here was removed on 2026-12-22 to stop drift and avoid storing private-repository maintenance reports in this public repository (`maintain.py` requires a private host).
+Katherine retired the monthly GitHub account check on December 28, 2026 ([decision](../../ai-ops/DECISIONS.md)). Its engine, rules and past reports stay in the private `kvond/github-maintenance` repository as history. Nothing runs from this folder.
