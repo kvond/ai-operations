@@ -191,6 +191,20 @@ CUSTOM_INSTRUCTIONS = (
 )
 
 
+def skip_note(previous: dict, now: datetime) -> str:
+    """The ledger line for a Sunday when an earlier review issue is still open."""
+    labels = {label["name"] for label in previous.get("labels", [])}
+    if "status: waiting on Katherine" in labels:
+        return ledger_line(now, (
+            f"This week's review was not started, because #{previous['number']} still waits on "
+            "Katherine's setup step and no Copilot report exists. Now: waiting on Katherine. "
+            "Next: once the setup step in the checklist is done, close this issue; the next Sunday starts a new review."))
+    return ledger_line(now, (
+        f"This week's review was not started, because #{previous['number']} is still open. "
+        "Now: it waits to be read and closed. "
+        "Next: the Sunday night weekly review reads the report and closes it."))
+
+
 def copilot_assigned(issue: dict) -> bool:
     logins = {a.get("login", "") for a in issue.get("assignees") or []}
     return bool(logins & {COPILOT, "Copilot"})
@@ -252,10 +266,7 @@ def main() -> int:
     previous = previous_open_review(open_items)
     if previous:
         # One line each Sunday the issue stays open, so the System Hub page shows it is waiting.
-        note = ledger_line(now, (
-            f"This week's review was not started, because #{previous['number']} is still open. "
-            "Now: it waits to be read and closed. "
-            "Next: the Sunday night weekly review reads the report and closes it."))
+        note = skip_note(previous, now)
         print(note)
         if args.publish:
             gh_post(f"repos/{args.repo}/issues/{previous['number']}/comments", {"body": note}, token)

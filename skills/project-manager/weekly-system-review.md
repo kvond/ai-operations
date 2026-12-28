@@ -79,4 +79,4 @@ GitHub starts Copilot only when a person's token assigns the issue; the workflow
 2. **Save it as a secret.** In `kvond/ai-operations`, open Settings, then Secrets and variables, then Actions, then New repository secret. Name it `COPILOT_ASSIGN_TOKEN` and paste the token.
 3. **The model, recommended.** Her December 22, 2026 rule puts scheduled work on Sonnet. On the same page, Variables tab, add a repository variable named `COPILOT_REVIEW_MODEL` with the name of a Sonnet model that Copilot lists. Without it, Copilot chooses its own model, which may cost more credits.
 
-Until the secret exists, the Sunday run fails with a message that names this section. When the token expires, the run fails the same way until she makes a new one.
+Until the secret exists, the Sunday run fails with a message that names this section. When the token expires, the run fails with a GitHub authorization error until she makes a new token and saves it under the same name.

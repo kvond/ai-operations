@@ -75,5 +75,12 @@ class WeeklySystemReviewTest(unittest.TestCase):
         self.assertFalse(w.copilot_assigned({"assignees": None}))
 
 
+    def test_the_skip_line_says_what_the_open_issue_waits_on(self):
+        waiting = {"number": 170, "labels": [{"name": "status: waiting on Katherine"}]}
+        working = {"number": 171, "labels": [{"name": "status: in progress"}]}
+        self.assertIn("no Copilot report exists", w.skip_note(waiting, NOW))
+        self.assertIn("reads the report and closes it", w.skip_note(working, NOW))
+
+
 if __name__ == "__main__":
     unittest.main()
