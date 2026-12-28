@@ -79,7 +79,7 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual((morning["trigger"]["type"], morning["trigger"]["start"], morning["trigger"]["end"]),
                          ("window", "07:00", "08:00"))
         self.assertEqual((backup["trigger"]["type"], backup["trigger"]["start"], backup["trigger"]["end"]),
-                         ("window", "14:20", "14:50"))
+                         ("window", "15:00", "15:30"))
         self.assertFalse(morning["trigger"]["school_day_required"])
         self.assertTrue(morning["status"]["runtime_verified"])
         self.assertEqual(morning["status"]["state"], "trigger_and_output_verified")
@@ -88,7 +88,7 @@ class ScheduleTiming(unittest.TestCase):
         self.assertIn("Batch ID", morning["receipt_contract"]["posted_batch"])
         for job_id, start, end in (
                 ("schoology_api_post_morning", "2026-12-23T07:00:00-05:00", "2026-12-23T08:00:00-05:00"),
-                ("schoology_api_post_backup", "2026-12-23T14:20:00-05:00", "2026-12-23T14:50:00-05:00")):
+                ("schoology_api_post_backup", "2026-12-23T15:00:00-05:00", "2026-12-23T15:30:00-05:00")):
             occurrence = next(i for i in self.items(start, end) if i["id"] == job_id)
             self.assertEqual(occurrence["scheduled_for"], start)
             self.assertEqual(occurrence["action"], "inspect only; no executor claimed or started")
@@ -100,7 +100,8 @@ class ScheduleTiming(unittest.TestCase):
         backup = jobs["schoology_api_post_backup"]
         instructions = " ".join(closure["startup_instructions"])
         self.assertIn("only score poster", instructions)
-        self.assertIn("do not score, stage, import", instructions)
+        self.assertIn("do not score, import", instructions)
+        self.assertIn("stage nothing except that day's due-date zeros", instructions)
         self.assertNotIn("posts a Ready batch", instructions)
         self.assertIn("remain pending until the next authorized closure", self.data["runtime_policy"]["run_order"]["shortcut_rule"])
         self.assertIn("sole score poster", closure["idempotency"])
@@ -114,7 +115,8 @@ class ScheduleTiming(unittest.TestCase):
         loop2 = next(group for group in pieces["groups"] if group["id"] == "loop2")
         closure = next(piece for piece in loop2["pieces"] if piece["id"] == "import")
         self.assertEqual(closure["job_id"], "schoology_chrome_run")
-        self.assertIn("never scores, stages, imports or posts grades", closure["summary"])
+        self.assertIn("never scores, imports or posts grades", closure["summary"])
+        self.assertIn("stages one thing only", closure["summary"])
         self.assertNotIn("import existing Ready batches", closure["summary"])
         self.assertIn("independent 3:00–3:30 PM backup", closure["summary"])
         self.assertIn("gradebook readback", closure["summary"])

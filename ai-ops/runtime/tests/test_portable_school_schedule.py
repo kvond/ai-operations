@@ -29,7 +29,7 @@ class GeneratedSchedule(unittest.TestCase):
         registry = json.loads((ROOT / 'ai-ops/architecture/expected-receipts.json').read_text())
         timer_windows = {item['id']: item for item in registry['timer_windows']}
         self.assertEqual(timer_windows['schoology_api_post_morning']['start'], '07:00')
-        self.assertEqual(timer_windows['schoology_api_post_backup']['start'], '14:20')
+        self.assertEqual(timer_windows['schoology_api_post_backup']['start'], '15:00')
         self.assertNotIn('schoology_api_post_morning', {job['id'] for job in jobs})
         self.assertNotIn('schoology_api_post_backup', {job['id'] for job in jobs})
         self.assertIn('Last run date', timer_windows['schoology_api_post_morning']['receipt_contract']['empty_pass'])
