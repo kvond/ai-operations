@@ -160,7 +160,8 @@
           "intake_sweep",
           "revision_papers_biology",
           "revision_papers_slides",
-          "scan_growth_check"
+          "scan_growth_check",
+          "class_growth_summary"
         ],
         "note": "One cloud routine on her UD Claude account does the Loop 2 work in this order and marks each batch Ready last. It runs on Sonnet 5.6; Opus only for a complex failure or an architectural change (Katherine, 2026-12-22; the rule is in schedule/executors/README.md, Models). It never opens Schoology or I-Tracker. Its prompt is the wake-up in schedule/executors/duet.md (Loop 2: cloud run). Katherine switches the routine to this time, model and prompt; until she does, the routine keeps its old prompt. It runs on weekdays with no school too, so turn-ins from the night before are scored and staged; on those days it skips only what needs a class that day (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Since 2026-12-21 the routine that starts it is the copy \"loop 2 grading (6:30 AM)\" in her main chat (Katherine, 2026-12-21: \"Yes, automate it\"); the older saved loop 2 grading routine is off."
       }
@@ -352,12 +353,13 @@
           4,
           5
         ],
-        "time": "04:27",
+        "time": "04:30",
         "school_day_required": true,
         "action": "authorized_work"
       },
-      "eastern_cadence": "School days, 4:27 a.m. Eastern",
+      "eastern_cadence": "School days, 4:30 a.m. Eastern, by Muse (Katherine, 2026-12-28: \"School days 4:30 a.m. Morning Brief AND School Brief - Muse will do it\"); until Muse's first brief is read back, Claude Duet's saved task still sends it at 4:27",
       "dependencies": [
+        "Muse sends two briefs at 4:30: this Morning School Brief and her personal Morning Brief (Katherine, 2026-12-28). The personal brief follows her personal daily-brief skill, not this school job.",
         "Verify the school calendar before preparing a school-day brief.",
         "Read Posted log and Ready batches; distinguish verified posting from waiting batches.",
         "The brief writes nothing to the Teaching Hub (Katherine, 2026-12-09: \"no hub row needed in morning brief\"). Where it posts after the Claude account that runs Claude Duet closes is not decided."
@@ -1035,6 +1037,98 @@
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-09)"
     },
     {
+      "id": "class_growth_summary",
+      "title": "Class growth summary and teaching note",
+      "loop": 2,
+      "trigger": {
+        "type": "clock",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "time": "06:30",
+        "school_day_required": false,
+        "action": "authorized_work",
+        "started_by": "Cloud routine `loop 2 grading` on her UD Claude account, weekdays 6:30 a.m., on Sonnet 5.6; the run checks the school day itself"
+      },
+      "eastern_cadence": "Weekdays, school or not, last in the Loop 2 cloud run on Sonnet 5.6 (routine loop 2 grading, 6:30 a.m.), right after the scan growth check, for each lesson that completed since the last cutoff; one verified Biology section per run until the first summary is read back (the skill's pilot)",
+      "dependencies": [
+        "Automatic in the Loop 2 cloud run (Katherine, 2026-12-28: \"claude duet should automate this\"). Before this it was a by-hand, read-only preview any AI could run after a completed lesson.",
+        "Until the first summary is read back, one verified Biology section per run, as whole-class-records-and-teaching-notes step 1 says; after that, every section with a completed lesson.",
+        "A lesson is completed for a section when its due date has passed and every turn-in the cloud run can see for it is scored or held. Turn-ins come from the intake records (Submission audit and the scored CSV Upload rows), because the cloud run never opens Schoology.",
+        "Read-only and aggregate: counts and levels from existing records only, no student names, no individual grades, responses or private links; suppress any cell small enough to identify a student.",
+        "Runs after the scan growth check, so returned papers are already counted."
+      ],
+      "skill_urls": [
+        {
+          "title": "Whole-class records and teaching notes",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md"
+        },
+        {
+          "title": "Student feedback (approved dimensions and levels)",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md"
+        },
+        {
+          "title": "Grading Manager",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md"
+        }
+      ],
+      "capabilities": [
+        "Cloud routine with the Google Drive connector signed in to her Red Clay account and the Sheets connector that opens the Grading Checklist, CSV Upload and Biology answers (verified 2026-12-10, schedule/executors/duet.md)",
+        "Read the Master Agenda, class rosters, Submission audit, CSV Upload and Growth record",
+        "Runs tab write (its own row only)"
+      ],
+      "completion_evidence": [
+        "For each completed lesson and section: confirmed turn-ins over the enrolled roster (count and percent), separate concept and writing tables of rated and comparable-pair counts with denominators, and one teaching note labeled a suggestion, all aggregate, written in this job's own Runs row and read back.",
+        "Gaps named instead of guessed: an unreadable source, an unknown turn-in or an unrated record is counted as unavailable, never as a zero or as no growth.",
+        "Read back the Runs row with actual start/finish, lessons covered and lessons held. A configured trigger or passing test is not proof of execution."
+      ],
+      "status": {
+        "state": "trigger_verified_output_unverified",
+        "detail": "Made automatic on 2026-12-28 (Katherine, 2026-12-28: \"claude duet should automate this\"); it runs inside the loop 2 grading cloud run, whose trigger is on. No real summary has been read back yet; the first one is the skill's pilot.",
+        "last_known_executor": "Loop 2 cloud run (UD Claude routine loop 2 grading); output unverified",
+        "runtime_verified": false
+      },
+      "startup_instructions": [
+        "Weekdays with no school still run. Read the Master Agenda only for the due dates it needs. On the first run, with no finished class_growth_summary row yet, the cutoff is 2026-12-28 00:00 Eastern: summarize only lessons whose due date passes after it.",
+        "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
+        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
+        "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
+        "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed filing, scores or imports. Keep student data, bindings and claims in approved school tools, never this repository.",
+        "The writer is the Loop 2 cloud run, last in its order on Sonnet 5.6, after the scan growth check. Any other AI only reads.",
+        "Find each lesson that completed for a section since the last cutoff (Master Agenda for the due date; Submission audit and CSV Upload for its turn-ins). If none, record 0 in the Runs row and stop this job.",
+        "Follow whole-class-records-and-teaching-notes on main: participation over the full enrolled roster, separate concept and writing tables, comparable pairs only, small cells suppressed, and one teaching note labeled a suggestion. Use existing rubric dimensions and levels only.",
+        "Write the summary in this job's own Runs row, aggregate only, and read it back. Write nothing else: no deck, lesson, Agenda, score, chart or feedback record changes."
+      ],
+      "catch_up": "Start from the last verified cutoff (2026-12-28 00:00 Eastern before the first finished row). A lesson already summarized for a section is not summarized again.",
+      "idempotency": "One summary per lesson and section per cutoff; an exact repeat adds no row and changes no count.",
+      "owner_role": "AI in the cloud (UD Claude routine)",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "runs"
+      },
+      "inputs": [
+        "Master Agenda (which lessons completed)",
+        "Class rosters",
+        "Submission audit and CSV Upload (scored turn-ins)",
+        "Growth record (rated levels)"
+      ],
+      "outputs": [
+        "Aggregate class growth summary and teaching note in the Runs row"
+      ],
+      "receipt_location": "Runs tab row, read back; the overnight review carries the teaching note into LAST NIGHT for the Morning Brief",
+      "cost_route": {
+        "now": "chat_plan",
+        "cheapest_that_fits": "Sonnet 5.6 in the Loop 2 cloud run; a script could count after one verified real run",
+        "fallback": "AI for all of it"
+      },
+      "model_level": "Sonnet 5.6 in the Loop 2 cloud run; Opus only for a complex failure or an architectural change",
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-28)"
+    },
+    {
       "id": "schoology_api_post_morning",
       "title": "Schoology API Ready-batch timer (7 AM)",
       "loop": 2,
@@ -1322,6 +1416,8 @@
       ],
       "completion_evidence": [
         "Readiness and one Buy/Bring/Mix or test/Print handoff verified; two future distinct lessons and one past-week progress/block accounted for.",
+        "Every lesson in the window has its title and dates checked against the Agenda and Schoology, with a discrepancy list or \"no discrepancies\"; this replaces the separate after-prep check (Katherine, 2026-12-28: \"can't this be done with the thursday preflight?\").",
+        "A teacher guide is written (Katherine reads it), or its gap named, for every lesson in the window with no reviewed guide (Katherine, 2026-12-28: \"should go with preflight work\").",
         "Read back three results per lesson with evidence in the existing private report. Summarize coverage and unresolved counts by review in the Runs receipt. Missing checks or evidence keep the affected lesson open.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
@@ -1593,8 +1689,9 @@
         "school_day_required": false,
         "action": "direct_request"
       },
-      "eastern_cadence": "On Katherine's request; no clock trigger",
+      "eastern_cadence": "Katherine updates the Agenda herself at the end of the day; an AI edits it only for a specific change she asks for; no clock trigger",
       "dependencies": [
+        "Katherine is the Agenda writer, at the end of the day (Katherine, 2026-12-28: \"me end of day\"). This job covers only a specific change she asks an AI to make.",
         "Exact requested lesson/section/date change and approved Agenda edit access.",
         "Schoology changes are separately carried by the next 2:15 PM closure."
       ],

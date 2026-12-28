@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|---|
 | 🟪 3 | [Nightly Loop 2 check](schedule/README.md) (`nightly_maintenance`) | Folded into overnight_review (11:00 p.m.) on December 10, 2026 (was daily, 10:53 p.m. Eastern) | Relay order · [prompts](schedule/jobs/nightly_maintenance.md) | Folded into the overnight review |
 | 🟪 3 | [Overnight review](schedule/README.md) (`overnight_review`) | Sunday through Thursday nights, 11:00 p.m. Eastern; Sundays add the weekly review; the 1st of each month adds the skill prune (the next run on or after the 1st when the 1st is a Friday or Saturday) | Relay order · [prompts](schedule/jobs/overnight_review.md) | Trigger verified; output not verified |
-| 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:27 a.m. Eastern | Relay order · [prompts](schedule/jobs/morning_brief.md) | Trigger reported; not verified |
+| 🟩 1 | [Morning School Brief](schedule/README.md) (`morning_brief`) | School days, 4:30 a.m. Eastern, by Muse (Katherine, 2026-12-28: "School days 4:30 a.m. Morning Brief AND School Brief - Muse will do it"); until Muse's first brief is read back, Claude Duet's saved task still sends it at 4:27 | Relay order · [prompts](schedule/jobs/morning_brief.md) | Trigger reported; not verified |
 | 🟦 2 | [School intake and CSV staging](schedule/README.md) (`intake_sweep`) | Weekdays, school or not, 6:30 a.m. Eastern, first in the Loop 2 cloud run (routine loop 2 grading, Sonnet 5.6); it reads back to the last verified cutoff, so work turned in late at night, over the weekend or on a day with no school is in | Relay order · [prompts](schedule/jobs/intake_sweep.md) | Trigger verified; output not verified |
 | 🟦 2 | [Biology lesson notes](schedule/README.md) (`biology_lesson_notes`) | Monday and Wednesday after Biology, about 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the 2:15 closure task as soon as the closure finishes, planned for about 2:30), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself | Relay order · [prompts](schedule/jobs/biology_lesson_notes.md) | Trigger verified; output not verified |
 | 🟦 2 | [Biology Lesson Host inline feedback](schedule/README.md) (`lesson_host_dismissal_feedback`) | School days, 2:15–2:59 p.m. Eastern feedback window; the existing timer fires every 5 minutes all day (seen December 9, 2026) | Existing timer; AI inspects only · [prompts](schedule/jobs/lesson_host_dismissal_feedback.md) | Trigger verified; output not verified |
@@ -34,6 +34,7 @@ flowchart LR
 | 🟦 2 | [Biology Lesson Host follow-ups and end-of-cycle papers](schedule/README.md) (`revision_papers_biology`) | Weekdays, school or not, in the Loop 2 cloud run on Sonnet 5.6 after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_biology.md) | Reported broken; repair unverified |
 | 🟦 2 | [Google Slides comments and new-unit papers](schedule/README.md) (`revision_papers_slides`) | Weekdays, school or not, in the Loop 2 cloud run on Sonnet 5.6 after intake (routine loop 2 grading, 6:30 a.m.), so papers are ready to print the next school morning; separate job, shared packet | Relay order · [prompts](schedule/jobs/revision_papers_slides.md) | Reported broken; repair unverified |
 | 🟦 2 | [Scan growth check: returned Revision Papers](schedule/README.md) (`scan_growth_check`) | Weekdays, school or not, last job in the Loop 2 cloud run on Sonnet 5.6 (routine loop 2 grading, 6:30 a.m.), right after the two Revision Paper jobs | Relay order · [prompts](schedule/jobs/scan_growth_check.md) | Trigger verified; output not verified |
+| 🟦 2 | [Class growth summary and teaching note](schedule/README.md) (`class_growth_summary`) | Weekdays, school or not, last in the Loop 2 cloud run on Sonnet 5.6 (routine loop 2 grading, 6:30 a.m.), right after the scan growth check, for each lesson that completed since the last cutoff; one verified Biology section per run until the first summary is read back (the skill's pilot) | Relay order · [prompts](schedule/jobs/class_growth_summary.md) | Trigger verified; output not verified |
 | 🟦 2 | [Schoology API Ready-batch timer (7 AM)](schedule/README.md) (`schoology_api_post_morning`) | Weekdays, during the existing 7:00–8:00 a.m. Apps Script timer window, after Claude Duet's 6:30 a.m. staging run | Existing timer; AI inspects only · [prompts](schedule/jobs/schoology_api_post_morning.md) | Trigger and output independently verified (reported) |
 | 🟦 2 | [Schoology API Ready-batch timer backup (3:00–3:30 PM)](schedule/README.md) (`schoology_api_post_backup`) | Weekdays, in the existing approximately 3:00–3:30 p.m. Apps Script backup window after the 2:15 browser closure (the live timer still runs at about 2:20–2:50 p.m. until its reinstall is read back) | Existing timer; AI inspects only · [prompts](schedule/jobs/schoology_api_post_backup.md) | Trigger reported; not verified |
 | 🟦 2 | [Schoology closure (2:15 PM)](schedule/README.md) (`schoology_chrome_run`) | School days, 2:15 p.m. Eastern, while Katherine is still at school: one UD Chrome run on her work Windows computer, started by the scheduled task "loop2 closure (2:15 PM)"; no Go tap | Relay order · [prompts](schedule/jobs/schoology_chrome_run.md) | Trigger verified; output not verified |
@@ -41,7 +42,7 @@ flowchart LR
 | 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, about 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the 2:15 closure task as soon as the closure finishes, planned for about 2:30); drafts once the morning grade posting is verified and stops at drafts for Katherine | Relay order · [prompts](schedule/jobs/friday_grade_letter.md) | Trigger verified; output not verified |
 | 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Folded into overnight_review (11:00 p.m., Sunday nights since 2026-12-21) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern) | Relay order · [prompts](schedule/jobs/weekly_review.md) | Folded into the overnight review |
 | 🟪 3 | [Weekly system review by GitHub Copilot](schedule/README.md) (`copilot_system_review`) | Sundays, 8:17 a.m. Eastern (9:17 a.m. during daylight saving time, because GitHub's timer runs on UTC); GitHub may start a scheduled workflow some minutes late | GitHub timer; Copilot runs it · [prompts](schedule/jobs/copilot_system_review.md) | New; not run yet |
-| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | On Katherine's request; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
+| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | Katherine updates the Agenda herself at the end of the day; an AI edits it only for a specific change she asks for; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
 
 ## Tracks: which AI does what
 
@@ -49,11 +50,12 @@ Each job by its owner, and what happens when an executor is unavailable. Claude 
 
 | Time | Job | UD Chrome | Cloud routine | If UD Chrome is off | If cloud routines are off |
 |---|---|---|---|---|---|
-| 4:27 AM · School days | [Morning School Brief](schedule/jobs/morning_brief.md) | — | Does it (Morning school brief) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 4:30 AM · School days | [Morning School Brief](schedule/jobs/morning_brief.md) | — | Does it (Morning school brief) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 6:30 AM · Weekdays | [School intake and CSV staging](schedule/jobs/intake_sweep.md) | — | Does it (loop 2 grading) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 6:30 AM · Weekdays | [Biology Lesson Host follow-ups and end-of-cycle papers](schedule/jobs/revision_papers_biology.md) | — | Does it (loop 2 grading) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 6:30 AM · Weekdays | [Google Slides comments and new-unit papers](schedule/jobs/revision_papers_slides.md) | — | Does it (loop 2 grading) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 6:30 AM · Weekdays | [Scan growth check: returned Revision Papers](schedule/jobs/scan_growth_check.md) | — | Does it (loop 2 grading) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
+| 6:30 AM · Weekdays | [Class growth summary and teaching note](schedule/jobs/class_growth_summary.md) | — | Does it (loop 2 grading) | The cloud routine does it. | Waits. AIHS ChatGPT or your personal school ChatGPT can pick it up when you open one, from the handoff in the Runs tab. |
 | 7:00 AM–8:00 AM · Weekdays | [Schoology API Ready-batch timer (7 AM)](schedule/jobs/schoology_api_post_morning.md) | — | — | The existing Schoology API timer posts eligible Ready batches; an AI inspects its receipts. | The existing Schoology API timer posts eligible Ready batches; an AI inspects its receipts. |
 | 2:15 PM–2:59 PM · School days | [Biology Lesson Host inline feedback](schedule/jobs/lesson_host_dismissal_feedback.md) | — | — | Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes. | Runs on its own (the Lesson Host timer); it posts the notes UD Chrome writes. |
 | 2:15 PM · School days | [Schoology closure (2:15 PM)](schedule/jobs/schoology_chrome_run.md) | Does it | — | Waits for UD Chrome. Nothing is entered; the morning brief lists it. | UD Chrome does it. |
@@ -63,7 +65,7 @@ Each job by its owner, and what happens when an executor is unavailable. Claude 
 | 3:00 PM · Thursday | [Two Week Lesson Preparation](schedule/jobs/two_week_prep.md) | — | — | Her OpenAI scheduled task does it; it needs neither UD Chrome nor a cloud routine. | Her OpenAI scheduled task does it; it needs neither UD Chrome nor a cloud routine. |
 | 2:30 PM · Friday | [Friday Biology grades-letter prompt](schedule/jobs/friday_grade_letter.md) | Does it | — | Waits for UD Chrome. Nothing is entered; the morning brief lists it. | UD Chrome does it. |
 | 8:17 AM · Sundays | [Weekly system review by GitHub Copilot](schedule/jobs/copilot_system_review.md) | — | — | A GitHub Actions timer opens the issue and GitHub Copilot does it; it needs neither UD Chrome nor a cloud routine. | A GitHub Actions timer opens the issue and GitHub Copilot does it; it needs neither UD Chrome nor a cloud routine. |
-| When asked · On Katherine's request | [Agenda changes on request](schedule/jobs/agenda_notes.md) | Does it | Does it | When you ask, whichever AI you are talking to does it. | When you ask, whichever AI you are talking to does it. |
+| When asked · Katherine updates the Agenda herself at the end of the day | [Agenda changes on request](schedule/jobs/agenda_notes.md) | Does it | Does it | When you ask, whichever AI you are talking to does it. | When you ask, whichever AI you are talking to does it. |
 | Off · Folded into overnight_review (11:00 p.m.) on December 10 | [Nightly Loop 2 check](schedule/jobs/nightly_maintenance.md) | — | — | Folded into `overnight_review`; it runs as part of that job, not on its own. | Folded into `overnight_review`; it runs as part of that job, not on its own. |
 | Off · Off since December 9 | [After-school brief](schedule/jobs/after_school_brief.md) | — | — | Off. Katherine turned it off; no AI runs it. | Off. Katherine turned it off; no AI runs it. |
 | Off · Folded into overnight_review (11:00 p.m. | [School Operations Weekly Review](schedule/jobs/weekly_review.md) | — | — | Folded into `overnight_review`; it runs as part of that job, not on its own. | Folded into `overnight_review`; it runs as part of that job, not on its own. |
@@ -159,6 +161,7 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 | Biology Lesson Host follow-ups and end-of-cycle papers | AI in the cloud (UD Claude routine) | Source work, Student folders | Follow-up notes on the site, End-of-cycle papers, Cycle revision batch (_S for Cycle 09; revision part from Cycle 10), Packet, Printables link | Runs tab row; the packet reopened and Printables counts read back | Chat plan AI | Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run) | Sonnet 5.6 in the Loop 2 cloud run; Opus only for a complex failure or an architectural change; a comparison it is unsure of is held, not guessed | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Google Slides comments and new-unit papers | AI in the cloud (UD Claude routine) | Source work, Student folders | Staged Slides comments, New-unit papers, Packet, Printables link | Runs tab row; the packet reopened and Printables counts read back | Chat plan AI | Script renders papers and the packet; AI only where wording needs judgment (Decision 9, after one verified real run) | Sonnet 5.6 in the Loop 2 cloud run; Opus only for a complex failure or an architectural change; a comparison it is unsure of is held, not guessed | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Scan growth check: returned Revision Papers | AI in the cloud (UD Claude routine) | Revision Paper scans in SCANS, The answers each paper was written from, Student folders | Growth record rows, Filed scans, Revision Paper extra credit scores in Schoology | Runs tab row; the filed scans reopened, the Ready batch and the Schoology gradebook read back | Chat plan AI | Sonnet 5.6 in the Loop 2 cloud run for the growth judgment (Opus only after a failed retry); scripts only for matching file names, after one verified real run | Sonnet 5.6 in the Loop 2 cloud run for the growth judgment; Opus only after a failed retry or for an architectural change | $0 a month beyond the plans she already pays for (estimated 2026-12-09) |
+| Class growth summary and teaching note | AI in the cloud (UD Claude routine) | Master Agenda (which lessons completed), Class rosters, Submission audit and CSV Upload (scored turn-ins), Growth record (rated levels) | Aggregate class growth summary and teaching note in the Runs row | Runs tab row, read back; the overnight review carries the teaching note into LAST NIGHT for the Morning Brief | Chat plan AI | Sonnet 5.6 in the Loop 2 cloud run; a script could count after one verified real run | Sonnet 5.6 in the Loop 2 cloud run; Opus only for a complex failure or an architectural change | $0 a month beyond the plans she already pays for (estimated 2026-12-28) |
 | Schoology API Ready-batch timer (7 AM) | Existing Red Clay Apps Script Schoology API timer | Ready batches, Schoology CSV Upload | Schoology gradebook, Posted log, Last run date, Runs receipt | Empty pass: today's Last run date timer entry, read back. Posted batch: gradebook readback for every intended cell plus matching Posted log row by Batch ID; timer Runs receipt is also read back. | Script | Existing Apps Script timer | No model: the existing Apps Script timer | $0 a month beyond the plans she already pays for (reported 2026-12-21) |
 | Schoology API Ready-batch timer backup (3:00–3:30 PM) | Existing Red Clay Apps Script Schoology API timer | Ready batches, Schoology CSV Upload | Schoology gradebook, Posted log, Last run date, Runs receipt | Empty pass: today's Last run date timer entry, read back. Posted batch: gradebook readback for every intended cell plus matching Posted log row by Batch ID; timer Runs receipt is also read back. | Script | Existing Apps Script timer | No model: the existing Apps Script timer | $0 a month beyond the plans she already pays for (reported 2026-12-21) |
 | Schoology closure (2:15 PM) | AI driving her Chrome | Schoology Notifications, Due-date and staged-feedback records, Timer receipts when available, For that day's zeros: CSV Upload, Ready batches, Submission audit, SCANS and Biology answers, read in this Chrome | Verified turn-in handoffs, That day's due-date zeros staged in the CSV Upload, with one Ready batches row per class tab and assignment column, Browser-only Schoology updates and sync receipts | Runs tab row with turn-in handoffs, the day's zeros staged (count, Batch IDs, time each was marked Ready), due-date readbacks, staged-feedback delivery and Sync Changes counts; timer receipts follow the separate timer contract | Chat plan AI | The only route: an AI driving that Chrome | Her main chat's model, Sonnet 5.6 (UD Chrome run); Opus only for a complex failure or an architectural change | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
@@ -172,11 +175,11 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 
 Prepare two lessons ahead, build materials, and keep the Agenda and Schoology true.
 
-### Teach, then say what moved
+### Teach, then update the Agenda
 
-Teach Biology from the lesson site and Forensics and A&P from slides. After class, say what was taught or moved so the Agenda stays true.
+Teach Biology from the lesson site and Forensics and A&P from slides. At the end of the day, update the Agenda yourself with what was taught or moved (December 28: "me end of day").
 
-**Your part:** Teach and report lesson changes.
+**Your part:** Teach, and update the Agenda at the end of the day.
 
 [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit)
 
@@ -188,7 +191,7 @@ Get every class two lessons ahead: Agenda, decks, guides, links, supplies and pr
 
 ### Lesson materials and Biology page
 
-Build decks, teacher guides and worksheets together. Build the Biology page from the finished deck, check it and stage a release with rollback ready. A staged rebuild is not a live release.
+Build decks and worksheets together; Thursday prep writes any missing teacher guide. Build the Biology page from the finished deck, check it and stage a release with rollback ready. A staged rebuild is not a live release.
 
 **Your part:** Review the deck and guide. Authorize each Biology page release before it goes live.
 
@@ -204,9 +207,9 @@ Off. Katherine dropped it on December 9, 2026 ("can we drop the 2:20 after schoo
 
 ### Agenda and Schoology updates
 
-Update Agenda notes when Katherine asks, then reopen the exact cells. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
+Katherine updates the Agenda herself at the end of the day; an AI edits it only for a specific change she asks for. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
 
-**Your part:** Say what moved after class.
+**Your part:** Update the Agenda at the end of the day.
 
 [Schoology procedure](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md)
 
@@ -243,6 +246,10 @@ In the Loop 2 cloud run on Sonnet 5.6, after intake, write one revision question
 Last in the Loop 2 cloud run on Sonnet 5.6 (6:30 a.m.): each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column; for a one-per-lesson assignment since December 16, its Revision Paper part), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.
 
 **Your part:** Scan returned papers into SCANS.
+
+### Class growth summary and teaching note
+
+Last in the Loop 2 cloud run on Sonnet 5.6 (6:30 a.m.): for each lesson that completed for a section since the last cutoff, an aggregate class growth summary and one teaching note, written in its own Runs row with no student names; the overnight review carries the teaching note to the Morning Brief. It changes no deck, Agenda, score or chart (December 28: "claude duet should automate this").
 
 ### Lesson Host feedback · Cycle 09 and Cycle 10
 
@@ -345,7 +352,7 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 | Biology lesson feedback | Existing Lesson Host inline feedback; Revision Papers remain a separate lane. |
 | Check feedback on school days | Morning intake counts verified evidence. |
 | 5 AM grades feedback and printing | Two Revision Paper jobs, now in the morning feedback run on Sonnet 5.6 with the scan growth check; outcome still unverified. |
-| 7:10 AM school day and print list | 4:27 morning brief. |
+| 7:10 AM school day and print list | 4:30 morning briefs, school and personal, by Muse once it takes over (Claude Duet sends the school brief at 4:27 until then). |
 | 5:45 AM CSV import prep | Morning intake, then the import in the same morning run. |
 | 4 AM, noon, 2 PM, 8 PM FILES sweeps | Retired; one morning intake, including SCANS. |
 | 8 PM sweep heads-up | Morning intake alert. |
@@ -353,10 +360,10 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 | 2:15 wrap / take home / next | Off; the after-school brief was dropped December 9, 2026. |
 | 2:30 at-home brief | Off; the after-school brief was dropped December 9, 2026. |
 | Thu 3 PM two-week prep | Thursday 3 PM lesson prep. |
-| 3 PM Agenda and Schoology due dates | Agenda on request; due-date reconciliation in the 2:15 PM browser-only closure. |
+| 3 PM Agenda and Schoology due dates | Katherine updates the Agenda at the end of the day; due-date reconciliation in the 2:15 PM browser-only closure. |
 | Mon/Wed/Thu 11 PM maintenance | Overnight review at 11 PM, Sunday through Thursday nights; Sundays add the weekly review. |
 | School-day texts | Off by Katherine's choice. |
-| 6:05 AM whole-class records and teaching notes | Not configured; clarify scope before creating a replacement. |
+| 6:05 AM whole-class records and teaching notes | Automatic since December 28 as the class growth summary, last in the 6:30 AM Loop 2 cloud run. |
 | 9 PM current-work board refresh | Dropped; Open Threads board is not used. |
 
 ## When an AI runs out of usage
@@ -365,6 +372,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 28, afternoon: Thursday prep now checks titles and dates, writes any missing teacher guide and opens the upcoming lesson pages, replacing three separate steps (Katherine: "can't this be done with the thursday preflight?"). Katherine updates the Agenda herself at the end of the day ("me end of day"). The class growth summary runs on its own in the 6:30 AM cloud run ("claude duet should automate this"). The afternoon backup posting pass stays ("Keep the backup").
 - December 28: the savings scan is deleted (Katherine: "Savings scan can be deleted"). The morning brief is moving to Muse; Claude Duet sends it until one Muse brief is read back. Parent notes and the Friday letter start right after the 2:15 closure; the separate 2:30 task is off.
 - December 22: scheduled work runs on Sonnet 5.6, including the 6:30 AM loop 2 grading run that was on Opus; Opus only for a complex failure or an architectural change (Katherine: "Claude thinks Sonnet 5.6 can handle almost all of it with opus researved for complext failures or architectural changes"). Her Claude Duet Model setting decides what a routine actually runs on.
 - December 21: Loop 2 starts on its own (Katherine: "I don't want to be the one to trigger this"). Scheduled tasks in her main chat: "loop 2 grading (6:30 AM)" weekdays; "loop2 closure (2:15 PM)" weekdays, which opens Schoology in her UD browser on her work Windows computer with Claude Duet; "parent notes (2:30 PM Mon/Wed/Fri)" (Katherine: "change the time to 2:15 and the notes to 2:30 so Im still at school"). A Schoology timer posts the morning's Ready batches in the 7 AM hour on weekdays (Katherine: "its not needed if it runs at 2:15 and 6:30 or 7 am"), and the closure presses Sync Changes to Infinite Campus. The overnight review runs Sunday through Thursday only, with the weekly review on Sunday night (Katherine: "Sun to Thu only"). The savings scan is scheduled for the first Saturday, 7:47 AM, and shows in the next morning brief (Katherine: "can you schedule the savings scan?").
