@@ -369,6 +369,8 @@ Three parts can never leave her Chrome: the Schoology run, Biology notes and the
 
 ### The scan job
 
+**Retired December 28, 2026** (Katherine: "Savings scan can be deleted"). The design below is history.
+
 Proposed new job, `savings_scan`, run monthly on the first Saturday as part of the 8 a.m. weekly review. Under "Each AI checks", the first AI with usage claims it.
 
 - **Inputs:** the price table in Section 9; the plans and accounts in use; the skill and plugin catalogs; vendor pages for Anthropic, OpenAI, Google for Education, GitHub and Google Cloud.

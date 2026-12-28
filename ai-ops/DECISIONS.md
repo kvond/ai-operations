@@ -4,6 +4,17 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 28, 2026: the morning brief moves to Muse; the savings scan is deleted
+
+Katherine, December 28, 2026, in a Claude Code session: "morning brief moves out of claude duet to muse"; "Savings scan can be deleted"; "fix the map and times"; "Thursday is scheduled on open ai".
+
+1. **Morning brief: Muse.** The handover is not done: Muse's schedule and access are not set up or checked. Claude Duet stays the one sender until one Muse brief is read back; then its scheduled task is switched off.
+2. **Savings scan: deleted** from the schedule and the map.
+3. **Times.** Parent notes and the Friday letter start right after the 2:15 closure (Katherine, 2026-12-22: "Yes, chain them"); the separate 2:30 task is off. The afternoon Schoology timer keeps its live time, about 2:20 to 2:50 p.m., until its reinstall is read back. Two-week prep on Thursday runs on her OpenAI scheduled task.
+4. **Not decided:** which parts of the overnight review, if any, GitHub Copilot takes over.
+
+Where it lives: [school-schedule.json](../schedule/school-schedule.json) and the [System Map](../SYSTEM_MAP.md).
+
 ## December 28, 2026: the monthly GitHub maintenance check is retired
 
 Katherine, December 28, 2026, in a Claude Code session: "Archive the repo", answering whether to archive `kvond/github-maintenance` and fix the pages that point to it.

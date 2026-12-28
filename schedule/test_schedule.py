@@ -25,7 +25,7 @@ class ScheduleTiming(unittest.TestCase):
                                            sched.parse_instant(end, TZ), calendar or {})
 
     def test_job_count_manual_off_and_folded(self):
-        self.assertEqual(len(self.data["jobs"]), 18)
+        self.assertEqual(len(self.data["jobs"]), 17)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES | {"off"}}
         self.assertEqual(manual, {"agenda_notes"})
         off = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] == "off"}
@@ -203,11 +203,18 @@ class ScheduleTiming(unittest.TestCase):
         sunday = self.items("2026-12-13T00:00:00-05:00", "2026-12-13T23:59:00-05:00")
         self.assertEqual([i["id"] for i in sunday], ["overnight_review"])
 
-    def test_savings_scan_runs_on_the_first_saturday_only(self):
-        first = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
-        self.assertEqual([i["id"] for i in first], ["savings_scan"])
-        month = self.items("2027-01-01T00:00:00-05:00", "2027-01-31T23:59:00-05:00")
-        self.assertEqual([i["scheduled_for"] for i in month if i["id"] == "savings_scan"], ["2027-01-02T07:47:00-05:00"])
+    def test_savings_scan_is_gone(self):
+        # Katherine, 2026-12-28: "Savings scan can be deleted"
+        self.assertNotIn("savings_scan", {j["id"] for j in self.data["jobs"]})
+        self.assertFalse((HERE / "jobs" / "savings_scan.md").exists())
+
+    def test_week_of_month_runs_in_that_week_only(self):
+        job = json.loads(json.dumps(next(j for j in self.data["jobs"] if j["id"] == "overnight_review")))
+        job.update(id="monthly_example")
+        job["trigger"].update(days=[6], week_of_month=1, time="07:47")
+        month = sched.scheduled_occurrences({**self.data, "jobs": [job]}, sched.parse_instant("2027-01-01T00:00:00-05:00", TZ),
+                                            sched.parse_instant("2027-01-31T23:59:00-05:00", TZ), {})
+        self.assertEqual([i["scheduled_for"] for i in month], ["2027-01-02T07:47:00-05:00"])
 
     def test_overnight_review_is_the_one_loop3_night_run(self):
         # Katherine, 2026-12-10: "Yes, build it"
@@ -365,8 +372,7 @@ class Tracks(unittest.TestCase):
         cloud = ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"]
         # Katherine, 2026-12-15: "yes pause the Claude Thursday prep routine"; her OpenAI task runs two_week_prep.
         self.assertNotIn("two_week_prep", routines)
-        self.assertEqual(len(routines), 7)
-        self.assertEqual(routines["savings_scan"], "savings scan")
+        self.assertEqual(len(routines), 6)
         self.assertEqual({routines[j] for j in cloud}, {"loop 2 grading"})
         loop2 = {j["id"] for j in self.data["jobs"] if j["loop"] == 2}
         self.assertEqual(loop2 & set(routines), set(cloud))
@@ -475,7 +481,7 @@ class Tracks(unittest.TestCase):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertNotIn("<", blob)
-        self.assertEqual(len(json.loads(blob)["rows"]), 18)
+        self.assertEqual(len(json.loads(blob)["rows"]), 17)
         self.assertIn("Runs!A1:W'", page)
         self.assertNotIn("A2 ", blob)
 
