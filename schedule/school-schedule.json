@@ -1097,7 +1097,7 @@
         "cheapest_that_fits": "Existing Apps Script timer",
         "fallback": "No alternate score writer; unresolved batches remain Ready and are reported to Duet"
       },
-      "model_level": "No model: a script (the Schoology API timer)",
+      "model_level": "No model: the existing Apps Script timer",
       "cost_estimate": "$0 a month beyond the plans she already pays for (reported 2026-12-21)"
     },
     {
@@ -1163,7 +1163,7 @@
         "cheapest_that_fits": "Existing Apps Script timer",
         "fallback": "No alternate score writer; unresolved batches remain Ready and are reported to Duet"
       },
-      "model_level": "No model: a script (the Schoology API timer)",
+      "model_level": "No model: the existing Apps Script timer",
       "cost_estimate": "$0 a month beyond the plans she already pays for (reported 2026-12-21)"
     },
     {
