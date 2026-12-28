@@ -39,6 +39,7 @@ def card_fields(job):
         ('Outputs', ', '.join(job['outputs'])),
         ('Receipt', job['receipt_location']),
         ('Cost route', f"Now: {ROUTE_NAMES[route['now']]}. Cheapest that fits: {route['cheapest_that_fits']}. Fallback: {route['fallback']}."),
+        ('Model level', job['model_level']),
         ('Estimated cost', job['cost_estimate']),
     ]
 
@@ -256,11 +257,11 @@ def markdown(data, pieces):
     text += tracks_markdown(data, pieces)
     text += handoff_markdown(data)
     led = data['runtime_policy']['ledger']
-    text += ['## Part cards', '', 'Each job\'s owner role, inputs, outputs, where its receipt goes and its cost route ([system architecture, sections 5 and 9](docs/system-architecture.md#5-every-part-understood)). "Runs tab" means the [' + led['name'] + '](' + led['url'] + '). Costs are dated estimates; receipts that report a cost replace them as they come in.', '',
-             '| Job | Owner role | Inputs | Outputs | Receipt | Cost route now | Cheapest that fits | Estimated cost |', '|---|---|---|---|---|---|---|---|']
+    text += ['## Part cards', '', 'Each job\'s owner role, inputs, outputs, where its receipt goes and its cost route ([system architecture, sections 5 and 9](docs/system-architecture.md#5-every-part-understood)). "Runs tab" means the [' + led['name'] + '](' + led['url'] + '). Costs are dated estimates; receipts that report a cost replace them as they come in. Model level is the model an AI should run the job on, from Katherine\'s December 22, 2026 rule: Sonnet 5.6 by default, Opus only for a complex failure or an architectural change, Haiku only where a skill already gives it a trivial step, and no Fable for scheduled work ([Models rule](schedule/executors/README.md#rules-for-every-executor)). It is a guide for each AI and nothing enforces it: a Claude Duet routine runs on the Model setting in her Claude Duet app, and an OpenAI task on the model chosen in OpenAI, so each of those settings should match this column.', '',
+             '| Job | Owner role | Inputs | Outputs | Receipt | Cost route now | Cheapest that fits | Model level | Estimated cost |', '|---|---|---|---|---|---|---|---|---|']
     for j in data['jobs']:
         r = j['cost_route']
-        text.append(f'| {j["title"]} | {j["owner_role"]} | {", ".join(j["inputs"])} | {", ".join(j["outputs"])} | {j["receipt_location"]} | {ROUTE_NAMES[r["now"]]} | {r["cheapest_that_fits"]} | {j["cost_estimate"]} |')
+        text.append(f'| {j["title"]} | {j["owner_role"]} | {", ".join(j["inputs"])} | {", ".join(j["outputs"])} | {j["receipt_location"]} | {ROUTE_NAMES[r["now"]]} | {r["cheapest_that_fits"]} | {j["model_level"]} | {j["cost_estimate"]} |')
     for group in pieces['groups']:
         text += ['', '## '+group['title'], '', group['summary']]
         for p in group['pieces']:
