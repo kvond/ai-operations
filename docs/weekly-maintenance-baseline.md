@@ -10,8 +10,9 @@ links.
 The workflow is `workflow_dispatch` only. It creates or appends new findings to
 one `Weekly maintenance baseline backlog` issue in `ai-operations`; existing
 work is preserved. Duplicate or closed backlog issues cause the run to fail
-visibly. Owners explicitly resolve findings; absence from a later scan is not
-proof of repair. It does not open pull requests,
+visibly. Owners verify a fix, check its box and record the evidence alongside
+the finding without deleting its marker. Absence from a later scan is not proof
+of repair. It does not open pull requests,
 edit source files, change schedules, access school records, or deploy.
 
 Private `lesson-host` and `school-workflow-hub` contents and Actions runs are

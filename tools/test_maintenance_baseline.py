@@ -85,6 +85,29 @@ class ScheduleContractTests(unittest.TestCase):
             },
         )
 
+    def test_invalid_schedule_is_reported_instead_of_crashing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "schedule.json"
+            for content in ('{bad', '{"jobs": "not-an-array"}', '{"jobs": [null]}'):
+                with self.subTest(content=content):
+                    path.write_text(content, encoding="utf-8")
+                    findings = scan_schedule_contract(path, {})
+                    self.assertEqual(findings[0]["category"], "invalid_schedule_contract")
+
+    def test_invalid_job_field_types_are_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "schedule.json"
+            path.write_text(json.dumps({"jobs": [{
+                "id": "sample", "owner_role": 4, "trigger": "wrong",
+                "completion_evidence": "wrong", "outputs": [None],
+                "receipt_location": 1, "skill_urls": ["not an object"],
+            }]}), encoding="utf-8")
+            details = {finding["detail"] for finding in scan_schedule_contract(path, {})}
+        self.assertIn("sample trigger must be an object", details)
+        self.assertIn("sample completion_evidence must be an array", details)
+        self.assertIn("sample outputs entries must be nonempty strings", details)
+        self.assertIn("sample skill entries must contain a URL", details)
+
     @patch("tools.maintenance_baseline.urlopen", side_effect=URLError("offline"))
     def test_actions_api_failure_is_returned_as_incomplete_evidence(self, _urlopen):
         findings, error = fetch_action_runs("kvond/ai-operations")

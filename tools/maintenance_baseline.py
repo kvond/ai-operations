@@ -156,9 +156,30 @@ def scan_markdown_links(roots: dict[str, Path]) -> list[dict[str, str]]:
 def scan_schedule_contract(
     schedule_path: Path, roots: dict[str, Path]
 ) -> list[dict[str, str]]:
-    schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
     findings = []
-    for job in schedule.get("jobs", []):
+
+    def invalid(detail: str) -> None:
+        findings.append(
+            {
+                "category": "invalid_schedule_contract",
+                "repository": "kvond/ai-operations",
+                "path": "schedule/school-schedule.json",
+                "detail": detail,
+            }
+        )
+
+    try:
+        schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        invalid(f"Cannot read schedule JSON: {type(error).__name__}")
+        return findings
+    if not isinstance(schedule, dict) or not isinstance(schedule.get("jobs"), list):
+        invalid("Schedule must have a jobs array")
+        return findings
+    for index, job in enumerate(schedule["jobs"]):
+        if not isinstance(job, dict):
+            invalid(f"Job at index {index} must be an object")
+            continue
         job_id = str(job.get("id", "<missing id>"))
         for field in REQUIRED_JOB_FIELDS:
             value = job.get(field)
@@ -173,16 +194,26 @@ def scan_schedule_contract(
                 )
         trigger = job.get("trigger")
         if trigger is not None and not isinstance(trigger, dict):
-            findings.append(
-                {
-                    "category": "invalid_job_trigger",
-                    "repository": "kvond/ai-operations",
-                    "path": "schedule/school-schedule.json",
-                    "detail": f"{job_id} trigger must be an object",
-                }
-            )
-        for skill in job.get("skill_urls", []):
-            url = skill.get("url", "") if isinstance(skill, dict) else ""
+            invalid(f"{job_id} trigger must be an object")
+        for field in ("owner_role", "receipt_location"):
+            if field in job and not isinstance(job[field], str):
+                invalid(f"{job_id} {field} must be a string")
+        for field in ("completion_evidence", "outputs", "skill_urls"):
+            if field in job and not isinstance(job[field], list):
+                invalid(f"{job_id} {field} must be an array")
+        for field in ("completion_evidence", "outputs"):
+            if isinstance(job.get(field), list) and any(
+                not isinstance(item, str) or not item.strip() for item in job[field]
+            ):
+                invalid(f"{job_id} {field} entries must be nonempty strings")
+        skills = job.get("skill_urls", [])
+        if not isinstance(skills, list):
+            continue
+        for skill in skills:
+            if not isinstance(skill, dict) or not isinstance(skill.get("url"), str) or not skill["url"].strip():
+                invalid(f"{job_id} skill entries must contain a URL")
+                continue
+            url = skill["url"]
             parsed = _github_target(url, roots)
             if parsed is not None:
                 target, _ = parsed
@@ -301,7 +332,7 @@ def render_markdown(findings: list[dict[str, str]], unknowns: list[str]) -> str:
                 location = f"[Actions run]({finding['path']})"
             else:
                 location = f"`{finding['repository']}/{finding['path']}`"
-            lines.append(f"- **{finding['category']}** — {location}: {finding['detail']}")
+            lines.append(f"- [ ] **{finding['category']}** — {location}: {finding['detail']}")
             owner = f"{finding['repository']} maintainer"
             if finding["category"] == "github_actions_run_needs_review":
                 next_action = "Inspect the run and its checks; obtain any required approval, then rerun only if the failure remains relevant."
@@ -332,7 +363,7 @@ def render_markdown(findings: list[dict[str, str]], unknowns: list[str]) -> str:
         lines.extend(
             [
                 f"<!-- maintenance:{marker} -->",
-                f"- {unknown}",
+                f"- [ ] {unknown}",
                 "  - Owner: the authorized repository or workflow owner.",
                 "  - Next: use an approved private read path or registry check; do not widen this workflow's access.",
                 "  - Verify: record the source readback or dependency/test evidence in the authorized destination.",
@@ -366,7 +397,9 @@ def main() -> int:
     else:
         sys.stdout.write(report)
     print(f"Baseline checks completed: {len(findings)} finding(s); {len(unknowns)} scope limit(s).", file=sys.stderr)
-    return 2 if any(item.startswith("Could not read public Actions metadata") for item in unknowns) else 0
+    incomplete = any(item.startswith("Could not read public Actions metadata") for item in unknowns)
+    invalid_schedule = any(item["category"] == "invalid_schedule_contract" for item in findings)
+    return 2 if incomplete or invalid_schedule else 0
 
 
 if __name__ == "__main__":
