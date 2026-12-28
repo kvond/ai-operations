@@ -1,0 +1,3 @@
+# Repository instructions for GitHub Copilot
+
+Use the canonical role name **System Project Manager** in current descriptions, handoffs and reports when that coordination role is assigned. The maintained definitions are in [ai-ops/NAMES.md](../ai-ops/NAMES.md); begin with [AGENTS.md](../AGENTS.md), then read the linked, current [project-manager skill](../skills/project-manager/SKILL.md) and applicable working agreements. Preserve the existing `project-manager` identifier, routes, authorizations and executor assignments. Do not create a second coordination role, change schedules, assume permissions, claim unverified deployment or reproduce the governing instructions here. This is a naming and navigation instruction, not the assignment of autonomous work.
