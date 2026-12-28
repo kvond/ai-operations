@@ -16,7 +16,7 @@ The first run on 2026-12-11 read about 70K tokens of directions, whole sheet tab
 
 Use only these reads. Never read a whole tab or search all of Drive here.
 
-1. **Runs tab** of the Grading Checklist (`1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI`): read the last 40 rows only. Find the newest finished row for each of `intake_sweep`, `revision_papers_biology`, `revision_papers_slides` and `scan_growth_check`, and take its cutoff (column K, Source cutoff). If a job has no finished row in those 40, read the 40 before them, and so on, until you find it. If a row for today is still open, another run is working: stop.
+1. **Runs tab** of the Grading Checklist (`1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI`): read the last 40 rows only. Find the newest finished row for each of `intake_sweep`, `revision_papers_biology`, `revision_papers_slides`, `scan_growth_check` and `class_growth_summary`, and take its cutoff (column K, Source cutoff). If a job has no finished row in those 40, read the 40 before them, and so on, until you find it. If a row for today is still open, another run is working: stop.
 2. **Drive turn-ins:** two searches, each with `excludeContentSnippets: true` and `modifiedTime >` the intake cutoff:
    - `'1dRlC4lB0upbNeW4kZ2SYCIMXsFYpkHkU' in ancestors` (Schoology Google Drive Assignments)
    - `'1l-L12GODM-g_YMyz6ZRN87gk5CUTL8Hh' in ancestors` (FILES; this also covers SCANS)
@@ -28,7 +28,9 @@ Use only these reads. Never read a whole tab or search all of Drive here.
 7. **Biology end of cycle:** if an open Biology cycle's close date (Runs rows with Job `rule_change`, for example "Cycle 09 open until 2026-12-23") is today or past and its end-of-cycle papers have no finished row, `revision_papers_biology` has work.
 8. **Lesson Host follow-ups:** read the private follow-ups sheet (`1NVFpjkHG8UrBL129t6mWcsXZTvQGYLKDPeJBa4dXYfY`) through the Red Clay Drive connector (the Sheets connector cannot open it); any row "for School Claude" newer than the `revision_papers_biology` cutoff means that job has work.
 
-**If none of 2 to 8 finds anything:** write one Runs row, `loop2 cloud run: nothing new since <cutoff>` (Executor: loop 2 grading cloud run), do [section 4](#4-before-you-stop-every-run), and stop. Do not open job pages, skills, the Agenda or the CSV Upload.
+9. **Class growth:** if a lesson's due date for a section has passed since the `class_growth_summary` cutoff (Master Agenda, only the rows for those dates), `class_growth_summary` has work (Katherine, 2026-12-28: "claude duet should automate this").
+
+**If none of 2 to 9 finds anything:** write one Runs row, `loop2 cloud run: nothing new since <cutoff>` (Executor: loop 2 grading cloud run), do [section 4](#4-before-you-stop-every-run), and stop. Do not open job pages, skills, the Agenda or the CSV Upload.
 
 ## 2. Work: only the jobs that have something
 
@@ -40,6 +42,7 @@ Run in this order, and skip a job with nothing new (one Runs row "nothing new si
 | `revision_papers_biology` | new Biology answers, new follow-up rows (gate 8), or the end of an open cycle (gate 7) | [revision_papers_biology.md](../jobs/revision_papers_biology.md) |
 | `revision_papers_slides` | a scored Slides turn-in with no paper yet | [revision_papers_slides.md](../jobs/revision_papers_slides.md) |
 | `scan_growth_check` | a new file in SCANS | [scan_growth_check.md](../jobs/scan_growth_check.md) |
+| `class_growth_summary` | a lesson completed for a section since its cutoff (gate 9) | [class_growth_summary.md](../jobs/class_growth_summary.md) and [whole-class-records-and-teaching-notes](https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md) |
 
 Read each page and skill **once**, and only the section the job needs. Do not re-read them, and do not read pages for jobs with no work.
 

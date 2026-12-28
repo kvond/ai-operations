@@ -184,6 +184,31 @@
       "note": "Generated intent only. New on 2026-12-09; moved to the Loop 2 cloud run on 2026-12-10 (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"). The loop 2 grading routine is on (Katherine, 2026-12-15: \"Yes, mark it on\"): weekdays 6:30 a.m. Eastern (on Opus through 2026-12-22, Sonnet 5.6 after), and its December 15 run finished without an error in her saved routines. No real scan has been read back yet. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
+      "id": "class_growth_summary",
+      "name": "Class growth summary and teaching note",
+      "owner": "Assigned authorized AI",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "time": "06:30",
+      "receipt_due_minutes": 60,
+      "work_bucket": "class_growth_summary",
+      "skill": "schedule/README.md",
+      "procedure_urls": [
+        "https://github.com/kvond/school-skills/blob/main/skills/whole-class-records-and-teaching-notes/SKILL.md",
+        "https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md",
+        "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md"
+      ],
+      "runtime": "runtime_unverified",
+      "receipt_channel_verified": false,
+      "skip_non_school_days": false,
+      "note": "Generated intent only. Made automatic on 2026-12-28 (Katherine, 2026-12-28: \"claude duet should automate this\"); it runs inside the loop 2 grading cloud run, whose trigger is on. No real summary has been read back yet; the first one is the skill's pilot. Verify the saved trigger and receipt path before enabling expectations."
+    },
+    {
       "id": "schoology_chrome_run",
       "name": "Schoology closure (2:15 PM)",
       "owner": "Assigned authorized AI",
