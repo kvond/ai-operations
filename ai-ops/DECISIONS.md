@@ -24,9 +24,23 @@ Katherine, December 28, 2026, in a Claude Code session: "morning brief moves out
 1. **Morning brief: Muse.** The handover is not done: Muse's schedule and access are not set up or checked. Claude Duet stays the one sender until one Muse brief is read back; then its scheduled task is switched off.
 2. **Savings scan: deleted** from the schedule and the map.
 3. **Times.** Parent notes and the Friday letter start right after the 2:15 closure (Katherine, 2026-12-22: "Yes, chain them"); the separate 2:30 task is off. The afternoon Schoology timer keeps its live time, about 2:20 to 2:50 p.m., until its reinstall is read back. Two-week prep on Thursday runs on her OpenAI scheduled task.
-4. **Not decided:** which parts of the overnight review, if any, GitHub Copilot takes over.
+4. **Overnight review: unchanged here.** GitHub Copilot has its own weekly system review (next entry).
 
 Where it lives: [school-schedule.json](../schedule/school-schedule.json) and the [System Map](../SYSTEM_MAP.md).
+
+## December 28, 2026: a weekly system review by GitHub Copilot
+
+Katherine, December 28, 2026, in her Claude Duet main chat: "how can we set up co-pilot to automate the system project manager - that is its looking for errors, ways to be more efficient or cost cutting, anything else it notices". Offered a design (a weekly GitHub timer that assigns Copilot one issue, instructions kept in this repository, report only, fixes as draft pull requests), she answered: "Draft it as designed".
+
+What it means:
+
+1. **A weekly timer.** The `weekly-system-review` workflow runs Sundays at 8:17 a.m. Eastern (9:17 a.m. in summer). It gathers facts from the public repositories, opens one System Hub issue and assigns it to GitHub Copilot with her token. If last week's issue is still open, it writes one ledger line and starts no new Copilot session.
+2. **One checklist any AI can follow.** Copilot follows [weekly-system-review.md](../skills/project-manager/weekly-system-review.md), part of the Project Manager skill, so Claude, Codex or another AI can run the same review by hand. The job is not tied to one AI (her December 1 rule).
+3. **Report only.** Copilot writes the report in its draft pull request, in her report order. A fix is a commit in that pull request and waits for review; nothing merges on its own. The Sunday night weekly review writes the ledger line and closes the issue.
+4. **Her one step.** The workflow needs a fine-grained token she makes and saves as the secret `COPILOT_ASSIGN_TOKEN`, because GitHub starts Copilot only for an assignment made with a person's token. Until then the Sunday run fails visibly and spends nothing.
+5. **Cost, an estimate.** Each Copilot session uses AI credits from her Copilot Pro allowance, which GitHub gives as 1,500 credits a month at $0.01 each, charged by model and tokens (GitHub, Usage-based billing for individuals, read 2026-12-28). The first run's use is to be recorded. Actions minutes are free in this public repository. Setting `COPILOT_REVIEW_MODEL` to a Sonnet model keeps the job under her December 22 model rule.
+
+Where it lives: the [checklist](../skills/project-manager/weekly-system-review.md), the [Project Manager skill](../skills/project-manager/SKILL.md#weekly-system-review), `copilot_system_review` in [school-schedule.json](../schedule/school-schedule.json) and the [System Map](../SYSTEM_MAP.md), Part C of the [overnight review](../schedule/executors/duet.md#part-c-sundays-only-the-weekly-review), and `.github/workflows/weekly-system-review.yml`.
 
 ## December 28, 2026: name the coordination role System Project Manager
 

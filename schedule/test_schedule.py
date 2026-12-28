@@ -25,7 +25,7 @@ class ScheduleTiming(unittest.TestCase):
                                            sched.parse_instant(end, TZ), calendar or {})
 
     def test_job_count_manual_off_and_folded(self):
-        self.assertEqual(len(self.data["jobs"]), 18)
+        self.assertEqual(len(self.data["jobs"]), 19)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES | {"off"}}
         self.assertEqual(manual, {"agenda_notes"})
         off = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] == "off"}
@@ -36,8 +36,8 @@ class ScheduleTiming(unittest.TestCase):
     def test_eastern_dst_uses_local_wall_clock(self):
         winter = self.items("2026-12-04T00:00:00-05:00", "2026-12-04T23:59:00-05:00")
         summer = self.items("2026-07-06T00:00:00-04:00", "2026-07-06T23:59:00-04:00")
-        self.assertEqual(next(i for i in winter if i["id"] == "morning_brief")["scheduled_for"], "2026-12-04T04:27:00-05:00")
-        self.assertEqual(next(i for i in summer if i["id"] == "morning_brief")["scheduled_for"], "2026-07-06T04:27:00-04:00")
+        self.assertEqual(next(i for i in winter if i["id"] == "morning_brief")["scheduled_for"], "2026-12-04T04:30:00-05:00")
+        self.assertEqual(next(i for i in summer if i["id"] == "morning_brief")["scheduled_for"], "2026-07-06T04:30:00-04:00")
 
     def test_verified_closure_suppresses_school_jobs_only(self):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})
@@ -202,7 +202,8 @@ class ScheduleTiming(unittest.TestCase):
         items = self.items("2026-12-12T00:00:00-05:00", "2026-12-12T23:59:00-05:00")
         self.assertEqual([i["id"] for i in items], [])
         sunday = self.items("2026-12-13T00:00:00-05:00", "2026-12-13T23:59:00-05:00")
-        self.assertEqual([i["id"] for i in sunday], ["overnight_review"])
+        # Katherine, 2026-12-28: "Draft it as designed" (the Sunday morning Copilot review).
+        self.assertEqual([i["id"] for i in sunday], ["copilot_system_review", "overnight_review"])
 
     def test_savings_scan_is_gone(self):
         # Katherine, 2026-12-28: "Savings scan can be deleted"
@@ -480,11 +481,23 @@ class Tracks(unittest.TestCase):
         bad["runtime_policy"]["loop_workers"]["loops"][0]["how_to"] = "schedule/executors/missing.md"
         self.assertTrue(self.tracks.check_loop_workers(bad))
 
+    def test_copilot_review_runs_from_its_github_timer(self):
+        # Katherine, 2026-12-28: "Draft it as designed".
+        job = next(j for j in self.data["jobs"] if j["id"] == "copilot_system_review")
+        self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "none", "github": "runs"})
+        self.assertEqual(self.tracks.outcome(job, False, False), ("runs", self.tracks.GITHUB_RUNS))
+        workflow = (HERE.parent / ".github/workflows/weekly-system-review.yml").read_text()
+        self.assertIn('cron: "17 13 * * 0"', workflow)
+        self.assertIn("secrets.COPILOT_ASSIGN_TOKEN", workflow)
+        bad = self.copy.deepcopy(self.data)
+        next(j for j in bad["jobs"] if j["id"] == "copilot_system_review")["tracks"]["github"] = "sometimes"
+        self.assertTrue(any("bad github" in p for p in self.tracks.check(bad)))
+
     def test_phone_page_embeds_plan_safely_and_holds_no_run_data(self):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertNotIn("<", blob)
-        self.assertEqual(len(json.loads(blob)["rows"]), 18)
+        self.assertEqual(len(json.loads(blob)["rows"]), 19)
         self.assertIn("Runs!A1:W'", page)
         self.assertNotIn("A2 ", blob)
 

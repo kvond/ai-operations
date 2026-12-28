@@ -42,6 +42,8 @@ jobs:
         run: python tools/skills_audit.py --path skills
       - name: Weekly maintenance baseline tests
         run: python -m unittest tools.test_maintenance_baseline
+      - name: Weekly system review tests
+        run: python -m unittest tools.test_weekly_system_review
       - name: Runtime tests, including the run receipt tests
         run: python -m unittest discover -s ai-ops/runtime/tests
       - name: Slack gateway tests

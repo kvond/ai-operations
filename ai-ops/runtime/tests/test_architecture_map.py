@@ -144,7 +144,7 @@ class ArchitectureMapTests(unittest.TestCase):
         self.assertEqual(self.stderr, '')
 
     def test_unreadable_output_keeps_its_exit_codes(self):
-        """Exit 1 for a fresh snapshot; exit 2 once freshness has failed."""
+        """Exit 1 for a past or current snapshot; exit 2 once a future-dated snapshot has failed."""
         real_exists = Path.exists
         def exists_denied(path, *args, **kwargs):
             if path == self.output: raise PermissionError(13, 'Permission denied', str(path))
@@ -154,7 +154,7 @@ class ArchitectureMapTests(unittest.TestCase):
                  'exists() denied': (lambda: None, exists_denied, 'PermissionError')}
         fresh_data = deepcopy(self.data)
         for name, (make, exists, error) in cases.items():
-            for change, expected in ((None, 1), (timedelta(days=-2), 2), (timedelta(days=1), 2)):
+            for change, expected in ((None, 1), (timedelta(days=-2), 1), (timedelta(days=1), 2)):
                 with self.subTest(output=name, change=change):
                     self.data = deepcopy(fresh_data)
                     if change is not None: self.dated(change)
@@ -167,16 +167,17 @@ class ArchitectureMapTests(unittest.TestCase):
                     if expected == 1:
                         self.assertEqual(self.stderr.strip(), f'Map input invalid or unavailable: {error}')
                     else:
-                        self.assertNamesOnly('old' if change < timedelta(0) else 'future')
+                        self.assertNamesOnly('future')
                         self.assertIn(f'output could not be checked: {self.output} ({error})', self.stderr)
 
     def test_check_age_edges_are_inclusive_and_exact(self):
-        """The operational window includes exactly 24 hours ago and exactly now."""
+        """Any past snapshot passes, including one older than 24 hours; one microsecond in the future fails."""
         frozen_at = datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc)
         class FrozenClock(datetime):
             @classmethod
             def now(cls, tz=None): return frozen_at.astimezone(tz)
-        cases = [(timedelta(hours=-24, microseconds=-1), 2, ('old',)),
+        cases = [(timedelta(days=-400), 0, ()),
+                 (timedelta(hours=-24, microseconds=-1), 0, ()),
                  (timedelta(hours=-24), 0, ()),
                  (timedelta(0), 0, ()),
                  (timedelta(microseconds=1), 2, ('future',))]

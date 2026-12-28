@@ -1,6 +1,6 @@
 """Render the reference-only optimized-system audit. No network or work execution."""
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import html
 import json
 from pathlib import Path
@@ -331,7 +331,7 @@ def render_observations(data):
         '```sh', 'python3 ai-ops/runtime/architecture_map.py', 'python3 ai-ops/runtime/architecture_map.py --check',
         'python3 ai-ops/runtime/architecture_map.py --check-render',
         "python3 -m unittest discover -s ai-ops/runtime/tests -p 'test_architecture_map.py' -v", '```', '',
-        'Both checks return 2 for drift or a missing document. The operational `--check` also returns 2 when the snapshot is older than 24 hours or dated in the future. `--check-render` checks document consistency only, without a wall-clock requirement. Invalid input returns 1. Updating the clock field alone does not refresh evidence. The renderer never fetches sources, invokes AI, posts to Slack, starts work, acquires a lease or changes a schedule.', '',
+        'Both checks return 2 for drift or a missing document. `--check` also returns 2 when the snapshot is dated in the future; the age of these dated observations is not checked, because they are history. `--check-render` checks document consistency only. Invalid input returns 1. Updating the clock field alone does not refresh evidence. The renderer never fetches sources, invokes AI, posts to Slack, starts work, acquires a lease or changes a schedule.', '',
         'Dot can invoke this checked-in renderer after a verified evidence update, check the result, and submit changed source through the existing reviewed PR path. Link the optimized-system audit in the existing project thread. No automatic Dot refresh or daily report execution is established by publishing this implementation.', '',
         '## Authorities and boundaries', '',
         'The optimized-system audit is a reference projection, not a second posting log, checklist or execution authority. See the [current handoff](../HANDOFF.md), [ownership guide](../worker-registry/roles-and-schedules.md), [workflow contracts](../workflow-contracts/INDEX.md), [routing interface](../runtime/README.md), and [review/merge policy](../review-and-merge.md).', '',
@@ -362,10 +362,9 @@ def main(argv=None):
         if args.check or args.check_render:
             failed = []
             if args.check:
-                age = datetime.now(timezone.utc) - instant(data['updated_at'])
-                if age > timedelta(hours=24):
-                    failed.append(f"snapshot too old: updated_at {data['updated_at']} is older than 24 hours")
-                elif age < timedelta(0):
+                # The dated observations are history, so their age is not a failure (Katherine,
+                # 2026-12-28: "17a"); a future date is still invalid input.
+                if datetime.now(timezone.utc) < instant(data['updated_at']):
                     failed.append(f"snapshot dated in the future: updated_at {data['updated_at']} is later than now")
             try:
                 if not args.output.exists():
@@ -387,7 +386,7 @@ def main(argv=None):
             if args.check_render:
                 print('Map matches its validated data file; operational freshness was not checked.')
             else:
-                print('Map matches its validated data file and passes the snapshot age check.')
+                print('Map matches its validated data file.')
         else:
             args.output.write_text(rendered)
             print('Rendered the reference map; no sources checked or workflows executed.')

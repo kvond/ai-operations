@@ -130,6 +130,8 @@ Follow the [Run-through](../../skills/project-manager/SKILL.md#run-through) in t
 
 Follow [improve-system](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo, through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT, and one line for API spend, `API this week: $X over N runs`, as [the weekly API total](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md) says (Katherine, 2026-12-21: "I'm trying to decide if the API runs are worth it").
 
+Also read the morning's open "Weekly system review" issue and its draft pull request from GitHub Copilot ([weekly-system-review.md](../../skills/project-manager/weekly-system-review.md#after-the-review)). Write its ledger line, take into the batch only findings its pull request does not already hold, and close the issue once the report is read (Katherine, 2026-12-28: "Draft it as designed").
+
 ### Part D, the 1st of each month (or the Sunday after it, when the 1st is a Friday or Saturday): the skill prune
 
 Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md#8-monthly-skill-prune), as its own commits in the same batch pull request. Never delete a file.
