@@ -1091,7 +1091,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and Ready batches wait for the timer's next pass.",
+        "Weekdays with no school still run. Read the Master Agenda only for the due dates it needs. On the first run, with no finished class_growth_summary row yet, the cutoff is 2026-12-28 00:00 Eastern: summarize only lessons whose due date passes after it.",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
@@ -1101,7 +1101,7 @@
         "Follow whole-class-records-and-teaching-notes on main: participation over the full enrolled roster, separate concept and writing tables, comparable pairs only, small cells suppressed, and one teaching note labeled a suggestion. Use existing rubric dimensions and levels only.",
         "Write the summary in this job's own Runs row, aggregate only, and read it back. Write nothing else: no deck, lesson, Agenda, score, chart or feedback record changes."
       ],
-      "catch_up": "Start from the last verified cutoff; a lesson already summarized for a section is not summarized again unless new scored work for it arrived, and then the new row says it replaces the earlier one.",
+      "catch_up": "Start from the last verified cutoff (2026-12-28 00:00 Eastern before the first finished row). A lesson already summarized for a section is not summarized again.",
       "idempotency": "One summary per lesson and section per cutoff; an exact repeat adds no row and changes no count.",
       "owner_role": "AI in the cloud (UD Claude routine)",
       "tracks": {
@@ -1414,8 +1414,8 @@
       ],
       "completion_evidence": [
         "Readiness and one Buy/Bring/Mix or test/Print handoff verified; two future distinct lessons and one past-week progress/block accounted for.",
-        "Every lesson in the window has its title and dates checked against the Agenda and Schoology, with a discrepancy list or \"no discrepancies\"; this replaces the separate after-prep check (Katherine, 2026-12-28: \"can't this be done with the thursday preflight?\"). The Thursday 11 p.m. overnight review reads the prep report as the independent check.",
-        "A teacher guide is written, or its gap named, for every lesson in the window with no reviewed guide (Katherine, 2026-12-28: \"should go with preflight work\").",
+        "Every lesson in the window has its title and dates checked against the Agenda and Schoology, with a discrepancy list or \"no discrepancies\"; this replaces the separate after-prep check (Katherine, 2026-12-28: \"can't this be done with the thursday preflight?\").",
+        "A teacher guide is written (Katherine reads it), or its gap named, for every lesson in the window with no reviewed guide (Katherine, 2026-12-28: \"should go with preflight work\").",
         "Read back three results per lesson with evidence in the existing private report. Summarize coverage and unresolved counts by review in the Runs receipt. Missing checks or evidence keep the affected lesson open.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],

@@ -8,7 +8,7 @@ Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/
 
 Katherine's notes on the full schedule, December 28, 2026, in a Claude Code session:
 
-1. **Independent title and date check:** "can't this be done with the thursday preflight?" Thursday prep (`two_week_prep`) now checks every lesson's title and dates against the Agenda and Schoology. The Thursday 11 p.m. overnight review reads its report as the independent check. The separate step is gone; it had never run.
+1. **Independent title and date check:** "can't this be done with the thursday preflight?" Thursday prep (`two_week_prep`) now checks every lesson's title and dates against the Agenda and Schoology. The separate step is gone; it had never run.
 2. **Teacher Guide:** "should go with preflight work." Thursday prep writes the guide, or names the gap, for any lesson in its window with no reviewed guide.
 3. **Lesson site daily check:** "do we still need this? isn't this preflight?" Thursday prep opens the upcoming Biology Lesson Host pages and day links. The separate step is gone; it was on demand and had no task. The read-only check in lesson-site-release stays available when she asks.
 4. **Agenda:** "me end of day." Katherine updates the Agenda herself at the end of the day. An AI edits it only for a specific change she asks for; the next 2:15 closure carries due-date changes into Schoology.

@@ -42,7 +42,7 @@ class ScheduleTiming(unittest.TestCase):
     def test_verified_closure_suppresses_school_jobs_only(self):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})
         # Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run":
-        # the Loop 2 cloud run's four jobs run on a weekday with no school; the Chrome steps do not.
+        # the Loop 2 cloud run's five jobs run on a weekday with no school; the Chrome steps do not.
         # Dec 25, 2026 is a Friday; the overnight review runs Sunday through Thursday only (Katherine, 2026-12-21: "Sun to Thu only").
         self.assertEqual([i["id"] for i in items],
                          ["class_growth_summary", "intake_sweep", "revision_papers_biology", "revision_papers_slides",
@@ -130,7 +130,8 @@ class ScheduleTiming(unittest.TestCase):
 
         due_dates = next(row for row in pieces["retired_jobs"]
                          if row[0] == "3 PM Agenda and Schoology due dates")
-        self.assertIn("Agenda on request", due_dates[1])
+        # Katherine, 2026-12-28: "me end of day" (she updates the Agenda; an AI only on her request).
+        self.assertIn("Katherine updates the Agenda at the end of the day", due_dates[1])
         self.assertIn("2:15 PM browser-only closure", due_dates[1])
         self.assertNotIn("morning Chrome", due_dates[1])
 

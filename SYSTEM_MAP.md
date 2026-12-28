@@ -172,11 +172,11 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 
 Prepare two lessons ahead, build materials, and keep the Agenda and Schoology true.
 
-### Teach, then say what moved
+### Teach, then update the Agenda
 
-Teach Biology from the lesson site and Forensics and A&P from slides. After class, say what was taught or moved so the Agenda stays true.
+Teach Biology from the lesson site and Forensics and A&P from slides. At the end of the day, update the Agenda yourself with what was taught or moved (December 28: "me end of day").
 
-**Your part:** Teach and report lesson changes.
+**Your part:** Teach, and update the Agenda at the end of the day.
 
 [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit)
 
@@ -188,7 +188,7 @@ Get every class two lessons ahead: Agenda, decks, guides, links, supplies and pr
 
 ### Lesson materials and Biology page
 
-Build decks, teacher guides and worksheets together. Build the Biology page from the finished deck, check it and stage a release with rollback ready. A staged rebuild is not a live release.
+Build decks and worksheets together; Thursday prep writes any missing teacher guide. Build the Biology page from the finished deck, check it and stage a release with rollback ready. A staged rebuild is not a live release.
 
 **Your part:** Review the deck and guide. Authorize each Biology page release before it goes live.
 
@@ -204,9 +204,9 @@ Off. Katherine dropped it on December 9, 2026 ("can we drop the 2:20 after schoo
 
 ### Agenda and Schoology updates
 
-Update Agenda notes when Katherine asks, then reopen the exact cells. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
+Katherine updates the Agenda herself at the end of the day; an AI edits it only for a specific change she asks for. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
 
-**Your part:** Say what moved after class.
+**Your part:** Update the Agenda at the end of the day.
 
 [Schoology procedure](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md)
 
@@ -243,6 +243,10 @@ In the Loop 2 cloud run on Sonnet 5.6, after intake, write one revision question
 Last in the Loop 2 cloud run on Sonnet 5.6 (6:30 a.m.): each returned Revision Paper scan in SCANS is matched once, judged for growth against the answer the paper was written from (unsure comparisons held), filed in the student's folder, graded for revision completion in the lesson's extra credit Revision Paper column (a Biology end-of-cycle paper: the cycle's Revision Paper column; for a one-per-lesson assignment since December 16, its Revision Paper part), then imported into Schoology (Katherine, December 9). The 2:15 run judges no growth. Trigger off until she turns it on.
 
 **Your part:** Scan returned papers into SCANS.
+
+### Class growth summary and teaching note
+
+Last in the Loop 2 cloud run on Sonnet 5.6 (6:30 a.m.): for each lesson that completed for a section since the last cutoff, an aggregate class growth summary and one teaching note, written in its own Runs row with no student names; the overnight review carries the teaching note to the Morning Brief. It changes no deck, Agenda, score or chart (December 28: "claude duet should automate this").
 
 ### Lesson Host feedback · Cycle 09 and Cycle 10
 
@@ -353,10 +357,10 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 | 2:15 wrap / take home / next | Off; the after-school brief was dropped December 9, 2026. |
 | 2:30 at-home brief | Off; the after-school brief was dropped December 9, 2026. |
 | Thu 3 PM two-week prep | Thursday 3 PM lesson prep. |
-| 3 PM Agenda and Schoology due dates | Agenda on request; due-date reconciliation in the 2:15 PM browser-only closure. |
+| 3 PM Agenda and Schoology due dates | Katherine updates the Agenda at the end of the day; due-date reconciliation in the 2:15 PM browser-only closure. |
 | Mon/Wed/Thu 11 PM maintenance | Overnight review at 11 PM, Sunday through Thursday nights; Sundays add the weekly review. |
 | School-day texts | Off by Katherine's choice. |
-| 6:05 AM whole-class records and teaching notes | Not configured; clarify scope before creating a replacement. |
+| 6:05 AM whole-class records and teaching notes | Automatic since December 28 as the class growth summary, last in the 6:30 AM Loop 2 cloud run. |
 | 9 PM current-work board refresh | Dropped; Open Threads board is not used. |
 
 ## When an AI runs out of usage
@@ -365,6 +369,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 28, afternoon: Thursday prep now checks titles and dates, writes any missing teacher guide and opens the upcoming lesson pages, replacing three separate steps (Katherine: "can't this be done with the thursday preflight?"). Katherine updates the Agenda herself at the end of the day ("me end of day"). The class growth summary runs on its own in the 6:30 AM cloud run ("claude duet should automate this"). The afternoon backup posting pass stays ("Keep the backup").
 - December 28: the savings scan is deleted (Katherine: "Savings scan can be deleted"). The morning brief is moving to Muse; Claude Duet sends it until one Muse brief is read back. Parent notes and the Friday letter start right after the 2:15 closure; the separate 2:30 task is off.
 - December 22: scheduled work runs on Sonnet 5.6, including the 6:30 AM loop 2 grading run that was on Opus; Opus only for a complex failure or an architectural change (Katherine: "Claude thinks Sonnet 5.6 can handle almost all of it with opus researved for complext failures or architectural changes"). Her Claude Duet Model setting decides what a routine actually runs on.
 - December 21: Loop 2 starts on its own (Katherine: "I don't want to be the one to trigger this"). Scheduled tasks in her main chat: "loop 2 grading (6:30 AM)" weekdays; "loop2 closure (2:15 PM)" weekdays, which opens Schoology in her UD browser on her work Windows computer with Claude Duet; "parent notes (2:30 PM Mon/Wed/Fri)" (Katherine: "change the time to 2:15 and the notes to 2:30 so Im still at school"). A Schoology timer posts the morning's Ready batches in the 7 AM hour on weekdays (Katherine: "its not needed if it runs at 2:15 and 6:30 or 7 am"), and the closure presses Sync Changes to Infinite Campus. The overnight review runs Sunday through Thursday only, with the weekly review on Sunday night (Katherine: "Sun to Thu only"). The savings scan is scheduled for the first Saturday, 7:47 AM, and shows in the next morning brief (Katherine: "can you schedule the savings scan?").
