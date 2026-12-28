@@ -180,7 +180,10 @@ def scan_schedule_contract(
         if not isinstance(job, dict):
             invalid(f"Job at index {index} must be an object")
             continue
-        job_id = str(job.get("id", "<missing id>"))
+        job_id = job.get("id")
+        if not isinstance(job_id, str) or not job_id.strip():
+            invalid(f"Job at index {index} must have a nonempty string id")
+            job_id = f"<job at index {index}>"
         for field in REQUIRED_JOB_FIELDS:
             value = job.get(field)
             if value is None or value == "" or value == [] or value == {}:

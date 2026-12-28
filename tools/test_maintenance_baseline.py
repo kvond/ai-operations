@@ -108,6 +108,15 @@ class ScheduleContractTests(unittest.TestCase):
         self.assertIn("sample outputs entries must be nonempty strings", details)
         self.assertIn("sample skill entries must contain a URL", details)
 
+    def test_job_identifier_must_be_a_nonempty_string(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "schedule.json"
+            for value in (None, 42, ""):
+                with self.subTest(value=value):
+                    path.write_text(json.dumps({"jobs": [{"id": value}]}), encoding="utf-8")
+                    findings = scan_schedule_contract(path, {})
+                    self.assertTrue(any("nonempty string id" in item["detail"] for item in findings))
+
     @patch("tools.maintenance_baseline.urlopen", side_effect=URLError("offline"))
     def test_actions_api_failure_is_returned_as_incomplete_evidence(self, _urlopen):
         findings, error = fetch_action_runs("kvond/ai-operations")
