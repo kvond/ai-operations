@@ -4,6 +4,12 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 28, 2026: name the coordination role System Project Manager
+
+Katherine approved **System Project Manager** as the canonical display name for the role previously known as Playbook Steward, including in GitHub Copilot and other AI handoffs. Keep the existing `project-manager` skill identifier and triggers, Executive and operational ownership, schedules, review requirements and permissions unchanged. Copilot can use this role name when assigned; this does not create or activate an agent, confer access, or schedule recurring work.
+
+Where it lives: [canonical names](NAMES.md), the [existing project-manager skill](../skills/project-manager/SKILL.md), and the repository's Copilot instructions. Historical quotations retain their original wording.
+
 ## December 28, 2026: the monthly GitHub maintenance check is retired
 
 Katherine, December 28, 2026, in a Claude Code session: "Archive the repo", answering whether to archive `kvond/github-maintenance` and fix the pages that point to it.
