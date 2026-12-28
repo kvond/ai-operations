@@ -21,6 +21,7 @@ DAY_NAMES = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 STATES = {
     'trigger_reported_unverified': 'Trigger reported; not verified',
     'trigger_verified_output_unverified': 'Trigger verified; output not verified',
+    'trigger_and_output_verified': 'Trigger and output independently verified (reported)',
     'reported_broken_unverified_repair': 'Reported broken; repair unverified',
     'on_demand_runtime_unverified': 'When asked; outcome unverified',
     'not_started': 'New; not run yet',
@@ -58,11 +59,11 @@ TRIGGER_TEXT = {
     'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
     'notes_on_own': 'Starts on its own at the clock time once Biology met, with no prompt and no reply; the run finds that day\'s attendance itself (Katherine, 2026-12-14). Notes go in without her approval; she checks them afterward.',
     'draft_for_approval': 'Starts on its own at the clock time once its inputs are verified, with no reply from Katherine. It stops at drafts: nothing is entered or sent until Katherine approves them.',
-    'chrome_run': 'On school days at 2:15 p.m., after the Loop 2 cloud run has marked its batches Ready, a scheduled task in her main chat starts the closure: UD Chrome on her work Windows computer, signed in to Red Clay Schoology, posts what the 7 AM timer has not and syncs to Infinite Campus (Katherine, 2026-12-21: "change the time to 2:15"). No Go tap; she can also start it by typing loop2 closure.',
+    'chrome_run': 'On school days at 2:15 p.m., after the Loop 2 cloud run has marked validated batches Ready, a scheduled task in her main chat starts the browser-only closure: UD Chrome on her work Windows computer records turn-ins, stages that day\'s due-date zeros in the CSV Upload for the timer\'s afternoon pass, handles due dates and staged-feedback delivery, and presses Sync Changes in Schoology. The existing API timer alone posts eligible Ready batches in its 7 a.m. run and independent 3:00–3:30 p.m. backup; the backup follows this closure, so later posts remain pending sync until the next authorized closure. No grade is posted in Chrome. No Go tap; she can also start it by typing loop2 closure.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
     'off': 'Off. Katherine turned this job off and its routine is switched off. Nothing starts it; do not run it.',
     'folded': 'Folded into `overnight_review`, the 11 PM overnight review (Katherine, 2026-12-10: "Yes, build it"). Nothing starts it on its own; do not run it. A run started for it writes one Runs row, "not run: folded into overnight_review", and stops.',
-    'existing_timer_only': 'Inspect the existing Lesson Host timer window only. Do not poll, replay ticks or request a new timer.',
+    'existing_timer_only': 'This is an inventory of an existing timer window only. Do not poll, replay ticks or request a new timer.',
 }
 
 def designated(data):
@@ -215,13 +216,13 @@ def handoff_markdown(data):
 def tracks_markdown(data, pieces):
     rows = tracks.plan(data)
     text = ['', '## Tracks: which AI does what', '',
-            'Each job by the AI that does it, and what happens when one is out. **UD Chrome** is Claude in Chrome in her UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive, the only AI that can open Schoology, I-Tracker and her school Drive. A **cloud routine** is a saved Claude Duet schedule: it wakes Claude in the cloud, which opens the job file on GitHub and works through her connectors, with no browser. An **OpenAI scheduled task** is a saved task in her OpenAI account; a job that has one runs whether or not UD Chrome or the cloud routines are on, so both scenario columns say so. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); on claude.ai it is the Schedule section of her private [School dashboard]('+pieces['live_map']+'), whose plan rows the 11 p.m. `overnight_review` copies from schedule/phone-map.html on main, with the last runs live from the Runs tab and the routine states copied in by the 4:27 a.m. morning brief, so nobody republishes it (Katherine, 2026-12-15; [schedule README](schedule/README.md#keep-the-live-map-current)).', '',
+            'Each job by its owner, and what happens when an executor is unavailable. Claude Duet owns Loop 2 grading and feedback staging; the existing Schoology API timer posts eligible staged scores; UD Chrome handles the 2:15 browser closure. **UD Chrome** is Claude in Chrome in her UD Chrome profile, signed in to Red Clay Schoology and Drive. A **cloud routine** is a saved Claude Duet schedule; an **OpenAI scheduled task** runs independently of UD Chrome and cloud routines. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); on claude.ai it is the Schedule section of her private [School dashboard]('+pieces['live_map']+'), whose plan rows the 11 p.m. `overnight_review` copies from schedule/phone-map.html on main, with the last runs live from the Runs tab and the routine states copied in by the 4:27 a.m. morning brief, so nobody republishes it (Katherine, 2026-12-15; [schedule README](schedule/README.md#keep-the-live-map-current)).', '',
             '| Time | Job | UD Chrome | Cloud routine | If UD Chrome is off | If cloud routines are off |', '|---|---|---|---|---|---|']
     for r in rows:
         cap = lambda x: x[:1].upper() + x[1:]
         cloud = cap(r['cloud']) + (f' ({r["routine"]})' if r['routine'] else '')
         text.append(f'| {r["time"]} · {r["days"]} | [{r["title"]}]({r["job_file"].replace(GITHUB, "")}) | {cap(r["school_claude"]) or "—"} | {cloud or "—"} | {r["outcomes"]["cloud"]["text"]} | {r["outcomes"]["school"]["text"]} |')
-    text += ['', 'With neither on, only the Lesson Host timer and her OpenAI scheduled task (Thursday prep) run; every other job waits for the next AI and resumes from the handoff in the Runs tab.', '']
+    text += ['', 'With neither AI executor on, the existing Lesson Host and Schoology API timers and her OpenAI scheduled task (Thursday prep) still run; every other AI-owned job waits for the next authorized executor and resumes from the handoff in the Runs tab.', '']
     return text + loops_markdown(data)
 
 def loops_markdown(data):
@@ -237,7 +238,7 @@ def loops_markdown(data):
     for n, job_id in enumerate(ro['order'], 1):
         j = jobs[job_id]
         text.append(f'| {n} | [{j["title"]}](schedule/jobs/{job_id}.md) (`{job_id}`) | {tracks.clock(j["trigger"]["time"])} | {tracks.when(j).split(",")[0]} |')
-    text += ['', '**Shortcuts:** ' + ro['shortcut_rule'] + ' How to set them up: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcuts).', '',
+    text += ['', '**Shortcuts:** ' + ro['shortcut_rule'] + ' The existing Schoology API timer posts eligible Ready score batches in its 7 a.m. hour and existing approximate afternoon backup window; it is not an AI shortcut or a new trigger. How to set up the browser shortcuts: [school-claude.md](schedule/executors/school-claude.md#scheduled-shortcuts).', '',
              '| Shortcut | Starts | Model | Steps |', '|---|---|---|---|']
     for sc in ro['shortcuts']:
         steps = ', '.join(str(ro['order'].index(x) + 1) for x in sc['steps'])
@@ -278,9 +279,20 @@ def markdown(data, pieces):
 
 def receipt_projection(data, old):
     projected = []
+    timer_windows = []
     for job in data['jobs']:
         trigger = job['trigger']
         if trigger['type'] not in ('clock','window'):
+            continue
+        if trigger['type'] == 'window':
+            timer_windows.append({
+                'id': job['id'], 'name': job['title'], 'days': [DAY_NAMES[d-1] for d in trigger['days']],
+                'start': trigger['start'], 'end': trigger['end'],
+                'runtime': job['status']['state'],
+                'receipt_contract': job.get('receipt_contract', {}),
+                'evidence': job['status']['detail'],
+                'note': 'Existing timer window inventory only; not a clock occurrence, polling interval or receipt deadline.'
+            })
             continue
         projected.append({
             'id':job['id'], 'name':job['title'], 'owner':'Assigned authorized AI' if job['id'] != 'lesson_host_dismissal_feedback' else 'Existing Red Clay Apps Script',
@@ -292,14 +304,15 @@ def receipt_projection(data, old):
             **({'week_of_month':trigger['week_of_month']} if trigger.get('week_of_month') else {}),
             'note':'Generated intent only. '+job['status']['detail']+' Verify the saved trigger and receipt path before enabling expectations.'
         })
-    projected.append({'id':'schoology_ready_batch_import','name':'Schoology import of a Ready batch','owner':'For now UD Chrome on her work computer',
-                      'trigger':'ready_batch','days':[],'time':None,'receipt_due_minutes':60,'work_bucket':'schoology_import','skill':'schedule/README.md',
+    projected.append({'id':'schoology_api_ready_batch_post','name':'Schoology API post of a Ready batch','owner':'Existing Red Clay Apps Script timer',
+                      'trigger':'ready_batch','days':[],'time':None,'receipt_due_minutes':60,'work_bucket':'schoology_api_post','skill':'schedule/README.md',
                       'runtime':'runtime_unverified','receipt_channel_verified':False,'skip_non_school_days':False,
-                      'note':'Event receipt by opaque Ready-batch ID inside the morning Chrome run; one import per batch, never a second upload.'})
+                      'note':'Generated event inventory only, not an enabled expectation. Posted batches require every intended gradebook cell read back and a matching Posted log Batch ID; empty timer passes use Last run date and create no batch receipt. Never post the same batch twice.'})
     historical = old.get('historical_jobs', old.get('jobs',[]))
     return json.dumps({'schema':'expected-receipts/v1','updated_at':data['updated'],'time_zone':data['timezone'],
                        'about':'Generated by schedule/render_map.py from schedule/school-schedule.json. Intended schedule only; no live triggers or receipt expectations are enabled by this file. Receipt grace is a compatibility default, not a delivery promise. Historical job rows below are retained for reference and never evaluated as active jobs.',
-                       'sources':['schedule/school-schedule.json','schedule/README.md'], 'jobs':projected, 'historical_jobs':historical},indent=2,ensure_ascii=False)+'\n'
+                       'sources':['schedule/school-schedule.json','schedule/README.md'], 'jobs':projected,
+                       'timer_windows':timer_windows, 'historical_jobs':historical},indent=2,ensure_ascii=False)+'\n'
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

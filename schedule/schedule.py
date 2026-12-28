@@ -83,8 +83,18 @@ def load_schedule(path):
         estimate = job.get("cost_estimate", "")
         if "$" in estimate and not re.search(r"\b\d{4}-\d{2}-\d{2}\b", estimate):
             errors.append(f"{label}: a dollar cost_estimate needs the date its prices were read")
-        if job.get("status", {}).get("runtime_verified") is not False:
-            errors.append(f"{label}: this inventory must not assert a verified runtime")
+        status = job.get("status", {})
+        verified = status.get("runtime_verified")
+        if type(verified) is not bool:
+            errors.append(f"{label}: status.runtime_verified must be boolean")
+        elif verified != (status.get("state") == "trigger_and_output_verified"):
+            errors.append(f"{label}: verified runtime requires trigger_and_output_verified state and evidence")
+        receipt_contract = job.get("receipt_contract")
+        if receipt_contract is not None and (
+                not isinstance(receipt_contract, dict)
+                or not receipt_contract.get("empty_pass")
+                or not receipt_contract.get("posted_batch")):
+            errors.append(f"{label}: receipt_contract needs empty_pass and posted_batch rules")
         for source in job.get("skill_urls", []):
             if not source.get("url", "").startswith("https://github.com/"):
                 errors.append(f"{label}: skill URL must be a GitHub URL")

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-27",
   "original_artifact": "https://claude.ai/artifact/Nop4sPaa641N53KidExAfE#g-sc",
   "live_map": "https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc",
   "groups": [
@@ -77,7 +77,7 @@
           "id": "agenda",
           "title": "Agenda and Schoology updates",
           "job_id": "agenda_notes",
-          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Carry approved Agenda changes into Schoology at the end of the morning Chrome run, even when no grades are eligible. No separate 3 PM due-date writer.",
+          "summary": "Update Agenda notes when Katherine asks, then reopen the exact cells. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:15 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: \"keep same day zeros\").",
           "your_part": [
             "Say what moved after class."
           ],
@@ -159,7 +159,7 @@
           "id": "lhgrades",
           "title": "Lesson Host grades into Schoology",
           "state": "Outcome unverified",
-          "summary": "Cycle 09: one column per taught lesson day. From Cycle 10 on (Katherine, December 16: all classes), each cycle is one 100-point Formative assignment, Cycle NN · <title>; day notes, labs and revisions are parts in CSV Upload part columns, never imported, and the combined score is staged as work comes in, before the due date too (Katherine, December 19), and its zero is staged for the cycle's due date in the first Loop 2 run after that day's classes end. Cycle 09 rules: A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Staged by the 6:30 AM cloud run; imported in UD Chrome's Schoology run. Typed revisions are not day scores: since December 10 they score once per cycle in its _S assignment, staged by the cloud run at the cycle's end.",
+          "summary": "Cycle 09: one column per taught lesson day. From Cycle 10 on (Katherine, December 16: all classes), each cycle is one 100-point Formative assignment, Cycle NN · <title>; day notes, labs and revisions are parts in CSV Upload part columns, never imported, and the combined score is staged as work comes in, before the due date too (Katherine, December 19), and its zero is staged for the cycle's due date in the first Loop 2 run after that day's classes end. Cycle 09 rules: A student with no saved answer by the end of a taught day gets 0, replacing the old blank rule; later verified work replaces the zero and higher saved scores are preserved. If the source is unreadable, stage no zeros. Hold scores if the required day columns do not exist; never put them into a single cycle column. Claude Duet stages validated scores; the existing Schoology API timer alone posts eligible Ready batches in its 7 AM run and afternoon backup. Typed revisions are not day scores: before Cycle 10 they score once per cycle in the existing _S assignment; from Cycle 10 on they are part of the combined cycle assignment score. The timer, not Chrome, posts either score route.",
           "links": [
             [
               "Lesson Host grading route",
@@ -169,9 +169,9 @@
         },
         {
           "id": "import",
-          "title": "Schoology run: import, read, zeros, dates",
+          "title": "Schoology browser closure",
           "job_id": "schoology_chrome_run",
-          "summary": "Right after the morning intake, for now UD Chrome, on her work computer, signed in to Red Clay Schoology and Drive, starts the run with no Go tap: 1. import existing Ready batches and read scores back; 2. read turned-in work into Submission audit; 3. score what it logged and import those scores in the same run (school-skills PR 71); 4. stage and import eligible native undone-work zeros, removing Missing marks as required; 5. reconcile approved due dates; 6. press Sync Changes to Infinite Campus in each course and log each status (2.7). Record Posted log, Ready batch status and Last run date. Infinite Campus fills from that Schoology sync.",
+          "summary": "At 2:15 PM, UD Chrome runs the browser-only closure after the 6:30 AM Claude Duet grading and staging run: read Notifications and record turn-ins for Duet, reconcile approved due dates, deliver Duet-staged feedback, close browser records and press Sync Changes to Infinite Campus. Chrome never scores, imports or posts grades, and it stages one thing only: right after the Notifications read the closure stages that day's due-date zeros in its Chrome tab of the CSV Upload, for the timer's afternoon pass (Katherine, 2026-12-16: \"always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks\"; Katherine, 2026-12-28: \"keep same day zeros\"). The existing Schoology API timer alone posts eligible Ready batches in its 7 AM run and independent 3:00–3:30 PM backup. If the backup posts after the closure sync, those scores remain pending sync until the next authorized closure. Empty timer passes are verified by today's Last run date; posted batches require gradebook readback and a matching Posted log row with the same Batch ID.",
           "your_part": [
             "Keep her work computer on with her UD Chrome open and Red Clay Schoology signed in.",
             "Review outcomes afterward."
@@ -181,7 +181,7 @@
           "id": "notes",
           "title": "Parent and student notes",
           "state": "Defined; live trigger unverified",
-          "summary": "Mon/Wed at 2:30 PM, in UD Chrome's short notes run (started on its own by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" since December 21, after the 2:15 PM closure), which checks the day itself (they describe that day's class): Biology lesson notes start on their own and find that day's attendance themselves (Katherine, December 14). Fri 2:30 PM: the grade letters draft on their own once the morning grade import is verified, and stop at drafts; nothing is entered until Katherine approves them. Mon/Wed notes go in without Katherine's approval, and she checks the saved notes afterward. A student who was present and did no work gets a note that says the child was in class but chose not to work, in her words. Enter notes for students and approved guardians in I-Tracker and reopen each one to verify.",
+          "summary": "The 2:30 PM notes wake must wait until the 2:15 browser closure has a finished Runs receipt; never let the notes run overlap the closure. Mon/Wed notes use only grades posted and read back by the 7 AM API timer, not the independent afternoon backup. The run checks that day's class and attendance; notes go into I-Tracker and are reopened to verify. Friday letters draft only after required grade posting is verified and stop for Katherine's approval.",
           "your_part": [
             "Check the saved Mon/Wed notes afterward and delete any wrong note.",
             "Approve or change the Friday letter drafts; nothing is entered until you approve."
@@ -205,7 +205,7 @@
           "id": "maintenance",
           "title": "Overnight review",
           "job_id": "overnight_review",
-          "summary": "Nightly at 11 PM, one run led by the project manager skill: check the day's Loop 2 records for breaks, and check her corrections landed in the skills. Saturdays add the weekly review and its batch of fixes; the 1st of each month adds the skill prune. Findings go in the morning brief's Last night part. Drive tidy is report-only for other AIs. Dot is its one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner; this schedule grants no broader Drive authority.",
+          "summary": "Nightly at 11 PM, one run led by the project manager skill: check the day's Loop 2 records for breaks, and check her corrections landed in the skills. Sundays add the weekly review and its batch of fixes (Katherine, 2026-12-21: \"Sun to Thu only\"); the 1st of each month adds the skill prune. Findings go in the morning brief's Last night part. Drive tidy is report-only for other AIs. Dot is its one named runner (2026-12-01) and moves files only once its self-check is recorded (2026-12-04), unless Katherine names another runner; this schedule grants no broader Drive authority.",
           "your_part": [
             "Read Last night in the morning brief and merge any batch pull request it lists.",
             "Decide any proposed Drive moves.",
@@ -442,11 +442,11 @@
     ],
     [
       "3 PM Agenda and Schoology due dates",
-      "Agenda on request; due dates at the end of the morning Chrome run."
+      "Agenda on request; due-date reconciliation in the 2:15 PM browser-only closure."
     ],
     [
       "Mon/Wed/Thu 11 PM maintenance",
-      "Nightly 11 PM overnight review; Saturdays add the weekly review."
+      "Overnight review at 11 PM, Sunday through Thursday nights; Sundays add the weekly review."
     ],
     [
       "School-day texts",
@@ -493,7 +493,7 @@
     "December 4: GitHub now holds the maintained, provider-neutral map and schedule intent; no saved triggers were installed or changed by this repository update.",
     "After-school brief is 2:20 PM; Go and the two separate Revision Paper runs are 2:30 PM. Changed December 5; see above.",
     "Taught-day no-answer Lesson Host results become 0 under the current rule; later verified work replaces the zero.",
-    "Chrome order is import, read turn-ins, score and import what it logged (December 7, 2026), eligible native zeros, then due dates. Native zeros go in on the Schoology due date and stay open for 2 weeks (Katherine, December 16, 2026: \"always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks\"); the Cycle 09 revision hold to December 23, 2026 still stands.",
+    "Closure order since December 28, 2026 (Katherine, 2026-12-28: \"keep same day zeros\"): read Notifications and record turn-ins, stage that day's due-date zeros in the CSV Upload for the timer's 3:00–3:30 PM pass, then due dates, staged feedback, Sync Changes, then close the records. Chrome imports nothing. Zeros go in on the Schoology due date and stay open for 2 weeks (Katherine, December 16, 2026: \"always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks\"); the Cycle 09 revision hold to December 23, 2026 still stands.",
     "Mon/Wed parent notes go in during the 2:30 PM notes run, which finds that day's attendance itself (December 14); the Friday letter waits for verified import, then drafts on its own for her approval.",
     "Hub's Grading view is display only (its connection is unverified); no loop step depends on it (December 9).",
     "Revision Paper production is unverified; Batch API writer and proposed personalized inline feedback are not enabled.",

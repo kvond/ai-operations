@@ -1,5 +1,6 @@
 """Run portable scheduling behavior and generated-map checks in existing CI."""
 import importlib.util
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -25,6 +26,14 @@ class GeneratedSchedule(unittest.TestCase):
         self.assertTrue(jobs)
         self.assertTrue(all(j['runtime'] == 'runtime_unverified' for j in jobs))
         self.assertTrue(all(not j['receipt_channel_verified'] for j in jobs))
+        registry = json.loads((ROOT / 'ai-ops/architecture/expected-receipts.json').read_text())
+        timer_windows = {item['id']: item for item in registry['timer_windows']}
+        self.assertEqual(timer_windows['schoology_api_post_morning']['start'], '07:00')
+        self.assertEqual(timer_windows['schoology_api_post_backup']['start'], '15:00')
+        self.assertNotIn('schoology_api_post_morning', {job['id'] for job in jobs})
+        self.assertNotIn('schoology_api_post_backup', {job['id'] for job in jobs})
+        self.assertIn('Last run date', timer_windows['schoology_api_post_morning']['receipt_contract']['empty_pass'])
+        self.assertIn('Posted log', timer_windows['schoology_api_post_morning']['receipt_contract']['posted_batch'])
 
 
 def load_tests(loader, standard_tests, pattern):

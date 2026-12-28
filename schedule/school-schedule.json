@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "updated": "2026-12-21",
+  "updated": "2026-12-27",
   "authority": {
     "source": "Katherine's direct approval of the provider-neutral map and schedule on 2026-12-04",
     "canonical_schedule": "schedule/school-schedule.json",
@@ -29,7 +29,7 @@
     "activates_jobs": false,
     "installs_timers": false,
     "eligible_executor": "Any AI with usage available and the required approved access, following the linked skill. The map names no specific AI for any job, only AI; UD Chrome is one of the AIs that can run jobs (Katherine, 2026-12-05). A provider name is not the durable job owner; a fresh approval is not needed for already assigned work.",
-    "handoff": "Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The Loop 2 cloud run (6:30 a.m.) does the work and marks batches Ready; the Schoology run after it (about 8:30 a.m.) is UD Chrome, signed in to Red Clay Schoology and Drive (Katherine, 2026-12-10); both paper lanes share one serialized packet rebuild inside the cloud run.",
+    "handoff": "Under Each AI checks, an eligible AI reads this map and checks the existing private Runs record for the occurrence. Follow the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md. A Runs row or a Sheets claim and reread does not establish exclusive ownership. For a live write, confirm the existing sole assignment with competing triggers reconciled or an already authorized, proven exclusive lock for the scope; if neither is verified, hold the write and continue unaffected work. Respect an existing active or uncertain claim and take over only after verified release. Read back the outcome before any retry, and resume from the last verified stage. The Loop 2 cloud run (Duet, 6:30 a.m.) owns grading, feedback and score staging, then marks batches Ready; the existing Schoology API timer is the only score poster, in the 7 a.m. hour and its 3:00–3:30 p.m. backup window. The 2:15 p.m. browser closure handles browser-only steps and does not score, import or post grades; it stages only that day's due-date zeros for the timer's afternoon pass. Both paper lanes share one serialized packet rebuild inside the cloud run.",
     "claim": "Use the existing approved private handoff/run record, not a new public tracker. Record job_id, occurrence_id, executor, claim/start time, source cutoff and state. Only one active executor per job/source lane; only one browser writer and one shared packet builder.",
     "school_days": "Weekdays are candidates only. Verify Building Calendar closures, holidays, actual class meeting and section Agenda. No calendar evidence means needs_school_calendar_check, never verified school day.",
     "evidence": "A saved prompt, merged code, due candidate or passing test is not a run, posting, sent note, printed packet or live deployment. Verify actual private completion/readback.",
@@ -37,7 +37,7 @@
     "receipt_registry": "The compatibility expected-receipts registry is generated from this manifest as an unverified inventory. No receipt expectation is enabled until actual saved triggers and authenticated receipt delivery/readback are verified. No legacy runtime is repurposed.",
     "designated_ai": {
       "source": "Katherine, 2026-12-04; order kept 2026-12-05",
-      "summary": "Each job names AI, not a provider. Under Each AI checks, one eligible AI runs it after the exclusive-writer check. The order below applies only to a verified handoff or an unclaimed occurrence with verified ownership. Katherine kept this order on 2026-12-05 (Decision 8 in docs/system-architecture.md); UD Chrome took School Claude's place on 2026-12-10. Each job links to one start prompt that says what to do; each AI's own executor file in schedule/executors/ says how it reaches each tool (Katherine, 2026-12-08: \"if school claude is doing it it needs different directions than this claude\").",
+      "summary": "Each job names AI, not a provider. Under Each AI checks, one eligible AI runs it after the exclusive-writer check. The order below applies only to a verified handoff or an unclaimed occurrence with verified ownership. Katherine kept this order on 2026-12-05 (Decision 8 in docs/system-architecture.md); UD Chrome took School Claude's place on 2026-12-10. Each job links to one start prompt that says what to do; each AI's own executor file in schedule/executors/ says how it reaches each tool (Katherine, 2026-12-08: \"if school claude is doing it it needs different directions than this claude\"). The existing Apps Script API timer is a separate grade-posting route, not an AI executor and not a new timer request.",
       "order": [
         {
           "name": "UD Chrome",
@@ -100,26 +100,26 @@
         },
         {
           "loop": 2,
-          "worker": "Loop 2 cloud run (UD Claude routine, weekdays 6:30 a.m.) for the work; UD Chrome for the Schoology step and the notes, each started when Katherine types loop2 closure or run notes in her main chat",
+          "worker": "Claude Duet cloud run (weekdays 6:30 a.m.) stages grades and papers; the existing Schoology API timer posts eligible Ready batches in its 7 a.m. and afternoon backup windows; UD Chrome handles the 2:15 p.m. browser closure and the later notes run",
           "how_to": "schedule/executors/school-claude.md",
           "state": "now",
-          "note": "The cloud run (schedule/executors/duet.md, Loop 2: cloud run) reads, scores, writes papers, judges growth and stages; UD Chrome (this how-to file) is the one Schoology writer and runs the notes. Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"."
+          "note": "Claude Duet's cloud run (schedule/executors/duet.md, Loop 2: cloud run) reads, scores, writes papers, judges growth and stages; the existing API timer is the only score poster, with its weekday 7 a.m. run and afternoon backup. UD Chrome runs browser-only Schoology work at 2:15 p.m. and the notes run later. Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"."
         },
         {
           "loop": 3,
           "worker": "UD Claude cloud routines (Claude Duet), mainly at night; the 11 PM overnight review runs from her main chat",
           "how_to": "schedule/executors/duet.md",
           "state": "now",
-          "note": "Now for one job: overnight_review, the 11 PM nightly run led by the Project Manager skill. It checks Loop 2 every night, runs the project manager run-through, adds the weekly review on Saturdays and the skill prune on the 1st, and leaves a LAST NIGHT row for the morning brief (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\"). nightly_maintenance and weekly_review are folded into it. Other Loop 3 jobs keep their current tracks."
+          "note": "Now for one job: overnight_review, the 11 PM nightly run led by the Project Manager skill. It checks Loop 2 every night, runs the project manager run-through, adds the weekly review on Sundays and the skill prune on the 1st, and leaves a LAST NIGHT row for the morning brief (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\"). nightly_maintenance and weekly_review are folded into it. Other Loop 3 jobs keep their current tracks."
         }
       ]
     },
     "run_order": {
       "loop": 2,
       "worker": "UD Chrome",
-      "source": "UD Chrome runs one browser job at a time. Proposed 2026-12-09 and approved with the batch; the feedback run and scan growth check added 2026-12-09 from Katherine's Loop 2 design. Moved to the morning on 2026-12-09 (Katherine, 2026-12-09: \"1 split\": students often finish work late at night or over the weekend, so feedback should be ready the next morning), with family notes kept after school because they describe that day's class. On 2026-12-10 the work moved to one cloud run and UD Chrome kept the Schoology step (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\").",
-      "rule": "The Loop 2 cloud run (routine loop 2 grading, weekdays 6:30 a.m., Sonnet 5.6) goes first and does intake, both Revision Paper jobs and the scan growth check, marking batches Ready last. UD Chrome then runs its chain below. The chain starts at the first job's clock time. Each later job starts when the job before it has finished (done, held or not due today), and never before its own clock time. A job that is not due today (not its weekday, or no class met) is recorded as not due and skipped. A job that stops early writes its HANDOFF; the chain moves on to the next job unless that job needs the stopped job's output, in which case it holds that part and does the rest.",
-      "why": "The cloud run reads, scores, writes papers, judges growth and stages scores first, from 6:30 a.m., so batches are Ready before school. UD Chrome then does the one thing the cloud cannot: the Schoology import and readback, zeros, due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments and scoring the few turn-ins that have no Drive copy. The Mon/Wed notes and the Friday letter describe that day's class and need posted, read-back grades, so they run last, in the 2:30 p.m. notes run, after the 2:15 p.m. closure.",
+      "source": "UD Chrome runs one browser job at a time. The feedback run and scan growth check were added 2026-12-09; on 2026-12-10 Loop 2 work moved to one Claude Duet cloud run and UD Chrome kept the browser-only Schoology steps. The existing Schoology API timer now posts eligible staged scores; it is not an AI worker and this inventory does not install or change it.",
+      "rule": "The Claude Duet cloud run (routine loop 2 grading, weekdays 6:30 a.m., Sonnet 5.6) goes first and does intake, grading, feedback, both Revision Paper jobs and the scan growth check, marking validated score batches Ready last. The existing API timer is the only score poster: it posts eligible Ready batches in the 7 a.m. hour and retries them in its existing 3:00–3:30 p.m. backup window. UD Chrome's 2:15 p.m. closure handles browser-only work; it does not score, stage, import or post grades, except that it stages that day's due-date zeros in its Chrome tab of the CSV Upload for the timer's afternoon pass (Katherine, 2026-12-28: \"keep same day zeros\"). The 2:30 notes wake must wait for the closure's finished Runs receipt before starting browser work; these runs never overlap. Each job runs only after its dependency is finished; jobs not due are recorded as not due. A stopped job writes its HANDOFF; dependent work holds while independent work may continue.",
+      "why": "Claude Duet grades, prepares feedback and stages validated scores first at 6:30 a.m.; the existing API timer alone posts eligible staged batches in the 7 a.m. hour and retries remaining Ready batches in its afternoon backup window. UD Chrome runs the 2:15 p.m. closure for browser-only work: Notifications and turn-in receipts, due dates, copying staged Biology follow-ups, posting staged Slides comments, closing records and pressing Sync Changes. It does not score, stage or post grades, apart from staging that day's due-date zeros for the timer's afternoon pass, so zeros still go in on the due date. A Schoology-only turn-in is recorded and handed off for Duet; if its work is not available through an approved source, it stays held for the owner rather than being scored in Chrome. The Mon/Wed notes and Friday letter follow the closure in the 2:30 p.m. notes run.",
       "order": [
         "schoology_chrome_run",
         "biology_lesson_notes",
@@ -134,7 +134,7 @@
           "steps": [
             "schoology_chrome_run"
           ],
-          "note": "The short Schoology run: import the cloud run's Ready batches, read the gradebook back and mark them Posted; zeros and due dates; copy staged Biology follow-ups; post staged Slides comments; score turn-ins with no Drive copy; last, press Sync Changes to Infinite Campus in each course and log each status (Katherine, 2026-12-21: \"Add the sync step\"). No papers, no growth. Since 2026-12-21 a scheduled task in her main chat starts it at 2:15 p.m., while she is still at school (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Before the routine started it, Katherine typed \"loop2 closure\" (\"run loop2\" means the same; Katherine, 2026-12-10: \"change it to loop2 closure\"). Its trigger box stays gray until its first run is read back.",
+          "note": "The short browser closure: handle browser-only Schoology work and update records. The existing timer posts eligible staged scores in its 7 a.m. run and its 3:00–3:30 p.m. backup window; Chrome does not score, stage or post grades, with one exception: right after the Notifications read it stages that day's due-date zeros in its Chrome tab of the CSV Upload for the timer's afternoon pass (Katherine, 2026-12-16: \"always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks\"; Katherine, 2026-12-28: \"keep same day zeros\"). The closure handles turn-in receipts, due dates, copies staged Biology follow-ups, posts staged Slides comments, closes records and presses Sync Changes to Infinite Campus in each course (Katherine, 2026-12-21: \"Add the sync step\"). Schoology-only submissions needing grading are handed to Duet and held until the work is available through an approved source. No papers, no growth. Since 2026-12-21 a scheduled task in her main chat starts it at 2:15 p.m., while she is still at school; she can also type \"loop2 closure\". Its trigger box stays gray until its first run is read back.",
           "starts": "Automatic at 2:15 PM on school days: the scheduled task \"loop2 closure (2:15 PM)\" in her main chat wakes the closure task, which opens Schoology in her UD browser on her work Windows computer. She can also type \"loop2 closure\" in her main chat"
         },
         {
@@ -150,7 +150,7 @@
           "starts": "Automatic at 2:30 PM on Mon/Wed/Fri: the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat wakes the closure task, right after the closure if it is still running. Typing \"run notes\" in her main chat still starts it"
         }
       ],
-      "shortcut_rule": "Each run works in her UD Chrome on her work computer (Windows), signed in to her UD Claude account; the home Mac only when she starts a run there herself. Since 2026-12-21 two scheduled tasks in her main chat start them: \"loop2 closure (2:15 PM)\" on weekdays and \"parent notes (2:30 PM Mon/Wed/Fri)\"; both wake the same closure task, which drives that Chrome with Claude Duet (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Unchecked: the first scheduled runs (2026-12-21) are not read back yet; the computer must be on with that Chrome open. On weekdays a Schoology timer posts the morning's Ready batches on its own in the 7 AM hour, after the 6:30 grading run; the 2:15 closure posts what is still Ready and reads back the rest (Katherine, 2026-12-21: \"its not needed if it runs at 2:15 and 6:30 or 7 am\"). Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine can still start either run by typing \"loop2 closure\" or \"run notes\" in her main chat.",
+      "shortcut_rule": "Each run works in her UD Chrome on her work computer (Windows), signed in to her UD Claude account; the home Mac only when she starts a run there herself. Since 2026-12-21 two scheduled tasks in her main chat start them: \"loop2 closure (2:15 PM)\" on weekdays and \"parent notes (2:30 PM Mon/Wed/Fri)\"; both wake the same closure task, which drives that Chrome with Claude Duet (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The 2:30 wake is not permission to overlap: check the 2:15 closure's Runs row and wait until it is finished before starting any notes or letter browser work. If closure is still active or has no finished receipt, hold notes; never run both browser tasks concurrently. Unchecked: the first scheduled runs (2026-12-21) are not read back yet; the computer must be on with that Chrome open. The existing Schoology API timer posts eligible Ready batches in its weekday 7 AM run and independent 3:00–3:30 PM backup. The 2:15 browser closure does not post grades; it syncs before the afternoon backup, so any scores posted after that sync remain pending until the next authorized closure. Every run reads back to the last verified cutoff. A second run on the same day redoes nothing: a job whose Runs row today is already finished gets one short Runs row, \"nothing new since <cutoff>\", when nothing has arrived since that cutoff, and only new work otherwise. Katherine can still start either run by typing \"loop2 closure\" or \"run notes\" in her main chat.",
       "cloud_run": {
         "routine": "loop 2 grading",
         "time": "06:30",
@@ -308,7 +308,7 @@
         "Write one Runs row for the night (occurrence id overnight_review:YYYY-MM-DD:23:00). \"What did\" starts with LAST NIGHT and the night it covers, as LAST NIGHT (<weekday> <Mon> <day>):, for example LAST NIGHT (Sun Dec 13):, so the line still names its night wherever it is shown (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or \"Nothing needs you.\" \"What failed\" includes Loop 2 breaks and Part B preflight gaps with owner and next action. \"Waiting on\" holds each batch pull request link that waits for her merge and the first open Waiting on you decision. No student names. Post in the routine's channel only if you cannot write the Runs row, or for an urgent warning she needs now (agreement 10). The morning brief reads this row.",
         "Before this report, brief or question names a pull request as waiting for Katherine's merge, check its live state on GitHub. If it is merged or closed, leave it out; if its state cannot be checked, tell her which pull request it is and that its state could not be checked, never present it as waiting (Katherine, 2026-12-22: \"you should check if PRs are done before telling me they aren't\"; \"if it can't be checked I should be told\")."
       ],
-      "catch_up": "Run once for the latest night. Do not replay missed nights; a Saturday or 1st-of-month part that was missed runs at the next night's run.",
+      "catch_up": "Run once for the latest night. Do not replay missed nights; a Sunday or 1st-of-month part that was missed runs at the next night's run.",
       "idempotency": "One Runs row per night; a rerun updates that night's row and adds to the day's batch pull request instead of opening a second one.",
       "owner_role": "AI",
       "tracks": {
@@ -389,7 +389,7 @@
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Prepare Schedule, Email, To do, Last night, Loops, Anatomy and Posted to Schoology, in that order, from verified sources; Posted to Schoology is its own section, always included. Write the brief; report unknown sources plainly.",
-        "Last night (Katherine, 2026-12-10: \"so something I would check whenbi first get to school innthe morning? where would I find this?\"; \"Yes, build it\"): read every overnight_review Runs row since the previous school-day brief (Monday covers the weekend and Saturday's weekly line). Right after To do, add a short Last night part: the LAST NIGHT lines, each starting with the night it covers (for example \"Sun Dec 13:\"), never only \"last night\" (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"), what is stuck, and each batch pull request waiting for her merge, which also becomes a To do tick box. If nothing needs her, one line says so. If no row is found, say \"Last night: no overnight review row found.\" No student names.",
+        "Last night (Katherine, 2026-12-10: \"so something I would check whenbi first get to school innthe morning? where would I find this?\"; \"Yes, build it\"): read every overnight_review Runs row since the previous school-day brief (Monday covers the weekend and Sunday's weekly line). Right after To do, add a short Last night part: the LAST NIGHT lines, each starting with the night it covers (for example \"Sun Dec 13:\"), never only \"last night\" (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"), what is stuck, and each batch pull request waiting for her merge, which also becomes a To do tick box. If nothing needs her, one line says so. If no row is found, say \"Last night: no overnight review row found.\" No student names.",
         "Before this report, brief or question names a pull request as waiting for Katherine's merge, check its live state on GitHub. If it is merged or closed, leave it out; if its state cannot be checked, tell her which pull request it is and that its state could not be checked, never present it as waiting (Katherine, 2026-12-22: \"you should check if PRs are done before telling me they aren't\"; \"if it can't be checked I should be told\")."
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
@@ -473,7 +473,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and Ready batches wait for the timer's next pass.",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
@@ -520,14 +520,15 @@
         "time": "14:30",
         "school_day_required": true,
         "action": "notes_on_own",
-        "started_by": "Automatic. The saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet) wakes the closure task at 2:30 p.m.; if the closure is still running, the notes start right after it. It drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
+        "started_by": "Automatic wake from the saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet). Before browser work, read the 2:15 closure's Runs row and wait until it is finished; if it is active or lacks a finished receipt, hold the notes run. Never overlap the two browser runs. The notes task drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
         "starts_itself": "Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat"
       },
       "eastern_cadence": "Monday and Wednesday after Biology, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure), because the note is about that day's class; no per-note approval; the run finds that day's attendance itself",
       "dependencies": [
+        "The 2:15 schoology_chrome_run must have a finished Runs receipt before notes browser work starts; if it is still active or has no finished receipt, hold and wait. Never overlap browser runs.",
         "Verify Biology met from the section Agenda. Find that day's attendance for the section yourself in her UD Chrome; do not ask Katherine (Katherine, 2026-12-14: \"back to finding attendance\"). Read the section's attendance for that date in Infinite Campus, read only; change nothing there (Katherine, 2026-12-15: \"Read it\", \"Add it to the PRs\"). If Infinite Campus shows a sign-in page or won't open, never type a password; attendance then counts as not confirmed.",
         "Browser work needs approved signed-in UDEL Chrome. Notes go in without her approval; she checks the saved notes afterward (Katherine, 2026-12-05).",
-        "Hold affected notes until source checks and required grade posting are verified."
+        "Use only grades posted by the 7 AM API timer and read back before this notes run; do not wait for or include the independent afternoon backup. Hold affected notes until source checks and required grade posting are verified."
       ],
       "skill_urls": [
         {
@@ -554,7 +555,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At the clock time, start on your own; do not ask Katherine about attendance. Find that day's attendance yourself in Infinite Campus, read only, as the parent-notes skill says. Draft narrative lesson notes and apply the individual-student rules. For a student the attendance record shows present who did no work, the note says, in her exact words, that the child \"was in class but chose not to work\" (Katherine, 2026-12-14: \"that wording is important\"). An absent student gets no such line; the note gives the 2-week make-up date instead. If attendance is not confirmed for a student who did no work, hold that note and list it. Enter without her approval and read each saved note back. Katherine checks the saved notes afterward."
+        "At the clock wake, first check that the 2:15 closure has a finished Runs receipt; if it is active or has no finished receipt, hold and wait without opening or driving the browser. Never overlap browser runs. Then start on your own; do not ask Katherine about attendance. Find that day's attendance yourself in Infinite Campus, read only, as the parent-notes skill says. Use only grades posted by the 7 AM API timer and read back; do not wait for or include the independent afternoon backup. Draft narrative lesson notes and apply the individual-student rules. For a student the attendance record shows present who did no work, the note says, in her exact words, that the child \"was in class but chose not to work\" (Katherine, 2026-12-14: \"that wording is important\"). An absent student gets no such line; the note gives the 2-week make-up date instead. If attendance is not confirmed for a student who did no work, hold that note and list it. Enter without her approval and read each saved note back. Katherine checks the saved notes afterward."
       ],
       "catch_up": "Do not automatically send stale daily notes. Check today's existing notes and ask if an old lesson still needs a note.",
       "idempotency": "Check student/date before saving each note. An uncertain save is a hold, not a blind resend.",
@@ -782,7 +783,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and Ready batches wait for the timer's next pass.",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
@@ -891,7 +892,7 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and Ready batches wait for the timer's next pass.",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
@@ -997,15 +998,15 @@
         "runtime_verified": false
       },
       "startup_instructions": [
-        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and the import waits for the next \"loop2 closure\".",
+        "Weekdays with no school still run (Katherine, 2026-12-10: \"students might turn in work tonight so even if no school I want it to run\"). Read the Master Agenda for the date and record in the Runs row whether it is a school day; never stop because it is not. On a weekday with no school, do everything below that does not need a class that day: read back to the last verified cutoff, score and stage new turn-ins, write follow-ups and papers, and mark batches Ready. Skip only what needs a class that day: no zeros for that day, since nothing was assigned or due (zeros for earlier taught days follow the usual rule); no packet to print that day, so papers go in the next school day's packet; and Ready batches wait for the timer's next pass.",
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine, trigger or shortcut: that is scheduler setup, not job work.",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed filing, scores or imports. Keep student data, bindings and claims in approved school tools, never this repository.",
         "The writer is the Loop 2 cloud run, last in its order on Sonnet 5.6, after both Revision Paper jobs (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"). Any other AI only reads and writes nothing. When the Drive connector cannot move a scan into the student folder, copy it there and leave the original in SCANS.",
-        "Do the scan growth check in student-feedback (2026-12-09), in order: match each new Revision Paper scan in SCANS once; evaluate growth against the answer the paper was written from and add a Growth record row, holding any comparison you are unsure of; store the scan once in the student's own folder and add its Submission audit row; grade the revision completion in the lesson's `<lesson> · Revision Paper` extra credit column (completion, not correctness; growth never changes a score); last, check the batch and mark it Ready; UD Chrome imports it in the Schoology run. Scans of other completion work stay with intake in the same cloud run.",
+        "Do the scan growth check in student-feedback (2026-12-09), in order: match each new Revision Paper scan in SCANS once; evaluate growth against the answer the paper was written from and add a Growth record row, holding any comparison you are unsure of; store the scan once in the student's own folder and add its Submission audit row; grade the revision completion in the lesson's `<lesson> · Revision Paper` extra credit column (completion, not correctness; growth never changes a score); last, check the batch and mark it Ready; the existing API timer posts it. Scans of other completion work stay with intake in the same cloud run.",
         "First count the new Revision Paper scans. If none, record 0 in the Runs row and report it.",
-        "Stage the completion score and mark its batch Ready; UD Chrome imports it in the Schoology run. Your executor file says how you reach SCANS, Drive and Sheets."
+        "Stage the completion score and mark its batch Ready; the existing API timer posts it. Your executor file says how you reach SCANS, Drive and Sheets."
       ],
       "catch_up": "Start from the last verified scan cutoff; a scan already matched, filed or scored is never judged, filed or scored twice. Finish an interrupted scan from its last verified stage.",
       "idempotency": "One growth comparison, one filed copy, one Submission audit row and one score per scan file and version; keep the higher score and never lower one in Schoology.",
@@ -1034,6 +1035,138 @@
       "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-09)"
     },
     {
+      "id": "schoology_api_post_morning",
+      "title": "Schoology API Ready-batch timer (7 AM)",
+      "loop": 2,
+      "trigger": {
+        "type": "window",
+        "days": [1, 2, 3, 4, 5],
+        "start": "07:00",
+        "end": "08:00",
+        "school_day_required": false,
+        "action": "existing_timer_only",
+        "started_by": "Existing Apps Script timer `loop2PostReadyBatches`; this inventory does not install or change it."
+      },
+      "eastern_cadence": "Weekdays, during the existing 7:00–8:00 a.m. Apps Script timer window, after Claude Duet's 6:30 a.m. staging run",
+      "dependencies": [
+        "Claude Duet's Loop 2 cloud run stages eligible scores and marks batches Ready before the timer window.",
+        "The existing Apps Script timer posts only batches whose Status is exactly Ready and whose CSV cells pass its exact validation."
+      ],
+      "skill_urls": [
+        {
+          "title": "Schoology API timer and receipt contract",
+          "url": "https://github.com/kvond/school-skills/blob/main/scripts/schoology-api/README.md#the-7-am-timer-and-the-3-pm-backup"
+        },
+        {
+          "title": "Grading Manager",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md"
+        }
+      ],
+      "capabilities": [
+        "Existing Red Clay Apps Script timer and its already-authorized Schoology API access"
+      ],
+      "completion_evidence": [
+        "No Ready batches: today's Last run date timer entry is written and read back; no Posted log row is expected.",
+        "Posted batch: every intended Schoology gradebook cell is read back and a matching Posted log row with the same Batch ID is present."
+      ],
+      "status": {
+        "state": "trigger_and_output_verified",
+        "detail": "Katherine reports the Dec 22, 2026 API posting/readback and Dec 23–25 timer checks were independently verified through the private Grading Checklist (reported 2026-12-27). This evidence applies to this API timer only; browser closure, Lesson Host feedback and Lesson Host release are not thereby verified.",
+        "runtime_verified": true
+      },
+      "startup_instructions": [
+        "This is an inventory of the existing timer only. Do not install, alter, duplicate, or manually replay a trigger, apart from the one December 28, 2026 reinstall of the afternoon pass (Katherine: \"keep same day zeros\"), done only when Katherine asks for it in her main chat; loop2InstallTimer removes and recreates all ten triggers, these five 7 a.m. ones included. Do not claim or initiate a live write through this inventory; hold any live write whose exclusive ownership cannot be verified and reconcile the private record before any manual route.",
+        "The timer receipt contract distinguishes an empty pass from a posting: read back the Last run date entry when no batch is Ready; for a posted batch require every intended gradebook cell and the matching Posted log row."
+      ],
+      "catch_up": "Do not rerun the timer. Reconcile the private Last run date, Ready batches, Posted log and gradebook before any authorized retry.",
+      "idempotency": "The existing handler claims a batch before posting; only rows still exactly Ready are candidates. Never resend a settled batch.",
+      "owner_role": "Existing Red Clay Apps Script Schoology API timer",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "none"
+      },
+      "inputs": ["Ready batches", "Schoology CSV Upload"],
+      "outputs": ["Schoology gradebook", "Posted log", "Last run date", "Runs receipt"],
+      "receipt_location": "Empty pass: today's Last run date timer entry, read back. Posted batch: gradebook readback for every intended cell plus matching Posted log row by Batch ID; timer Runs receipt is also read back.",
+      "receipt_contract": {
+        "empty_pass": "Verify the timer's entry in today's Last run date row after readback; no Posted log row is expected.",
+        "posted_batch": "Require readback of every intended gradebook cell and a Posted log row with the same Batch ID. A Runs or Last run date entry alone does not prove a score posted."
+      },
+      "cost_route": {
+        "now": "script",
+        "cheapest_that_fits": "Existing Apps Script timer",
+        "fallback": "No alternate score writer; unresolved batches remain Ready and are reported to Duet"
+      },
+      "model_level": "No model: the existing Apps Script timer",
+      "cost_estimate": "$0 a month beyond the plans she already pays for (reported 2026-12-21)"
+    },
+    {
+      "id": "schoology_api_post_backup",
+      "title": "Schoology API Ready-batch timer backup (3:00–3:30 PM)",
+      "loop": 2,
+      "trigger": {
+        "type": "window",
+        "days": [1, 2, 3, 4, 5],
+        "start": "15:00",
+        "end": "15:30",
+        "school_day_required": false,
+        "action": "existing_timer_only",
+        "started_by": "Existing Apps Script timer `loop2PostReadyBatches`, scheduled at hour 15 with nearMinute(15) since Katherine's December 28, 2026 decision (\"keep same day zeros\"); until the new Timer.gs is pasted into the live project and loop2InstallTimer is run and read back, the live trigger still fires at about 2:20 to 2:50 p.m. This inventory does not install or change it."
+      },
+      "eastern_cadence": "Weekdays, in the existing approximately 3:00–3:30 p.m. Apps Script backup window after the 2:15 browser closure",
+      "dependencies": [
+        "This is the same existing Apps Script handler as the 7 a.m. timer, not a second writer or a new trigger request.",
+        "The existing timer posts eligible batches whose Status is exactly Ready; the browser closure is not a score poster."
+      ],
+      "skill_urls": [
+        {
+          "title": "Schoology API timer and receipt contract",
+          "url": "https://github.com/kvond/school-skills/blob/main/scripts/schoology-api/README.md#the-7-am-timer-and-the-3-pm-backup"
+        },
+        {
+          "title": "Grading Manager",
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/grading-manager/SKILL.md"
+        }
+      ],
+      "capabilities": [
+        "Existing Red Clay Apps Script timer and its already-authorized Schoology API access"
+      ],
+      "completion_evidence": [
+        "No Ready batches: today's Last run date timer entry is written and read back; no Posted log row is expected.",
+        "Posted batch: every intended Schoology gradebook cell is read back and a matching Posted log row with the same Batch ID is present."
+      ],
+      "status": {
+        "state": "trigger_reported_unverified",
+        "detail": "Moved from about 2:20–2:50 p.m. to about 3:00–3:30 p.m. on December 28, 2026 (Katherine: \"keep same day zeros\"), so it runs after the 2:15 closure stages that day's zeros. The live trigger changes only when the new Timer.gs is pasted into the live project, its SHA-256 checked, loop2InstallTimer run and loop2TimerStatus read back (ten loop2PostReadyBatches CLOCK triggers) with the project's Triggers page showing five weekday entries in the 3 p.m. hour. Until then the live backup still fires at about 2:20–2:50 p.m. Earlier evidence: Katherine reports the Dec 22, 2026 API posting/readback and Dec 23–25 timer checks were independently verified through the private Grading Checklist (reported 2026-12-27).",
+        "runtime_verified": false
+      },
+      "startup_instructions": [
+        "This is an inventory of the existing timer backup only. Do not install, alter, duplicate, or manually replay a trigger, apart from the one reinstall that moves this pass to about 3:00–3:30 p.m. (Katherine, 2026-12-28: \"keep same day zeros\"), done only when Katherine asks for it in her main chat: paste the new Timer.gs into the live project, check its SHA-256, run loop2InstallTimer, then read back loop2TimerStatus (ten loop2PostReadyBatches CLOCK triggers) and the project's Triggers page (five weekday entries in the 3 p.m. hour). Do not claim or initiate a live write through this inventory; hold any live write whose exclusive ownership cannot be verified and reconcile the private record before any manual route.",
+        "The timer receipt contract distinguishes an empty pass from a posting: read back the Last run date entry when no batch is Ready; for a posted batch require every intended gradebook cell and the matching Posted log row."
+      ],
+      "catch_up": "Do not rerun the timer. Reconcile the private Last run date, Ready batches, Posted log and gradebook before any authorized retry.",
+      "idempotency": "The existing handler claims a batch before posting; only rows still exactly Ready are candidates. Never resend a settled batch.",
+      "owner_role": "Existing Red Clay Apps Script Schoology API timer",
+      "tracks": {
+        "school_claude": "none",
+        "cloud": "none"
+      },
+      "inputs": ["Ready batches", "Schoology CSV Upload"],
+      "outputs": ["Schoology gradebook", "Posted log", "Last run date", "Runs receipt"],
+      "receipt_location": "Empty pass: today's Last run date timer entry, read back. Posted batch: gradebook readback for every intended cell plus matching Posted log row by Batch ID; timer Runs receipt is also read back.",
+      "receipt_contract": {
+        "empty_pass": "Verify the timer's entry in today's Last run date row after readback; no Posted log row is expected.",
+        "posted_batch": "Require readback of every intended gradebook cell and a Posted log row with the same Batch ID. A Runs or Last run date entry alone does not prove a score posted."
+      },
+      "cost_route": {
+        "now": "script",
+        "cheapest_that_fits": "Existing Apps Script timer",
+        "fallback": "No alternate score writer; unresolved batches remain Ready and are reported to Duet"
+      },
+      "model_level": "No model: the existing Apps Script timer",
+      "cost_estimate": "$0 a month beyond the plans she already pays for (reported 2026-12-21)"
+    },
+    {
       "id": "schoology_chrome_run",
       "title": "Schoology closure (2:15 PM)",
       "loop": 2,
@@ -1054,9 +1187,9 @@
       },
       "eastern_cadence": "School days, 2:15 p.m. Eastern, while Katherine is still at school: one UD Chrome run on her work Windows computer, started by the scheduled task \"loop2 closure (2:15 PM)\"; no Go tap",
       "dependencies": [
-        "UD Chrome, signed in to Red Clay Schoology, is the one Schoology writer (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"); no Go tap (Katherine, 2026-12-05).",
-        "Import only verified Ready CSVs; no batch does not cancel the zeros, due-date and Schoology-only turn-in checks.",
-        "Copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; read Notifications and score on screen only turn-ins with no Drive copy (an uploaded file, for example); mark which Drive copies Schoology shows as turned in.",
+        "UD Chrome, signed in to Red Clay Schoology, handles browser-only work (Katherine, 2026-12-10: \"redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step\"; \"the district allows Red Clay student data in my UD Claude account\"; \"approve\"); no Go tap (Katherine, 2026-12-05). The existing API timer is the only score poster.",
+        "Claude Duet grades, creates feedback and stages scores; mark batches Ready only after validation. The existing Schoology API timer posts eligible Ready batches in the 7 a.m. hour and its 3:00–3:30 p.m. backup window. Chrome never scores, imports or posts grades; it stages only that day's due-date zeros (school-skills schoology-interface §6, step 2).",
+        "Copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; read Notifications and record turn-ins, including those with no Drive copy, for Duet. Do not score or download Schoology-only work; hold it for Duet if the work is not available through an approved source.",
         "If a current writer is already working, resume that run; no second browser worker."
       ],
       "skill_urls": [
@@ -1071,11 +1204,11 @@
       ],
       "capabilities": [
         "Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology and Drive",
-        "Schoology gradebook/import access",
+        "Schoology browser access for turn-in receipts, due dates, feedback notes and grade sync",
         "Canonical CSV Upload and private Grading Checklist read/write"
       ],
       "completion_evidence": [
-        "Each saved score reopened/read back; turned-in rows recorded; due dates reopened; records closed as the closure's Close the records step says (Posted log rows, Ready batch statuses with times, Submission audit statuses, Last run date; the Posted tab fills itself); each course's Infinite Campus sync counts (Successful, Queued, Error, Not yet synced) in the Runs row.",
+        "Turn-in rows recorded and handed off; that day's due-date zeros staged (count, Batch IDs, time each was marked Ready, and whether the afternoon timer pass took them or they wait for 7 a.m.); due dates reopened; browser-only records closed; timer posting receipts checked where available; each course's Infinite Campus sync counts (Successful, Queued, Error, Not yet synced) in the Runs row.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -1089,24 +1222,27 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At 2:15 p.m. on school days UD Chrome runs it on her work Windows computer, after the Loop 2 cloud run's Runs rows are finished; no Go tap is needed. Post without asking first; she reviews after (Katherine, 2026-12-21: \"don't hold any posting on my go - I review after\"). The Schoology timer (the Apps Script in kvond/school-skills scripts/schoology-api, weekdays in the 7 AM hour) may already have posted the morning's Ready batches: read each batch's Status, post only what is still Ready, and read back what the timer marked Posted. Follow the skill order: import the cloud run's Ready batches and read back; read Schoology Notifications into Submission audit, marking which Drive copies Schoology shows as turned in; score on screen only turn-ins with no Drive copy and import them in the same run, with readback; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; post staged Slides comments on students' turned-in copies, and on each copy that got comments add the one \"feedback is ready\" grade comment in Schoology, as the schoology-interface skill says (Katherine, 2026-12-21: \"yes a memo to them on schoology on the assignment that says feedback is ready for you to answer\"); stage/import eligible end-of-day native-work zeros under the current rules; reconcile due dates; last, press Sync Changes in each course's Infinite Campus app in Schoology, read each item's status back and log the counts in the Runs row, never opening Infinite Campus itself (Katherine, 2026-12-21: \"Add the sync step\"). Then close the records: write any missing Posted log row, settled Ready batch status or Submission audit status from the Runs rows, changing no score (school-skills schoology-interface §6, step 7, Close the records). Record counts even with no Ready batch. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began; no zero is entered before that read reaches the end of today (Katherine, 2026-12-09: a turn-in from that morning was never graded)."
+        "At 2:15 p.m. on school days UD Chrome runs it on her work Windows computer, after the Loop 2 cloud run's Runs rows are finished; no Go tap is needed. Claude Duet owns all grading and feedback and stages validated scores; the existing Apps Script timer is the only score poster, in its 7 a.m. hour and existing 3:00–3:30 p.m. backup window. UD Chrome handles browser-only work: read Notifications and record each verified turn-in for Duet, including Schoology-only turn-ins; do not score, import, set a batch to Posting or write a grade in Schoology, and stage nothing except that day's due-date zeros (below). If Duet cannot access the Schoology-only work through an approved source, record the hold and report it to Duet; never download or guess at the work. Handle due dates; copy staged Biology follow-ups into the private Lesson Host follow-ups sheet; post staged Slides comments; close records from the run that wrote them without changing scores; then press Sync Changes in each course's Infinite Campus app in Schoology, read each item's status back and log the counts in the Runs row, never opening Infinite Campus itself. Read timer receipts where available: an empty pass is verified by today's Last run date entry read back; a posted batch requires every intended gradebook cell read back plus a matching Posted log row with the same Batch ID. A Runs or Last run date entry alone is never proof of a posted score. The timer's afternoon backup is independent of this 2:15 browser run. Record counts even with no batch posted. Reading new turn-ins from Schoology Notifications, back to the last verified cutoff, is never skipped: not in a run started from Katherine's message, a rerun, a catch-up or a run resumed from a HANDOFF. The last verified cutoff is the Source cutoff of the latest Runs row that finished reading turn-ins, not the time a stalled run began. Zeros for work due today (Katherine, 2026-12-16: \"always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks\"): right after the Notifications read, this run stages them in its Chrome tab of the CSV Upload, never through a connector, with the same zero rule and evidence checks as the 6:30 a.m. run, one Ready batches row per class tab and assignment column, and marks each batch Ready, so the timer's afternoon pass, about 3:00 to 3:30 p.m., posts them the same day (school-skills schoology-interface §6, step 2; Katherine, 2026-12-28: \"keep same day zeros\"). It is the closure's one staging step; it never imports, types a grade in Schoology or posts. If that pass ran before a batch was Ready, the zeros post in the next 7 a.m. pass; say so in the Runs row. The timer, not Chrome, posts every zero."
       ],
-      "catch_up": "If 2:15 p.m. passed with no run, read the private run record, gradebook and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before it scores or enters zeros.",
-      "idempotency": "One browser writer, exact section/assignment/batch version; never upload twice or type grades directly.",
+      "catch_up": "If 2:15 p.m. passed with no run, read the private run record and batch status before starting, so a run already under way is resumed, not repeated. After an interruption resume the same batch/run. A resumed or catch-up run still reads Schoology Notifications from the last verified cutoff before browser writes. Chrome never scores, imports or posts; it stages only that day's due-date zeros, in its Chrome tab of the CSV Upload, after the Notifications read.",
+      "idempotency": "One browser worker for browser-only work; the existing API timer is the sole score poster. Never score, import or post grades in Chrome; the only staging is that day's due-date zeros, once per day, appended after the last filled Ready batches row.",
       "owner_role": "AI driving her Chrome",
       "tracks": {
         "school_claude": "writes",
         "cloud": "none"
       },
       "inputs": [
-        "Ready batches",
-        "CSV"
+        "Schoology Notifications",
+        "Due-date and staged-feedback records",
+        "Timer receipts when available",
+        "For that day's zeros: CSV Upload, Ready batches, Submission audit, SCANS and Biology answers, read in this Chrome"
       ],
       "outputs": [
-        "Saved scores",
-        "Posted log"
+        "Verified turn-in handoffs",
+        "That day's due-date zeros staged in the CSV Upload, with one Ready batches row per class tab and assignment column",
+        "Browser-only Schoology updates and sync receipts"
       ],
-      "receipt_location": "Posted log row for each import and a Runs tab row for the run; each saved score reopened",
+      "receipt_location": "Runs tab row with turn-in handoffs, the day's zeros staged (count, Batch IDs, time each was marked Ready), due-date readbacks, staged-feedback delivery and Sync Changes counts; timer receipts follow the separate timer contract",
       "cost_route": {
         "now": "chat_plan",
         "cheapest_that_fits": "The only route: an AI driving that Chrome",
@@ -1179,7 +1315,7 @@
       ],
       "catch_up": "Resume the existing prep/past-week pointer rather than advancing it twice. Choose the next two distinct lessons from the current calendar, not a stale date list.",
       "idempotency": "Reuse exact existing drafts and guides; one prep writer; update the same open pointer PR rather than creating a competing advancement.",
-      "owner_role": "AI",
+      "owner_role": "OpenAI Astra (GPT-6.3; current pick)",
       "tracks": {
         "school_claude": "none",
         "cloud": "none",
@@ -1215,12 +1351,13 @@
         "time": "14:30",
         "school_day_required": true,
         "action": "draft_for_approval",
-        "started_by": "Automatic. The saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet) wakes the closure task at 2:30 p.m.; if the closure is still running, the notes start right after it. It drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
+        "started_by": "Automatic wake from the saved scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\" in her main chat (Claude Duet). Before browser work, read the 2:15 closure's Runs row and wait until it is finished; if it is active or lacks a finished receipt, hold the notes run. Never overlap the two browser runs. The notes task drives her UD browser on her work Windows computer (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Typing \"run notes\" in her main chat still starts it too",
         "starts_itself": "Mon, Wed and Fri at 2:30 PM, from the scheduled task “parent notes (2:30 PM Mon/Wed/Fri)” in your main chat"
       },
       "eastern_cadence": "Friday, 2:30 p.m. Eastern, in UD Chrome's short notes run (started by the scheduled task \"parent notes (2:30 PM Mon/Wed/Fri)\", after the 2:15 closure); drafts once the morning grade posting is verified and stops at drafts for Katherine",
       "dependencies": [
-        "Actual letter needs current verified Schoology grades and required import readback; otherwise hold affected letters and name the pending import.",
+        "The 2:15 schoology_chrome_run must have a finished Runs receipt before letter-draft browser work starts; if it is still active or has no finished receipt, hold and wait. Never overlap browser runs.",
+        "Actual letter needs current verified Schoology grades posted by the API timer, with gradebook readback and the matching Posted log receipt; otherwise hold affected letters and name the pending batch.",
         "Starts on its own with no reply from Katherine. No attendance is needed, even if Biology met.",
         "Stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until Katherine approves the drafts (Katherine, 2026-12-05, \"yes to all\" on the pick \"it starts on its own and stops at a draft\"). No letter the week of December 5; the first letter's date is open because Friday, December 11 is a closed day."
       ],
@@ -1250,7 +1387,7 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "At the clock time, once grade posting is verified, draft the narrative standard grades letters on your own; no reply from Katherine starts it and no attendance is needed. Stop at the drafts and add one row to the Waiting on you tab. Enter nothing in I-Tracker until Katherine approves the drafts; then enter the approved letters and read each saved letter back."
+        "At the clock wake, first check that the 2:15 closure has a finished Runs receipt; if it is active or has no finished receipt, hold and wait without opening or driving the browser. Never overlap browser runs. Use only grades posted by the 7 AM API timer and read back; do not wait for or include the independent afternoon backup. Once required grade posting is verified, draft the narrative standard grades letters on your own; no reply from Katherine starts it and no attendance is needed. Stop at the drafts and add one row to the Waiting on you tab. Enter nothing in I-Tracker until Katherine approves the drafts; then enter the approved letters and read each saved letter back."
       ],
       "catch_up": "Do not draft or enter a stale letter; inspect this week's existing drafts and current verified grades, then ask if late drafting is still wanted.",
       "idempotency": "One draft and at most one entered letter per student/week; an uncertain save holds that letter rather than resending.",

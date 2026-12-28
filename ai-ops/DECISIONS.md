@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 28, 2026: zeros still go in on the due date; the afternoon timer pass moves to about 3 PM
+
+Katherine, December 28, 2026, 9:20 AM ET, in her Claude Duet main chat: "keep same day zeros". She was answering the task question "Should Sunday's pull requests keep your Dec 16 zeros rule?", whose option read "The 2:15 closure stages the day's zeros; the afternoon timer moves to about 3 PM."
+
+What it means:
+
+1. **Her December 16 rule stands** ("always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks"). The batch of December 27 made the Schoology API timer the only score poster and left same-day zeros pending, because the only grading run is at 6:30 a.m.
+2. **The 2:15 closure stages that day's due-date zeros.** Right after its Notifications read, it writes them in its Chrome tab of the CSV Upload, never through a connector (her December 8 rule for that Chrome), one Ready batches row per class tab and assignment column, and marks each batch Ready. It still never imports, types a grade in Schoology or posts. This is its one staging step.
+3. **The timer's afternoon pass moves** from about 2:20 to 2:50 p.m. to about 3:00 to 3:30 p.m. (Apps Script hour 15, nearMinute 15), so it runs after that staging. A batch that misses it waits for the 7 a.m. pass, and the Runs row says so. The live trigger changes only after school-skills PR 149 merges and someone in her Red Clay Chrome pastes the new `SchoologyTimer.gs` into the live `Timer.gs`, checks its SHA-256, runs `loop2InstallTimer` and reads back `loop2TimerStatus` (ten `loop2PostReadyBatches` CLOCK triggers) and the project's Triggers page (five weekday entries in the 3 p.m. hour). Owner: Katherine, or an AI in her Red Clay Chrome on her work computer when she asks for it in her main chat (Grading Checklist, Waiting on you). Until then the live backup still fires at about 2:20 to 2:50 p.m.
+
+Where it lives: [schoology-interface §6](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-closure) step 2, the zero rule in [scheduled-school-work](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md), [one assignment per lesson](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/one-assignment-per-lesson.md#when-it-posts), the [timer README](https://github.com/kvond/school-skills/blob/main/scripts/schoology-api/README.md#the-7-am-timer-and-the-3-pm-backup), and `schoology_chrome_run` in [school-schedule.json](../schedule/school-schedule.json).
+
 ## December 22, 2026: scheduled work runs on Sonnet 5.6; Opus only for complex failures or architectural changes
 
 Katherine, December 22, 2026, 8:39 AM ET, in her main chat: "looking over my scheduled tasks and routines in github Claude thinks Sonnet 5.6 can handle almost all of it with opus researved for complext failures or architectural changes - can you fix each workflow to follow this?"

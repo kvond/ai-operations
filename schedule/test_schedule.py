@@ -25,7 +25,7 @@ class ScheduleTiming(unittest.TestCase):
                                            sched.parse_instant(end, TZ), calendar or {})
 
     def test_job_count_manual_off_and_folded(self):
-        self.assertEqual(len(self.data["jobs"]), 16)
+        self.assertEqual(len(self.data["jobs"]), 18)
         manual = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] not in sched.CLOCK_TYPES | {"off"}}
         self.assertEqual(manual, {"agenda_notes"})
         off = {j["id"] for j in self.data["jobs"] if j["trigger"]["type"] == "off"}
@@ -45,7 +45,8 @@ class ScheduleTiming(unittest.TestCase):
         # the Loop 2 cloud run's four jobs run on a weekday with no school; the Chrome steps do not.
         # Dec 25, 2026 is a Friday; the overnight review runs Sunday through Thursday only (Katherine, 2026-12-21: "Sun to Thu only").
         self.assertEqual([i["id"] for i in items],
-                         ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check"])
+                         ["intake_sweep", "revision_papers_biology", "revision_papers_slides", "scan_growth_check",
+                          "schoology_api_post_morning", "schoology_api_post_backup"])
         for i in items[:4]:
             self.assertEqual(i["calendar_status"], "not_required")
             self.assertIn("Weekdays with no school still run", {j["id"]: j for j in self.data["jobs"]}[i["id"]]["startup_instructions"][0])
@@ -70,6 +71,88 @@ class ScheduleTiming(unittest.TestCase):
         self.assertEqual(run[0]["trigger_action"], "chrome_run")
         saturday = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
         self.assertNotIn("schoology_chrome_run", {i["id"] for i in saturday})
+
+    def test_existing_schoology_timer_windows_and_receipts_are_distinct(self):
+        jobs = {j["id"]: j for j in self.data["jobs"]}
+        morning = jobs["schoology_api_post_morning"]
+        backup = jobs["schoology_api_post_backup"]
+        self.assertEqual((morning["trigger"]["type"], morning["trigger"]["start"], morning["trigger"]["end"]),
+                         ("window", "07:00", "08:00"))
+        self.assertEqual((backup["trigger"]["type"], backup["trigger"]["start"], backup["trigger"]["end"]),
+                         ("window", "15:00", "15:30"))
+        self.assertFalse(morning["trigger"]["school_day_required"])
+        self.assertTrue(morning["status"]["runtime_verified"])
+        self.assertEqual(morning["status"]["state"], "trigger_and_output_verified")
+        self.assertIn("Last run date", morning["receipt_contract"]["empty_pass"])
+        self.assertIn("Posted log", morning["receipt_contract"]["posted_batch"])
+        self.assertIn("Batch ID", morning["receipt_contract"]["posted_batch"])
+        for job_id, start, end in (
+                ("schoology_api_post_morning", "2026-12-23T07:00:00-05:00", "2026-12-23T08:00:00-05:00"),
+                ("schoology_api_post_backup", "2026-12-23T15:00:00-05:00", "2026-12-23T15:30:00-05:00")):
+            occurrence = next(i for i in self.items(start, end) if i["id"] == job_id)
+            self.assertEqual(occurrence["scheduled_for"], start)
+            self.assertEqual(occurrence["action"], "inspect only; no executor claimed or started")
+
+    def test_schoology_timer_is_only_score_poster(self):
+        jobs = {j["id"]: j for j in self.data["jobs"]}
+        closure = jobs["schoology_chrome_run"]
+        timer = jobs["schoology_api_post_morning"]
+        backup = jobs["schoology_api_post_backup"]
+        instructions = " ".join(closure["startup_instructions"])
+        self.assertIn("only score poster", instructions)
+        self.assertIn("do not score, import", instructions)
+        self.assertIn("stage nothing except that day's due-date zeros", instructions)
+        self.assertNotIn("posts a Ready batch", instructions)
+        self.assertIn("remain pending until the next authorized closure", self.data["runtime_policy"]["run_order"]["shortcut_rule"])
+        self.assertIn("sole score poster", closure["idempotency"])
+        self.assertIn("timer receipts", closure["receipt_location"])
+        self.assertNotIn("posts what the 7 AM timer has not", (HERE / "render_map.py").read_text())
+        self.assertIn("No alternate score writer", timer["cost_route"]["fallback"])
+        self.assertIn("No alternate score writer", backup["cost_route"]["fallback"])
+
+    def test_active_map_ownership_due_dates_and_notes_serialization(self):
+        pieces = json.loads((HERE / "map-pieces.json").read_text())
+        loop2 = next(group for group in pieces["groups"] if group["id"] == "loop2")
+        closure = next(piece for piece in loop2["pieces"] if piece["id"] == "import")
+        self.assertEqual(closure["job_id"], "schoology_chrome_run")
+        self.assertIn("never scores, imports or posts grades", closure["summary"])
+        self.assertIn("stages one thing only", closure["summary"])
+        self.assertNotIn("import existing Ready batches", closure["summary"])
+        self.assertIn("independent 3:00–3:30 PM backup", closure["summary"])
+        self.assertIn("gradebook readback", closure["summary"])
+        self.assertIn("same Batch ID", closure["summary"])
+
+        grades = next(piece for piece in loop2["pieces"] if piece["id"] == "lhgrades")
+        self.assertIn("API timer alone posts eligible Ready batches", grades["summary"])
+        self.assertIn("from Cycle 10 on they are part of the combined cycle assignment score",
+                      grades["summary"])
+        self.assertNotIn("imported in UD Chrome", grades["summary"])
+
+        due_dates = next(row for row in pieces["retired_jobs"]
+                         if row[0] == "3 PM Agenda and Schoology due dates")
+        self.assertIn("Agenda on request", due_dates[1])
+        self.assertIn("2:15 PM browser-only closure", due_dates[1])
+        self.assertNotIn("morning Chrome", due_dates[1])
+
+        jobs = {job["id"]: job for job in self.data["jobs"]}
+        for job_id in ("biology_lesson_notes", "friday_grade_letter"):
+            job = jobs[job_id]
+            gate = " ".join([job["trigger"]["started_by"], *job["startup_instructions"]])
+            self.assertIn("wait until it is finished", gate)
+            self.assertIn("Never overlap", gate)
+            self.assertTrue(any("schoology_chrome_run must have a finished Runs receipt" in dep
+                                for dep in job["dependencies"]))
+        self.assertIn("only grades posted by the 7 AM API timer",
+                      " ".join(jobs["biology_lesson_notes"]["dependencies"]))
+        self.assertIn("do not wait for or include the independent afternoon backup",
+                      " ".join(jobs["biology_lesson_notes"]["dependencies"]))
+
+    def test_openai_owns_preflight_and_two_week_preparation(self):
+        prep = next(j for j in self.data["jobs"] if j["id"] == "two_week_prep")
+        self.assertEqual(prep["owner_role"], "OpenAI Astra (GPT-6.3; current pick)")
+        self.assertEqual(prep["tracks"]["openai"], "runs")
+        self.assertEqual(prep["tracks"]["school_claude"], "none")
+        self.assertIn("OpenAI Astra", (HERE.parent / "OPERATING_MAP.md").read_text())
 
     def test_parent_prompts_remain_distinct_from_execution(self):
         monday = self.items("2026-12-07T14:00:00-05:00", "2026-12-07T15:00:00-05:00")
@@ -392,7 +475,7 @@ class Tracks(unittest.TestCase):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertNotIn("<", blob)
-        self.assertEqual(len(json.loads(blob)["rows"]), 16)
+        self.assertEqual(len(json.loads(blob)["rows"]), 18)
         self.assertIn("Runs!A1:W'", page)
         self.assertNotIn("A2 ", blob)
 
