@@ -96,6 +96,8 @@ def job_prompt_page(data, job):
             who.append(f'Cloud routine{" “" + row["routine"] + "”" if row["routine"] else ""} {row["cloud"]}.')
         if row['openai']:
             who.append(f'Her OpenAI scheduled task {row["openai"]}.')
+        if row['github']:
+            who.append(f'A GitHub Actions timer {row["github"]}.')
         who.append(f'If UD Chrome is off: {row["outcomes"]["cloud"]["text"]} If cloud routines are off: {row["outcomes"]["school"]["text"]}')
         lines += ['**Tracks** ([which AI does what](../../SYSTEM_MAP.md#tracks-which-ai-does-what)): ' + ' '.join(who), '']
     lw = next((x for x in data['runtime_policy']['loop_workers']['loops'] if x['loop'] == job['loop']), None)
