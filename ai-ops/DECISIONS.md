@@ -4,13 +4,21 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 29, 2026: student names go on her Roam daily page
+
+Katherine, December 29, 2026, in a Claude Code session: **"I need student names on my roam daily page because if I have to contact them or parents I need to know who it is AND roam is very protected"**.
+
+What it means: on any line that needs her to act on a student's work, or to contact or answer a student or parent, the Workplan names them on her Roam daily page. This replaces the no-names rule for that page. The AI's reading, not her words: the page follows the same limit as her main-chat brief, the name and the action and no grades. Runs rows, GitHub and Slack still carry no student names.
+
+Where it lives: [duet.md](../schedule/executors/duet.md), [school-schedule.json](../schedule/school-schedule.json), and in school-skills, [Morning School Brief, steps 5 and 6](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief).
+
 ## December 29, 2026: one 4:30 Workplan run writes the Morning School Brief
 
 Katherine's scheduled tasks, read back December 29, 2026, have a daily task named "Workplan" (4:30 a.m. Eastern, Claude Duet, in her main chat). The 4:27 a.m. task "Morning school brief" is gone. Asked in a Claude Code session "Should I update the GitHub map to show the 4:30 Workplan?", she answered **"Update the map"**.
 
 What it means:
 
-1. **One run, one page.** The Workplan builds her Roam daily page every day. On school days it also writes the Morning School Brief in her main chat, and puts the same parts with no student names in the page's School brief section.
+1. **One run, one page.** The Workplan builds her Roam daily page every day. On school days it also writes the Morning School Brief in her main chat, and puts the same parts in the page's School brief section (with names; see the entry above).
 2. **From the saved task, not her answer:** its prompt puts the no-names version on the page "in place of the separate Roam brief page". This replaces item 1 ("8a", "Keep Duet summary") of the December 28 entry on both morning briefs: no separate 4:27 brief, and no separate summary page for Muse to link.
 3. **Not decided:** whether Muse takes the page over later. In her own list that day, the personal brief line said "Muse or Duet is undecided" and the school brief line said "It stays here until Muse is set up."
 
