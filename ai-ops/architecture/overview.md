@@ -58,7 +58,7 @@ Blue: the home laptop, where Dot works and opened School Claude through Desktop 
 
 ## My actions
 
-None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Update the Agenda yourself at the end of the day \(Operating map, step 1\.10\)\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
+None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Dictate agenda notes to Claude Duet by 2:30 p\.m\. \(Operating map, step 1\.10\)\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
 
 ## Who does each step
 
@@ -145,6 +145,6 @@ Historical audit observations are retained unchanged in [system-state.json](syst
 
 The machine-readable topology and handoffs are in [system-state.json](system-state.json). The [renderer](../runtime/architecture_map.py) and [tests](../runtime/tests/test_architecture_map.py) generate and check this view. Use the reviewed PR process; do not change individual assignments here.
 
-CI uses `--check-render` to compare the document to validated data without consulting the clock. Use `--check` before relying on operational evidence: it rejects snapshots more than 24 hours old or dated in the future. Do not refresh timestamps without evidence.
+CI uses `--check-render` to compare the document to validated data without consulting the clock. Use `--check` before relying on operational evidence: it also rejects a snapshot dated in the future; age is not checked. Do not refresh timestamps without evidence.
 
 Read [current decisions](../DECISIONS.md), [current skills](https://github.com/kvond/school-skills#skills), [ownership guide](../worker-registry/roles-and-schedules.md) and [review/merge policy](../review-and-merge.md). GitHub is the procedure source, not a second posting log or runtime dispatcher. Existing source privacy, authorization, sole writer, schedule and native readback requirements remain unchanged.

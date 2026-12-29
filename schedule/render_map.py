@@ -27,7 +27,7 @@ STATES = {
     'not_started': 'New; not run yet',
     'trigger_not_set': 'Shortcut not set yet',
     'off': 'Off; Katherine turned it off',
-    'folded': 'Folded into the overnight review',
+    'folded': 'Folded into the School Workflow Review',
 }
 ROUTE_NAMES = {'script': 'Script', 'chat_plan': 'Chat plan AI', 'api_model': 'API model', 'copilot_plan': 'Copilot plan allowance'}
 
@@ -59,10 +59,10 @@ TRIGGER_TEXT = {
     'chain_start': 'Runs when an AI running the schedule reaches it, in the chain Katherine started, or on her direct instruction. No separate Go. The planned time is a handoff time, not a timer launch.',
     'notes_on_own': 'Starts on its own at the clock time once Biology met, with no prompt and no reply; the run finds that day\'s attendance itself (Katherine, 2026-12-14). Notes go in without her approval; she checks them afterward.',
     'draft_for_approval': 'Starts on its own at the clock time once its inputs are verified, with no reply from Katherine. It stops at drafts: nothing is entered or sent until Katherine approves them.',
-    'chrome_run': 'On school days at 2:15 p.m., after the Loop 2 cloud run has marked validated batches Ready, a scheduled task in her main chat starts the browser-only closure: UD Chrome on her work Windows computer records turn-ins, stages that day\'s due-date zeros in the CSV Upload for the timer\'s afternoon pass, handles due dates and staged-feedback delivery, and presses Sync Changes in Schoology. The existing API timer alone posts eligible Ready batches in its 7 a.m. run and independent 3:00–3:30 p.m. backup; the backup follows this closure, so later posts remain pending sync until the next authorized closure. No grade is posted in Chrome. No Go tap; she can also start it by typing loop2 closure.',
+    'chrome_run': 'On school days at 2:35 p.m., after the Loop 2 cloud run has marked validated batches Ready, a scheduled task in her main chat starts the browser-only closure: UD Chrome on her work Windows computer records turn-ins, stages that day\'s due-date zeros in the CSV Upload for the timer\'s afternoon pass, handles due dates and staged-feedback delivery, and presses Sync Changes in Schoology. The existing API timer alone posts eligible Ready batches in its 7 a.m. run and independent 3:00–3:30 p.m. backup; the backup follows this closure, so later posts remain pending sync until the next authorized closure. No grade is posted in Chrome. No Go tap; she can also start it by typing loop2 closure.',
     'direct_request': 'Make only the specific requested Agenda edit. No clock occurrence exists.',
     'off': 'Off. Katherine turned this job off and its routine is switched off. Nothing starts it; do not run it.',
-    'folded': 'Folded into `overnight_review`, the 11 PM overnight review (Katherine, 2026-12-10: "Yes, build it"). Nothing starts it on its own; do not run it. A run started for it writes one Runs row, "not run: folded into overnight_review", and stops.',
+    'folded': 'Folded into `overnight_review`, the 11 PM School Workflow Review (Katherine, 2026-12-10: "Yes, build it"). Nothing starts it on its own; do not run it. A run started for it writes one Runs row, "not run: folded into overnight_review", and stops.',
     'existing_timer_only': 'This is an inventory of an existing timer window only. Do not poll, replay ticks or request a new timer.',
 }
 
@@ -235,7 +235,7 @@ def handoff_markdown(data):
 def tracks_markdown(data, pieces):
     rows = tracks.plan(data)
     text = ['', '## Tracks: which AI does what', '',
-            'Each job by its owner, and what happens when an executor is unavailable. Claude Duet owns Loop 2 grading and feedback staging; the existing Schoology API timer posts eligible staged scores; UD Chrome handles the 2:15 browser closure. **UD Chrome** is Claude in Chrome in her UD Chrome profile, signed in to Red Clay Schoology and Drive. A **cloud routine** is a saved Claude Duet schedule; an **OpenAI scheduled task** runs independently of UD Chrome and cloud routines. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); on claude.ai it is the Schedule section of her private [School dashboard]('+pieces['live_map']+'), whose plan rows the 11 p.m. `overnight_review` copies from schedule/phone-map.html on main, with the last runs live from the Runs tab and the routine states copied in by the 4:27 a.m. morning brief, so nobody republishes it (Katherine, 2026-12-15; [schedule README](schedule/README.md#keep-the-live-map-current)).', '',
+            'Each job by its owner, and what happens when an executor is unavailable. Claude Duet owns Loop 2 grading and feedback staging; the existing Schoology API timer posts eligible staged scores; UD Chrome handles the 2:35 browser closure. **UD Chrome** is Claude in Chrome in her UD Chrome profile, signed in to Red Clay Schoology and Drive. A **cloud routine** is a saved Claude Duet schedule; an **OpenAI scheduled task** runs independently of UD Chrome and cloud routines. Track roles live in each job\'s `tracks` field in `schedule/school-schedule.json`; routine names come from [duet.md](schedule/executors/duet.md#saved-routines). A phone view with the last run of each job is [schedule/phone-map.html](schedule/phone-map.html); on claude.ai it is the Schedule section of her private [School dashboard]('+pieces['live_map']+'), whose plan rows the 11 p.m. `overnight_review` copies from schedule/phone-map.html on main, with the last runs live from the Runs tab and the routine states copied in by the 4:27 a.m. morning brief, so nobody republishes it (Katherine, 2026-12-15; [schedule README](schedule/README.md#keep-the-live-map-current)).', '',
             '| Time | Job | UD Chrome | Cloud routine | If UD Chrome is off | If cloud routines are off |', '|---|---|---|---|---|---|']
     for r in rows:
         cap = lambda x: x[:1].upper() + x[1:]

@@ -10,7 +10,7 @@
   "jobs": [
     {
       "id": "overnight_review",
-      "name": "Overnight review",
+      "name": "School Workflow Review",
       "owner": "Assigned authorized AI",
       "days": [
         "mon",
@@ -45,7 +45,7 @@
         "thu",
         "fri"
       ],
-      "time": "04:30",
+      "time": "04:27",
       "receipt_due_minutes": 60,
       "work_bucket": "morning_brief",
       "skill": "schedule/README.md",
@@ -55,7 +55,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine, 2026-12-28: \"morning brief moves out of claude duet to muse\". Not handed over yet: Muse's schedule and access are not set up or checked. Until one Muse brief is read back, the Claude Duet scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) stays the one sender; it is then switched off, so there are never two briefs. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Claude Duet's scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) writes the brief and stays on (Katherine, 2026-12-28: \"Keep Duet summary\"). Not live yet: the no-names summary's Roam page needs the Roam connector on the account that runs the brief, and Muse's schedule and access are not set up or checked. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "intake_sweep",
@@ -90,7 +90,7 @@
         "mon",
         "wed"
       ],
-      "time": "14:30",
+      "time": "14:50",
       "receipt_due_minutes": 60,
       "work_bucket": "biology_lesson_notes",
       "skill": "schedule/README.md",
@@ -100,7 +100,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:15 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:35 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "revision_papers_biology",
@@ -210,7 +210,7 @@
     },
     {
       "id": "schoology_chrome_run",
-      "name": "Schoology closure (2:15 PM)",
+      "name": "Schoology closure (2:35 PM)",
       "owner": "Assigned authorized AI",
       "days": [
         "mon",
@@ -219,7 +219,7 @@
         "thu",
         "fri"
       ],
-      "time": "14:15",
+      "time": "14:35",
       "receipt_due_minutes": 60,
       "work_bucket": "schoology_chrome_run",
       "skill": "schedule/README.md",
@@ -230,7 +230,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"loop2 closure (2:15 PM)\" in her main chat is on, weekdays 2:15 p.m.; its first run is 2026-12-21 and is not read back yet. Before that, Katherine typed \"loop2 closure\" in her main chat; she still can. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"loop2 closure (2:35 PM)\" in her main chat is on, weekdays; it ran at 2:15 p.m. from 2026-12-21 and moved to 2:35 p.m. on 2026-12-28, after the agenda notes Katherine dictates by 2:30 (Katherine, 2026-12-28: \"feel free to adjust times\"). The saved task's name, time and on setting were read back 2026-12-28; its prompt still says \"woken at 2:15 PM\", which does not change when it runs and can be edited only in her main chat. No 2:35 run is read back yet. Before that, Katherine typed \"loop2 closure\" in her main chat; she still can. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "two_week_prep",
@@ -261,7 +261,7 @@
       "days": [
         "fri"
       ],
-      "time": "14:30",
+      "time": "14:50",
       "receipt_due_minutes": 60,
       "work_bucket": "friday_grade_letter",
       "skill": "schedule/README.md",
@@ -271,7 +271,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:15 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"Add parent notes\"; \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). Since 2026-12-22 the scheduled task \"loop2 closure (2:35 PM)\" starts them right after the closure (Katherine, 2026-12-22: \"Yes, chain them\"); the separate task \"parent notes (2:30 PM Mon/Wed/Fri)\" is off (both settings read back 2026-12-28). No notes run is read back here yet. Notes are entered in I-Tracker, where families see them; nothing else is sent (Katherine, 2026-12-21: \"Notes to family are put in itracker and there is no send they are there\"). Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "copilot_system_review",
@@ -324,7 +324,7 @@
       "end": "14:59",
       "runtime": "trigger_verified_output_unverified",
       "receipt_contract": {},
-      "evidence": "Trigger verified December 9, 2026: School Claude (then the Loop 2 Chrome worker) read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night.",
+      "evidence": "Trigger verified December 9, 2026 (Runs row 16): one time-based trigger wakes postC09ConceptFeedbackAtDismissal_ every 5 minutes all day; the function's first check returns unless it is a weekday from 2:15 to 2:59 p.m. (lesson-host main, checked December 28, 2026; the live script was not reread). A second timer, aiFollowupsTick_, posts the notes UD Chrome copies into the follow-ups sheet, weekdays 7 a.m. to 9 p.m. Follow-ups do reach students: from a Teacher View read on December 21, 2026, Cycle 10 showed 142 posted and 25 revised, and Cycle 09 showed 170 posted and 20 revised (Runs rows 146 and 147). A student can type a revision only under a posted follow-up, so students saw at least the 45 they revised. Still unverified: which timer posted them (it needs an Apps Script Executions line from 2:15 to 2:59 reporting feedback posted and read back), and any post or student save since the save-lock fix went live December 22 (Runs row 178).",
       "note": "Existing timer window inventory only; not a clock occurrence, polling interval or receipt deadline."
     },
     {
@@ -364,7 +364,7 @@
         "empty_pass": "Verify the timer's entry in today's Last run date row after readback; no Posted log row is expected.",
         "posted_batch": "Require readback of every intended gradebook cell and a Posted log row with the same Batch ID. A Runs or Last run date entry alone does not prove a score posted."
       },
-      "evidence": "Moved from about 2:20–2:50 p.m. to about 3:00–3:30 p.m. on December 28, 2026 (Katherine: \"keep same day zeros\"), so it runs after the 2:15 closure stages that day's zeros. The live trigger changes only when the new Timer.gs is pasted into the live project, its SHA-256 checked, loop2InstallTimer run and loop2TimerStatus read back (ten loop2PostReadyBatches CLOCK triggers) with the project's Triggers page showing five weekday entries in the 3 p.m. hour. Until then the live backup still fires at about 2:20–2:50 p.m. Earlier evidence: Katherine reports the Dec 22, 2026 API posting/readback and Dec 23–25 timer checks were independently verified through the private Grading Checklist (reported 2026-12-27).",
+      "evidence": "Moved from about 2:20–2:50 p.m. to about 3:00–3:30 p.m. on December 28, 2026 (Katherine: \"keep same day zeros\"), so it runs after the 2:35 closure stages that day's zeros. The live trigger changes only when the new Timer.gs is pasted into the live project, its SHA-256 checked, loop2InstallTimer run and loop2TimerStatus read back (ten loop2PostReadyBatches CLOCK triggers) with the project's Triggers page showing five weekday entries in the 3 p.m. hour. Until then the live backup still fires at about 2:20–2:50 p.m. Earlier evidence: Katherine reports the Dec 22, 2026 API posting/readback and Dec 23–25 timer checks were independently verified through the private Grading Checklist (reported 2026-12-27).",
       "note": "Existing timer window inventory only; not a clock occurrence, polling interval or receipt deadline."
     }
   ],

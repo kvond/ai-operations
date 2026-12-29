@@ -310,7 +310,7 @@ def start_line(job, row):
     said = re.findall(r'"([^"]+)"', by)
     if not by.startswith('Katherine types') or not said:
         return ''
-    after = 'after ' + row['time'] if 'after 2:15' in by else 'after the morning cloud run'
+    after = 'after ' + row['time'] if 'after 2:35' in by else 'after the morning cloud run'
     return f'Starts when you type \u201c{said[0]}\u201d in your main chat, {after}.'
 
 

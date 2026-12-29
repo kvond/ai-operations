@@ -161,7 +161,7 @@ Copilot, or any AI that takes this issue: follow [{CHECKLIST}](https://github.co
 - Weekly maintenance baseline backlog: the open issue with that title in this repository.
 
 ### Owner
-GitHub Copilot drafts the report. The Sunday night weekly review in the overnight review reads it, writes the ledger line and closes this issue.
+GitHub Copilot drafts the report. The Sunday night weekly review in the School Workflow Review reads it, writes the ledger line and closes this issue.
 
 ### Source
 The weekly-system-review workflow, {day}. Katherine's ask of 2026-12-28 and her pick "Draft it as designed".

@@ -4,6 +4,30 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 28, 2026: School Workflow Review; agenda notes by 2:30; the closure moves to 2:35
+
+Katherine, December 28, 2026, in a Claude Code session, working through her own copy of the schedule:
+
+1. **"o don't call it an overnight review call it School Workflow review".** The 11 p.m. run has a new name everywhere an AI reads it. Its job ID stays `overnight_review`, so its Runs rows and dashboard history stay joined, and its saved task keeps the old name until it is renamed. Entries below keep the old name. She answered "yes" to preparing this for her approval.
+2. **Agenda notes: "Weekdays by 2:30 pm: Dictate agenda notes to Claude Duet"; "I say what moved, and it changes those dates on the agenda."** This replaces the end-of-day time in the December 28 entry.
+3. **The closure moves from 2:15 to 2:35 p.m.; the parent notes and Friday letter follow at about 2:50.** Her list kept 2:15, which starts before the notes it needs are due. She then wrote: "feel free to adjust times - just realize any changes need to go on github and claude duet scheduler may need to be changed". The exact time is the AI's choice under that. It replaces 2:15, which she chose on December 21 so she would still be at school.
+4. **The backup posting pass stays at about 3:00 to 3:30 p.m.** She asked for 2:45 only if it needs her computer. It does not: it is an Apps Script timer on Google's servers. A batch the closure stages too late for it waits for the 7 a.m. pass.
+5. **A lesson whose due date moves off today gets no zero today.** The closure stages zeros before it updates due dates, so it now applies the existing due-date rule (schoology-interface §4) first. That rule is unchanged: once students have been given the work, moving a later class day does not move its due date. This safeguard is the AI's, added so her 2:30 notes work as she expects.
+6. **Not changed:** the Lesson Host's own 2:15 to 2:59 feedback window, which is in its code.
+
+Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), [duet.md](../schedule/executors/duet.md), [school-claude.md](../schedule/executors/school-claude.md), [NAMES.md](NAMES.md), and in school-skills: improve-system, scheduled-school-work, schoology-interface and parent-notes.
+
+## December 28, 2026: both morning briefs by Muse at 4:30; class growth starts with one Biology section; the map check stops failing on age
+
+Katherine's answers to a numbered menu, December 28, 2026, in a Claude Code session. The menu text is the AI's; her reply was the code.
+
+1. **"8a": both briefs at 4:30, by Muse.** On the 4:30 a.m. row of her schedule table she had written "Morning Brief AND School Brief" and "Muse will do it." Muse is to put the Morning School Brief and her personal Morning Brief on her Roam daily page; that is not live yet. Muse has no access to school records, so she was then asked, "Should Claude Duet keep writing that no-names school summary for Muse's 4:30 brief?" She chose **"Keep Duet summary"**. So Claude Duet's 4:27 task stays on after Muse's first good brief: it posts the school brief in her main chat, with the student names she asked for there, and is to write a summary with no names for Muse. How the summary reaches Roam (one page of its own, which the daily page links to) is the AI's design, not her words; it is in the skill and not live yet.
+2. **"10a": the class growth summary starts small.** `class_growth_summary` takes one verified Biology section per run until its first summary is read back. After that it takes every section with a completed lesson.
+3. **"17a": age no longer fails the architecture map check.** `architecture_map.py --check` had failed any snapshot more than 24 hours old, so it failed almost every day. The dated observations are history. A future date still fails.
+4. **"12 a but don't remind me I will do it organically":** option 12A was "Check each job after its first school-day run (January 4–8) and report once". So: one check per job, that week only, one report, and no reminders to her. What she meant by "it" was not asked. This is a one-time check, recorded only here.
+
+Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), the [Loop 2 cloud runbook](../schedule/executors/loop2-cloud-runbook.md) and [architecture_map.py](runtime/architecture_map.py). The no-names summary: school-skills, [Morning School Brief, step 7](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief).
+
 ## December 28, 2026: fold three checks into Thursday prep; Katherine writes the Agenda; the class growth summary runs itself; keep the backup timer
 
 Katherine's notes on the full schedule, December 28, 2026, in a Claude Code session:
@@ -21,7 +45,7 @@ Where it lives: [OPERATING_MAP.md](../OPERATING_MAP.md), [school-schedule.json](
 
 Katherine, December 28, 2026, in a Claude Code session: "morning brief moves out of claude duet to muse"; "Savings scan can be deleted"; "fix the map and times"; "Thursday is scheduled on open ai".
 
-1. **Morning brief: Muse.** The handover is not done: Muse's schedule and access are not set up or checked. Claude Duet stays the one sender until one Muse brief is read back; then its scheduled task is switched off.
+1. **Morning brief: Muse.** The handover is not done: Muse's schedule and access are not set up or checked. Claude Duet stays the one sender until one Muse brief is read back; then its scheduled task is switched off. (Changed later that day: the task stays on. See "8a" in the entry above.)
 2. **Savings scan: deleted** from the schedule and the map.
 3. **Times.** Parent notes and the Friday letter start right after the 2:15 closure (Katherine, 2026-12-22: "Yes, chain them"); the separate 2:30 task is off. The afternoon Schoology timer keeps its live time, about 2:20 to 2:50 p.m., until its reinstall is read back. Two-week prep on Thursday runs on her OpenAI scheduled task.
 4. **Overnight review: unchanged here.** GitHub Copilot has its own weekly system review (next entry).
