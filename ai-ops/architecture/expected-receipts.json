@@ -45,7 +45,7 @@
         "thu",
         "fri"
       ],
-      "time": "04:30",
+      "time": "04:27",
       "receipt_due_minutes": 60,
       "work_bucket": "morning_brief",
       "skill": "schedule/README.md",

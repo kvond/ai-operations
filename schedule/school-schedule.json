@@ -353,13 +353,13 @@
           4,
           5
         ],
-        "time": "04:30",
+        "time": "04:27",
         "school_day_required": true,
         "action": "authorized_work"
       },
-      "eastern_cadence": "School days: Claude Duet's saved task writes it at 4:27 a.m. Eastern; Muse puts the no-names summary on her Roam daily page at 4:30 (Katherine, 2026-12-28, on the 4:30 a.m. row of her schedule table, \"Morning Brief AND School Brief\": \"Muse will do it\"; then, asked whether Claude Duet should keep writing the summary: \"Keep Duet summary\")",
+      "eastern_cadence": "School days, 4:27 a.m. Eastern, by Claude Duet; at 4:30 Muse links its no-names summary on her Roam daily page (not live yet). Katherine, 2026-12-28, on the 4:30 a.m. row of her schedule table, \"Morning Brief AND School Brief\": \"Muse will do it\"; then, asked whether Claude Duet should keep writing a no-names summary for Muse: \"Keep Duet summary\"",
       "dependencies": [
-        "Muse puts two briefs on her Roam daily page at 4:30: this school brief, from Claude Duet's no-names summary, and her personal Morning Brief (Katherine, 2026-12-28). Muse reads no school record. The personal brief follows her personal daily-brief skill, not this school job.",
+        "Not live yet: at 4:30 Muse puts two briefs on her Roam daily page, a link to Claude Duet's no-names school summary and her personal Morning Brief (Katherine, 2026-12-28). Muse reads no school record. The personal brief follows her personal daily-brief skill, not this school job.",
         "Verify the school calendar before preparing a school-day brief.",
         "Read Posted log and Ready batches; distinguish verified posting from waiting batches.",
         "The brief writes nothing to the Teaching Hub (Katherine, 2026-12-09: \"no hub row needed in morning brief\"). Where it posts after the Claude account that runs Claude Duet closes is not decided."
@@ -396,7 +396,7 @@
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One brief per Eastern date; reconcile an uncertain post before retrying.",
-      "owner_role": "Claude Duet writes the brief and the no-names summary; Muse puts the summary on her Roam daily page (Katherine, 2026-12-28)",
+      "owner_role": "Claude Duet writes the brief and, once it is live, the no-names summary; Muse links the summary on her Roam daily page (Katherine, 2026-12-28; not live yet)",
       "tracks": {
         "school_claude": "none",
         "cloud": "runs"
