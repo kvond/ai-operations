@@ -275,7 +275,7 @@ def render(data):
               'Historical audit observations are retained unchanged in [system-state.json](system-state.json) under nodes and dependencies. Read them separately with `python3 ai-ops/runtime/architecture_map.py --observations`. Their timestamp is not the date of this architecture and does not certify live execution.', '',
               '## Update the same architecture', '',
               'The machine-readable topology and handoffs are in [system-state.json](system-state.json). The [renderer](../runtime/architecture_map.py) and [tests](../runtime/tests/test_architecture_map.py) generate and check this view. Use the reviewed PR process; do not change individual assignments here.', '',
-              'CI uses `--check-render` to compare the document to validated data without consulting the clock. Use `--check` before relying on operational evidence: it rejects snapshots more than 24 hours old or dated in the future. Do not refresh timestamps without evidence.', '',
+              'CI uses `--check-render` to compare the document to validated data without consulting the clock. Use `--check` before relying on operational evidence: it also rejects a snapshot dated in the future; age is not checked. Do not refresh timestamps without evidence.', '',
               'Read [current decisions](../DECISIONS.md), [current skills](https://github.com/kvond/school-skills#skills), [ownership guide](../worker-registry/roles-and-schedules.md) and [review/merge policy](../review-and-merge.md). GitHub is the procedure source, not a second posting log or runtime dispatcher. Existing source privacy, authorization, sole writer, schedule and native readback requirements remain unchanged.', '']
     return '\n'.join(lines)
 
@@ -345,7 +345,7 @@ def main(argv=None):
     parser.add_argument('--data', type=Path, default=DATA)
     parser.add_argument('--output', type=Path, default=OUTPUT)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--check', action='store_true', help='Check the rendered map and 24-hour operational freshness.')
+    mode.add_argument('--check', action='store_true', help='Check the rendered map and reject a future-dated snapshot.')
     mode.add_argument('--check-render', action='store_true', help='Check only render consistency for CI, without a wall clock.')
     mode.add_argument('--handoff', metavar='ROUTE_ID', help='Print a reference-only route as JSON; never dispatch.')
     mode.add_argument('--observations', action='store_true', help='Print dated audit observations separately.')

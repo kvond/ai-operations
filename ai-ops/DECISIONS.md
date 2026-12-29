@@ -4,6 +4,17 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 28, 2026: both morning briefs by Muse at 4:30; class growth starts with one Biology section; the map check stops failing on age
+
+Katherine's answers to a numbered menu, December 28, 2026, in a Claude Code session. The menu text is the AI's; her reply was the code.
+
+1. **"8a": both briefs at 4:30, by Muse.** On the 4:30 a.m. row of her schedule table she had written "Morning Brief AND School Brief" and "Muse will do it." Muse sends the Morning School Brief and her personal Morning Brief. Claude Duet's task keeps sending the school brief at 4:27 until Muse's first good brief is read back; then it is switched off.
+2. **"10a": the class growth summary starts small.** `class_growth_summary` takes one verified Biology section per run until its first summary is read back. After that it takes every section with a completed lesson.
+3. **"17a": age no longer fails the architecture map check.** `architecture_map.py --check` had failed any snapshot more than 24 hours old, so it failed almost every day. The dated observations are history. A future date still fails.
+4. **"12 a but don't remind me I will do it organically":** an AI checks each new job after its first real school-day run and reports once. No AI sends her reminders about it.
+
+Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), the [Loop 2 cloud runbook](../schedule/executors/loop2-cloud-runbook.md) and [architecture_map.py](runtime/architecture_map.py).
+
 ## December 28, 2026: fold three checks into Thursday prep; Katherine writes the Agenda; the class growth summary runs itself; keep the backup timer
 
 Katherine's notes on the full schedule, December 28, 2026, in a Claude Code session:

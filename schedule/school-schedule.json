@@ -357,7 +357,7 @@
         "school_day_required": true,
         "action": "authorized_work"
       },
-      "eastern_cadence": "School days, 4:30 a.m. Eastern, by Muse (Katherine, 2026-12-28: \"School days 4:30 a.m. Morning Brief AND School Brief - Muse will do it\"); until Muse's first brief is read back, Claude Duet's saved task still sends it at 4:27",
+      "eastern_cadence": "School days, 4:30 a.m. Eastern, by Muse (Katherine, 2026-12-28, on the 4:30 a.m. row of her schedule table, \"Morning Brief AND School Brief\": \"Muse will do it\"); until Muse's first brief is read back, Claude Duet's saved task still sends it at 4:27",
       "dependencies": [
         "Muse sends two briefs at 4:30: this Morning School Brief and her personal Morning Brief (Katherine, 2026-12-28). The personal brief follows her personal daily-brief skill, not this school job.",
         "Verify the school calendar before preparing a school-day brief.",

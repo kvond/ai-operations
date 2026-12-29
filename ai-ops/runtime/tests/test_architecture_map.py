@@ -34,7 +34,7 @@ class ArchitectureMapTests(unittest.TestCase):
         self.stderr = err.getvalue()
         return code
 
-    CONDITIONS = {'old': 'snapshot too old', 'future': 'snapshot dated in the future',
+    CONDITIONS = {'future': 'snapshot dated in the future',
                   'missing': 'output missing', 'differs': 'output differs from the rebuild of the data file'}
 
     def assertNamesOnly(self, *expected):
@@ -190,9 +190,7 @@ class ArchitectureMapTests(unittest.TestCase):
                 with patch.object(module, 'datetime', FrozenClock):
                     self.assertEqual(self.invoke(check=True), expected)
                 self.assertNamesOnly(*named)
-                if named == ('old',):
-                    self.assertIn(f'updated_at {stamp} is older than 24 hours', self.stderr)
-                elif named == ('future',):
+                if named == ('future',):
                     self.assertIn(f'updated_at {stamp} is later than now', self.stderr)
                 else:
                     self.assertEqual(self.stderr, '')
