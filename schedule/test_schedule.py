@@ -36,8 +36,8 @@ class ScheduleTiming(unittest.TestCase):
     def test_eastern_dst_uses_local_wall_clock(self):
         winter = self.items("2026-12-04T00:00:00-05:00", "2026-12-04T23:59:00-05:00")
         summer = self.items("2026-07-06T00:00:00-04:00", "2026-07-06T23:59:00-04:00")
-        self.assertEqual(next(i for i in winter if i["id"] == "morning_brief")["scheduled_for"], "2026-12-04T04:27:00-05:00")
-        self.assertEqual(next(i for i in summer if i["id"] == "morning_brief")["scheduled_for"], "2026-07-06T04:27:00-04:00")
+        self.assertEqual(next(i for i in winter if i["id"] == "morning_brief")["scheduled_for"], "2026-12-04T04:30:00-05:00")
+        self.assertEqual(next(i for i in summer if i["id"] == "morning_brief")["scheduled_for"], "2026-07-06T04:30:00-04:00")
 
     def test_verified_closure_suppresses_school_jobs_only(self):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})

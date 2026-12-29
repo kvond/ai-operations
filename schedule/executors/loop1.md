@@ -29,7 +29,7 @@ She chose this "currently", so it can change. When she names another tool, chang
 1. [`two_week_prep`](../jobs/two_week_prep.md): the next two lessons per course, one past week of revisions, the buy list.
 2. [Repair and verify the issues it finds](#repair-and-verify-before-calling-a-lesson-ready) in the same run, including deck, guide and worksheet work ([operating map 1.1 to 1.4](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)).
 3. Biology Lesson Host pages ([1.5](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)): build and stage. Going live needs her yes for that release.
-4. [`agenda_notes`](../jobs/agenda_notes.md) when she asks. The 4:27 AM [`morning_brief`](../jobs/morning_brief.md) reads Loop 1's Runs rows.
+4. [`agenda_notes`](../jobs/agenda_notes.md) when she asks. The 4:30 AM [`morning_brief`](../jobs/morning_brief.md) reads Loop 1's Runs rows.
 
 ## Repair and verify before calling a lesson ready
 

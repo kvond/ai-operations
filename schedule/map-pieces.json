@@ -415,7 +415,7 @@
     ],
     [
       "7:10 AM school day and print list",
-      "4:27 school brief from Claude Duet; at 4:30 Muse links its no-names summary and writes the personal brief on her Roam page (not live yet)."
+      "4:30 Workplan from Claude Duet: her Roam page every day, with the school brief in it; on school days the Morning School Brief is in her main chat too."
     ],
     [
       "5:45 AM CSV import prep",
@@ -467,6 +467,7 @@
     ]
   ],
   "changes": [
+    "December 29: one daily run, the Workplan (4:30 AM, Claude Duet), now builds her Roam page and writes the Morning School Brief. It replaces the separate 4:27 brief and the summary page meant for Muse; whether Muse takes over later is not decided.",
     "December 28: the Schoology closure moves from 2:15 to 2:35 PM, so it follows the agenda notes Katherine dictates by 2:30; the parent notes and Friday letter follow at about 2:50 (Katherine: \"feel free to adjust times\"). The backup posting pass stays at about 3:00 to 3:30. The 11 PM overnight review is now called the School Workflow Review.",
     "December 28, afternoon: Thursday prep now checks titles and dates, writes any missing teacher guide and opens the upcoming lesson pages, replacing three separate steps (Katherine: \"can't this be done with the thursday preflight?\"). Katherine updates the Agenda herself at the end of the day (\"me end of day\"). The class growth summary runs on its own in the 6:30 AM cloud run (\"claude duet should automate this\"). The afternoon backup posting pass stays (\"Keep the backup\").",
     "December 28: the savings scan is deleted (Katherine: \"Savings scan can be deleted\"). Muse will put both morning briefs on her Roam page (not live yet); Claude Duet keeps writing the school brief and will write a no-names summary for Muse (Katherine: \"Keep Duet summary\"). Parent notes and the Friday letter start right after the 2:15 closure; the separate 2:30 task is off.",

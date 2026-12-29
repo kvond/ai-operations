@@ -106,7 +106,7 @@ What already exists, and what this draft adds:
    - **Taken off your plate:** what an AI did or will do today, each item linked to its receipt.
    - **Yours to do:** what only she may do, each with where and by when.
    - **Waiting on you:** the open decisions from the Waiting on you tab, oldest first.
-3. **4:27 a.m. morning brief (AI).** The same three groups for the day ahead.
+3. **4:30 a.m. morning brief (AI), in the daily Workplan run.** The same three groups for the day ahead.
 
 The three groups follow the report order she set on December 4 (her ask first, then Done, In progress, Waiting on you), adapted to a daily list.
 
@@ -189,7 +189,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Job | Purpose | Owner role | Inputs | Outputs | Receipt and proof |
 | --- | --- | --- | --- | --- | --- |
 | School Workflow Review, 11 p.m. (Loop 3, led by the project manager) | Check the day's Loop 2 runs and her corrections; Saturdays the weekly review and fixes; the 1st the skill prune | AI | Runs tab, Waiting on you, channels, GitHub | LAST NIGHT row for the morning brief, batch PRs | One overnight_review row; each repair verified on its next real run |
-| Morning brief, 4:27 a.m. school days | Tell her the day and last night | AI | Agenda, calendar, mail, Checklist counts, LAST NIGHT row | One brief | Brief read back in its destination |
+| Morning brief, 4:30 a.m. school days | Tell her the day and last night | AI | Agenda, calendar, mail, Checklist counts, LAST NIGHT row | One brief | Brief read back in its destination |
 | Intake sweep, 7:30 a.m. (Run now for earlier) | Find new work, stage grades | AI | Drive, answers, scans, Submission audit | CSV, Ready batches | Sweep receipts row and Last run date row read back |
 | Biology lesson notes, Mon and Wed | Tell families what was and wasn't done; a student present who did no work: "was in class but chose not to work" | AI, on its own | Lesson site export, I-Tracker, that day's attendance in Infinite Campus (read only) | Saved notes | Each note reopened; entered and held counts |
 | Lesson Host dismissal feedback, 2:15 to 2:59 p.m. | Post fixed feedback | Script (existing timer) | Production answers | Feedback rows | Feedback matched and read back |

@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 29, 2026: one 4:30 Workplan run writes the Morning School Brief
+
+Katherine's scheduled tasks, read back December 29, 2026, have a daily task named "Workplan" (4:30 a.m. Eastern, Claude Duet, in her main chat). The 4:27 a.m. task "Morning school brief" is gone. Asked in a Claude Code session "Should I update the GitHub map to show the 4:30 Workplan?", she answered **"Update the map"**.
+
+What it means:
+
+1. **One run, one page.** The Workplan builds her Roam daily page every day. On school days it also writes the Morning School Brief in her main chat, and puts the same parts with no student names in the page's School brief section.
+2. **From the saved task, not her answer:** its prompt puts the no-names version on the page "in place of the separate Roam brief page". This replaces item 1 ("8a", "Keep Duet summary") of the December 28 entry on both morning briefs: no separate 4:27 brief, and no separate summary page for Muse to link.
+3. **Not decided:** whether Muse takes the page over later. In her own list that day, the personal brief line said "Muse or Duet is undecided" and the school brief line said "It stays here until Muse is set up."
+
+The job ID stays `morning_brief`. Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), [duet.md](../schedule/executors/duet.md), and in school-skills, [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief).
+
 ## December 29, 2026: an unfinished lesson's due date moves with it
 
 Katherine, December 29, 2026, in a Claude Code session. Asked "If a lesson isn't finished and moves to another day, should its due date move too?", she chose **"Move the due date"**.
@@ -43,7 +55,7 @@ This ends both December 15 dashboard entries below. Where it lives: [schedule RE
 
 Katherine's answers to a numbered menu, December 28, 2026, in a Claude Code session. The menu text is the AI's; her reply was the code.
 
-1. **"8a": both briefs at 4:30, by Muse.** On the 4:30 a.m. row of her schedule table she had written "Morning Brief AND School Brief" and "Muse will do it." Muse is to put the Morning School Brief and her personal Morning Brief on her Roam daily page; that is not live yet. Muse has no access to school records, so she was then asked, "Should Claude Duet keep writing that no-names school summary for Muse's 4:30 brief?" She chose **"Keep Duet summary"**. So Claude Duet's 4:27 task stays on after Muse's first good brief: it posts the school brief in her main chat, with the student names she asked for there, and is to write a summary with no names for Muse. How the summary reaches Roam (one page of its own, which the daily page links to) is the AI's design, not her words; it is in the skill and not live yet.
+1. **"8a": both briefs at 4:30, by Muse.** (Changed December 29: one Workplan run by Claude Duet. See the entry above.) On the 4:30 a.m. row of her schedule table she had written "Morning Brief AND School Brief" and "Muse will do it." Muse is to put the Morning School Brief and her personal Morning Brief on her Roam daily page; that is not live yet. Muse has no access to school records, so she was then asked, "Should Claude Duet keep writing that no-names school summary for Muse's 4:30 brief?" She chose **"Keep Duet summary"**. So Claude Duet's 4:27 task stays on after Muse's first good brief: it posts the school brief in her main chat, with the student names she asked for there, and is to write a summary with no names for Muse. How the summary reaches Roam (one page of its own, which the daily page links to) is the AI's design, not her words; it is in the skill and not live yet.
 2. **"10a": the class growth summary starts small.** `class_growth_summary` takes one verified Biology section per run until its first summary is read back. After that it takes every section with a completed lesson.
 3. **"17a": age no longer fails the architecture map check.** `architecture_map.py --check` had failed any snapshot more than 24 hours old, so it failed almost every day. The dated observations are history. A future date still fails.
 4. **"12 a but don't remind me I will do it organically":** option 12A was "Check each job after its first school-day run (January 4–8) and report once". So: one check per job, that week only, one report, and no reminders to her. What she meant by "it" was not asked. This is a one-time check, recorded only here.

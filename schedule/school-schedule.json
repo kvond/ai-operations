@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "authority": {
     "source": "Katherine's direct approval of the provider-neutral map and schedule on 2026-12-04",
     "canonical_schedule": "schedule/school-schedule.json",
@@ -259,7 +259,7 @@
       },
       "eastern_cadence": "Sunday through Thursday nights, 11:00 p.m. Eastern; Sundays add the weekly review; the 1st of each month adds the skill prune (the next run on or after the 1st when the 1st is a Friday or Saturday)",
       "dependencies": [
-        "Runs after the day's Loop 2 runs (the 6:30 a.m. cloud run, UD Chrome's Schoology run and the 2:50 p.m. notes run) and before the 4:27 a.m. Morning School Brief, which reads its LAST NIGHT row. Do not treat a missing receipt as proof of failed teaching work.",
+        "Runs after the day's Loop 2 runs (the 6:30 a.m. cloud run, UD Chrome's Schoology run and the 2:50 p.m. notes run) and before the 4:30 a.m. Morning School Brief, which reads its LAST NIGHT row. Do not treat a missing receipt as proof of failed teaching work.",
         "One run, led by the Project Manager skill, replaces four routines: the nightly Loop 2 check, the 11 PM project manager run-through, the Saturday review and the monthly skill prune (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\")."
       ],
       "skill_urls": [
@@ -352,13 +352,13 @@
           4,
           5
         ],
-        "time": "04:27",
+        "time": "04:30",
         "school_day_required": true,
         "action": "authorized_work"
       },
-      "eastern_cadence": "School days, 4:27 a.m. Eastern, by Claude Duet; at 4:30 Muse links its no-names summary on her Roam daily page (not live yet). Katherine, 2026-12-28, on the 4:30 a.m. row of her schedule table, \"Morning Brief AND School Brief\": \"Muse will do it\"; then, asked whether Claude Duet should keep writing a no-names summary for Muse: \"Keep Duet summary\"",
+      "eastern_cadence": "School days, 4:30 a.m. Eastern, inside Claude Duet's daily Workplan run. The Workplan itself runs every day, breaks and weekends too, and builds her Roam daily page; the full Morning School Brief is written on school days only",
       "dependencies": [
-        "Not live yet: at 4:30 Muse puts two briefs on her Roam daily page, a link to Claude Duet's no-names school summary and her personal Morning Brief (Katherine, 2026-12-28). Muse reads no school record. The personal brief follows her personal daily-brief skill, not this school job.",
+        "The Workplan run is the one writer of her Roam daily page. Its personal parts (personal brief, tasks, day plan) follow its own saved prompt and kvond/personal-skills, not this school job.",
         "Verify the school calendar before preparing a school-day brief.",
         "Read Posted log and Ready batches; distinguish verified posting from waiting batches.",
         "The brief writes nothing to the Teaching Hub (Katherine, 2026-12-09: \"no hub row needed in morning brief\"). Where it posts after the Claude account that runs Claude Duet closes is not decided."
@@ -372,16 +372,17 @@
       "capabilities": [
         "Agenda/calendar/UDEL mail read",
         "Grading Checklist count-only records read",
-        "Authorized brief channel post"
+        "Authorized brief channel post",
+        "Roam daily page write (through the Roam connector on the account that runs the Workplan)"
       ],
       "completion_evidence": [
-        "One brief read back in its authorized destination.",
+        "On a school day, one brief read back in her main chat, and its no-names version read back in the School brief section of that day's Roam page.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
         "state": "trigger_reported_unverified",
-        "detail": "Claude Duet's scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) writes the brief and stays on (Katherine, 2026-12-28: \"Keep Duet summary\"). Not live yet: the no-names summary's Roam page needs the Roam connector on the account that runs the brief, and Muse's schedule and access are not set up or checked.",
-        "last_known_executor": "Claude Duet scheduled task \"Morning school brief\"",
+        "detail": "The scheduled task \"Workplan\" in her main chat (Claude Duet, daily 4:30 a.m.) is on and does this job; it replaced the 4:27 a.m. task \"Morning school brief\", which is gone (settings read back 2026-12-29). Its only run so far fired at about 9:01 a.m. on 2026-12-29, a day with no school, and finished; its prompt was edited after that. No 4:30 a.m. run, school-day brief or Roam page has been read back here. Whether Muse takes over later is not decided.",
+        "last_known_executor": "Claude Duet scheduled task \"Workplan\"",
         "runtime_verified": false
       },
       "startup_instructions": [
@@ -395,7 +396,7 @@
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One brief per Eastern date; reconcile an uncertain post before retrying.",
-      "owner_role": "Claude Duet writes the brief and, once it is live, the no-names summary; Muse links the summary on her Roam daily page (Katherine, 2026-12-28; not live yet)",
+      "owner_role": "Claude Duet, in its daily Workplan run (Katherine, 2026-12-29: \"Update the map\")",
       "tracks": {
         "school_claude": "none",
         "cloud": "runs"
@@ -408,8 +409,8 @@
         "overnight_review Runs row (LAST NIGHT)"
       ],
       "outputs": [
-        "One brief in her main chat",
-        "One no-names summary for Muse on its own Roam page (skill step 6; not live yet)"
+        "One brief in her main chat, on school days",
+        "The same parts with no student names in the School brief section of her Roam daily page"
       ],
       "receipt_location": "Runs tab row; the brief read back in its destination",
       "cost_route": {
