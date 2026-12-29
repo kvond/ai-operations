@@ -602,7 +602,7 @@
         "action": "existing_timer_only",
         "polling_interval": "every 5 minutes, all day (seen in Apps Script Executions, December 9, 2026)"
       },
-      "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern feedback window; the existing timer fires every 5 minutes all day (seen December 9, 2026)",
+      "eastern_cadence": "School days, 2:15–2:59 p.m. Eastern feedback window; the timer wakes every 5 minutes all day, and its code does nothing outside the window (code checked December 28, 2026). Notes UD Chrome copies into the follow-ups sheet post within minutes, 7 a.m. to 9 p.m. on weekdays",
       "dependencies": [
         "The existing timer is verified (December 9, 2026); still verify the authorized production answers/feedback binding and that feedback rows are posted.",
         "Current route: School Claude mode (lesson-host PR 12, 2026-12-09): the Loop 2 cloud run writes each Cycle 09 and Cycle 10 note and stages it (revision_papers_biology), UD Chrome copies it into the private Lesson Host follow-ups sheet in the Schoology run, and the timer posts it; a cycle's fixed line posts only when that mode is off (Katherine, 2026-12-12: \"cycle 10 gets follow up feedback in loop 2\"). The API follow-ups remain an off candidate."
@@ -621,10 +621,10 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_verified_output_unverified",
-        "detail": "Trigger verified December 9, 2026: School Claude (then the Loop 2 Chrome worker) read the Red Clay Lesson Host Apps Script (Runs row 16). One time-based trigger on postC09ConceptFeedbackAtDismissal_ is enabled; it fires every 5 minutes all day, not only 2:15 to 2:59, and every run that day completed, including the 2:15 to 2:59 window. Feedback posting is not verified: the Biology answers sheet's \"Feedback shown after this version\" column was empty on every row when checked that night.",
+        "state": "trigger_and_output_verified",
+        "detail": "Trigger verified December 9, 2026 (Runs row 16): one time-based trigger wakes postC09ConceptFeedbackAtDismissal_ every 5 minutes all day; the function's first check returns unless it is a weekday from 2:15 to 2:59 p.m. (lesson-host main, checked December 28, 2026). Posting verified December 21, 2026, read only, by a Claude Duet thread in the Lesson Host Teacher View: Cycle 10 showed 142 follow-ups posted and 25 revised by students, Cycle 09 showed 170 posted and 20 revised (Runs rows 146 and 147). A student can type a revision only under a follow-up that has posted, so students saw them. Follow-ups are kept in a private ledger, so an empty \"Feedback shown after this version\" column in the Biology answers sheet (seen December 9) is not evidence either way. Not yet seen: a student save after the December 22 save-lock fix went live (Runs row 178); check it on the first Biology day in January.",
         "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
-        "runtime_verified": false
+        "runtime_verified": true
       },
       "startup_instructions": [
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
