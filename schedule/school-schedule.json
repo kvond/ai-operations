@@ -621,10 +621,10 @@
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
-        "state": "trigger_and_output_verified",
-        "detail": "Trigger verified December 9, 2026 (Runs row 16): one time-based trigger wakes postC09ConceptFeedbackAtDismissal_ every 5 minutes all day; the function's first check returns unless it is a weekday from 2:15 to 2:59 p.m. (lesson-host main, checked December 28, 2026). Posting verified December 21, 2026, read only, by a Claude Duet thread in the Lesson Host Teacher View: Cycle 10 showed 142 follow-ups posted and 25 revised by students, Cycle 09 showed 170 posted and 20 revised (Runs rows 146 and 147). A student can type a revision only under a follow-up that has posted, so students saw them. Follow-ups are kept in a private ledger, so an empty \"Feedback shown after this version\" column in the Biology answers sheet (seen December 9) is not evidence either way. Not yet seen: a student save after the December 22 save-lock fix went live (Runs row 178); check it on the first Biology day in January.",
+        "state": "trigger_verified_output_unverified",
+        "detail": "Trigger verified December 9, 2026 (Runs row 16): one time-based trigger wakes postC09ConceptFeedbackAtDismissal_ every 5 minutes all day; the function's first check returns unless it is a weekday from 2:15 to 2:59 p.m. (lesson-host main, checked December 28, 2026; the live script was not reread). A second timer, aiFollowupsTick_, posts the notes UD Chrome copies into the follow-ups sheet, weekdays 7 a.m. to 9 p.m. Follow-ups do reach students: from a Teacher View read on December 21, 2026, Cycle 10 showed 142 posted and 25 revised, and Cycle 09 showed 170 posted and 20 revised (Runs rows 146 and 147). A student can type a revision only under a posted follow-up, so students saw at least the 45 they revised. Still unverified: which timer posted them (it needs an Apps Script Executions line from 2:15 to 2:59 reporting feedback posted and read back), and any post or student save since the save-lock fix went live December 22 (Runs row 178).",
         "last_known_executor": "Existing Lesson Host feedback timer (Apps Script, Red Clay account)",
-        "runtime_verified": true
+        "runtime_verified": false
       },
       "startup_instructions": [
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
