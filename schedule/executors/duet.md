@@ -140,7 +140,7 @@ Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-ski
 
 The [`morning_brief`](../jobs/morning_brief.md), written in the 4:30 AM Workplan run, reads every `overnight_review` row since the previous school-day brief and shows a short **Last night** part right after To do. That is where Katherine sees it when she gets to school.
 
-**What the 4:30 AM Workplan run may write for this job:** its own Runs row, its one message in her main chat on school days, and the same parts with no student names in the School brief section of that day's Roam page (step 6 of the skill). The page's personal sections follow the Workplan's own saved prompt. Nothing else: no score, Schoology, I-Tracker, Drive file, sheet cell or saved routine. The rule is [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) in school-skills.
+**What the 4:30 AM Workplan run may write for this job:** its own Runs row, its one message in her main chat on school days, and the same parts with no student names in the School brief section of that day's Roam page (step 6 of the skill). The page's personal sections follow the Workplan's own saved prompt. That skill's names rule covers every school item on the whole page, every day. Nothing else: no score, Schoology, I-Tracker, Drive file, sheet cell or saved routine. The rule is [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief) in school-skills.
 
 ## Running workers
 
@@ -150,11 +150,13 @@ As lead, split work into lanes only when it helps. Give each lane its output, so
 
 Katherine's Claude Duet routines only point to GitHub (Katherine, 2026-12-07: "b"; see the [decision](../../ai-ops/DECISIONS.md#december-7-2026-each-claude-duet-routine-only-points-to-github)). Each routine's prompt is the wake-up below. The rules live on the job page and its skills, never in the prompt. A routine keeps its own time and on/off. The after-school brief routine is off; Katherine dropped it on December 9, 2026.
 
+**The Workplan is an exception to the pointer-only rule** (read 2026-12-29): its saved prompt holds the rules for her whole Roam page and sends the run straight to the Morning School Brief section in school-skills. It does not name this repository or the job page, so a rule the brief must follow belongs in that skill section.
+
 The Workplan and Overnight review rows, and the `loop 2 grading` rows, are the routines that still do a job on the map. Five more are still saved from before Loop 2 moved to the Chrome worker (School Claude, now UD Chrome), and are no longer on the map (Katherine, December 9, 2026: "all of loop 2 is on school claide"): School: weekday sweep (2:15 PM), School: daily Biology parent notes, the two Revision Papers routines (their titles still say 2:30 PM; UD Chrome now makes papers at 8:30 AM), and School: Friday parent notes. Whether to switch them off is Katherine's choice. Until then, a run of one of them stops as **Loop 2: the work is yours, the Schoology step is not** says above.
 
 | Routine | Points to |
 |---|---|
-| Workplan | [`morning_brief`](../jobs/morning_brief.md) |
+| Workplan | [`morning_brief`](../jobs/morning_brief.md), for its school part; see the exception above |
 | Overnight review (11 PM) | [`overnight_review`](../jobs/overnight_review.md) |
 | loop 2 grading | [`intake_sweep`](../jobs/intake_sweep.md) |
 | loop 2 grading | [`revision_papers_biology`](../jobs/revision_papers_biology.md) |

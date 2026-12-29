@@ -381,7 +381,7 @@
       ],
       "status": {
         "state": "trigger_reported_unverified",
-        "detail": "The scheduled task \"Workplan\" in her main chat (Claude Duet, daily 4:30 a.m.) is on and does this job; it replaced the 4:27 a.m. task \"Morning school brief\", which is gone (settings read back 2026-12-29). It first ran on 2026-12-29, a day with no school, and the run finished; its Roam page was not read back here, and no school-day brief from it has been seen yet. Whether Muse takes over later is not decided (Katherine's list, 2026-12-29).",
+        "detail": "The scheduled task \"Workplan\" in her main chat (Claude Duet, daily 4:30 a.m.) is on and does this job; it replaced the 4:27 a.m. task \"Morning school brief\", which is gone (settings read back 2026-12-29). Its only run so far fired at about 9:01 a.m. on 2026-12-29, a day with no school, and finished; its prompt was edited after that. No 4:30 a.m. run, school-day brief or Roam page has been read back here. Whether Muse takes over later is not decided.",
         "last_known_executor": "Claude Duet scheduled task \"Workplan\"",
         "runtime_verified": false
       },
