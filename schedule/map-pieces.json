@@ -13,9 +13,9 @@
           "id": "teach",
           "title": "Teach, then update the Agenda",
           "state": "Your part",
-          "summary": "Teach Biology from the lesson site and Forensics and A&P from slides. At the end of the day, update the Agenda yourself with what was taught or moved (December 28: \"me end of day\").",
+          "summary": "Teach Biology from the lesson site and Forensics and A&P from slides. By 2:30 PM, dictate to Claude Duet what was taught or moved, and it changes those dates on the Agenda (December 28).",
           "your_part": [
-            "Teach, and update the Agenda at the end of the day."
+            "Teach, and dictate agenda notes to Claude Duet by 2:30 PM."
           ],
           "links": [
             [
@@ -77,9 +77,9 @@
           "id": "agenda",
           "title": "Agenda and Schoology updates",
           "job_id": "agenda_notes",
-          "summary": "Katherine updates the Agenda herself at the end of the day; an AI edits it only for a specific change she asks for. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: \"keep same day zeros\").",
+          "summary": "Katherine dictates agenda notes to Claude Duet by 2:30 PM, and it changes only what she says. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: \"keep same day zeros\").",
           "your_part": [
-            "Update the Agenda at the end of the day."
+            "Dictate agenda notes to Claude Duet by 2:30 PM."
           ],
           "links": [
             [
@@ -448,7 +448,7 @@
     ],
     [
       "3 PM Agenda and Schoology due dates",
-      "Katherine updates the Agenda at the end of the day; due-date reconciliation in the 2:35 PM browser-only closure."
+      "Katherine dictates agenda notes to Claude Duet by 2:30 PM; due-date reconciliation in the 2:35 PM browser-only closure."
     ],
     [
       "Mon/Wed/Thu 11 PM maintenance",

@@ -230,7 +230,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"loop2 closure (2:35 PM)\" in her main chat is on, weekdays; it ran at 2:15 p.m. from 2026-12-21 and moved to 2:35 p.m. on 2026-12-28, after the agenda notes Katherine dictates by 2:30 (Katherine, 2026-12-28: \"feel free to adjust times\"). No 2:35 run is read back yet. Before that, Katherine typed \"loop2 closure\" in her main chat; she still can. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Automatic since 2026-12-21 (Katherine, 2026-12-21: \"I don't want to be the one to trigger this\"; \"change the time to 2:15 and the notes to 2:30 so Im still at school\"). The scheduled task \"loop2 closure (2:35 PM)\" in her main chat is on, weekdays; it ran at 2:15 p.m. from 2026-12-21 and moved to 2:35 p.m. on 2026-12-28, after the agenda notes Katherine dictates by 2:30 (Katherine, 2026-12-28: \"feel free to adjust times\"). The saved task's name, time and on setting were read back 2026-12-28; its prompt still says \"woken at 2:15 PM\", which does not change when it runs and can be edited only in her main chat. No 2:35 run is read back yet. Before that, Katherine typed \"loop2 closure\" in her main chat; she still can. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "two_week_prep",

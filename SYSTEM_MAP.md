@@ -177,9 +177,9 @@ Prepare two lessons ahead, build materials, and keep the Agenda and Schoology tr
 
 ### Teach, then update the Agenda
 
-Teach Biology from the lesson site and Forensics and A&P from slides. At the end of the day, update the Agenda yourself with what was taught or moved (December 28: "me end of day").
+Teach Biology from the lesson site and Forensics and A&P from slides. By 2:30 PM, dictate to Claude Duet what was taught or moved, and it changes those dates on the Agenda (December 28).
 
-**Your part:** Teach, and update the Agenda at the end of the day.
+**Your part:** Teach, and dictate agenda notes to Claude Duet by 2:30 PM.
 
 [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit)
 
@@ -207,9 +207,9 @@ Off. Katherine dropped it on December 9, 2026 ("can we drop the 2:20 after schoo
 
 ### Agenda and Schoology updates
 
-Katherine updates the Agenda herself at the end of the day; an AI edits it only for a specific change she asks for. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
+Katherine dictates agenda notes to Claude Duet by 2:30 PM, and it changes only what she says. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
 
-**Your part:** Update the Agenda at the end of the day.
+**Your part:** Dictate agenda notes to Claude Duet by 2:30 PM.
 
 [Schoology procedure](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md)
 
@@ -360,7 +360,7 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 | 2:15 wrap / take home / next | Off; the after-school brief was dropped December 9, 2026. |
 | 2:30 at-home brief | Off; the after-school brief was dropped December 9, 2026. |
 | Thu 3 PM two-week prep | Thursday 3 PM lesson prep. |
-| 3 PM Agenda and Schoology due dates | Katherine updates the Agenda at the end of the day; due-date reconciliation in the 2:35 PM browser-only closure. |
+| 3 PM Agenda and Schoology due dates | Katherine dictates agenda notes to Claude Duet by 2:30 PM; due-date reconciliation in the 2:35 PM browser-only closure. |
 | Mon/Wed/Thu 11 PM maintenance | School Workflow Review at 11 PM, Sunday through Thursday nights; Sundays add the weekly review. |
 | School-day texts | Off by Katherine's choice. |
 | 6:05 AM whole-class records and teaching notes | Automatic since December 28 as the class growth summary, last in the 6:30 AM Loop 2 cloud run. |

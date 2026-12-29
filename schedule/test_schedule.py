@@ -130,8 +130,8 @@ class ScheduleTiming(unittest.TestCase):
 
         due_dates = next(row for row in pieces["retired_jobs"]
                          if row[0] == "3 PM Agenda and Schoology due dates")
-        # Katherine, 2026-12-28: "me end of day" (she updates the Agenda; an AI only on her request).
-        self.assertIn("Katherine updates the Agenda at the end of the day", due_dates[1])
+        # Katherine, 2026-12-28: agenda notes "by 2:30 pm" to Claude Duet.
+        self.assertIn("Katherine dictates agenda notes to Claude Duet by 2:30 PM", due_dates[1])
         self.assertIn("2:35 PM browser-only closure", due_dates[1])
         self.assertNotIn("morning Chrome", due_dates[1])
 

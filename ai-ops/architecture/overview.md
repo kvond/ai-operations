@@ -58,7 +58,7 @@ Blue: the home laptop, where Dot works and opened School Claude through Desktop 
 
 ## My actions
 
-None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Update the Agenda yourself at the end of the day \(Operating map, step 1\.10\)\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
+None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Dictate agenda notes to Claude Duet by 2:30 p\.m\. \(Operating map, step 1\.10\)\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
 
 ## Who does each step
 
