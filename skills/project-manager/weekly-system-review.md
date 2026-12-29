@@ -67,7 +67,7 @@ Use plain, whole sentences and define any term she would not know. Leave out a h
 
 ## After the review
 
-The Sunday night weekly review, Part C of the [overnight review](../../schedule/executors/duet.md#part-c-sundays-only-the-weekly-review), reads the report. That AI writes the issue's ledger line in the [System Hub format](../../docs/system-hub.md#writing-the-ledger), takes the findings that need fixes into its own batch only where the review's pull request does not already hold them, and closes the issue once the report is read. Copilot does not write ledger lines, because it answers in its pull request. The lines the workflow writes are signed with the name of the workflow, `weekly-system-review workflow` ([canonical names](../../ai-ops/NAMES.md)).
+The Sunday night weekly review, Part C of the [School Workflow Review](../../schedule/executors/duet.md#part-c-sundays-only-the-weekly-review), reads the report. That AI writes the issue's ledger line in the [System Hub format](../../docs/system-hub.md#writing-the-ledger), takes the findings that need fixes into its own batch only where the review's pull request does not already hold them, and closes the issue once the report is read. Copilot does not write ledger lines, because it answers in its pull request. The lines the workflow writes are signed with the name of the workflow, `weekly-system-review workflow` ([canonical names](../../ai-ops/NAMES.md)).
 
 If an issue from an earlier week is still open on Sunday morning, the workflow writes one ledger line on it and starts no new Copilot session.
 

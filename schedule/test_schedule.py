@@ -43,7 +43,7 @@ class ScheduleTiming(unittest.TestCase):
         items = self.items("2026-12-25T00:00:00-05:00", "2026-12-25T23:59:00-05:00", {"2026-12-25": False})
         # Katherine, 2026-12-10: "students might turn in work tonight so even if no school I want it to run":
         # the Loop 2 cloud run's five jobs run on a weekday with no school; the Chrome steps do not.
-        # Dec 25, 2026 is a Friday; the overnight review runs Sunday through Thursday only (Katherine, 2026-12-21: "Sun to Thu only").
+        # Dec 25, 2026 is a Friday; the School Workflow Review runs Sunday through Thursday only (Katherine, 2026-12-21: "Sun to Thu only").
         self.assertEqual([i["id"] for i in items],
                          ["class_growth_summary", "intake_sweep", "revision_papers_biology", "revision_papers_slides",
                           "scan_growth_check", "schoology_api_post_morning", "schoology_api_post_backup"])
@@ -67,7 +67,7 @@ class ScheduleTiming(unittest.TestCase):
         friday = self.items("2026-12-04T14:00:00-05:00", "2026-12-04T15:00:00-05:00")
         run = [i for i in friday if i["id"] == "schoology_chrome_run"]
         self.assertEqual(len(run), 1)
-        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T14:15:00-05:00")
+        self.assertEqual(run[0]["scheduled_for"], "2026-12-04T14:35:00-05:00")
         self.assertEqual(run[0]["trigger_action"], "chrome_run")
         saturday = self.items("2026-12-05T00:00:00-05:00", "2026-12-05T23:59:00-05:00")
         self.assertNotIn("schoology_chrome_run", {i["id"] for i in saturday})
@@ -132,7 +132,7 @@ class ScheduleTiming(unittest.TestCase):
                          if row[0] == "3 PM Agenda and Schoology due dates")
         # Katherine, 2026-12-28: "me end of day" (she updates the Agenda; an AI only on her request).
         self.assertIn("Katherine updates the Agenda at the end of the day", due_dates[1])
-        self.assertIn("2:15 PM browser-only closure", due_dates[1])
+        self.assertIn("2:35 PM browser-only closure", due_dates[1])
         self.assertNotIn("morning Chrome", due_dates[1])
 
         jobs = {job["id"]: job for job in self.data["jobs"]}
@@ -447,7 +447,7 @@ class Tracks(unittest.TestCase):
         ro = self.data["runtime_policy"]["run_order"]
         self.assertEqual(ro["order"], ["schoology_chrome_run", "biology_lesson_notes", "friday_grade_letter"])
         self.assertEqual([(x["name"], x["time"]) for x in ro["shortcuts"]],
-                         [("loop2 closure", "14:15"), ("parent notes", "14:30")])
+                         [("loop2 closure", "14:35"), ("parent notes", "14:50")])
         self.assertIn("main chat", ro["shortcuts"][0]["starts"])
         self.assertIn("main chat", ro["shortcuts"][1]["starts"])
         self.assertNotIn("Opus", ro["shortcuts"][0]["model"] + ro["shortcuts"][1]["model"])

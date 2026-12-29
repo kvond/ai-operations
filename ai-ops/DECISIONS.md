@@ -4,6 +4,18 @@ This file is the one record of Katherine's decisions about how the system works.
 
 Slack is not a record of decisions. Older decisions are in `ai-ops/decision-log/` (history only) and in the dated sections of `ai-ops/HANDOFF.md`; where they disagree with an entry here, this file wins.
 
+## December 28, 2026: School Workflow Review; agenda notes by 2:30; the closure moves to 2:35
+
+Katherine, December 28, 2026, in a Claude Code session, working through her own copy of the schedule:
+
+1. **"o don't call it an overnight review call it School Workflow review".** The 11 p.m. run has a new name everywhere an AI reads it. Its job ID stays `overnight_review`, so its Runs rows and dashboard history stay joined, and its saved task keeps the old name until it is renamed. Entries below keep the old name. She answered "yes" to preparing this for her approval.
+2. **Agenda notes: "Weekdays by 2:30 pm: Dictate agenda notes to Claude Duet"; "I say what moved, and it changes those dates on the agenda."** This replaces the end-of-day time in the December 28 entry.
+3. **The closure moves from 2:15 to 2:35 p.m.; the parent notes and Friday letter follow at about 2:50.** Her list kept 2:15, which starts before the notes it needs are due. She then wrote: "feel free to adjust times - just realize any changes need to go on github and claude duet scheduler may need to be changed". The exact time is the AI's choice under that. It replaces 2:15, which she chose on December 21 so she would still be at school.
+4. **The backup posting pass stays at about 3:00 to 3:30 p.m.** She asked for 2:45 only if it needs her computer. It does not: it is an Apps Script timer on Google's servers. A batch the closure stages too late for it waits for the 7 a.m. pass.
+5. **Not changed:** the Lesson Host's own 2:15 to 2:59 feedback window, which is in its code.
+
+Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), [duet.md](../schedule/executors/duet.md), [school-claude.md](../schedule/executors/school-claude.md), [NAMES.md](NAMES.md), and in school-skills: improve-system, scheduled-school-work, schoology-interface and parent-notes.
+
 ## December 28, 2026: both morning briefs by Muse at 4:30; class growth starts with one Biology section; the map check stops failing on age
 
 Katherine's answers to a numbered menu, December 28, 2026, in a Claude Code session. The menu text is the AI's; her reply was the code.
