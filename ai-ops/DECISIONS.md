@@ -17,6 +17,18 @@ Katherine, December 28, 2026, in a Claude Code session, working through her own 
 
 Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), [duet.md](../schedule/executors/duet.md), [school-claude.md](../schedule/executors/school-claude.md), [NAMES.md](NAMES.md), and in school-skills: improve-system, scheduled-school-work, schoology-interface and parent-notes.
 
+## December 28, 2026: the School dashboard is deleted
+
+Katherine, December 28, 2026, in one Claude Code session: "Im not going to keep a school dashboard - roam will be my interface instead take that off". That evening another session told her the page was public and its link was in this public repository, and asked whether to delete it, saying "If you say yes, I'll also remove the steps that write to it each morning and night." She answered: **"Delete the dashboard"**. It was deleted on December 29, 2026, and read back as gone.
+
+What it means:
+
+1. **Nothing writes to it.** The 4:27 a.m. brief no longer copies its lines or the saved routines' states there, and the 11 p.m. run no longer copies the plan rows. The brief is still one message in her main chat.
+2. **The map is on GitHub only:** [SYSTEM_MAP.md](../SYSTEM_MAP.md). Last runs are in the Runs tab, and her open decisions are in the "Waiting on you" tab.
+3. **Roam is her interface.** The AI's reading, not her words: do not offer or build another school dashboard. The school brief's own Roam page is the AI's design, set in the skill and not live yet.
+
+This ends both December 15 dashboard entries below. Where it lives: [schedule README, Keep the map current](../schedule/README.md#keep-the-map-current), [duet.md](../schedule/executors/duet.md), [school-schedule.json](../schedule/school-schedule.json), and in school-skills, [Morning School Brief](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief).
+
 ## December 28, 2026: both morning briefs by Muse at 4:30; class growth starts with one Biology section; the map check stops failing on age
 
 Katherine's answers to a numbered menu, December 28, 2026, in a Claude Code session. The menu text is the AI's; her reply was the code.
@@ -26,7 +38,7 @@ Katherine's answers to a numbered menu, December 28, 2026, in a Claude Code sess
 3. **"17a": age no longer fails the architecture map check.** `architecture_map.py --check` had failed any snapshot more than 24 hours old, so it failed almost every day. The dated observations are history. A future date still fails.
 4. **"12 a but don't remind me I will do it organically":** option 12A was "Check each job after its first school-day run (January 4–8) and report once". So: one check per job, that week only, one report, and no reminders to her. What she meant by "it" was not asked. This is a one-time check, recorded only here.
 
-Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), the [Loop 2 cloud runbook](../schedule/executors/loop2-cloud-runbook.md) and [architecture_map.py](runtime/architecture_map.py). The no-names summary: school-skills, [Morning School Brief, step 7](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief).
+Where it lives: [school-schedule.json](../schedule/school-schedule.json), [OPERATING_MAP.md](../OPERATING_MAP.md), the [Loop 2 cloud runbook](../schedule/executors/loop2-cloud-runbook.md) and [architecture_map.py](runtime/architecture_map.py). The no-names summary: school-skills, [Morning School Brief, step 6](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#morning-school-brief).
 
 ## December 28, 2026: fold three checks into Thursday prep; Katherine writes the Agenda; the class growth summary runs itself; keep the backup timer
 
@@ -119,6 +131,8 @@ Where it lives: [one assignment per lesson](https://github.com/kvond/school-skil
 
 ## December 15, 2026: the dashboard keeps its own plan rows
 
+**Ended December 28, 2026:** the School dashboard is deleted (entry above).
+
 Katherine, December 15, 2026, in a Claude Code session, asked why two of the dashboard's sources did not load, and approved the fix: "yes".
 
 What it means:
@@ -128,9 +142,11 @@ What it means:
 3. **The 11 p.m. `overnight_review` rewrites them** each night from `schedule/phone-map.html` on `main`, which stays the one source of truth. Past 48 hours without a refresh the page marks the rows stale.
 4. **Unchanged:** nothing is republished, and [SYSTEM_MAP.md](../SYSTEM_MAP.md) is still the one map any AI reads.
 
-Where it lives: [duet.md overnight review, Part A step 7](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5. This amends item 1 of the entry below: the dashboard no longer reads `schedule/phone-map.html` each time she opens it.
+Where it lives: [duet.md overnight review, Part A step 7](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check) (step removed when the School dashboard was deleted), [schedule README, Keep the map current](../schedule/README.md#keep-the-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5. This amends item 1 of the entry below: the dashboard no longer reads `schedule/phone-map.html` each time she opens it.
 
 ## December 15, 2026: the live map is a section of her School dashboard
+
+**Ended December 28, 2026:** the School dashboard is deleted (entry above).
 
 Katherine, December 15, 2026, in a Claude Code session: "Can we change the school system map to a dashboard". Offered three ways, she chose "Fold into School dashboard": add a Schedule section to her School dashboard that reads the plan live from GitHub, so no more republishing, with the old public map page staying until the docs and the overnight review switch to the dashboard.
 
@@ -141,7 +157,7 @@ What it means:
 3. **The old public page is deleted.** After she merged pull request 130, Katherine answered the question whether to delete the public School System Map page on claude.ai: "yes delete the old map". It was deleted on December 15, 2026, and its link no longer works.
 4. **Unchanged:** [SYSTEM_MAP.md](../SYSTEM_MAP.md), generated from `schedule/school-schedule.json`, is still the one map any AI reads.
 
-This replaces the "live map is republished" part of the December 10 entry "all of Loop 2 on School Claude, and the live map kept current", and the live map compare in item 1 of the December 10 (evening) entry. Where it lives: [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), and the `overnight_review` job in [school-schedule.json](../schedule/school-schedule.json).
+This replaces the "live map is republished" part of the December 10 entry "all of Loop 2 on School Claude, and the live map kept current", and the live map compare in item 1 of the December 10 (evening) entry. Where it lives: [schedule README, Keep the map current](../schedule/README.md#keep-the-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check) (step removed when the School dashboard was deleted), and the `overnight_review` job in [school-schedule.json](../schedule/school-schedule.json).
 
 ## December 15, 2026: Thursday prep runs on her OpenAI schedule; the Claude routine is paused
 
@@ -309,7 +325,7 @@ Where it lives: `overnight_review` in [`schedule/school-schedule.json`](../sched
 
 - **Loop 2 shows only School Claude** (Katherine, December 9: "the system map says 2:30 revisionnpapers are made but thats 3:15 now and all of loop 2 is on school claide"). No Loop 2 job has a cloud role or a routine on the map, papers show at 3:15, and School Claude also drafts the Friday letters. Five older Loop 2 routines are still saved; [duet.md](../schedule/executors/duet.md#saved-routines) lists them and tells a run of one to stop. Switching them off is her choice.
 - **The live map is republished** (Katherine, December 10: "Yes, do both"). After a batch that changes `schedule/` merges, its helper renders and republishes the live School System Map and reads it back. Each night, `nightly_maintenance` compares the live map with `schedule/phone-map.html` on main and republishes from main when they differ; that is the one write the read-only check makes. (Replaced on December 15, 2026: the live map is a section of her School dashboard and is not republished; see that entry above.)
-- **Where it lives:** [schedule README, Keep the live map current](../schedule/README.md#keep-the-live-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check), `nightly_maintenance` in [school-schedule.json](../schedule/school-schedule.json).
+- **Where it lives:** [schedule README, Keep the map current](../schedule/README.md#keep-the-map-current), [Project Manager skill](../skills/project-manager/SKILL.md) step 5, [duet.md overnight review, Part A step 6](../schedule/executors/duet.md#part-a-every-night-the-loop-2-check) (step removed when the School dashboard was deleted), `nightly_maintenance` in [school-schedule.json](../schedule/school-schedule.json).
 
 ## December 9, 2026 (night): Notifications every run, papers as Google Docs, after-school brief off
 

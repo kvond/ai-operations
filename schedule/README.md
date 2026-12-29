@@ -25,16 +25,11 @@ Each job also carries a part card: `owner_role`, `inputs`, `outputs`, `receipt_l
 
 The Friday letter starts on its own at about 2:50 p.m., in the after-school notes run (right after the 2:35 closure since December 22, 2026), once the morning grade posting is verified, with no reply from Katherine and no attendance, and stops at drafts: the letters go out in her name, so nothing is entered in I-Tracker until she approves the drafts ([DECISIONS.md](../ai-ops/DECISIONS.md), December 5, morning answers). Mon/Wed notes start on their own and find that day's attendance themselves (Katherine, December 14, 2026); entered Mon/Wed notes need no per-note approval.
 
-## Keep the live map current
+## Keep the map current
 
-Since December 15, 2026 the live map is the **Schedule** section of her private [School dashboard](https://claude.ai/artifact/DgKDZHbgzFZKTU7uxC2iFc) on claude.ai (Katherine, 2026-12-15: "Can we change the school system map to a dashboard"; her pick: "Fold into School dashboard"). Each time she opens it, it reads the last runs from the Runs tab, live. The cloud routines' on/off, schedule and last wake are rows too, copied in by the 4:27 a.m. `morning_brief`, because a dashboard cannot query Claude Duet's saved scheduled tasks at all. The plan itself comes from [phone-map.html](phone-map.html) on GitHub `main`, copied into the dashboard by the 11 p.m. `overnight_review`, because the page cannot read a GitHub file itself: the connector returns a file's text as an attachment the page cannot open (Katherine, 2026-12-15: "yes"). Its Loops section reads the same copied plan, and AI checks reads the Runs tab. Nobody republishes the page: a merged batch reaches it on the first night after the merge.
+[SYSTEM_MAP.md](../SYSTEM_MAP.md) is the one map. [phone-map.html](phone-map.html) is a phone-sized view of the same plan. Both are generated here, and no copy is kept on claude.ai: Katherine had the School dashboard, which showed one, deleted (Katherine, 2026-12-28: "Im not going to keep a school dashboard - roam will be my interface instead"; "Delete the dashboard"). The last runs are in the Runs tab of the Grading Checklist.
 
-What keeps it current:
-
-1. **`phone-map.html` on main.** CI checks that it equals a fresh `python3 schedule/render_map.py` render, so a batch that changes `schedule/` regenerates it. The same check covers every generated file, `SYSTEM_MAP.md` among them, and some of their wording is hard-coded in `render_map.py`: a sentence edited only in the generated file is reverted by the next render and fails the check.
-2. **Its plan rows.** The 11 p.m. `overnight_review` reads the JSON in the page's `<script type="application/json" id="data">` element (its `rows` and `loops`) and rewrites the dashboard's `data/plan/jobs` and `data/plan/loops` rows from it ([duet.md, Part A step 7](executors/duet.md#part-a-every-night-the-loop-2-check)). A batch that changes that element's id or shape updates those steps before the batch merges. Past 48 hours without a refresh the page marks the rows stale.
-
-The old public School System Map page on claude.ai was deleted on December 15, 2026 (Katherine, 2026-12-15: "yes delete the old map"). Its link no longer works.
+CI checks that every generated file equals a fresh `python3 schedule/render_map.py` render, so a batch that changes `schedule/` regenerates them. Some of their wording is hard-coded in `render_map.py`: a sentence edited only in the generated file is reverted by the next render and fails the check.
 
 ## Loop workers and run order
 
