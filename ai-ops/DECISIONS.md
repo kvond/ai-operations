@@ -10,7 +10,7 @@ Katherine, December 29, 2026, in a Claude Code session. Asked "If a lesson isn't
 
 What it means: when the Agenda moves an assigned lesson's last class day later for a section, the 2:35 closure moves that lesson's Schoology due date before it stages same-day zeros, so students get no zero that day for a lesson the class has not finished. For a one-assignment-per-lesson item the due date is the new last class day. This replaces the older rule, noted in item 5 of the entry below, that work already given out keeps its due date.
 
-The details are the AI's: a due date only ever moves later; older separate items keep their spacing; a lesson moved with no date on the Agenda is held, with no zero, until it has one; a 0 already posted stays until a turn-in replaces it.
+The details are the AI's: once work is given out, a due date only ever moves later; a date she set herself stays; older separate items keep their spacing; a lesson moved with no date on the Agenda is held, with no zero, until it has one; a 0 already posted stays until a turn-in replaces it.
 
 Where it lives: school-skills, schoology-interface §4 and §6, and one-assignment-per-lesson.
 
