@@ -376,7 +376,7 @@
         "Roam daily page write (through the Roam connector on the account that runs the Workplan)"
       ],
       "completion_evidence": [
-        "On a school day, one brief read back in her main chat, and its no-names version read back in the School brief section of that day's Roam page.",
+        "On a school day, one brief read back in her main chat, and the same parts read back in the School brief section of that day's Roam page.",
         "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
       ],
       "status": {
@@ -410,7 +410,7 @@
       ],
       "outputs": [
         "One brief in her main chat, on school days",
-        "The same parts with no student names in the School brief section of her Roam daily page"
+        "The same parts, with the student and parent names she needs, in the School brief section of her Roam daily page"
       ],
       "receipt_location": "Runs tab row; the brief read back in its destination",
       "cost_route": {
