@@ -55,7 +55,7 @@
       "runtime": "runtime_unverified",
       "receipt_channel_verified": false,
       "skip_non_school_days": true,
-      "note": "Generated intent only. Katherine, 2026-12-28: \"morning brief moves out of claude duet to muse\". Not handed over yet: Muse's schedule and access are not set up or checked. Until one Muse brief is read back, the Claude Duet scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) stays the one sender; it is then switched off, so there are never two briefs. Verify the saved trigger and receipt path before enabling expectations."
+      "note": "Generated intent only. Claude Duet's scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) writes the brief and stays on (Katherine, 2026-12-28: \"Keep Duet summary\"). Not live yet: the no-names summary's Roam page needs the Roam connector on the account that runs the brief, and Muse's schedule and access are not set up or checked. Verify the saved trigger and receipt path before enabling expectations."
     },
     {
       "id": "intake_sweep",

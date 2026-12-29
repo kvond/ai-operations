@@ -357,9 +357,9 @@
         "school_day_required": true,
         "action": "authorized_work"
       },
-      "eastern_cadence": "School days, 4:30 a.m. Eastern, by Muse (Katherine, 2026-12-28, on the 4:30 a.m. row of her schedule table, \"Morning Brief AND School Brief\": \"Muse will do it\"); until Muse's first brief is read back, Claude Duet's saved task still sends it at 4:27",
+      "eastern_cadence": "School days: Claude Duet's saved task writes it at 4:27 a.m. Eastern; Muse puts the no-names summary on her Roam daily page at 4:30 (Katherine, 2026-12-28, on the 4:30 a.m. row of her schedule table, \"Morning Brief AND School Brief\": \"Muse will do it\"; then, asked whether Claude Duet should keep writing the summary: \"Keep Duet summary\")",
       "dependencies": [
-        "Muse sends two briefs at 4:30: this Morning School Brief and her personal Morning Brief (Katherine, 2026-12-28). The personal brief follows her personal daily-brief skill, not this school job.",
+        "Muse puts two briefs on her Roam daily page at 4:30: this school brief, from Claude Duet's no-names summary, and her personal Morning Brief (Katherine, 2026-12-28). Muse reads no school record. The personal brief follows her personal daily-brief skill, not this school job.",
         "Verify the school calendar before preparing a school-day brief.",
         "Read Posted log and Ready batches; distinguish verified posting from waiting batches.",
         "The brief writes nothing to the Teaching Hub (Katherine, 2026-12-09: \"no hub row needed in morning brief\"). Where it posts after the Claude account that runs Claude Duet closes is not decided."
@@ -381,7 +381,7 @@
       ],
       "status": {
         "state": "trigger_reported_unverified",
-        "detail": "Katherine, 2026-12-28: \"morning brief moves out of claude duet to muse\". Not handed over yet: Muse's schedule and access are not set up or checked. Until one Muse brief is read back, the Claude Duet scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) stays the one sender; it is then switched off, so there are never two briefs.",
+        "detail": "Claude Duet's scheduled task \"Morning school brief\" (weekdays 4:27 a.m., on and last fired 2026-12-28) writes the brief and stays on (Katherine, 2026-12-28: \"Keep Duet summary\"). Not live yet: the no-names summary's Roam page needs the Roam connector on the account that runs the brief, and Muse's schedule and access are not set up or checked.",
         "last_known_executor": "Claude Duet scheduled task \"Morning school brief\"",
         "runtime_verified": false
       },
@@ -396,7 +396,7 @@
       ],
       "catch_up": "If still useful, refresh today's brief once from the current state. Do not send stale copies for prior school days.",
       "idempotency": "One brief per Eastern date; reconcile an uncertain post before retrying.",
-      "owner_role": "Moving to Muse (Katherine, 2026-12-28); Claude Duet until the handover",
+      "owner_role": "Claude Duet writes the brief and the no-names summary; Muse puts the summary on her Roam daily page (Katherine, 2026-12-28)",
       "tracks": {
         "school_claude": "none",
         "cloud": "runs"
@@ -410,7 +410,8 @@
       ],
       "outputs": [
         "One brief in her main chat",
-        "School dashboard This morning rows (data/brief/lines) and routine rows (data/plan/routines)"
+        "School dashboard This morning rows (data/brief/lines) and routine rows (data/plan/routines)",
+        "One no-names summary for Muse on its own Roam page (skill step 7; not live yet)"
       ],
       "receipt_location": "Runs tab row; the brief read back in its destination",
       "cost_route": {
