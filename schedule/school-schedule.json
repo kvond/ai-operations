@@ -1689,9 +1689,9 @@
         "school_day_required": false,
         "action": "direct_request"
       },
-      "eastern_cadence": "Right after each class, and by 2:30 p.m. on school days, Katherine dictates agenda notes to Claude Duet, the only Agenda writer, which changes those dates on the Agenda; it edits only what she asks for; no clock trigger",
+      "eastern_cadence": "Right after each class, and by 2:30 p.m. on school days, Katherine dictates agenda notes to Claude Duet, the only agenda-notes writer, which changes those dates on the Agenda; it edits only what she asks for; no clock trigger",
       "dependencies": [
-        "Katherine decides every Agenda change (Katherine, 2026-12-28: \"me end of day\"). She dictates what moved to Claude Duet right after each class she teaches (Katherine, 2026-12-30: \"Im going to give agenda notes right after I teach each class\"), by 2:30 p.m. at the latest so the closure carries it that day, and it changes only that (Katherine, 2026-12-28: \"I say what moved, and it changes those dates on the agenda\"). Claude Duet is the only AI that writes the Agenda (Katherine, 2026-12-30: \"lets make it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\").",
+        "Katherine decides every Agenda change (Katherine, 2026-12-28: \"me end of day\"). She dictates what moved to Claude Duet right after each class she teaches (Katherine, 2026-12-30: \"Im going to give agenda notes right after I teach each class\"), by 2:30 p.m. at the latest so the closure carries it that day, and it changes only that (Katherine, 2026-12-28: \"I say what moved, and it changes those dates on the agenda\"). Claude Duet is the only AI that writes agenda notes into the Agenda (Katherine, 2026-12-30: \"lets mae it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\").",
         "Exact requested lesson/section/date change and approved Agenda edit access.",
         "Schoology changes are separately carried by the next 2:35 PM closure."
       ],
@@ -1711,12 +1711,12 @@
       "status": {
         "state": "on_demand_runtime_unverified",
         "detail": "Direct-request work; no clock schedule or runtime is asserted.",
-        "last_known_executor": "Claude Duet, the only Agenda writer (Katherine, 2026-12-30); execution unverified",
+        "last_known_executor": "Claude Duet, the only agenda-notes writer (Katherine, 2026-12-30); execution unverified",
         "runtime_verified": false
       },
       "startup_instructions": [
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "Only Claude Duet writes the Agenda (Katherine, 2026-12-30: \"lets make it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\"). If you are any other AI, make no Agenda edit: tell Katherine to give the change to Claude Duet, and stop. Claude Duet follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
+        "Only Claude Duet writes agenda notes into the Agenda, meaning what was taught or moved and its dates (Katherine, 2026-12-30: \"lets mae it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\"). Thursday prep's Lab / prep cells are unchanged. Claude Duet follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Make only Katherine's specific requested Agenda changes, reopen the exact cells and verify. Do not turn this into a nightly clock job or independently launch the Schoology run."

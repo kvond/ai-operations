@@ -401,7 +401,7 @@
   },
   "my_actions": {
     "summary": "Print, hand back, collect and upload scans; review posted grades",
-    "detail": "None newly required for routine work. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder. Dictate agenda notes to Claude Duet by 2:30 p.m. (Operating map, step 1.10). Review posted grades in Schoology when you choose. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision."
+    "detail": "None newly required for routine work. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder. Dictate agenda notes to Claude Duet right after each class, by 2:30 p.m. at the latest. (Operating map, step 1.10). Review posted grades in Schoology when you choose. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision."
   },
   "policy_notes": [
     {
@@ -434,7 +434,11 @@
     },
     {
       "decided_on": "2026-12-10",
-      "text": "School Claude is paused (2026-12-10); the Loop 2 worker, and the only Schoology writer, is UD Chrome: Claude in Chrome in her UD Chrome profile, signed in to Red Clay Schoology and Drive (see schedule/executors/school-claude.md). Where this map names School Claude as the doer of Loop 2 work, read UD Chrome. Since 2026-12-04 any assigned executor writes the Agenda, one at a time. Who now does Dot's Desktop Commander step and the lesson-site go-live is not decided."
+      "text": "School Claude is paused (2026-12-10); the Loop 2 worker, and the only Schoology writer, is UD Chrome: Claude in Chrome in her UD Chrome profile, signed in to Red Clay Schoology and Drive (see schedule/executors/school-claude.md). Where this map names School Claude as the doer of Loop 2 work, read UD Chrome. Since 2026-12-04 any assigned executor writes the Agenda, one at a time. Since 2026-12-30 only Claude Duet writes agenda notes into the Agenda; UD Chrome reads it. Who now does Dot's Desktop Commander step and the lesson-site go-live is not decided."
+    },
+    {
+      "decided_on": "2026-12-30",
+      "text": "Claude Duet is the only AI that writes agenda notes into the Agenda: what was taught or moved, and its dates. Katherine dictates them right after each class, by 2:30 p.m. at the latest (Katherine, 2026-12-30: \"lets mae it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\"). Where this map names School Claude as the Agenda writer, read Claude Duet."
     }
   ],
   "handoffs": [
@@ -546,9 +550,9 @@
       },
       {
         "id": "dates",
-        "label": "School Claude: Agenda updates and Agenda-to-Schoology",
-        "owner": "School Claude, the only AI that writes the Agenda",
-        "runs_on": "home_laptop",
+        "label": "Claude Duet: agenda notes; UD Chrome: Agenda-to-Schoology",
+        "owner": "Claude Duet, the only AI that writes agenda notes into the Agenda (2026-12-30); UD Chrome carries the dates into Schoology",
+        "runs_on": "other",
         "ref": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md"
       },
       {

@@ -26,7 +26,7 @@ Desktop Commander quota was exhausted in October evidence. Do not assume it now.
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
 - **Natural fit, if A3 and A4 pass:** `intake_sweep`, the Revision Paper jobs (still reported broken, repair unverified), `two_week_prep`.
-- **Agenda:** read only. Claude Duet is the only AI that writes the Agenda (Katherine, 2026-12-30: "lets make it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me"). This replaces the 2026-12-04 decision that let any assigned executor write `agenda_notes`.
+- **Agenda notes:** Claude Duet is the only AI that writes them into the Agenda (Katherine, 2026-12-30: "lets mae it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me"). This replaces the 2026-12-04 decision that let any assigned executor write `agenda_notes`.
 - **Browser steps:** Dot used to open School Claude and hand it the task. School Claude is paused (2026-12-10); who does this now is not decided. UD Chrome is the only Schoology writer ([school-claude.md](school-claude.md)). Do not run a second browser writer next to it.
 
 ## Limits

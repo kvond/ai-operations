@@ -16,7 +16,7 @@ She chose this "currently", so it can change. When she names another tool, chang
 - **A Claude run routes either job to Astra without doing the same work.** This includes a typed Loop 1 request. Before claiming prep, check the existing occurrence, ownership and verified results. Respect active or uncertain ownership and completed work. Use only an already authorized and verified handoff route. Check the receiving attempt for that occurrence before saying Astra started. Do not introduce a second schedule, activate a dispatcher or ask Katherine to paste a routine prompt.
 - **If delivery is unavailable**, keep the next owner and next action in the existing private HANDOFF. Record the routing attempt as Blocked if it could not transfer, Partial for a confirmed handoff pending completion, or Uncertain if delivery may have occurred. Reconcile before retry. Follow the [ledger rules](README.md#run-ledger) for any record write. A handoff is never a Completed prep. No automatic wake is assumed. Surface an unresolved route in the existing morning brief.
 - **Astra resumes the same occurrence** under [chatgpt.md](chatgpt.md#loop-1) or [other-ai.md](other-ai.md), with its own self-check, exclusive claim, attempt and verified report. Never replay a confirmed stage or advance the past-week pointer twice.
-- **The rest of Loop 1 stays on either AI**: deck, guide and worksheet edits she asks for, Lesson Host pages and the morning brief. `agenda_notes` is Claude Duet's only: it is the one Agenda writer (Katherine, 2026-12-30).
+- **The rest of Loop 1 stays on either AI**: deck, guide and worksheet edits she asks for, Lesson Host pages and the morning brief. `agenda_notes` is Claude Duet's only: it is the one agenda-notes writer (Katherine, 2026-12-30).
 
 ## How a run starts
 
@@ -29,7 +29,7 @@ She chose this "currently", so it can change. When she names another tool, chang
 1. [`two_week_prep`](../jobs/two_week_prep.md): the next two lessons per course, one past week of revisions, the buy list.
 2. [Repair and verify the issues it finds](#repair-and-verify-before-calling-a-lesson-ready) in the same run, including deck, guide and worksheet work ([operating map 1.1 to 1.4](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)).
 3. Biology Lesson Host pages ([1.5](../../OPERATING_MAP.md#loop-1-plan-teach-reflect-update)): build and stage. Going live needs her yes for that release.
-4. [`agenda_notes`](../jobs/agenda_notes.md) when she dictates to Claude Duet, right after each class; no other AI edits the Agenda. The 4:30 AM [`morning_brief`](../jobs/morning_brief.md) reads Loop 1's Runs rows.
+4. [`agenda_notes`](../jobs/agenda_notes.md) when she dictates to Claude Duet, right after each class; no other AI makes those changes. The 4:30 AM [`morning_brief`](../jobs/morning_brief.md) reads Loop 1's Runs rows.
 
 ## Repair and verify before calling a lesson ready
 

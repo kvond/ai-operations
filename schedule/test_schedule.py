@@ -131,7 +131,7 @@ class ScheduleTiming(unittest.TestCase):
         due_dates = next(row for row in pieces["retired_jobs"]
                          if row[0] == "3 PM Agenda and Schoology due dates")
         # Katherine, 2026-12-28: agenda notes "by 2:30 pm" to Claude Duet.
-        self.assertIn("Katherine dictates agenda notes to Claude Duet, the only Agenda writer, right after each class and by 2:30 PM", due_dates[1])
+        self.assertIn("Katherine dictates agenda notes to Claude Duet, the only agenda-notes writer, right after each class and by 2:30 PM", due_dates[1])
         self.assertIn("2:35 PM browser-only closure", due_dates[1])
         self.assertNotIn("morning Chrome", due_dates[1])
 
@@ -494,7 +494,7 @@ class Tracks(unittest.TestCase):
         self.assertTrue(any("bad github" in p for p in self.tracks.check(bad)))
 
     def test_claude_duet_is_the_only_agenda_writer(self):
-        # Katherine, 2026-12-30: "lets make it be duet - duet is basically running school now.
+        # Katherine, 2026-12-30: "lets mae it be duet - duet is basically running school now.
         # keeping ai for certain categories is less mentally stressful for me".
         job = self.jobs["agenda_notes"]
         self.assertEqual(job["sole_writer"], "Claude Duet")

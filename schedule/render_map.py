@@ -129,12 +129,18 @@ def job_prompt_page(data, job):
               f'**Status:** {state_label(job["status"]["state"])}. {job["status"]["detail"]}', '',
               '## Part card', ''] + [f'- **{k}:** {v}' for k, v in card_fields(job)] + ['',
               '## Start prompt (any AI)', '',
-              'One prompt for every AI. It says what to do. How you reach each tool is in your own executor file in [schedule/executors/](../executors/README.md): UD Chrome works only through that Chrome, signed in to Red Clay; a cloud AI uses connectors and hands browser steps on. Whichever AI picks the job up resumes from the HANDOFF record in the Runs tab.', '',
+              (f'One prompt, for {job["sole_writer"]} only. It says what to do. How you reach each tool is in your executor file in [schedule/executors/](../executors/README.md). {job["sole_writer"]} resumes from the HANDOFF record in the Runs tab.'
+               if job.get('sole_writer') else
+               'One prompt for every AI. It says what to do. How you reach each tool is in your own executor file in [schedule/executors/](../executors/README.md): UD Chrome works only through that Chrome, signed in to Red Clay; a cloud AI uses connectors and hands browser steps on. Whichever AI picks the job up resumes from the HANDOFF record in the Runs tab.'), '',
               '```text']
     prompt = [
         f'You are the AI that Katherine, a scheduled wake-up or a handoff has brought to the school job `{job["id"]}` ({job["title"]}), {job["eastern_cadence"]}.',
         'This prompt says what to do. How you reach each tool (GitHub, the Runs tab, Drive, Sheets, Schoology, I-Tracker, Lesson Host) is in your own executor file in schedule/executors/: ' + '; '.join(f'{e}.md for ' + ' or '.join(x['name'] for x in des['order'] if x['entry'] == e) for e in dict.fromkeys(x['entry'] for x in des['order'])) + '; dot.md for Dot; other-ai.md if no file names you. Use that file\'s route for every read and write, and no other.',
         '',
+    ]
+    if job.get('sole_writer'):
+        prompt += [f'Only {job["sole_writer"]} runs this job. If you are any other AI, stop here: make no change and no Runs row, and tell Katherine to give it to {job["sole_writer"]}.', '']
+    prompt += [
         f'1. Read your executor file in kvond/ai-operations on GitHub main and run its access self-check. Record the result in the {data["runtime_policy"]["ledger"]["name"]} (the run ledger, see schedule/executors/README.md), not in GitHub.',
         f'2. Read this job in schedule/school-schedule.json and SYSTEM_MAP.md, then its linked skills on GitHub main: ' + '; '.join(x['title'] for x in job['skill_urls']) + '.',
         f'3. Trigger boundary: {TRIGGER_TEXT[job["trigger"]["action"]]}',
