@@ -1689,16 +1689,16 @@
         "school_day_required": false,
         "action": "direct_request"
       },
-      "eastern_cadence": "By 2:30 p.m. on school days Katherine dictates agenda notes to Claude Duet, which changes those dates on the Agenda; an AI edits only what she asks for; no clock trigger",
+      "eastern_cadence": "Right after each class, and by 2:30 p.m. on school days, Katherine dictates agenda notes to Claude Duet, the only Agenda writer, which changes those dates on the Agenda; it edits only what she asks for; no clock trigger",
       "dependencies": [
-        "Katherine decides every Agenda change (Katherine, 2026-12-28: \"me end of day\"). She dictates what moved to Claude Duet by 2:30 p.m., and it changes only that (Katherine, 2026-12-28: \"I say what moved, and it changes those dates on the agenda\").",
+        "Katherine decides every Agenda change (Katherine, 2026-12-28: \"me end of day\"). She dictates what moved to Claude Duet right after each class she teaches (Katherine, 2026-12-30: \"Im going to give agenda notes right after I teach each class\"), by 2:30 p.m. at the latest so the closure carries it that day, and it changes only that (Katherine, 2026-12-28: \"I say what moved, and it changes those dates on the agenda\"). Claude Duet is the only AI that writes the Agenda (Katherine, 2026-12-30: \"lets make it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\").",
         "Exact requested lesson/section/date change and approved Agenda edit access.",
         "Schoology changes are separately carried by the next 2:35 PM closure."
       ],
       "skill_urls": [
         {
           "title": "Update the Agenda",
-          "url": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#1-update-the-agenda-from-katherines-end-of-day-changes"
+          "url": "https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md#1-update-the-agenda-from-the-notes-katherine-dictates"
         }
       ],
       "capabilities": [
@@ -1711,21 +1711,21 @@
       "status": {
         "state": "on_demand_runtime_unverified",
         "detail": "Direct-request work; no clock schedule or runtime is asserted.",
-        "last_known_executor": "AI (the map names no specific AI; execution unverified)",
+        "last_known_executor": "Claude Duet, the only Agenda writer (Katherine, 2026-12-30); execution unverified",
         "runtime_verified": false
       },
       "startup_instructions": [
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
+        "Only Claude Duet writes the Agenda (Katherine, 2026-12-30: \"lets make it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\"). If you are any other AI, make no Agenda edit: tell Katherine to give the change to Claude Duet, and stop. Claude Duet follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Make only Katherine's specific requested Agenda changes, reopen the exact cells and verify. Do not turn this into a nightly clock job or independently launch the Schoology run."
       ],
       "catch_up": "Reconcile the latest requested change against saved cells; do not replay older instructions that a newer request superseded.",
       "idempotency": "Match exact lesson/section/date and existing request; reread uncertain saves before changing again.",
-      "owner_role": "AI",
+      "owner_role": "Claude Duet",
       "tracks": {
-        "school_claude": "writes",
+        "school_claude": "none",
         "cloud": "runs"
       },
       "inputs": [
@@ -1740,8 +1740,9 @@
         "cheapest_that_fits": "Chat plan AI",
         "fallback": "None"
       },
-      "model_level": "The model of whichever chat she asks in; the December 22 rule covers scheduled work only",
-      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)"
+      "model_level": "The model of the Claude Duet chat she dictates in; the December 22 rule covers scheduled work only",
+      "cost_estimate": "$0 a month beyond the plans she already pays for (estimated 2026-12-05)",
+      "sole_writer": "Claude Duet"
     }
   ]
 }

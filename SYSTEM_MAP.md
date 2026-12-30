@@ -42,7 +42,7 @@ flowchart LR
 | 🟦 2 | [Friday Biology grades-letter prompt](schedule/README.md) (`friday_grade_letter`) | Friday, about 2:50 p.m. Eastern, in UD Chrome's short notes run (started by the 2:35 closure task as soon as the closure finishes, planned for about 2:50); drafts once the morning grade posting is verified and stops at drafts for Katherine | Relay order · [prompts](schedule/jobs/friday_grade_letter.md) | Trigger verified; output not verified |
 | 🟪 3 | [School Operations Weekly Review](schedule/README.md) (`weekly_review`) | Folded into overnight_review (11:00 p.m., Sunday nights since 2026-12-21) on December 10, 2026 (was Saturday, 8:00 a.m. Eastern) | Relay order · [prompts](schedule/jobs/weekly_review.md) | Folded into the School Workflow Review |
 | 🟪 3 | [Weekly system review by GitHub Copilot](schedule/README.md) (`copilot_system_review`) | Sundays, 8:17 a.m. Eastern (9:17 a.m. during daylight saving time, because GitHub's timer runs on UTC); GitHub may start a scheduled workflow some minutes late | GitHub timer; Copilot runs it · [prompts](schedule/jobs/copilot_system_review.md) | New; not run yet |
-| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | By 2:30 p.m. on school days Katherine dictates agenda notes to Claude Duet, which changes those dates on the Agenda; an AI edits only what she asks for; no clock trigger | Relay order · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
+| 🟩 1 | [Agenda changes on request](schedule/README.md) (`agenda_notes`) | Right after each class, and by 2:30 p.m. on school days, Katherine dictates agenda notes to Claude Duet, the only Agenda writer, which changes those dates on the Agenda; it edits only what she asks for; no clock trigger | Claude Duet only · [prompts](schedule/jobs/agenda_notes.md) | When asked; outcome unverified |
 
 ## Tracks: which AI does what
 
@@ -65,7 +65,7 @@ Each job by its owner, and what happens when an executor is unavailable. Claude 
 | 3:00 PM · Thursday | [Two Week Lesson Preparation](schedule/jobs/two_week_prep.md) | — | — | Her OpenAI scheduled task does it; it needs neither UD Chrome nor a cloud routine. | Her OpenAI scheduled task does it; it needs neither UD Chrome nor a cloud routine. |
 | 2:50 PM · Friday | [Friday Biology grades-letter prompt](schedule/jobs/friday_grade_letter.md) | Does it | — | Waits for UD Chrome. Nothing is entered; the morning brief lists it. | UD Chrome does it. |
 | 8:17 AM · Sundays | [Weekly system review by GitHub Copilot](schedule/jobs/copilot_system_review.md) | — | — | A GitHub Actions timer opens the issue and GitHub Copilot does it; it needs neither UD Chrome nor a cloud routine. | A GitHub Actions timer opens the issue and GitHub Copilot does it; it needs neither UD Chrome nor a cloud routine. |
-| When asked · By 2:30 p.m. on school days Katherine dictates agenda notes to Claude Duet | [Agenda changes on request](schedule/jobs/agenda_notes.md) | Does it | Does it | When you ask, whichever AI you are talking to does it. | When you ask, whichever AI you are talking to does it. |
+| When asked · Right after each class | [Agenda changes on request](schedule/jobs/agenda_notes.md) | — | Does it | When you tell Claude Duet, it does it. No other AI does it. | When you tell Claude Duet, it does it. No other AI does it. |
 | Off · Folded into overnight_review (11:00 p.m.) on December 10 | [Nightly Loop 2 check](schedule/jobs/nightly_maintenance.md) | — | — | Folded into `overnight_review`; it runs as part of that job, not on its own. | Folded into `overnight_review`; it runs as part of that job, not on its own. |
 | Off · Off since December 9 | [After-school brief](schedule/jobs/after_school_brief.md) | — | — | Off. Katherine turned it off; no AI runs it. | Off. Katherine turned it off; no AI runs it. |
 | Off · Folded into overnight_review (11:00 p.m. | [School Operations Weekly Review](schedule/jobs/weekly_review.md) | — | — | Folded into `overnight_review`; it runs as part of that job, not on its own. | Folded into `overnight_review`; it runs as part of that job, not on its own. |
@@ -169,7 +169,7 @@ Each job's owner role, inputs, outputs, where its receipt goes and its cost rout
 | Friday Biology grades-letter prompt | AI drafts; Katherine approves | Schoology grades, I-Tracker | Draft letters for her approval | Runs tab row; the drafts read back, and each approved letter reopened after entry | Chat plan AI | Chat plan AI driving her Chrome | Her main chat's model, Sonnet 5.6 (UD Chrome run); Opus only for a complex failure or an architectural change | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | School Operations Weekly Review | AI | Runs tab, GitHub | One review with owners | Runs tab: the overnight_review row for the night | Chat plan AI | Chat plan AI | Sonnet 5.6, inside the School Workflow Review; Opus only for a complex failure or an architectural change | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 | Weekly system review by GitHub Copilot | GitHub Actions timer opens the issue; GitHub Copilot reviews | Facts the workflow gathers: failed and skipped runs, open pull requests, quiet System Hub issues (public repositories only), SYSTEM_MAP.md and schedule/school-schedule.json, Workflow files and skills in the public repositories, Last week's review issue and the Weekly maintenance baseline backlog issue | One System Hub issue a week, One draft pull request with the report and any small fixes | The week's "Weekly system review" System Hub issue: the workflow's ledger line, Copilot's linked draft pull request, and the closing ledger line from the Sunday night weekly review | Copilot plan allowance | A script gathers the facts; Copilot only for the judgment, once a week | A Sonnet-class model under her December 22 rule: set the repository variable COPILOT_REVIEW_MODEL to a Sonnet model that Copilot lists; until she sets it, Copilot chooses automatically and may pick a costlier model. Never Opus or Fable for this routine job | Estimate: AI credits from her Copilot Pro allowance, which GitHub gives as 1,500 credits a month at $0.01 each, charged by model and tokens (GitHub, Usage-based billing for individuals, read 2026-12-28); the first run is not measured yet, so record its use from github.com/settings/billing after the first Sunday. Actions minutes are free in this public repository |
-| Agenda changes on request | AI | Her exact request | Changed cells | Runs tab row; the changed cells reopened | Chat plan AI | Chat plan AI | The model of whichever chat she asks in; the December 22 rule covers scheduled work only | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
+| Agenda changes on request | Claude Duet | Her exact request | Changed cells | Runs tab row; the changed cells reopened | Chat plan AI | Chat plan AI | The model of the Claude Duet chat she dictates in; the December 22 rule covers scheduled work only | $0 a month beyond the plans she already pays for (estimated 2026-12-05) |
 
 ## Loop 1 · Plan and teach
 
@@ -177,9 +177,9 @@ Prepare two lessons ahead, build materials, and keep the Agenda and Schoology tr
 
 ### Teach, then update the Agenda
 
-Teach Biology from the lesson site and Forensics and A&P from slides. By 2:30 PM, dictate to Claude Duet what was taught or moved, and it changes those dates on the Agenda (December 28).
+Teach Biology from the lesson site and Forensics and A&P from slides. Right after each class, dictate to Claude Duet what was taught or moved, and it changes those dates on the Agenda (December 28 and 30). Claude Duet is the only AI that writes the Agenda.
 
-**Your part:** Teach, and dictate agenda notes to Claude Duet by 2:30 PM.
+**Your part:** Teach, and dictate agenda notes to Claude Duet right after each class, by 2:30 PM at the latest.
 
 [Master Agenda](https://docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY/edit)
 
@@ -207,9 +207,9 @@ Off. Katherine dropped it on December 9, 2026 ("can we drop the 2:20 after schoo
 
 ### Agenda and Schoology updates
 
-Katherine dictates agenda notes to Claude Duet by 2:30 PM, and it changes only what she says. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
+Katherine dictates agenda notes to Claude Duet right after each class, by 2:30 PM at the latest, and it changes only what she says; no other AI writes the Agenda. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: "keep same day zeros").
 
-**Your part:** Dictate agenda notes to Claude Duet by 2:30 PM.
+**Your part:** Dictate agenda notes to Claude Duet right after each class, by 2:30 PM at the latest.
 
 [Schoology procedure](https://github.com/kvond/school-skills/blob/main/skills/schoology-interface/SKILL.md)
 
@@ -360,7 +360,7 @@ Katherine's own list of her issues, separate from the Teaching Hub: one GitHub i
 | 2:15 wrap / take home / next | Off; the after-school brief was dropped December 9, 2026. |
 | 2:30 at-home brief | Off; the after-school brief was dropped December 9, 2026. |
 | Thu 3 PM two-week prep | Thursday 3 PM lesson prep. |
-| 3 PM Agenda and Schoology due dates | Katherine dictates agenda notes to Claude Duet by 2:30 PM; due-date reconciliation in the 2:35 PM browser-only closure. |
+| 3 PM Agenda and Schoology due dates | Katherine dictates agenda notes to Claude Duet, the only Agenda writer, right after each class and by 2:30 PM; due-date reconciliation in the 2:35 PM browser-only closure. |
 | Mon/Wed/Thu 11 PM maintenance | School Workflow Review at 11 PM, Sunday through Thursday nights; Sundays add the weekly review. |
 | School-day texts | Off by Katherine's choice. |
 | 6:05 AM whole-class records and teaching notes | Automatic since December 28 as the class growth summary, last in the 6:30 AM Loop 2 cloud run. |
@@ -372,6 +372,7 @@ Under Each AI checks, an eligible AI reads this map and checks the existing priv
 
 ## Recent changes
 
+- December 30: Claude Duet is the only AI that writes the Agenda, and Katherine gives agenda notes right after each class (Katherine: "lets make it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me").
 - December 29, later: student and parent names she needs go on her Roam daily page (Katherine: "I need student names on my roam daily page").
 - December 29: one daily run, the Workplan (4:30 AM, Claude Duet), now builds her Roam page and writes the Morning School Brief. It replaces the separate 4:27 brief and the summary page meant for Muse; whether Muse takes over later is not decided.
 - December 28: the Schoology closure moves from 2:15 to 2:35 PM, so it follows the agenda notes Katherine dictates by 2:30; the parent notes and Friday letter follow at about 2:50 (Katherine: "feel free to adjust times"). The backup posting pass stays at about 3:00 to 3:30. The 11 PM overnight review is now called the School Workflow Review.

@@ -12,9 +12,9 @@
           "id": "teach",
           "title": "Teach, then update the Agenda",
           "state": "Your part",
-          "summary": "Teach Biology from the lesson site and Forensics and A&P from slides. By 2:30 PM, dictate to Claude Duet what was taught or moved, and it changes those dates on the Agenda (December 28).",
+          "summary": "Teach Biology from the lesson site and Forensics and A&P from slides. Right after each class, dictate to Claude Duet what was taught or moved, and it changes those dates on the Agenda (December 28 and 30). Claude Duet is the only AI that writes the Agenda.",
           "your_part": [
-            "Teach, and dictate agenda notes to Claude Duet by 2:30 PM."
+            "Teach, and dictate agenda notes to Claude Duet right after each class, by 2:30 PM at the latest."
           ],
           "links": [
             [
@@ -76,9 +76,9 @@
           "id": "agenda",
           "title": "Agenda and Schoology updates",
           "job_id": "agenda_notes",
-          "summary": "Katherine dictates agenda notes to Claude Duet by 2:30 PM, and it changes only what she says. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: \"keep same day zeros\").",
+          "summary": "Katherine dictates agenda notes to Claude Duet right after each class, by 2:30 PM at the latest, and it changes only what she says; no other AI writes the Agenda. Claude Duet stages Loop 2 grades and feedback; the existing API timer posts eligible score batches at 7 AM and in its afternoon backup. UD Chrome handles the 2:35 browser closure, including due-date reconciliation, that day's due-date zeros and sync. No timer is added; the afternoon pass moves to about 3:00 PM once the live timer is reinstalled (Katherine, 2026-12-28: \"keep same day zeros\").",
           "your_part": [
-            "Dictate agenda notes to Claude Duet by 2:30 PM."
+            "Dictate agenda notes to Claude Duet right after each class, by 2:30 PM at the latest."
           ],
           "links": [
             [
@@ -447,7 +447,7 @@
     ],
     [
       "3 PM Agenda and Schoology due dates",
-      "Katherine dictates agenda notes to Claude Duet by 2:30 PM; due-date reconciliation in the 2:35 PM browser-only closure."
+      "Katherine dictates agenda notes to Claude Duet, the only Agenda writer, right after each class and by 2:30 PM; due-date reconciliation in the 2:35 PM browser-only closure."
     ],
     [
       "Mon/Wed/Thu 11 PM maintenance",
@@ -467,6 +467,7 @@
     ]
   ],
   "changes": [
+    "December 30: Claude Duet is the only AI that writes the Agenda, and Katherine gives agenda notes right after each class (Katherine: \"lets make it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\").",
     "December 29, later: student and parent names she needs go on her Roam daily page (Katherine: \"I need student names on my roam daily page\").",
     "December 29: one daily run, the Workplan (4:30 AM, Claude Duet), now builds her Roam page and writes the Morning School Brief. It replaces the separate 4:27 brief and the summary page meant for Muse; whether Muse takes over later is not decided.",
     "December 28: the Schoology closure moves from 2:15 to 2:35 PM, so it follows the agenda notes Katherine dictates by 2:30; the parent notes and Friday letter follow at about 2:50 (Katherine: \"feel free to adjust times\"). The backup posting pass stays at about 3:00 to 3:30. The 11 PM overnight review is now called the School Workflow Review.",
