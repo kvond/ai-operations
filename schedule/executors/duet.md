@@ -86,7 +86,7 @@ Katherine, December 10, 2026: "dont you think maintenance taks could be turned i
 
 **What it may write:** its own Runs row, new rows in the Waiting on you tab, the Agenda's Lab / prep cells from the newest Thursday prep list (Part E), the day's batch branch and one batch pull request per repo through independent review (never a merge). Nothing else: no score, Schoology, Drive file, other sheet cell or saved routine. It asks Katherine nothing during the night; decisions wait in the Waiting on you tab for the morning brief.
 
-Do the parts in order. If you near your usage limit, finish the part you are in, write the Runs row (step D2) with what is left, and stop.
+Do the parts in order, except that Part E comes right after Part A, so a run near its usage limit does not drop it. If you near your usage limit, finish the part you are in, write the Runs row (step D2) with what is left, and stop.
 
 ### Part A, every night: the Loop 2 check
 
@@ -131,11 +131,11 @@ Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-ski
 
 ### Part E, every night: the Agenda's Lab / prep cells
 
-Claude Duet writes the Agenda's Lab / prep cells; Thursday prep only lists them (Katherine, 2026-12-30: "Move to Duet").
+Claude Duet writes the Agenda's Lab / prep cells; Thursday prep only lists them (Katherine, 2026-12-30: "Move to Duet"). Only Claude Duet does Part E: if you are any other AI, write nothing in the Agenda and leave Part E as what is left for the next Claude Duet run. Do it right after Part A.
 
 1. Read the newest `two_week_prep` Runs row and open the readiness report it names.
 2. For each Lab / prep line in it not yet in the Agenda, write its Lab / prep cell on its course tab and class date, as the [Lab / prep rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#buy--bring--mix-or-test--print-list) says: a `Get:` line and a `Prep:` line, no links. Read each cell back.
-3. Change no other Agenda cell. If the report or the Agenda cannot be opened, write nothing and list the hold under What failed.
+3. If a Lab / prep cell already holds other text, leave it as it is and list it as a hold: her own edits stay hers. Change no other Agenda cell. If the report or the Agenda cannot be opened, write nothing and list the hold, naming the report, under What failed.
 4. Count the cells written in the night's row (0 when there was nothing new).
 
 ### Every night: the LAST NIGHT row

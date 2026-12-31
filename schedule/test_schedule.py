@@ -522,6 +522,9 @@ class Tracks(unittest.TestCase):
         self.assertTrue(any("Lab / prep cells" in c for c in night["capabilities"]))
         duet = (HERE / "executors" / "duet.md").read_text(encoding="utf-8")
         self.assertIn("### Part E, every night: the Agenda's Lab / prep cells", duet)
+        part_e = next(s for s in night["startup_instructions"] if s.startswith("Part E,"))
+        self.assertIn("Only Claude Duet does Part E", part_e)
+        self.assertIn("Only Claude Duet does Part E", duet)
         self.assertNotIn("Lab / prep cells are unchanged", json.dumps(self.data, ensure_ascii=False))
 
     def test_phone_page_embeds_plan_safely_and_holds_no_run_data(self):
