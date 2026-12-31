@@ -135,7 +135,7 @@ Claude Duet writes the Agenda's Lab / prep cells; Thursday prep only lists them 
 
 1. Read the newest `two_week_prep` Runs row and open the readiness report it names.
 2. For each Lab / prep line in it not yet in the Agenda, write its Lab / prep cell on its course tab and class date, as the [Lab / prep rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#buy--bring--mix-or-test--print-list) says: a `Get:` line and a `Prep:` line, no links. Read each cell back.
-3. If a Lab / prep cell already holds other text, leave it as it is and list it as a hold: her own edits stay hers. Change no other Agenda cell. If the report or the Agenda cannot be opened, write nothing and list the hold, naming the report, under What failed.
+3. If a Lab / prep cell already holds text, replace it only when that text is the cell's line from the previous Thursday prep report (named in the previous two_week_prep Runs row); otherwise leave it as it is and list it as a hold, naming the report and the cell: her own edits stay hers. Change no other Agenda cell. If the report or the Agenda cannot be opened, write nothing and list the hold, naming the report, under What failed.
 4. Count the cells written in the night's row (0 when there was nothing new).
 
 ### Every night: the LAST NIGHT row
