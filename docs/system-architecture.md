@@ -125,6 +125,7 @@ This table is built only from her existing rules. It adds no new rule.
 | Crime Scene Processing grading | Katherine | Working Agreement 18 |
 | Printing the Roster and packets, handing papers back | Katherine | Working Agreements 8 and 18 |
 | Agenda changes | Claude Duet only, on her request (Katherine, 2026-12-30) | `agenda_notes` in the schedule |
+| The Agenda's Lab / prep cells | Claude Duet, from Thursday prep's list, in the nightly School Workflow Review (Katherine, 2026-12-30: "Move to Duet") | `overnight_review` Part E in the schedule |
 | Signing, attesting, sign ins, payments, sending outside her rules | Katherine | The safety rules every AI follows |
 
 [Challenge: intake depends on her Chrome. The Notifications page is inside Schoology, Schoology gives her no API, so only an AI driving her signed in Chrome can read it. If that computer is asleep or signed out, or its AI is out of usage at the morning run, the sweep marks Schoology "partial" and the brief cannot truthfully say what came in. This is the one point where a single failure stops the whole intake. The design does not remove it; it makes it visible. When Schoology was not read, the brief's first line says so, and the troubleshooter's first check is that Chrome. A second route exists only if she wants one: Decision 6.]

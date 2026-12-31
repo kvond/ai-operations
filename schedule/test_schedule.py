@@ -511,6 +511,19 @@ class Tracks(unittest.TestCase):
         self.assertNotIn("relay order (", page)
         self.assertNotIn("Loop 1 worker", page)
 
+    def test_claude_duet_writes_the_lab_prep_cells(self):
+        # Katherine, 2026-12-30: "Move to Duet" (Thursday prep's Lab / prep cells).
+        prep = self.jobs["two_week_prep"]
+        self.assertTrue(any(s.startswith("Write no Agenda cell.") for s in prep["startup_instructions"]))
+        night = self.jobs["overnight_review"]
+        self.assertEqual(night["tracks"], {"school_claude": "none", "cloud": "runs"})
+        self.assertTrue(any(s.startswith("Part E, every night: the Agenda's Lab / prep cells.")
+                            for s in night["startup_instructions"]))
+        self.assertTrue(any("Lab / prep cells" in c for c in night["capabilities"]))
+        duet = (HERE / "executors" / "duet.md").read_text(encoding="utf-8")
+        self.assertIn("### Part E, every night: the Agenda's Lab / prep cells", duet)
+        self.assertNotIn("Lab / prep cells are unchanged", json.dumps(self.data, ensure_ascii=False))
+
     def test_phone_page_embeds_plan_safely_and_holds_no_run_data(self):
         page = self.phone_map.page(self.data)
         blob = page.split('id="data">', 1)[1].split("</script>", 1)[0]

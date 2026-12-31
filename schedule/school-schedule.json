@@ -283,12 +283,14 @@
       "capabilities": [
         "GitHub read; write only to the day's batch branch and its one batch pull request per repo, through independent review. No merge",
         "Grading Checklist read: Runs, Ready batches, Posted log, Posted, Sweep receipts, Last run date, Waiting on you. Writes only the run's own Runs row and new Waiting on you rows",
-        "Claude Duet channel reads (her main chat and school channels) for the run-through"
+        "Claude Duet channel reads (her main chat and school channels) for the run-through",
+        "Agenda write: only the Lab / prep cells from the newest Thursday prep list, read back (Part E; Katherine, 2026-12-30: \"Move to Duet\")"
       ],
       "completion_evidence": [
         "One Runs row for the night whose \"What did\" starts with LAST NIGHT (<weekday> <Mon> <day>):, the night it covers, and gives at most three short lines for the morning brief; \"What failed\" holds the Loop 2 break list and Part B preflight gaps with owner and next action; \"Waiting on\" holds each batch pull request that waits for her merge and the first open Waiting on you decision.",
         "Record preflight coverage and unresolved counts by review in that same private row. Distinguish no occurrences, unavailable evidence and verified outcomes.",
-        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution."
+        "Read back the existing private run record with actual start/finish, source coverage, result, next owner and any holds. A configured trigger or passing test is not proof of execution.",
+        "Part E: the Lab / prep cells written and read back, 0 when there was nothing new, or the hold."
       ],
       "status": {
         "state": "trigger_verified_output_unverified",
@@ -301,11 +303,12 @@
         "An eligible AI follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
-        "Led by the Project Manager skill (skills/project-manager/SKILL.md), as one run in four parts. Do them in order and follow the Loop 3 School Workflow Review in schedule/executors/duet.md for each (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\").",
+        "Led by the Project Manager skill (skills/project-manager/SKILL.md), as one run in five parts. Do them in order and follow the Loop 3 School Workflow Review in schedule/executors/duet.md for each (Katherine, 2026-12-10: \"dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?\"; \"Yes, build it\").",
         "Part A, every night: the Loop 2 check. Compare the day's Loop 2 Runs rows with the Ready batches, Posted log and Posted tab, and list every break, with no student names. Change nothing in Schoology, Drive, scores or any sheet cell other than your own rows. Loop 2 fixes wait for the Sunday batch (Katherine, 2026-12-09: \"I like your plan\").",
         "Part B, every night: the project manager run-through (skills/project-manager/SKILL.md#run-through). Check each correction she gave since the last run-through against its skill on main (agreement 26), add the missing ones to the day's batch pull request through independent review, and record each decision that waits on her as a row in the Waiting on you tab. Do not ask her in a chat during the night. In Part B also follow the preflight evidence check for every new and unresolved two_week_prep occurrence, even with no corrections. Check each lesson for visuals, simulations and conceptual sequencing. Flag unsupported claims and unconfirmed handoffs without rerunning prep.",
         "Part C, Sundays only (moved from Saturday on 2026-12-21; Katherine: \"Sun to Thu only\"): the weekly review (improve-system). Gather the week's Part A break lists from the Runs tab, group repeats, and draft one batch of fixes as one pull request per repo through independent review. Breaks only UD Chrome can confirm in Schoology go into its next run's HANDOFF; nothing here writes to Schoology. Add one line for the week to LAST NIGHT, and one line for API spend: `API this week: $X over N runs`, summed from the Estimated cost of the week's Runs rows whose Route starts `API:` (improve-system, the weekly API total; Katherine, 2026-12-21: \"I'm trying to decide if the API runs are worth it\"). Also read the morning's open \"Weekly system review\" issue and GitHub Copilot's draft pull request for it: write its ledger line, take into the batch only findings that pull request does not already hold, and close the issue once the report is read (skills/project-manager/weekly-system-review.md; Katherine, 2026-12-28: \"Draft it as designed\").",
         "Part D, the 1st of each month only, or the Sunday after it when the 1st is a Friday or Saturday: the monthly skill prune (improve-system, Monthly skill prune), as its own commits in the same batch pull request. Never delete a file.",
+        "Part E, every night: the Agenda's Lab / prep cells. Claude Duet writes them, not Thursday prep (Katherine, 2026-12-30: \"Move to Duet\"). If the newest two_week_prep Runs row names a readiness report whose Lab / prep lines are not yet in the Agenda, write each one into its Lab / prep cell on its course tab and class date, as the Lab / prep rule in scheduled-school-work says (a Get: line and a Prep: line, no links), and read each cell back. Change no other Agenda cell. If the report or the Agenda cannot be opened, write nothing and list the hold. Count the cells written in the night's Runs row.",
         "Write one Runs row for the night (occurrence id overnight_review:YYYY-MM-DD:23:00). \"What did\" starts with LAST NIGHT and the night it covers, as LAST NIGHT (<weekday> <Mon> <day>):, for example LAST NIGHT (Sun Dec 13):, so the line still names its night wherever it is shown (Katherine, 2026-12-14: \"you have no dates on the runs row so I can't tell\"). It then gives at most three short plain lines: what UD Chrome finished that day, what is stuck, or \"Nothing needs you.\" \"What failed\" includes Loop 2 breaks and Part B preflight gaps with owner and next action. \"Waiting on\" holds each batch pull request link that waits for her merge and the first open Waiting on you decision. No student names. Post in the routine's channel only if you cannot write the Runs row, or for an urgent warning she needs now (agreement 10). The morning brief reads this row.",
         "Before this report, brief or question names a pull request as waiting for Katherine's merge, check its live state on GitHub. If it is merged or closed, leave it out; if its state cannot be checked, tell her which pull request it is and that its state could not be checked, never present it as waiting (Katherine, 2026-12-22: \"you should check if PRs are done before telling me they aren't\"; \"if it can't be checked I should be told\")."
       ],
@@ -323,12 +326,15 @@
         "Posted tab",
         "Waiting on you tab",
         "Claude Duet channels",
-        "GitHub"
+        "GitHub",
+        "Thursday prep readiness report",
+        "Agenda"
       ],
       "outputs": [
         "LAST NIGHT row for the morning brief",
         "Break list",
-        "Batch pull request per repo when fixes are needed"
+        "Batch pull request per repo when fixes are needed",
+        "Lab / prep cells in the Agenda"
       ],
       "receipt_location": "Runs tab: one overnight_review row whose \"What did\" starts with LAST NIGHT (<weekday> <Mon> <day>):",
       "cost_route": {
@@ -1435,7 +1441,8 @@
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Read the source guides before deck work; prepare the next two distinct lessons in every course and one past teaching week from the existing pointer. Keep proposed teaching changes and staged Lesson Host releases separate from live approval.",
         "On every preflight, including manual runs and catch-ups, follow the Instructional quality review for every upcoming and past lesson. Inspect visuals, test simulations through the student task and trace conceptual sequencing. Record lesson, slide number or page, what is wrong and a suggested fix for every gap. Continue unaffected lessons.",
-        "Before you raise any link with Katherine (a deck, guide, folder or Agenda row link), open it yourself through your executor file's route, with every Google account that route reaches. If it opens, do not raise it. Raise only a link that still will not open, and say what you tried (Katherine, 2026-12-15: \"that deck was already attached - you sent me on a rabbit trail\")."
+        "Before you raise any link with Katherine (a deck, guide, folder or Agenda row link), open it yourself through your executor file's route, with every Google account that route reaches. If it opens, do not raise it. Raise only a link that still will not open, and say what you tried (Katherine, 2026-12-15: \"that deck was already attached - you sent me on a rabbit trail\").",
+        "Write no Agenda cell. Put each Lab / prep line (course tab, class date, a Get: line and a Prep: line) in the private readiness report and name that report in your Runs row; Claude Duet writes them into the Agenda in that night's School Workflow Review (Katherine, 2026-12-30: \"Move to Duet\")."
       ],
       "catch_up": "Resume the existing prep/past-week pointer rather than advancing it twice. Choose the next two distinct lessons from the current calendar, not a stale date list.",
       "idempotency": "Reuse exact existing drafts and guides; one prep writer; update the same open pointer PR rather than creating a competing advancement.",
@@ -1716,7 +1723,7 @@
       },
       "startup_instructions": [
         "This manifest supplies timing; the linked skills on GitHub main supply the procedure. If older task or skill wording conflicts, follow the skill on main and say so in the report.",
-        "Only Claude Duet writes agenda notes into the Agenda, meaning what was taught or moved and its dates (Katherine, 2026-12-30: \"lets mae it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\"). Thursday prep's Lab / prep cells are unchanged. Claude Duet follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
+        "Only Claude Duet writes agenda notes into the Agenda, meaning what was taught or moved and its dates (Katherine, 2026-12-30: \"lets mae it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me\"). Claude Duet also writes the Lab / prep cells, from Thursday prep's list, in the School Workflow Review (overnight_review, Part E) (Katherine, 2026-12-30: \"Move to Duet\"). Claude Duet follows the exclusive-writer rule and usage-limit handoff in schedule/executors/README.md before acting. A Runs claim is not a lock; hold any live write whose exclusive ownership cannot be verified. Already assigned work needs no new approval.",
         "Check the Runs tab for an active or uncertain owner of this occurrence and resolve it before claiming; then claim it there. If ownership cannot be resolved, report the hold. A run never edits, rewrites or reconciles a saved routine or trigger: that is scheduler setup, not job work, and the old Schoology: Import CSV routine is off and retired (the morning schoology_chrome_run replaced it).",
         "Read the last verified cutoff and completed stages. Resume unfinished work without replaying completed sends, imports, papers or releases. Keep student data, bindings and claims in approved school tools, never this repository.",
         "Make only Katherine's specific requested Agenda changes, reopen the exact cells and verify. Do not turn this into a nightly clock job or independently launch the Schoology run."

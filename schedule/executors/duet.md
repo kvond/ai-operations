@@ -84,7 +84,7 @@ Your instructions are on GitHub, not in this prompt.
 
 Katherine, December 10, 2026: "dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?" and then "Yes, build it". Loop 3 is one run a night: the job [`overnight_review`](../jobs/overnight_review.md), 11:00 PM Eastern Sunday through Thursday nights, so each run feeds a school-day brief (Katherine, 2026-12-21: "Sun to Thu only"), automatic: the scheduled task "Overnight review (11 PM)" in her main chat starts it at 11:07 PM and nobody has to tell it to run (checked 2026-12-18), led by the [Project Manager skill](../../skills/project-manager/SKILL.md#run-through). It replaces four routines: the nightly Loop 2 check (10:53 PM), the project manager run-through (11 PM), the Saturday review and the monthly skill prune. The jobs `nightly_maintenance` and `weekly_review` are folded into it. It runs after the day's Loop 2 runs (the 6:30 AM cloud run, UD Chrome's 2:35 PM closure and the 2:50 PM notes run) and well before the 4:30 AM Workplan run, whose Morning School Brief reads its LAST NIGHT row.
 
-**What it may write:** its own Runs row, new rows in the Waiting on you tab, the day's batch branch and one batch pull request per repo through independent review (never a merge). Nothing else: no score, Schoology, Drive file, other sheet cell or saved routine. It asks Katherine nothing during the night; decisions wait in the Waiting on you tab for the morning brief.
+**What it may write:** its own Runs row, new rows in the Waiting on you tab, the Agenda's Lab / prep cells from the newest Thursday prep list (Part E), the day's batch branch and one batch pull request per repo through independent review (never a merge). Nothing else: no score, Schoology, Drive file, other sheet cell or saved routine. It asks Katherine nothing during the night; decisions wait in the Waiting on you tab for the morning brief.
 
 Do the parts in order. If you near your usage limit, finish the part you are in, write the Runs row (step D2) with what is left, and stop.
 
@@ -128,6 +128,15 @@ Also read the morning's open "Weekly system review" issue and its draft pull req
 ### Part D, the 1st of each month (or the Sunday after it, when the 1st is a Friday or Saturday): the skill prune
 
 Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md#8-monthly-skill-prune), as its own commits in the same batch pull request. Never delete a file.
+
+### Part E, every night: the Agenda's Lab / prep cells
+
+Claude Duet writes the Agenda's Lab / prep cells; Thursday prep only lists them (Katherine, 2026-12-30: "Move to Duet").
+
+1. Read the newest `two_week_prep` Runs row and open the readiness report it names.
+2. For each Lab / prep line in it not yet in the Agenda, write its Lab / prep cell on its course tab and class date, as the [Lab / prep rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#buy--bring--mix-or-test--print-list) says: a `Get:` line and a `Prep:` line, no links. Read each cell back.
+3. Change no other Agenda cell. If the report or the Agenda cannot be opened, write nothing and list the hold under What failed.
+4. Count the cells written in the night's row (0 when there was nothing new).
 
 ### Every night: the LAST NIGHT row
 
