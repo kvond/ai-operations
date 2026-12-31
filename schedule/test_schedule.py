@@ -131,7 +131,7 @@ class ScheduleTiming(unittest.TestCase):
         due_dates = next(row for row in pieces["retired_jobs"]
                          if row[0] == "3 PM Agenda and Schoology due dates")
         # Katherine, 2026-12-28: agenda notes "by 2:30 pm" to Claude Duet.
-        self.assertIn("Katherine dictates agenda notes to Claude Duet by 2:30 PM", due_dates[1])
+        self.assertIn("Katherine dictates agenda notes to Claude Duet, the only agenda-notes writer, right after each class and by 2:30 PM", due_dates[1])
         self.assertIn("2:35 PM browser-only closure", due_dates[1])
         self.assertNotIn("morning Chrome", due_dates[1])
 
@@ -492,6 +492,40 @@ class Tracks(unittest.TestCase):
         bad = self.copy.deepcopy(self.data)
         next(j for j in bad["jobs"] if j["id"] == "copilot_system_review")["tracks"]["github"] = "sometimes"
         self.assertTrue(any("bad github" in p for p in self.tracks.check(bad)))
+
+    def test_claude_duet_is_the_only_agenda_writer(self):
+        # Katherine, 2026-12-30: "lets mae it be duet - duet is basically running school now.
+        # keeping ai for certain categories is less mentally stressful for me".
+        job = self.jobs["agenda_notes"]
+        self.assertEqual(job["sole_writer"], "Claude Duet")
+        self.assertEqual(job["tracks"], {"school_claude": "none", "cloud": "runs"})
+        self.assertNotIn("agenda_notes", self.tracks.executor_bullet("school-claude.md", "Natural fit"))
+        self.assertIn("agenda_notes", self.tracks.executor_bullet("duet.md", "Natural fit"))
+        for school_on in (True, False):
+            for cloud_on in (True, False):
+                self.assertEqual(self.tracks.outcome(job, school_on, cloud_on),
+                                 ("ask", "When you tell Claude Duet, it does it. No other AI does it."))
+        import render_map
+        page = render_map.job_prompt_page(self.data, job)
+        self.assertIn("**Who runs it:** only Claude Duet.", page)
+        self.assertNotIn("relay order (", page)
+        self.assertNotIn("Loop 1 worker", page)
+
+    def test_claude_duet_writes_the_lab_prep_cells(self):
+        # Katherine, 2026-12-30: "Move to Duet" (Thursday prep's Lab / prep cells).
+        prep = self.jobs["two_week_prep"]
+        self.assertTrue(any(s.startswith("Write no Agenda cell.") for s in prep["startup_instructions"]))
+        night = self.jobs["overnight_review"]
+        self.assertEqual(night["tracks"], {"school_claude": "none", "cloud": "runs"})
+        self.assertTrue(any(s.startswith("Part E, every night: the Agenda's Lab / prep cells.")
+                            for s in night["startup_instructions"]))
+        self.assertTrue(any("Lab / prep cells" in c for c in night["capabilities"]))
+        duet = (HERE / "executors" / "duet.md").read_text(encoding="utf-8")
+        self.assertIn("### Part E, every night: the Agenda's Lab / prep cells", duet)
+        part_e = next(s for s in night["startup_instructions"] if s.startswith("Part E,"))
+        self.assertIn("Only Claude Duet does Part E", part_e)
+        self.assertIn("Only Claude Duet does Part E", duet)
+        self.assertNotIn("Lab / prep cells are unchanged", json.dumps(self.data, ensure_ascii=False))
 
     def test_phone_page_embeds_plan_safely_and_holds_no_run_data(self):
         page = self.phone_map.page(self.data)

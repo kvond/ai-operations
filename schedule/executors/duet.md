@@ -45,7 +45,7 @@ Earlier cloud routines wrote Runs rows. A write to the CSV Upload works, but the
 
 Run a job only when every item in its manifest `capabilities` passes your self-check, and only when no other executor holds it.
 
-- **Natural fit, if A3 to A6 pass:** `morning_brief`, `overnight_review`, `agenda_notes`; and, in the Loop 2 cloud run only, `intake_sweep`, `revision_papers_biology`, `revision_papers_slides`, `scan_growth_check` and `class_growth_summary` ([Loop 2: cloud run](#loop-2-cloud-run)).
+- **Natural fit, if A3 to A6 pass:** `morning_brief`, `overnight_review`, `agenda_notes` (you are the only agenda-notes writer, Katherine, 2026-12-30; she dictates right after each class); and, in the Loop 2 cloud run only, `intake_sweep`, `revision_papers_biology`, `revision_papers_slides`, `scan_growth_check` and `class_growth_summary` ([Loop 2: cloud run](#loop-2-cloud-run)).
 - **Loop 2: the work is yours, the Schoology step is not.** Since December 10, 2026 the Loop 2 cloud run does intake, Revision Papers, the scan growth check, staging and the class growth summary, and marks batches Ready (Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "the district allows Red Clay student data in my UD Claude account"; "approve"). UD Chrome, the Claude in Chrome extension in her UD Chrome profile, keeps the browser-only Schoology step: turn-in receipts, that day's due-date zeros staged in its Chrome tab of the CSV Upload (Katherine, 2026-12-28: "keep same day zeros"), due dates, copying Biology follow-ups into the private Lesson Host sheet, posting staged Slides comments on students' turned-in copies, recording turn-ins with no Drive copy for you, Sync Changes and the 2:50 p.m. notes. The existing Schoology API timer, not UD Chrome, posts every Ready batch. Never open Schoology or I-Tracker. If an older routine wakes you for a Loop 2 job with the generic wake-up below, write one Runs row "not run: Loop 2 work runs only in the loop 2 grading cloud run" and stop.
 - **Thursday prep is not yours to run.** Her OpenAI scheduled task runs it (Katherine, December 15, 2026: "Loop 1 is now set to run through open ai on its schedule", then "yes pause the Claude Thursday prep routine"). A typed "run loop 1" hands it to Astra ([loop1.md](loop1.md#current-pick-astra-for-preflight-and-new-lessons)).
 - **Browser jobs:** hand `schoology_chrome_run` and the Chrome step of the two note jobs to whichever AI has a Chrome signed in to Red Clay Schoology (UD Chrome), by Katherine's message.
@@ -84,9 +84,9 @@ Your instructions are on GitHub, not in this prompt.
 
 Katherine, December 10, 2026: "dont you think maintenance taks could be turned into one overnight work? maybe given to a project manager?" and then "Yes, build it". Loop 3 is one run a night: the job [`overnight_review`](../jobs/overnight_review.md), 11:00 PM Eastern Sunday through Thursday nights, so each run feeds a school-day brief (Katherine, 2026-12-21: "Sun to Thu only"), automatic: the scheduled task "Overnight review (11 PM)" in her main chat starts it at 11:07 PM and nobody has to tell it to run (checked 2026-12-18), led by the [Project Manager skill](../../skills/project-manager/SKILL.md#run-through). It replaces four routines: the nightly Loop 2 check (10:53 PM), the project manager run-through (11 PM), the Saturday review and the monthly skill prune. The jobs `nightly_maintenance` and `weekly_review` are folded into it. It runs after the day's Loop 2 runs (the 6:30 AM cloud run, UD Chrome's 2:35 PM closure and the 2:50 PM notes run) and well before the 4:30 AM Workplan run, whose Morning School Brief reads its LAST NIGHT row.
 
-**What it may write:** its own Runs row, new rows in the Waiting on you tab, the day's batch branch and one batch pull request per repo through independent review (never a merge). Nothing else: no score, Schoology, Drive file, other sheet cell or saved routine. It asks Katherine nothing during the night; decisions wait in the Waiting on you tab for the morning brief.
+**What it may write:** its own Runs row, new rows in the Waiting on you tab, the Agenda's Lab / prep cells from the newest Thursday prep list (Part E), the day's batch branch and one batch pull request per repo through independent review (never a merge). Nothing else: no score, Schoology, Drive file, other sheet cell or saved routine. It asks Katherine nothing during the night; decisions wait in the Waiting on you tab for the morning brief.
 
-Do the parts in order. If you near your usage limit, finish the part you are in, write the Runs row (step D2) with what is left, and stop.
+Do the parts in order, except that Part E comes right after Part A, so a run near its usage limit does not drop it. If you near your usage limit, finish the part you are in, write the Runs row (step D2) with what is left, and stop.
 
 ### Part A, every night: the Loop 2 check
 
@@ -128,6 +128,15 @@ Also read the morning's open "Weekly system review" issue and its draft pull req
 ### Part D, the 1st of each month (or the Sunday after it, when the 1st is a Friday or Saturday): the skill prune
 
 Follow [improve-system, Monthly skill prune](https://github.com/kvond/school-skills/blob/main/skills/improve-system/SKILL.md#8-monthly-skill-prune), as its own commits in the same batch pull request. Never delete a file.
+
+### Part E, every night: the Agenda's Lab / prep cells
+
+Claude Duet writes the Agenda's Lab / prep cells; Thursday prep only lists them (Katherine, 2026-12-30: "Move to Duet"). Only Claude Duet does Part E: if you are any other AI, write nothing in the Agenda and leave Part E as what is left for the next Claude Duet run. Do it right after Part A.
+
+1. Read the newest `two_week_prep` Runs row and open the readiness report it names.
+2. For each Lab / prep line in it not yet in the Agenda, write its Lab / prep cell on its course tab and class date, as the [Lab / prep rule](https://github.com/kvond/school-skills/blob/main/skills/scheduled-school-work/SKILL.md#buy--bring--mix-or-test--print-list) says: a `Get:` line and a `Prep:` line, no links. Read each cell back.
+3. If a Lab / prep cell already holds text, replace it only when that text is the cell's line from the previous Thursday prep report (named in the previous two_week_prep Runs row); otherwise leave it as it is and list it as a hold, naming the report and the cell: her own edits stay hers. Change no other Agenda cell. If the report or the Agenda cannot be opened, write nothing and list the hold, naming the report, under What failed.
+4. Count the cells written in the night's row (0 when there was nothing new).
 
 ### Every night: the LAST NIGHT row
 

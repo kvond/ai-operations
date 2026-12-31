@@ -89,6 +89,8 @@ def outcome(job, school_on, cloud_on):
     tr = job['tracks']
     sc, cl = tr['school_claude'], tr['cloud']
     if k == 'ask':
+        if job.get('sole_writer'):
+            return 'ask', f"When you tell {job['sole_writer']}, it does it. No other AI does it."
         if school_on or cloud_on:
             return 'ask', 'When you ask, whichever AI you are talking to does it.'
         return 'ask', 'When you ask, in any AI you open.'

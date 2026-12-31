@@ -322,10 +322,12 @@ class ArchitectureMapTests(unittest.TestCase):
         self.assertNotIn('four daily', scan['pickup'])
         self.assertIn('next sweep', scan['pickup'])
 
-    def test_school_claude_is_the_only_ai_agenda_writer(self):
-        writers = [n for n in self.data['topology']['nodes'] if 'writes the Agenda' in n['owner']]
+    def test_claude_duet_is_the_only_agenda_notes_writer(self):
+        # Katherine, 2026-12-30: "lets mae it be duet - duet is basically running school now."
+        writers = [n for n in self.data['topology']['nodes'] if 'writes agenda notes' in n['owner']]
         self.assertEqual([n['id'] for n in writers], ['dates'])
-        self.assertTrue(writers[0]['owner'].startswith('School Claude'))
+        self.assertTrue(writers[0]['owner'].startswith('Claude Duet'))
+        self.assertFalse([n for n in self.data['topology']['nodes'] if 'writes the Agenda' in n['owner']])
         plan = next(n for n in self.data['topology']['nodes'] if n['id'] == 'plan')
         self.assertIn('never writes it', plan['owner'])
 

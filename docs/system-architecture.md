@@ -124,7 +124,8 @@ This table is built only from her existing rules. It adds no new rule.
 | Attendance for Biology notes | The notes run, in her UD Chrome, from that section's attendance for the date in Infinite Campus, read only (Katherine, December 15). A student present who did no work: the note says the child "was in class but chose not to work" | December 14: "back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important" |
 | Crime Scene Processing grading | Katherine | Working Agreement 18 |
 | Printing the Roster and packets, handing papers back | Katherine | Working Agreements 8 and 18 |
-| Agenda changes | AI, on her request | `agenda_notes` in the schedule |
+| Agenda changes | Claude Duet only, on her request (Katherine, 2026-12-30) | `agenda_notes` in the schedule |
+| The Agenda's Lab / prep cells | Claude Duet, from Thursday prep's list, in the nightly School Workflow Review (Katherine, 2026-12-30: "Move to Duet") | `overnight_review` Part E in the schedule |
 | Signing, attesting, sign ins, payments, sending outside her rules | Katherine | The safety rules every AI follows |
 
 [Challenge: intake depends on her Chrome. The Notifications page is inside Schoology, Schoology gives her no API, so only an AI driving her signed in Chrome can read it. If that computer is asleep or signed out, or its AI is out of usage at the morning run, the sweep marks Schoology "partial" and the brief cannot truthfully say what came in. This is the one point where a single failure stops the whole intake. The design does not remove it; it makes it visible. When Schoology was not read, the brief's first line says so, and the troubleshooter's first check is that Chrome. A second route exists only if she wants one: Decision 6.]
@@ -199,7 +200,7 @@ Each part gets one card with six facts: purpose, owner role, inputs, outputs, re
 | Two week prep, Thursday 3 p.m. | Prepare the next two lessons | AI | Agenda, calendar, sources | Draft decks and guides, prep handoff | Readiness handoff verified |
 | Friday grade letter | Weekly grade letters | AI drafts; Katherine approves | Schoology grades, I-Tracker | Draft letters, then entered letters after her approval | Drafts read back; each entered letter reopened |
 | Weekly review, Saturday 8 a.m. | Expected against observed, for the week | AI | Runs tab, GitHub | One review with owners | Review row |
-| Agenda notes, on request | Change the Agenda as she asks | AI | Her exact request | Changed cells | Cells reopened |
+| Agenda notes, on request | Change the Agenda as she asks | Claude Duet only | Her exact request | Changed cells | Cells reopened |
 
 Implementation, now that PR 33 has merged: add `owner_role`, `inputs`, `outputs`, `receipt_location`, `cost_route` and `cost_estimate` to each job in the schedule JSON, and have [`render_map.py`](../schedule/render_map.py) print the card on the System Map.
 
@@ -359,7 +360,7 @@ For scale: a morning brief with about 20,000 tokens of input and 1,500 tokens of
 | Two week prep | Strong reasoning; deck building | AI | Chat plan, strongest model | None | $0 |
 | Friday grade letter | Her Chrome; her approval of the drafts | AI | Chat plan AI driving her Chrome | Katherine by hand | $0 |
 | Weekly review | Records; GitHub | AI | Chat plan AI | None | $0 |
-| Agenda notes | Agenda write | AI | Chat plan AI | None | $0 |
+| Agenda notes | Agenda write | Claude Duet only | Chat plan AI | None | $0 |
 
 Three parts can never leave her Chrome: the Schoology run, Biology notes and the Friday letter. They cannot go to the cheapest API or to Google Cloud, whatever the price table says.
 

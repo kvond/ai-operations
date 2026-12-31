@@ -10,7 +10,7 @@ flowchart TB
   plan["Plan and prepare lessons from the Agenda"]
   biology["Biology: HTML Lesson Host"]
   slide_courses["Forensics and Anatomy: slide decks"]
-  dates["School Claude: Agenda updates and Agenda-to-Schoology"]
+  dates["Claude Duet: agenda notes; UD Chrome: Agenda-to-Schoology"]
   html_intake["Biology intake: saved Lesson Host answers"]
   slide_intake["Forensics and Anatomy intake: Schoology turn-ins"]
   process["Shared feedback, completion scores and filing"]
@@ -50,7 +50,7 @@ flowchart TB
   improve -->|"reviewed changes"| github
   classDef home_device fill:#e0e7ff,stroke:#4338ca,color:#312e81;
   classDef school_device fill:#d1fae5,stroke:#047857,color:#064e3b;
-  class plan,dates,html_intake,slide_intake,process,home,school,parent home_device;
+  class plan,html_intake,slide_intake,process,home,school,parent home_device;
   class school_alt school_device;
 ```
 
@@ -58,7 +58,7 @@ Blue: the home laptop, where Dot works and opened School Claude through Desktop 
 
 ## My actions
 
-None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Dictate agenda notes to Claude Duet by 2:30 p\.m\. \(Operating map, step 1\.10\)\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
+None newly required for routine work\. Print and hand back verified new packets, collect returned work and upload the scans to the restricted school Drive SCANS folder\. Dictate agenda notes to Claude Duet right after each class, by 2:30 p\.m\. at the latest\. \(Operating map, step 1\.10\)\. Review posted grades in Schoology when you choose\. Agents own every routine handoff; you are asked only about a genuine identity, access, authorization or teaching decision\.
 
 ## Who does each step
 
