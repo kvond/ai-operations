@@ -35,7 +35,7 @@ Run a job only when every item in its manifest `capabilities` passes this accoun
 
 ## Loop 1
 
-Loop 1 runs on either AI Katherine starts ([loop1.md](loop1.md)). Katherine, December 11, 2026: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude". When she starts a Loop 1 job here, follow [loop1.md](loop1.md) for the order and the end-of-run rules, and run the self-check above plus these two checks, recorded in the Runs tab:
+Loop 1 runs on either AI Katherine starts ([loop1.md](loop1.md)). Katherine, December 11, 2026: "Although I'm likely to use it on open ai I'm just as likely to use it with UD claude". The ready-to-paste preflight prompt is [chatgpt-loop1-preflight.md](chatgpt-loop1-preflight.md) (Katherine, 2027-01-01). When she starts a Loop 1 job here, follow [loop1.md](loop1.md) for the order and the end-of-run rules, and run the self-check above plus these two checks, recorded in the Runs tab:
 
 | Check | What passes | Why |
 |---|---|---|
